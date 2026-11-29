@@ -8,7 +8,7 @@
 %global debug_package %{nil}
 
 Name: sassc
-Version: m4_esyscmd_s([./version.sh])
+Version: 3.6.2
 Release: 1%{?dist}
 Summary: by Aaron Leung ([@akhleung]), Hampton Catlin ([@hcatlin]), Marcel Greter ([@mgreter])
 License: MIT
@@ -41,8 +41,10 @@ by Aaron Leung ([@akhleung]), Hampton Catlin ([@hcatlin]), Marcel Greter ([@mgre
 %prep
 %oreon_sha256
 %autosetup -n sassc-3.6.2 -p1
+echo %{version} > VERSION
 
 %build
+autoreconf -fi
 %oreon_configure \
   --disable-static
 %oreon_make
