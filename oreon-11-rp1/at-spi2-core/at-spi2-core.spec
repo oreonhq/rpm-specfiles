@@ -103,6 +103,7 @@ PY
 
 %files -f %{_builddir}/%{name}.files
 %license COPYING
+%{python3_sitearch}/gi/overrides/__pycache__/Atspi.cpython-*.opt-1.pyc
 
 %files devel -f %{_builddir}/%{name}-devel.files
 
