@@ -8,7 +8,7 @@
 %global debug_package %{nil}
 
 Name: libsass
-Version: m4_esyscmd_s([./version.sh])
+Version: 3.6.6
 Release: 1%{?dist}
 Summary: LibSass - Sass compiler written in C++
 License: MIT
@@ -40,8 +40,10 @@ LibSass - Sass compiler written in C++
 %prep
 %oreon_sha256
 %autosetup -n libsass-3.6.6 -p1
+echo %{version} > VERSION
 
 %build
+autoreconf -fi
 %oreon_configure \
   --disable-static
 %oreon_make
