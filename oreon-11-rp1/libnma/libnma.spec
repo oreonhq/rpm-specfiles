@@ -11,7 +11,7 @@ Name: libnma
 Version: 1.10.6
 Release: 1%{?dist}
 Summary: libnma
-License: GPL2+
+License: GPL-2.0-or-later AND LGPL-2.1-or-later
 URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libnma/1.10/libnma-%{version}.tar.xz
 
@@ -22,7 +22,19 @@ BuildRequires: glibc-devel
 BuildRequires: meson
 BuildRequires: ninja-build
 BuildRequires: patchelf
-# !!!ADD DEPS!!! !!!ADD DEPS!!! !!!ADD DEPS!!!
+BuildRequires: gettext
+BuildRequires: vala
+BuildRequires: gtk-doc
+BuildRequires: pkgconfig(gio-2.0) >= 2.38
+BuildRequires: pkgconfig(gmodule-export-2.0)
+BuildRequires: pkgconfig(gobject-introspection-1.0) >= 0.9.6
+BuildRequires: pkgconfig(gtk+-3.0) >= 3.12
+BuildRequires: pkgconfig(gtk4) >= 4.0
+BuildRequires: pkgconfig(iso-codes)
+BuildRequires: pkgconfig(libnm) >= 1.7
+BuildRequires: pkgconfig(mobile-broadband-provider-info)
+BuildRequires: pkgconfig(gcr-4) >= 3.92
+BuildRequires: pkgconfig(gck-2) >= 3.92
 %endif
 
 %description
@@ -47,7 +59,7 @@ libnma
 %autosetup -p1
 
 %build
-%oreon_meson
+%oreon_meson -Dlibnma_gtk4=true
 %oreon_meson_build
 
 %install
