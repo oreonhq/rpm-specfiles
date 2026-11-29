@@ -58,7 +58,7 @@
 #   because the main python3 wheels (which we can't upgrade) will likely be
 #   quite old by the time we're adding new alternate Python stacks.
 # - ELN follows the default layout.
-%python_wheel_pkg_prefix python%{?rhel:%{!?eln:%{python3_pkgversion}}}
+%python_wheel_pkg_prefix python
 %python_wheel_dir %{_datadir}/%{python_wheel_pkg_prefix}-wheels
 
 
@@ -194,7 +194,6 @@
 
 %py_provides() %{lua:
     local python = require 'oreon.srpm.python'
-    local rhel = rpm.expand('%{?rhel}')
     local name = rpm.expand('%1')
     if name == '%1' then
         rpm.expand('%{error:%%py_provides requires at least 1 argument, the name to provide}')
@@ -207,21 +206,6 @@
     local provides = python.python_altprovides(name, evr)
     for i, provide in ipairs(provides) do
         print('Provides: ' .. provide .. '\\n')
-    end
-    -- We only generate these Obsoletes on CentOS/RHEL to provide clean upgrade
-    -- path, e.g. python3-foo obsoletes python3.9-foo from previous RHEL.
-    -- Elsewhere this is not needed as we don't ship ecosystem packages
-    -- for alternative Python interpreters.
-    if rhel ~= '' then
-        -- Create Obsoletes only if the name does not end in a parenthesis,
-        -- as Obsoletes can't include parentheses.
-        -- This most commonly happens when the name contains an isa.
-        if (string.sub(name, "-1") ~= ")") then
-            local obsoletes = python.python_altobsoletes(name, evr)
-            for i, obsolete in ipairs(obsoletes) do
-                print('Obsoletes: ' .. obsolete .. '\\n')
-            end
-        end
     end
 }
 

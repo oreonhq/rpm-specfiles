@@ -17,7 +17,7 @@
 
 Name: gcc
 Version: 16.2.0
-Release: 13%{?dist}
+Release: 14%{?dist}
 %global gcc_major %(echo %{version} | cut -d. -f1)
 %ifarch aarch64
 %global gcc_target_platform aarch64-unknown-linux-gnu
@@ -269,7 +269,6 @@ Requires: gcc%{?_isa} = %{version}-%{release}
 %description -n gcc-plugin-annobin
 Annobin plugin built by the same GCC it is installed with.
 
-%if %{without bootstrap} && !0%{?bootstrap}
 %package -n gcc-objc
 Summary: GNU Objective-C compiler
 Requires: gcc%{?_isa} = %{version}-%{release}
@@ -295,6 +294,32 @@ Requires: libquadmath-devel%{?_isa} = %{version}-%{release}
 %description -n gcc-gfortran
 Fortran support for the GNU Compiler Collection.
 
+%package -n libgfortran
+Summary: GNU Fortran runtime
+License: GPL-3.0-or-later WITH GCC-exception-3.1
+Requires: libgcc%{?_isa} = %{version}-%{release}
+%ifarch x86_64
+Requires: libquadmath%{?_isa} = %{version}-%{release}
+%endif
+%description -n libgfortran
+Fortran runtime library.
+
+%package -n libgfortran-static
+Summary: GNU Fortran static library
+License: GPL-3.0-or-later WITH GCC-exception-3.1
+Requires: libgfortran%{?_isa} = %{version}-%{release}
+Requires: gcc-gfortran%{?_isa} = %{version}-%{release}
+%description -n libgfortran-static
+Static Fortran runtime library.
+
+%package -n libobjc
+Summary: Objective-C runtime
+License: GPL-3.0-or-later WITH GCC-exception-3.1
+Requires: libgcc%{?_isa} = %{version}-%{release}
+%description -n libobjc
+Objective-C runtime library.
+
+%if %{without bootstrap} && !0%{?bootstrap}
 %package -n gcc-gdc
 Summary: GNU D compiler
 Requires: gcc%{?_isa} = %{version}-%{release}
@@ -342,24 +367,6 @@ Summary: GNU Standard C++ Library documentation
 License: GFDL-1.3-or-later
 %description -n libstdc++-docs
 Documentation for the GNU Standard C++ Library.
-
-%package -n libgfortran
-Summary: GNU Fortran runtime
-License: GPL-3.0-or-later WITH GCC-exception-3.1
-Requires: libgcc%{?_isa} = %{version}-%{release}
-%ifarch x86_64
-Requires: libquadmath%{?_isa} = %{version}-%{release}
-%endif
-%description -n libgfortran
-Fortran runtime library.
-
-%package -n libgfortran-static
-Summary: GNU Fortran static library
-License: GPL-3.0-or-later WITH GCC-exception-3.1
-Requires: libgfortran%{?_isa} = %{version}-%{release}
-Requires: gcc-gfortran%{?_isa} = %{version}-%{release}
-%description -n libgfortran-static
-Static Fortran runtime library.
 
 %package -n libgphobos
 Summary: GNU D runtime
@@ -460,13 +467,6 @@ License: BSD-3-Clause
 Requires: libgo-devel%{?_isa} = %{version}-%{release}
 %description -n libgo-static
 Static Go runtime library.
-
-%package -n libobjc
-Summary: Objective-C runtime
-License: GPL-3.0-or-later WITH GCC-exception-3.1
-Requires: libgcc%{?_isa} = %{version}-%{release}
-%description -n libobjc
-Objective-C runtime library.
 
 %package -n libgccjit
 Summary: GCC just-in-time library
@@ -595,7 +595,7 @@ cd %{_builddir}/gcc-build
 step bootstrap-configure common \
   --enable-shared \
   --with-linker-hash-style=gnu \
-  --enable-languages=c,c++,lto \
+  --enable-languages=c,c++,fortran,objc,obj-c++,lto \
   --enable-default-pie \
   --enable-linker-build-id \
   --disable-bootstrap \
@@ -1125,12 +1125,12 @@ find "$ROOT" -type d | sort | while read p; do
   fi
 done
 
-req="cpp gcc gcc-c++ gcc-gdb-plugin gcc-plugin-devel gcc-plugin-annobin libgcc libstdc++ libstdc++-devel libstdc++-static libgomp libatomic libitm libitm-devel libitm-static libasan libasan-static libhwasan libhwasan-static libtsan libtsan-static liblsan liblsan-static libubsan libubsan-static"
+req="cpp gcc gcc-c++ gcc-gdb-plugin gcc-plugin-devel gcc-plugin-annobin libgcc libstdc++ libstdc++-devel libstdc++-static libgfortran libgfortran-static libobjc gcc-objc gcc-objc++ gcc-gfortran libgomp libatomic libitm libitm-devel libitm-static libasan libasan-static libhwasan libhwasan-static libtsan libtsan-static liblsan liblsan-static libubsan libubsan-static"
 %ifarch x86_64
 req="$req libquadmath libquadmath-devel libquadmath-static"
 %endif
 %if %{without bootstrap} && !0%{?bootstrap}
-req="$req gcc-objc gcc-objc++ gcc-gfortran gcc-gdc gcc-gm2 gcc-gcobol gcc-algol68 gcc-gnat gcc-go libstdc++-docs libgfortran libgfortran-static libgphobos libgphobos-static libgm2 libgm2-static libgcobol libgcobol-static libga68 libga68-static libgnat libgnat-devel libgnat-static libgo libgo-devel libgo-static libobjc libgccjit libgccjit-devel libgdiagnostics libgdiagnostics-devel"
+req="$req gcc-gdc gcc-gm2 gcc-gcobol gcc-algol68 gcc-gnat gcc-go libstdc++-docs libgphobos libgphobos-static libgm2 libgm2-static libgcobol libgcobol-static libga68 libga68-static libgnat libgnat-devel libgnat-static libgo libgo-devel libgo-static libgccjit libgccjit-devel libgdiagnostics libgdiagnostics-devel"
 %ifarch x86_64
 req="$req libgomp-offload-nvptx libgomp-offload-amdgcn gcc-offload-nvptx gcc-offload-amdgcn"
 %endif
@@ -1155,17 +1155,17 @@ done
 %ifarch x86_64
 %ldconfig_scriptlets -n libquadmath
 %endif
+%ldconfig_scriptlets -n libgfortran
+%ldconfig_scriptlets -n libobjc
 %if %{without bootstrap} && !0%{?bootstrap}
 %ldconfig_scriptlets -n libgccjit
 %ldconfig_scriptlets -n libgdiagnostics
-%ldconfig_scriptlets -n libgfortran
 %ldconfig_scriptlets -n libgphobos
 %ldconfig_scriptlets -n libgm2
 %ldconfig_scriptlets -n libgcobol
 %ldconfig_scriptlets -n libga68
 %ldconfig_scriptlets -n libgnat
 %ldconfig_scriptlets -n libgo
-%ldconfig_scriptlets -n libobjc
 %endif
 
 %files -f %{_builddir}/gcc-split/gcc.files
@@ -1226,13 +1226,19 @@ done
 %files -n libquadmath-static -f %{_builddir}/gcc-split/libquadmath-static.files
 %license COPYING.RUNTIME COPYING3.LIB
 %endif
-%if %{without bootstrap} && !0%{?bootstrap}
 %files -n gcc-objc -f %{_builddir}/gcc-split/gcc-objc.files
 %license COPYING3
 %files -n gcc-objc++ -f %{_builddir}/gcc-split/gcc-objc++.files
 %license COPYING3
 %files -n gcc-gfortran -f %{_builddir}/gcc-split/gcc-gfortran.files
 %license COPYING3
+%files -n libgfortran -f %{_builddir}/gcc-split/libgfortran.files
+%license COPYING.RUNTIME COPYING3.LIB
+%files -n libgfortran-static -f %{_builddir}/gcc-split/libgfortran-static.files
+%license COPYING.RUNTIME COPYING3.LIB
+%files -n libobjc -f %{_builddir}/gcc-split/libobjc.files
+%license COPYING.RUNTIME COPYING3.LIB
+%if %{without bootstrap} && !0%{?bootstrap}
 %files -n gcc-gdc -f %{_builddir}/gcc-split/gcc-gdc.files
 %license COPYING3
 %files -n gcc-gm2 -f %{_builddir}/gcc-split/gcc-gm2.files
@@ -1246,10 +1252,6 @@ done
 %files -n gcc-go -f %{_builddir}/gcc-split/gcc-go.files
 %license COPYING3
 %files -n libstdc++-docs -f %{_builddir}/gcc-split/libstdc++-docs.files
-%files -n libgfortran -f %{_builddir}/gcc-split/libgfortran.files
-%license COPYING.RUNTIME COPYING3.LIB
-%files -n libgfortran-static -f %{_builddir}/gcc-split/libgfortran-static.files
-%license COPYING.RUNTIME COPYING3.LIB
 %files -n libgphobos -f %{_builddir}/gcc-split/libgphobos.files
 %license COPYING.RUNTIME COPYING3.LIB
 %files -n libgphobos-static -f %{_builddir}/gcc-split/libgphobos-static.files
@@ -1278,8 +1280,6 @@ done
 %license libgo/LICENSE
 %files -n libgo-static -f %{_builddir}/gcc-split/libgo-static.files
 %license libgo/LICENSE
-%files -n libobjc -f %{_builddir}/gcc-split/libobjc.files
-%license COPYING.RUNTIME COPYING3.LIB
 %files -n libgccjit -f %{_builddir}/gcc-split/libgccjit.files
 %license COPYING3
 %files -n libgccjit-devel -f %{_builddir}/gcc-split/libgccjit-devel.files

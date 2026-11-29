@@ -29,7 +29,7 @@ BuildRequires: libxkbfile-devel
 BuildRequires: xkbcomp
 BuildRequires: zlib-devel
 BuildRequires: openssl-devel
-BuildRequires: libglvnd-devel
+BuildRequires: libglvnd-devel >= 1:1.7.0-5
 BuildRequires: mesa-libGL-devel
 
 Provides: xorg-x11-server-Xvfb = %{version}-%{release}
@@ -107,6 +107,8 @@ chmod 0755 %{buildroot}%{_bindir}/xvfb-run
 %{_bindir}/Xvfb
 %{_bindir}/xvfb-run
 %{_mandir}/man1/Xvfb.1*
+%{_mandir}/man1/Xserver.1*
+%{_libdir}/xorg/protocol.txt
 
 %changelog
 %autochangelog

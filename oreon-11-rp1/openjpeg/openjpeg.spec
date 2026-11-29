@@ -11,7 +11,7 @@
 
 Name:           openjpeg
 Version:        2.5.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        JPEG 2000 codec library
 License:        BSD-2-Clause AND MIT AND BSD-3-Clause
 URL:            https://www.openjpeg.org/
@@ -39,6 +39,7 @@ standard from the Joint Photographic Experts Group (JPEG).
 Summary:        Development files for OpenJPEG
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       pkgconfig
+Requires:       %{name}-tools%{?_isa} = %{version}-%{release}
 Provides:       openjpeg2-devel = %{version}-%{release}
 Provides:       openjpeg2-devel%{?_isa} = %{version}-%{release}
 

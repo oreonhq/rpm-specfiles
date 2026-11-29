@@ -1,8 +1,9 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c982b8157a054b803493bf994d31e50105eb948dd8da6ab9734e8d392712a3
+%global source0_hash c982b8157a054b803493bf994d31e50105eb948dd8da6b4ab9734e8d392712a3
 %global source1_hash 196b66ecc06ac758c0963bf3b8c689ba47bdceacd60dcb2587b1374b6da64102
+%global source2_hash 31ae412241a1bfcd53a2a1e27a4e8ef794656d0e9e233734b3754f0b5c980cfa
 %global gdk_pixbuf_binary_version 2.10.0
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -17,6 +18,7 @@ License: LGPL-2.1-or-later
 URL: https://wiki.gnome.org/Projects/LibRsvg
 Source0: https://download.gnome.org/sources/librsvg/2.62/librsvg-%{version}.tar.xz
 Source1: librsvg-%{version}-vendor.tar.xz
+Source2: librsvg-text-text-03-b-ref.png
 
 BuildRequires: oreon-rpm-macros >= 1-14
 BuildRequires: cargo
@@ -33,7 +35,13 @@ BuildRequires: vala
 BuildRequires: pkgconfig(cairo) >= 1.18.0
 BuildRequires: pkgconfig(cairo-gobject) >= 1.18.0
 BuildRequires: pkgconfig(cairo-png) >= 1.18.0
+BuildRequires: pkgconfig(cairo-pdf) >= 1.18.0
+BuildRequires: pkgconfig(cairo-ps) >= 1.18.0
+BuildRequires: pkgconfig(cairo-svg) >= 1.18.0
+BuildRequires: pkgconfig(dav1d) >= 1.3.0
+BuildRequires: pkgconfig(fontconfig) >= 1.7
 BuildRequires: pkgconfig(freetype2)
+BuildRequires: gdk-pixbuf2-devel >= 2.44.8-3
 BuildRequires: pkgconfig(gdk-pixbuf-2.0) >= 2.20
 BuildRequires: pkgconfig(gio-2.0) >= 2.50.0
 BuildRequires: pkgconfig(glib-2.0) >= 2.50.0
@@ -70,8 +78,10 @@ Headers, the pkg-config file and the introspection data for librsvg.
 %prep
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
+echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %autosetup
 tar -xf %{SOURCE1}
+install -m 0644 %{SOURCE2} rsvg/tests/fixtures/reftests/svg1.1/text-text-03-b-ref.png
 
 %build
 %oreon_cargo_prep vendor
@@ -92,7 +102,7 @@ tar -xf %{SOURCE1}
 %meson_test
 
 %posttrans
-%{_bindir}/gdk-pixbuf-query-loaders-%{__isa_bits} \
+%{_bindir}/gdk-pixbuf-query-loaders \
   > %{_libdir}/gdk-pixbuf-2.0/%{gdk_pixbuf_binary_version}/loaders.cache || :
 
 %ldconfig_post

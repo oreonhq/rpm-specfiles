@@ -1,12 +1,12 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 58f5d68c68bfb5d73e7849cf4271e745b988fa349b864b2010d6c7d84a397bd8
+%global source0_hash 5d4219e45674035a7a22fa436e5bcedbd47bfdbca7b38df6d1cf61025d46c915
 %global debug_package %{nil}
 
 Name: python-srpm-macros
 Version: 3.15
-Release: 5%{?dist}
+Release: 6%{?dist}
 Summary: SRPM macros for Python packages
 License: MIT
 URL: https://www.python.org/

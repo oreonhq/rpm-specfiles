@@ -9,7 +9,7 @@
 Name:           python-rpm-generators
 Summary:        Dependency generators for Python RPMs
 Version:        14
-Release:        1%{?dist}
+Release:        2%{?dist}
 
 Url:            https://www.python.org/
 

@@ -9,7 +9,7 @@
 
 Name: python3-pytest-mock
 Version: 3.17.0
-Release: 1%{?dist}
+Release: 3%{?dist}
 Summary: Thin-wrapper around mock for easier use with pytest
 License: MIT
 URL: https://github.com/pytest-dev/pytest-mock/
@@ -24,6 +24,7 @@ BuildRequires: python3-setuptools
 BuildRequires: python3-setuptools_scm
 BuildRequires: python3-wheel
 BuildRequires: python3-pytest
+BuildRequires: python3-pytest-asyncio >= 1.5.0-3
 
 Requires: python3-pytest
 
@@ -44,6 +45,7 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 
 %check
 PYTHONPATH="%{buildroot}%{python3_sitelib}" python3 -m pytest -q
+%oreon_filelist
 
 %files -f %{_builddir}/%{name}.files
 

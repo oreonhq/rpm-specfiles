@@ -22,11 +22,12 @@ print(string.sub(hash, 0, 16))
 }
 
 Version:        3.8.13
-Release:        5%{?dist}
+Release:        6%{?dist}
 Patch:        gnutls-3.2.7-rpath.patch
 
 # follow https://gitlab.com/gnutls/gnutls/-/issues/1443
 Patch:        gnutls-3.8.8-tests-ktls-skip-tls12-chachapoly.patch
+Patch:        gnutls-3.8.13-lld-version-script.patch
 
 %bcond_without bootstrap
 %bcond_without dane
@@ -106,6 +107,7 @@ BuildRequires: unbound-devel
 BuildRequires: unbound-libs
 %endif
 BuildRequires: make gtk-doc
+BuildRequires:  oreon-rpm-macros
 
 %if %{with mingw}
 BuildRequires:  mingw32-cpp
@@ -124,7 +126,6 @@ BuildRequires:  mingw64-libtasn1 >= 4.3
 BuildRequires:  mingw64-readline
 BuildRequires:  mingw64-zlib
 BuildRequires:  mingw64-nettle >= 3.6
-BuildRequires:  oreon-rpm-macros
 %endif
 
 URL: http://www.gnutls.org/

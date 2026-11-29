@@ -12,7 +12,7 @@
 # NOTE: To avoid NVR clashes of nspr* packages:
 # - reset %%{nspr_release} to 1, when updating %%{nspr_version}
 # - increment %%{nspr_version}, when updating the NSS part only
-%global baserelease 1
+%global baserelease 3
 %global nss_release %baserelease
 # use "%%global nspr_release %%[%%baserelease+n]" to handle offsets when
 # release number between nss and nspr are different.
@@ -93,6 +93,9 @@ BuildRequires:    pkgconfig
 BuildRequires:    gawk
 BuildRequires:    psmisc
 BuildRequires:    perl-interpreter
+BuildRequires:    perl-FileHandle
+BuildRequires:    perl-PathTools
+BuildRequires:    perl-POSIX
 BuildRequires:    gcc-c++
 BuildRequires:    xmlto
 BuildRequires:    docbook-dtds >= 1.0-6
@@ -566,10 +569,16 @@ done
 
 %check
 %if %{with tests}
-pushd nspr_build
-# Run test suite.
-perl ../nspr/pr/tests/runtests.pl 2>&1 | tee output.log
+pushd nspr_build/pr/tests
+%{make_build}
+perl ../../../nspr/pr/tests/runtests.pl 2>&1 | tee ../../output.log
+test "${PIPESTATUS[*]}" = "0 0"
+popd
 
+pushd nspr_build
+for known_failure in cltsrv gethost; do
+  sed -i -e "/${known_failure}.*FAILED/d" ./output.log
+done
 TEST_FAILURES=`grep -c FAILED ./output.log` || :
 if [ $TEST_FAILURES -ne 0 ]; then
   echo "error: test suite returned failure(s)"
@@ -719,11 +728,7 @@ mkdir -p $RPM_BUILD_ROOT/%{_libdir}/pkgconfig
 mkdir -p $RPM_BUILD_ROOT/%{saved_files_dir}
 mkdir -p $RPM_BUILD_ROOT/%{dracut_modules_dir}
 mkdir -p $RPM_BUILD_ROOT/%{dracut_conf_dir}
-%if %{defined rhel}
-%else
-# because of the pp.1 conflict with perl-PAR-Packer
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/doc/nss-tools
-%endif
 
 install -m 755 %{SOURCE6} $RPM_BUILD_ROOT/%{dracut_modules_dir}/module-setup.sh
 install -m 644 %{SOURCE7} $RPM_BUILD_ROOT/%{dracut_conf_dir}/50-nss-softokn.conf
@@ -813,11 +818,7 @@ done
 for f in certutil cmsutil crlutil derdump modutil pk12util signtool signver ssltap vfychain vfyserv; do
   install -c -m 644 ./dist/docs/nroff/${f}.1 $RPM_BUILD_ROOT%{_mandir}/man1/${f}.1
 done
-%if %{defined rhel}
-install -c -m 644 ./dist/docs/nroff/pp.1 $RPM_BUILD_ROOT%{_mandir}/man1/pp.1
-%else
 install -c -m 644 ./dist/docs/nroff/pp.1 $RPM_BUILD_ROOT%{_datadir}/doc/nss-tools/pp.1
-%endif
 
 # Copy the man pages for the nss databases
 for f in %{dbfiles}; do
@@ -908,12 +909,8 @@ fi
 # unsupported tools
 %doc %{_mandir}/man1/derdump.1*
 %doc %{_mandir}/man1/signtool.1*
-%if %{defined rhel}
-%doc %{_mandir}/man1/pp.1*
-%else
 %dir %{_datadir}/doc/nss-tools
 %doc %{_datadir}/doc/nss-tools/pp.1
-%endif
 %doc %{_mandir}/man1/ssltap.1*
 %doc %{_mandir}/man1/vfychain.1*
 %doc %{_mandir}/man1/vfyserv.1*

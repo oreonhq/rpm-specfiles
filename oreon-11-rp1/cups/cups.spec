@@ -12,7 +12,7 @@
 Name:           cups
 Epoch:          1
 Version:        2.4.20
-Release:        3%{?dist}
+Release:        8%{?dist}
 Summary:        CUPS printing system
 License:        Apache-2.0 WITH LLVM-exception
 URL:            https://openprinting.github.io/cups/
@@ -22,10 +22,12 @@ Source2:        gpgkey-7082A0A50A2E92640F3880E0E4522DCC9B246FF7.gpg
 Source3:        cups-lpd.socket
 Source4:        cups-lpd@.service
 Source5:        cups-tmpfiles.conf
+Patch0:         cups-2.4.20-testhttp-localhost.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  gcc
 BuildRequires:  make
+BuildRequires:  hostname
 BuildRequires:  gnupg2
 BuildRequires:  pkgconfig
 BuildRequires:  systemd-rpm-macros
@@ -109,8 +111,11 @@ clients through the cups-lpd helper.
 %build
 %configure \
     --disable-static \
+    --enable-debug \
     --enable-relro \
     --enable-dbus \
+    --with-dbusdir=%{_sysconfdir}/dbus-1 \
+    --with-pkgconfpath=%{_libdir}/pkgconfig \
     --enable-libusb \
     --enable-acl \
     --enable-gssapi \
@@ -132,7 +137,7 @@ clients through the cups-lpd helper.
 %make_build
 
 %install
-make BUILDROOT=%{buildroot} install
+make BUILDROOT=%{buildroot} install INSTALL_STRIP=
 rm -rf %{buildroot}/run
 rm -f %{buildroot}%{_libdir}/*.a
 mkdir -p %{buildroot}%{_datadir}/cups/banners
@@ -161,6 +166,15 @@ systemd-tmpfiles --create %{_tmpfilesdir}/cups.conf 2>/dev/null || :
 
 %ldconfig_scriptlets libs
 
+%post lpd
+%systemd_post cups-lpd.socket
+
+%preun lpd
+%systemd_preun cups-lpd.socket
+
+%postun lpd
+%systemd_postun_with_restart cups-lpd.socket
+
 %files
 %license LICENSE NOTICE
 %doc README.md CHANGES.md CREDITS.md
@@ -173,6 +187,7 @@ systemd-tmpfiles --create %{_tmpfilesdir}/cups.conf 2>/dev/null || :
 %{_unitdir}/cups.service
 %{_unitdir}/cups.socket
 %{_unitdir}/cups.path
+%{_unitdir}/system-cups.slice
 %{_tmpfilesdir}/cups.conf
 %{_bindir}/cancel
 %{_bindir}/cupstestppd
@@ -183,7 +198,17 @@ systemd-tmpfiles --create %{_tmpfilesdir}/cups.conf 2>/dev/null || :
 %{_bindir}/lpr
 %{_bindir}/lprm
 %{_bindir}/lpstat
-%{_sbindir}/*
+%{_sbindir}/cupsaccept
+%{_sbindir}/cupsctl
+%{_sbindir}/cupsd
+%{_sbindir}/cupsdisable
+%{_sbindir}/cupsenable
+%{_sbindir}/cupsfilter
+%{_sbindir}/cupsreject
+%{_sbindir}/lpadmin
+%{_sbindir}/lpc
+%{_sbindir}/lpinfo
+%{_sbindir}/lpmove
 %{cupslibdir}/backend/*
 %{cupslibdir}/cgi-bin
 %{cupslibdir}/command
@@ -203,7 +228,6 @@ systemd-tmpfiles --create %{_tmpfilesdir}/cups.conf 2>/dev/null || :
 %{_datadir}/cups/usb
 %{_datadir}/applications/cups.desktop
 %{_datadir}/icons/hicolor/*/apps/cups.png
-%{_datadir}/icons/hicolor/*/apps/cups.svg
 %{_datadir}/locale/*/cups_*.po
 %{_mandir}/man1/cancel.1*
 %{_mandir}/man1/cups.1*
@@ -260,6 +284,8 @@ systemd-tmpfiles --create %{_tmpfilesdir}/cups.conf 2>/dev/null || :
 %{_mandir}/man1/ppd*.1*
 %{_mandir}/man5/ppdcfile.5*
 %{_mandir}/man7/backend.7*
+%{_mandir}/man7/filter.7*
+%{_mandir}/man7/notifier.7*
 
 %files ipptool
 %{_bindir}/ipptool

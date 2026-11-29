@@ -5,7 +5,7 @@
 
 Name: userspace-rcu
 Version: 0.15.7
-Release: 1%{?dist}
+Release: 3%{?dist}
 Summary: Userspace RCU implementation
 License: LGPL-2.1-or-later
 URL: https://liburcu.org/
@@ -25,6 +25,7 @@ Provides: liburcu = %{version}-%{release}
 %package -n liburcu-devel
 Summary: Development files for userspace RCU
 Requires: %{name}%{?_isa} = %{version}-%{release}
+Provides: userspace-rcu-devel = %{version}-%{release}
 
 %description -n liburcu-devel
 Headers, libraries, and pkg-config files for developing with userspace RCU.
@@ -45,7 +46,7 @@ find %{buildroot} -name '*.la' -delete
 %oreon_make check
 
 %files
-%license LICENSE
+%license LICENSE.md LICENSES lgpl-relicensing.md
 %doc ChangeLog README.md
 %{_libdir}/liburcu*.so.*
 
@@ -54,7 +55,6 @@ find %{buildroot} -name '*.la' -delete
 %{_includedir}/urcu*.h
 %{_libdir}/liburcu*.so
 %{_libdir}/pkgconfig/liburcu*.pc
-%{_mandir}/man3/*.3*
 
 %changelog
 %autochangelog

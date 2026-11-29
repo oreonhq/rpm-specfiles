@@ -10,7 +10,7 @@
 
 Name:           catch2
 Version:        2.13.10
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Modern C++ header-only test framework
 License:        BSL-1.0
 URL:            https://github.com/catchorg/Catch2

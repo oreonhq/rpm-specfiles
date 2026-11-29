@@ -15,6 +15,7 @@ BuildArch: noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires: python3
 BuildRequires: python3-build
+BuildRequires: python3-hatchling
 BuildRequires: python3-installer
 BuildRequires: python3-pytest
 BuildRequires: python3-setuptools
@@ -35,11 +36,15 @@ python3 -m build --wheel --no-isolation
 
 %install
 python3 -m installer --destdir %{buildroot} dist/*.whl
+find %{buildroot} -type f -exec grep -I -l -E '^#! */usr/bin/env python' {} + | while read -r f; do
+  sed -i '1s|^#! */usr/bin/env python.*|#!/usr/bin/python3|' "$f"
+done
 %oreon_filelist
 
 %check
 PYTHONPATH=%{buildroot}%{python3_sitelib} \
   python3 -m pytest -v typogrify/packages/titlecase/tests.py
+%oreon_filelist
 
 %files -f %{_builddir}/%{name}.files
 %license LICENSE.txt

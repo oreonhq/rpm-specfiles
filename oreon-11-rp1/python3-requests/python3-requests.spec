@@ -8,7 +8,7 @@
 
 Name: python3-requests
 Version: 2.34.2
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Python HTTP for Humans.
 License: Apache-2.0
 URL: https://pypi.org/project/requests/

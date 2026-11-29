@@ -9,7 +9,7 @@
 
 Name: harfbuzz
 Version: 15.1.0
-Release: 1%{?dist}
+Release: 5%{?dist}
 Summary: Text shaping library
 License: MIT
 URL: https://github.com/harfbuzz/harfbuzz
@@ -28,12 +28,16 @@ BuildRequires: pkgconfig(cairo)
 BuildRequires: pkgconfig(freetype2)
 BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: pkgconfig(gobject-2.0)
-%if %{without bootstrap}
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-%endif
 BuildRequires: pkgconfig(icu-uc)
 BuildRequires: pkgconfig(libpng)
 BuildRequires: pkgconfig(zlib)
+BuildRequires: pkgconfig(glew)
+BuildRequires: pkgconfig(glfw3)
+BuildRequires: pkgconfig(gl)
+%if %{without bootstrap}
+BuildRequires: pkgconfig(chafa)
+%endif
 
 %description
 HarfBuzz is a text shaping library that converts Unicode text into
@@ -59,15 +63,24 @@ Command-line tools for shaping, subsetting and inspecting fonts.
 %autosetup
 
 %build
+export CXXFLAGS="${CXXFLAGS} -fno-exceptions"
 %meson \
-%if %{without bootstrap}
-  -Ddocs=enabled \
+  -Dglib=enabled \
+  -Dgobject=enabled \
+  -Dcairo=enabled \
+  -Dfreetype=enabled \
+  -Dicu=enabled \
+  -Dpng=enabled \
+  -Dzlib=enabled \
+  -Dgpu_demo=enabled \
+  -Dtests=enabled \
   -Dintrospection=enabled \
-  -Dtests=enabled
+%if %{without bootstrap}
+  -Dchafa=enabled \
+  -Ddocs=enabled
 %else
-  -Ddocs=disabled \
-  -Dintrospection=disabled \
-  -Dtests=disabled
+  -Dchafa=disabled \
+  -Ddocs=disabled
 %endif
 %meson_build
 
@@ -83,17 +96,15 @@ Command-line tools for shaping, subsetting and inspecting fonts.
 %license COPYING
 %doc AUTHORS NEWS README.md
 %{_libdir}/libharfbuzz*.so.0*
-%if %{without bootstrap}
 %{_libdir}/girepository-1.0/HarfBuzz-0.0.typelib
-%endif
 
 %files devel
 %{_includedir}/harfbuzz/
 %{_libdir}/libharfbuzz*.so
 %{_libdir}/pkgconfig/harfbuzz*.pc
 %{_libdir}/cmake/harfbuzz/
-%if %{without bootstrap}
 %{_datadir}/gir-1.0/HarfBuzz-0.0.gir
+%if %{without bootstrap}
 %{_datadir}/gtk-doc/html/harfbuzz/
 %endif
 

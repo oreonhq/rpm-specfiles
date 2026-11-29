@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%global _lto_cflags %{nil}
+
 # known upstream test failures on these arches, see
 # https://github.com/libunwind/libunwind/issues/388
 # https://github.com/libunwind/libunwind/issues/389
@@ -20,7 +22,7 @@
 Summary: An unwinding library
 Name: libunwind
 Version: 1.8.3
-Release: 2%{?dist}
+Release: 6%{?dist}
 License: MIT
 URL: https://savannah.nongnu.org/projects/libunwind
 Source0: https://github.com/libunwind/libunwind/releases/download/v%{version}/%{name}-%{version}.tar.gz
@@ -35,6 +37,9 @@ Patch7: libunwind-s390x-glibc-mmap.patch
 Patch8: libunwind-s390x-backtrace-1.patch
 Patch9: libunwind-s390x-backtrace-2.patch
 Patch10: libunwind-s390x-backtrace-3.patch
+Patch11: libunwind-gnu-hash-bounds.patch
+Patch12: libunwind-ptrace-tracee.patch
+Patch13: libunwind-docs-without-latex2man.patch
 ExclusiveArch: %{arm} aarch64 hppa ia64 mips ppc %{power64} s390x %{ix86} x86_64 riscv64
 
 BuildRequires: oreon-rpm-macros
@@ -42,11 +47,10 @@ BuildRequires: gnupg2
 BuildRequires: automake
 BuildRequires: libtool
 BuildRequires: autoconf
-%if %{without bootstrap}
-BuildRequires: texlive-latex2man
-%endif
 BuildRequires: make
 BuildRequires: gcc-c++
+BuildRequires: pkgconfig(liblzma)
+BuildRequires: pkgconfig(zlib)
 
 %global _host %{_target_platform}
 

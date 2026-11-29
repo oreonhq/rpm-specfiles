@@ -2,109 +2,175 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 7ce81820ddf873b8d930177e0790f730f60d22d8e0acee9ba8f75d8202598de3
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%global debug_package %{nil}
 
-Name: at-spi2-core
-Version: 2.62.2
-Release: 1%{?dist}
-Summary: Accessibility infrastructure
-License: LGPL-2.1-or-later
-URL: https://download.gnome.org
-Source0: https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-%{version}.tar.xz
+%global major_minor_version %(echo %{version} | cut -d "." -f 1-2)
+
+Name:           at-spi2-core
+Version:        2.62.2
+Release:        1%{?dist}
+Summary:        Protocol definitions and daemon for D-Bus at-spi
+
+License:        LGPL-2.1-or-later
+URL:            https://gitlab.gnome.org/GNOME/%{name}/
+Source0:        https://download.gnome.org/sources/%{name}/%{major_minor_version}/%{name}-%{version}.tar.xz
+Source1:        xwayland-session-scriptlet
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
-BuildRequires: gcc
-BuildRequires: glibc-devel
-BuildRequires: meson
-BuildRequires: ninja-build
-BuildRequires: patchelf
-BuildRequires: gettext
-BuildRequires: pkgconfig(gio-2.0) >= 2.28.0
-BuildRequires: pkgconfig(glib-2.0) >= 2.67.4
-BuildRequires: pkgconfig(gmodule-2.0) >= 2.0.0
-BuildRequires: pkgconfig(gobject-2.0) >= 2.0.0
-BuildRequires: pkgconfig(gobject-introspection-1.0)
-BuildRequires: pkgconfig(libsystemd)
-BuildRequires: pkgconfig(libxml-2.0) >= 2.9.1
-BuildRequires: /usr/bin/gi-docgen
-BuildRequires: python3-devel
-BuildRequires: pkgconfig(dbus-1) >= 1.5
-BuildRequires: pkgconfig(x11)
-BuildRequires: pkgconfig(xi)
-BuildRequires: pkgconfig(xtst)
-%endif
+BuildRequires: clang
+BuildRequires:  /usr/bin/sphinx-build
+BuildRequires:  gettext
+BuildRequires:  gi-docgen
+BuildRequires:  gobject-introspection-devel
+BuildRequires:  meson
+BuildRequires:  python3-devel
+BuildRequires:  pkgconfig(dbus-1)
+BuildRequires:  pkgconfig(gio-2.0)
+BuildRequires:  pkgconfig(libei-1.0)
+BuildRequires:  pkgconfig(libsystemd)
+BuildRequires:  pkgconfig(libxml-2.0)
+BuildRequires:  pkgconfig(xi)
+BuildRequires:  pkgconfig(xkbcommon)
+BuildRequires:  pkgconfig(xtst)
+
+Requires:       dbus
+Requires:       /usr/bin/xprop
 
 %description
-Accessibility infrastructure
+at-spi allows assistive technologies to access GTK-based
+applications. Essentially it exposes the internals of applications for
+automation, so tools such as screen readers, magnifiers, or even
+scripting interfaces can query and interact with GUI controls.
 
-%package -n libatk-bridge-2.0
-Summary: libatk-bridge-2.0
-
-%description -n libatk-bridge-2.0
-libatk-bridge-2.0
+This version of at-spi is a major break from previous versions.
+It has been completely rewritten to use D-Bus rather than
+ORBIT / CORBA for its transport protocol.
 
 %package devel
-Summary: Accessibility infrastructure
-Requires: at-spi2-core%{?_isa} = %{version}-%{release}
-Requires: libatk-bridge-2.0%{?_isa} = %{version}-%{release}
+Summary: Development files and headers for at-spi2-core
+Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
-Accessibility infrastructure
+The at-spi2-core-devel package includes the header files and
+API documentation for libatspi.
+
+%package -n atk
+Summary: Interfaces for accessibility support
+Requires: at-spi2-core%{?_isa} = %{version}-%{release}
+
+%description -n atk
+The ATK library provides a set of interfaces for adding accessibility
+support to applications and graphical user interface toolkits. By
+supporting the ATK interfaces, an application or toolkit can be used
+with tools such as screen readers, magnifiers, and alternative input
+devices.
+
+%package -n atk-devel
+Summary: Development files for the ATK accessibility toolkit
+Requires: atk%{?_isa} = %{version}-%{release}
+
+%description -n atk-devel
+This package includes libraries, header files, and developer documentation
+needed for development of applications or toolkits which use ATK.
+
+%package -n at-spi2-atk
+Summary: A GTK+ module that bridges ATK to D-Bus at-spi
+Requires: atk%{?_isa} = %{version}-%{release}
+Requires: at-spi2-core%{?_isa} = %{version}-%{release}
+
+%description -n at-spi2-atk
+at-spi allows assistive technologies to access GTK-based
+applications. Essentially it exposes the internals of applications for
+automation, so tools such as screen readers, magnifiers, or even
+scripting interfaces can query and interact with GUI controls.
+
+This version of at-spi is a major break from previous versions.
+It has been completely rewritten to use D-Bus rather than
+ORBIT / CORBA for its transport protocol.
+
+This package includes a gtk-module that bridges ATK to the new
+D-Bus based at-spi.
+
+%package -n at-spi2-atk-devel
+Summary: A GTK+ module that bridges ATK to D-Bus at-spi
+Requires: at-spi2-atk%{?_isa} = %{version}-%{release}
+
+%description -n at-spi2-atk-devel
+The at-spi2-atk-devel package includes the header files for the at-spi2-atk
+library.
 
 %prep
 %oreon_sha256
 %autosetup -p1
 
 %build
-%oreon_meson
-%oreon_meson_build
+%meson -Ddocs=true -Ddefault_bus=dbus-broker -Ddbus_daemon=/usr/bin/dbus-daemon -Ddbus_broker=/usr/bin/dbus-broker-launch
+%meson_build
 
 %install
-%oreon_meson_install
-rm -f %{buildroot}%{_libdir}/*.la
-find %{buildroot} -type f | while read -r f; do
-  file -b "$f" | grep -q '^ELF' || continue
-  r=$(patchelf --print-rpath "$f")
-  if [ -n "$r" ]; then
-    chmod u+w "$f"
-    patchelf --remove-rpath "$f"
-  fi
-done
-%oreon_filelist_devel
-python3 - %{_builddir}/%{name}.files << 'PY'
-import sys
-from pathlib import Path
-subs = {
-    "libatk-bridge-2.0": ["/libatk-bridge-2.0.so.", "/atk-bridge-2.0.so."],
-}
-main = Path(sys.argv[1])
-rows = main.read_text().splitlines()
-keep = []
-moved = {key: [] for key in subs}
-for line in rows:
-    item = line.split()[-1] if line else ''
-    hit = ''
-    for key, globs in subs.items():
-        if any(glob in item for glob in globs):
-            hit = key
-            break
-    if hit:
-        moved[hit].append(line)
-    else:
-        keep.append(line)
-main.write_text('\n'.join(keep) + ('\n' if keep else ''))
-for key, lines in moved.items():
-    Path(str(main.parent / (key + '.files'))).write_text('\n'.join(lines) + ('\n' if lines else ''))
-PY
+%meson_install
+install -Dpm 0755 %{SOURCE1} %{buildroot}%{_sysconfdir}/xdg/Xwayland-session.d/00-at-spi
 
-%files -f %{_builddir}/%{name}.files
+%{find_lang} %{name}
+
+%files -f %{name}.lang
 %license COPYING
-%{python3_sitearch}/gi/overrides/__pycache__/Atspi.cpython-*.opt-1.pyc
+%doc NEWS README.md
+%{_libexecdir}/at-spi2-registryd
+%dir %{_datadir}/defaults
+%dir %{_datadir}/defaults/at-spi2
+%{_datadir}/defaults/at-spi2/accessibility.conf
+%{_sysconfdir}/xdg/autostart/at-spi-dbus-bus.desktop
+%dir %{_sysconfdir}/xdg/Xwayland-session.d
+%{_sysconfdir}/xdg/Xwayland-session.d/00-at-spi
+%{_libdir}/libatspi.so.*
+%dir %{_libdir}/girepository-1.0
+%{_libdir}/girepository-1.0/Atspi-2.0.typelib
+%{_libexecdir}/at-spi-bus-launcher
+%dir %{_datadir}/dbus-1/accessibility-services/
+%{_datadir}/dbus-1/accessibility-services/org.a11y.atspi.Registry.service
+%{_datadir}/dbus-1/services/org.a11y.Bus.service
+%{_userunitdir}/at-spi-dbus-bus.service
+%dir %{python3_sitearch}/gi/overrides/
+%{python3_sitearch}/gi/overrides/Atspi.py
+%{python3_sitearch}/gi/overrides/__pycache__/Atspi.*
 
-%files devel -f %{_builddir}/%{name}-devel.files
+%files devel
+%{_libdir}/libatspi.so
+%{_docdir}/libatspi
+%dir %{_datadir}/gir-1.0
+%{_datadir}/gir-1.0/Atspi-2.0.gir
+%{_includedir}/at-spi-2.0
+%{_libdir}/pkgconfig/atspi-2.pc
 
-%files -n libatk-bridge-2.0 -f %{_builddir}/libatk-bridge-2.0.files
+%files -n atk
+%license COPYING
+%{_libdir}/libatk-1.0.so.*
+%dir %{_libdir}/girepository-1.0
+%{_libdir}/girepository-1.0/Atk-1.0.typelib
+
+%files -n atk-devel
+%{_libdir}/libatk-1.0.so
+%{_includedir}/atk-1.0
+%{_libdir}/pkgconfig/atk.pc
+%{_docdir}/atk
+%dir %{_datadir}/gir-1.0
+%{_datadir}/gir-1.0/Atk-1.0.gir
+
+%files -n at-spi2-atk
+%license COPYING
+%dir %{_libdir}/gtk-2.0
+%dir %{_libdir}/gtk-2.0/modules
+%{_libdir}/gtk-2.0/modules/libatk-bridge.so
+%{_libdir}/gnome-settings-daemon-3.0/gtk-modules/at-spi2-atk.desktop
+%{_libdir}/libatk-bridge-2.0.so.*
+
+%files -n at-spi2-atk-devel
+%{_includedir}/at-spi2-atk/2.0/atk-bridge.h
+%{_libdir}/libatk-bridge-2.0.so
+%{_libdir}/pkgconfig/atk-bridge-2.0.pc
+
+%changelog
+%autochangelog
