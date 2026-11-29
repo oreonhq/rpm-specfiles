@@ -10,8 +10,8 @@
 Name: gsettings-desktop-schemas
 Version: 51.0
 Release: 1%{?dist}
-Summary: gsettings-desktop-schemas
-License: LGPL
+Summary: Shared GSettings schemas for the desktop
+License: LGPL-2.1-or-later
 URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/gsettings-desktop-schemas/51/gsettings-desktop-schemas-%{version}.tar.xz
 
@@ -27,7 +27,7 @@ BuildRequires: pkgconfig(gobject-introspection-1.0)
 %endif
 
 %description
-gsettings-desktop-schemas
+GSettings schemas shared by desktop components and applications.
 
 %prep
 %oreon_sha256
