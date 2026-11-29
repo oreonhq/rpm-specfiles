@@ -10,7 +10,7 @@
 Name: libepoxy
 Version: 1.5.10
 Release: 1%{?dist}
-Summary: !Ubuntu
+Summary: OpenGL function pointer management library
 License: MIT
 URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libepoxy/1.5/libepoxy-%{version}.tar.xz
@@ -29,7 +29,7 @@ BuildRequires: pkgconfig(x11)
 %endif
 
 %description
-Summary: OpenGL function pointer management library
+Library for handling OpenGL function pointer management.
 
 %package devel
 Summary: Development files for libepoxy
