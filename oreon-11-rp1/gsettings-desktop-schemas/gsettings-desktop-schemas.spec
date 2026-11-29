@@ -23,6 +23,7 @@ BuildRequires: meson
 BuildRequires: ninja-build
 BuildRequires: gettext
 BuildRequires: /usr/bin/glib-mkenums
+BuildRequires: pkgconfig(gobject-introspection-1.0)
 %endif
 
 %description
