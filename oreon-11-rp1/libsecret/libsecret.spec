@@ -25,6 +25,7 @@ BuildRequires: patchelf
 BuildRequires: gettext
 BuildRequires: vala
 BuildRequires: python3-devel
+BuildRequires: pkgconfig(bash-completion) >= 2.12
 BuildRequires: pkgconfig(gi-docgen) >= 2021.7
 BuildRequires: pkgconfig(gio-2.0) >= 2.44
 BuildRequires: pkgconfig(gio-unix-2.0) >= 2.44
