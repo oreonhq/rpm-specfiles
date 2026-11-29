@@ -25,6 +25,7 @@ BuildRequires: patchelf
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: libtool
+BuildRequires: libsass-devel
 %endif
 
 %description
