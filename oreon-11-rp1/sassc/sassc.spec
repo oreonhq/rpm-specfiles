@@ -10,7 +10,7 @@
 Name: sassc
 Version: 3.6.2
 Release: 1%{?dist}
-Summary: by Aaron Leung ([@akhleung]), Hampton Catlin ([@hcatlin]), Marcel Greter ([@mgreter])
+Summary: Command-line compiler for Sass, built on libsass
 License: MIT
 URL: https://github.com/sass/sassc
 Source0: https://github.com/sass/sassc/archive/3.6.2/sassc-3.6.2.tar.gz
@@ -29,14 +29,7 @@ BuildRequires: libsass-devel
 %endif
 
 %description
-by Aaron Leung ([@akhleung]), Hampton Catlin ([@hcatlin]), Marcel Greter ([@mgreter])
-
-%package devel
-Summary: by Aaron Leung ([@akhleung]), Hampton Catlin ([@hcatlin]), Marcel Greter ([@mgreter])
-Requires: sassc%{?_isa} = %{version}-%{release}
-
-%description devel
-by Aaron Leung ([@akhleung]), Hampton Catlin ([@hcatlin]), Marcel Greter ([@mgreter])
+SassC is a command-line wrapper around libsass that compiles Sass and SCSS files to CSS.
 
 %prep
 %oreon_sha256
@@ -60,9 +53,8 @@ find %{buildroot} -type f | while read -r f; do
     patchelf --remove-rpath "$f"
   fi
 done
-%oreon_filelist_devel
+%oreon_filelist
 
 %files -f %{_builddir}/%{name}.files
 %license LICENSE
 
-%files devel -f %{_builddir}/%{name}-devel.files
