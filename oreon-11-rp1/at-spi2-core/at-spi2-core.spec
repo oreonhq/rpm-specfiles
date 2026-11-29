@@ -11,7 +11,7 @@ Name: at-spi2-core
 Version: 2.62.2
 Release: 1%{?dist}
 Summary: Accessibility infrastructure
-License: LGPLv2.1+
+License: LGPL-2.1-or-later
 URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/at-spi2-core/2.62/at-spi2-core-%{version}.tar.xz
 
@@ -31,6 +31,11 @@ BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(libxml-2.0) >= 2.9.1
 BuildRequires: /usr/bin/gi-docgen
+BuildRequires: python3-devel
+BuildRequires: pkgconfig(dbus-1) >= 1.5
+BuildRequires: pkgconfig(x11)
+BuildRequires: pkgconfig(xi)
+BuildRequires: pkgconfig(xtst)
 %endif
 
 %description
