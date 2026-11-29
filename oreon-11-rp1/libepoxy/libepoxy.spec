@@ -22,13 +22,17 @@ BuildRequires: glibc-devel
 BuildRequires: meson
 BuildRequires: ninja-build
 BuildRequires: patchelf
+BuildRequires: python3
+BuildRequires: pkgconfig(egl)
+BuildRequires: pkgconfig(gl)
+BuildRequires: pkgconfig(x11)
 %endif
 
 %description
-!Ubuntu
+Summary: OpenGL function pointer management library
 
 %package devel
-Summary: !Ubuntu
+Summary: Development files for libepoxy
 Requires: libepoxy%{?_isa} = %{version}-%{release}
 
 %description devel
