@@ -24,6 +24,7 @@ BuildRequires: ninja-build
 BuildRequires: patchelf
 BuildRequires: gettext
 BuildRequires: vala
+BuildRequires: docbook-style-xsl
 BuildRequires: python3-devel
 BuildRequires: pkgconfig(bash-completion) >= 2.12
 BuildRequires: pkgconfig(gi-docgen) >= 2021.7
