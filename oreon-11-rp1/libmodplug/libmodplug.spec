@@ -21,6 +21,7 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: make
+BuildRequires: ninja-build
 Suggests:      %{_sysconfdir}/timidity.cfg
 
 %description
