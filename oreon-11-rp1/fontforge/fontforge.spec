@@ -46,6 +46,7 @@ BuildRequires:  gtk3-devel
 BuildRequires:  python3-sphinx
 BuildRequires: make
 BuildRequires: gtkmm3.0-devel
+BuildRequires: ninja-build
 
 %py_provides python3-fontforge
 %py_provides python3-psMat
