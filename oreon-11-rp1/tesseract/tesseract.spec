@@ -61,6 +61,7 @@ BuildRequires: mingw64-libjpeg-turbo
 BuildRequires: mingw64-libtiff
 BuildRequires: mingw64-libwebp
 BuildRequires: mingw64-pango
+BuildRequires: ninja-build
 %endif
 
 Requires:      %{name}-libs%{?_isa} = %{version}-%{release}
