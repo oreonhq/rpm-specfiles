@@ -23,6 +23,7 @@ BuildRequires:  cmake
 BuildRequires:  pkgconfig(cunit)
 BuildRequires:  pkgconfig(zlib)
 BuildRequires: make
+BuildRequires: ninja-build
 %{?!_without_tests:BuildRequires: nodejs, /usr/bin/node}
 
 %description
