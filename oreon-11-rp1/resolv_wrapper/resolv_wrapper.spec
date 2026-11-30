@@ -22,7 +22,7 @@ BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  gnupg2
-BuildRequires:  libcmocka-devel
+BuildRequires:  cmocka-devel
 BuildRequires:  socket_wrapper
 
 Recommends:     cmake
