@@ -26,6 +26,7 @@ BuildRequires:  gnutls-devel
 BuildRequires:  gtest-devel
 BuildRequires:  make
 BuildRequires:  nettle3.10-devel
+BuildRequires:  ninja-build
 
 Requires: srt-libs%{?_isa} = %{version}-%{release}
 
