@@ -18,6 +18,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  cmake >= 3.1
+BuildRequires:  ninja-build
 
 %description
 Libaec provides fast loss-less compression of 1 up to 32 bit wide
