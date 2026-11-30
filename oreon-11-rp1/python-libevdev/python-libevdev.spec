@@ -28,6 +28,8 @@ Summary:	Python bindings to the libevdev evdev device wrapper library
 BuildRequires: oreon-rpm-macros
 BuildRequires:	python3-devel
 BuildRequires:	python3-hatchling
+BuildRequires:	python3-pip
+BuildRequires:	pyproject-rpm-macros
 Requires:	libevdev
 
 %{?python_provide:%python_provide python3-libevdev}
@@ -36,9 +38,6 @@ Requires:	libevdev
 %{name} provides the Python bindings to the libevdev evdev device
 wrapper library. These bindings provide a pythonic API to access evdev
 devices and create uinput devices.
-
-%generate_buildrequires
-%pyproject_buildrequires
 
 %prep
 %oreon_sha256
