@@ -25,6 +25,7 @@ BuildRequires:  cmake
 BuildRequires:  picojson-devel
 %if %{with ctest}
 BuildRequires:  cmake(gtest)
+BuildRequires:  ninja-build
 %endif
 %global debug_package %{nil}
 
