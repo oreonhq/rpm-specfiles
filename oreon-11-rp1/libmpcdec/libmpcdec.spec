@@ -43,6 +43,7 @@ BuildRequires: cmake
 BuildRequires: libcuefile-devel
 %endif
 BuildRequires: libreplaygain-devel
+BuildRequires: ninja-build
 
 %description
 Musepack is an audio compression format with a strong emphasis on high quality.
