@@ -24,6 +24,7 @@ BuildRequires:  gcc
 BuildRequires:  pkgconf
 BuildRequires:  pkgconfig(libplist-2.0)
 BuildRequires:  pkgconfig(libimobiledevice-glue-1.0)
+BuildRequires:  make
 
 %description
 libusbmuxd is a client library for applications to handle usbmux protocol
