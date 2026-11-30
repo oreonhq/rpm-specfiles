@@ -21,6 +21,9 @@ BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: make
 BuildRequires: patchelf
+BuildRequires: m4
+BuildRequires: python3
+BuildRequires: pkgconfig(xcb) >= 1.4
 BuildRequires: pkgconfig(xcb-proto)
 %endif
 
