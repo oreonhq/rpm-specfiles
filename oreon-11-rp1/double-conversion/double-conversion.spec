@@ -20,6 +20,7 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 
 %description
 Provides binary-decimal and decimal-binary routines for IEEE doubles.
