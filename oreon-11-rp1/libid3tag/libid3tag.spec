@@ -21,6 +21,7 @@ BuildRequires: gcc
 BuildRequires:  cmake
 BuildRequires:  gperf
 BuildRequires:  zlib-devel >= 1.1.4
+BuildRequires:  ninja-build
 
 %description
 libid3tag is a library for reading and (eventually) writing ID3 tags,
