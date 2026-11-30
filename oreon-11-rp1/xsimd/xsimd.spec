@@ -20,6 +20,7 @@ BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  cmake
 BuildRequires:  doctest-devel
+BuildRequires:  ninja-build
 
 %global debug_package %{nil}
 
