@@ -24,6 +24,7 @@ BuildRequires:  gcc
 BuildRequires:  gnupg2
 BuildRequires:  cmocka-devel
 BuildRequires:  socket_wrapper
+BuildRequires:  ninja-build
 
 Recommends:     cmake
 Recommends:     pkgconfig
