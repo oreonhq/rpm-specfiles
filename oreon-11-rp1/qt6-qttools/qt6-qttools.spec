@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond qml %{?with_bootstrap:0}%{!?with_bootstrap:1}
+
 %global qt_module qttools
 
 %global examples 1
@@ -45,7 +47,9 @@ BuildRequires: /usr/bin/file
 BuildRequires: appstream
 BuildRequires: qt6-rpm-macros >= %{version}
 BuildRequires: qt6-qtbase-private-devel%{?_isa}
+%if %{with qml}
 BuildRequires: qt6-qtdeclarative-devel >= %{version}
+%endif
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: clang-devel
 BuildRequires: llvm-devel
