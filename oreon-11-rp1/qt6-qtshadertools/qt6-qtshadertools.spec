@@ -27,7 +27,7 @@ BuildRequires: clang
 BuildRequires: cmake
 BuildRequires: ninja-build
 BuildRequires: qt6-qtbase-devel >= %{version}
-BuildRequires: qt6-qtbase-devel%{?_isa}
+BuildRequires: qt6-qtbase-private-devel%{?_isa}
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: glslang-devel
 BuildRequires: spirv-tools-devel
