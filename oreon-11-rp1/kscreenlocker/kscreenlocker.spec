@@ -37,7 +37,7 @@ BuildRequires:  libkscreen-devel
 BuildRequires:  libplasma-devel
 BuildRequires:  pam-devel
 BuildRequires:  pam_wrapper-devel
-BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
 
 %description
