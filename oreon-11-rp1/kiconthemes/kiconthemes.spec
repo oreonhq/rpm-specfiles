@@ -29,7 +29,7 @@ BuildRequires:  kcolorscheme-devel
 BuildRequires:  kconfigwidgets-devel
 BuildRequires:  ki18n-devel
 BuildRequires:  kwidgetsaddons-devel
-BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtsvg-devel
 BuildRequires:  qt6-qttools-devel
