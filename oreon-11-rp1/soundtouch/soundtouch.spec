@@ -18,6 +18,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 
 %description
 SoundTouch is a LGPL-licensed open-source audio processing library for
