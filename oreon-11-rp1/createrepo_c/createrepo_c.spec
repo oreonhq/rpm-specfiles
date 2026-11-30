@@ -83,6 +83,7 @@ These development files are for easy manipulation with a repodata.
 %package -n python3-%{name}
 Summary: Python 3 bindings for the createrepo_c library
 BuildRequires: python3-devel
+BuildRequires: ninja-build
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 
 %description -n python3-%{name}
