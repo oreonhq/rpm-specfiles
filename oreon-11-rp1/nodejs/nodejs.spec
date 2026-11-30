@@ -24,7 +24,7 @@ BuildRequires:  python3
 BuildRequires:  python3-jinja2
 BuildRequires:  brotli-devel
 BuildRequires:  c-ares-devel
-BuildRequires:  icu-devel
+BuildRequires:  libicu-devel
 BuildRequires:  libuv-devel
 BuildRequires:  kernel-headers
 BuildRequires:  nghttp2-devel
