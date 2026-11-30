@@ -156,7 +156,7 @@ BuildRequires: pkgconfig(Qt6Qml)
 BuildRequires: pkgconfig(Qt6Quick)
 BuildRequires: pkgconfig(Qt6WaylandClient)
 BuildRequires: pkgconfig(Qt6Linguist)
-BuildRequires: qt6-qtbase-private-devel
+BuildRequires: qt6-qtbase-devel
 BuildRequires: qt6-linguist
 
 Supplements: (gstreamer1-plugins-good and qt6-qtdeclarative)
