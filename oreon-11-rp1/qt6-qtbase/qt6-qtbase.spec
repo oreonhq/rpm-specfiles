@@ -28,6 +28,7 @@ BuildRequires: pkgconfig(zlib)
 BuildRequires: pkgconfig(libpng)
 BuildRequires: pkgconfig(libjpeg)
 BuildRequires: pkgconfig(freetype2)
+BuildRequires: pkgconfig(harfbuzz)
 BuildRequires: pkgconfig(fontconfig)
 BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: pkgconfig(openssl)
@@ -64,7 +65,6 @@ Qt6 QtBase module including Core Gui Widgets Network and related libraries.
 %package devel
 Summary: Development files for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
-Provides: qt6-qtbase-private-devel%{?_isa} = %{version}-%{release}
 Provides: pkgconfig(Qt6Core) = %{version}
 Provides: pkgconfig(Qt6Gui) = %{version}
 Provides: pkgconfig(Qt6Widgets) = %{version}
@@ -80,6 +80,14 @@ Provides: pkgconfig(Qt6Sql) = %{version}
 
 %description devel
 Header files and development tools for Qt6 QtBase.
+
+%package private-devel
+Summary: Private development files for %{name}
+Requires: %{name}-devel%{?_isa} = %{version}-%{release}
+Provides: qt6-qtbase-private-devel%{?_isa} = %{version}-%{release}
+
+%description private-devel
+Private headers and module metadata for Qt6 QtBase.
 
 %package gui
 Summary: Qt6 GUI related libraries
@@ -117,7 +125,7 @@ cmake .. -GNinja \
   -DQT_FEATURE_system_png=ON \
   -DQT_FEATURE_system_jpeg=ON \
   -DQT_FEATURE_system_freetype=ON \
-  -DQT_FEATURE_system_harfbuzz=OFF \
+  -DQT_FEATURE_system_harfbuzz=ON \
   -DQT_FEATURE_system_pcre2=ON \
   -DQT_FEATURE_icu=ON \
   -DQT_FEATURE_dbus=ON \
@@ -161,12 +169,17 @@ export CTEST_OUTPUT_ON_FAILURE=1
 %{_bindir}/qmake6
 %{_bindir}/qtpaths6
 %{_libdir}/qt6/
+%exclude %{_libdir}/qt6/metatypes/*private_metatypes.json
+%exclude %{_libdir}/qt6/modules/*Private.json
 
 %files gui
 %{_libdir}/qt6/plugins/
 
 %files devel
 %{_includedir}/qt6/
+%exclude %{_includedir}/qt6/*/private
+%exclude %{_includedir}/qt6/*/*/private
+%exclude %{_includedir}/qt6/*/*/*/private
 %{_libdir}/libQt6*.so
 %{_libdir}/cmake/Qt6*/
 %{_libdir}/pkgconfig/Qt6*.pc
@@ -181,6 +194,13 @@ export CTEST_OUTPUT_ON_FAILURE=1
 %exclude %{_includedir}/qt6/QtFbSupport
 %exclude %{_includedir}/qt6/QtInputSupport
 %exclude %{_includedir}/qt6/QtKmsSupport
+
+%files private-devel
+%{_includedir}/qt6/*/private
+%{_includedir}/qt6/*/*/private
+%{_includedir}/qt6/*/*/*/private
+%{_libdir}/qt6/metatypes/*private_metatypes.json
+%{_libdir}/qt6/modules/*Private.json
 
 %files static
 %dir %{_libdir}/cmake/Qt6DeviceDiscoverySupportPrivate
