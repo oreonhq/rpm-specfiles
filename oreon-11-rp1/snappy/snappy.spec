@@ -26,6 +26,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 %{?with_gbench:BuildRequires:  google-benchmark-devel}
 %{?with_gtest:BuildRequires:  gtest-devel}
 
