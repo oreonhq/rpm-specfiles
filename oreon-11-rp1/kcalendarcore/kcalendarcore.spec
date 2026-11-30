@@ -27,6 +27,10 @@ BuildRequires:  pkgconfig(libical)
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 
+BuildRequires:  python3-devel
+BuildRequires:  cmake(Shiboken6)
+BuildRequires:  cmake(PySide6)
+
 %description
 KCalendarCore is a library for accessing and handling calendar data, built on libical, with optional QML bindings.
 
@@ -44,8 +48,7 @@ Headers and CMake config files for kcalendarcore.
 
 %build
 %cmake \
-  -DBUILD_TESTING=ON \
-  -DBUILD_PYTHON_BINDINGS=OFF
+  -DBUILD_TESTING=ON
 %cmake_build
 
 %install
@@ -64,6 +67,8 @@ Headers and CMake config files for kcalendarcore.
 %{_libdir}/libKF6CalendarCore.so.6*
 %{_qt6_archdatadir}/qml/org/kde/calendarcore/
 %{_datadir}/qlogging-categories6/
+
+%{python3_sitearch}/KCalendarCore*
 
 %files devel
 %{_includedir}/KF6/
