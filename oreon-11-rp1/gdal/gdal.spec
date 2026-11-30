@@ -188,6 +188,7 @@ BuildRequires: mingw64-zstd
 BuildRequires: mingw64-python3
 BuildRequires: mingw64-python3-numpy
 BuildRequires: mingw64-python3-setuptools
+BuildRequires: ninja-build
 %endif
 %endif
 
