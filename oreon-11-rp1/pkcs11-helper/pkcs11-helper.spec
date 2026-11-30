@@ -25,6 +25,7 @@ BuildRequires:  pkgconf
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(gnutls)
 BuildRequires:  pkgconfig(nss)
+BuildRequires:  make
 
 %description
 pkcs11-helper is a library that simplifies the interaction with PKCS#11
