@@ -24,6 +24,7 @@ BuildRequires:  gavl-devel >= 0.2.3
 BuildRequires:  libglvnd-devel
 BuildRequires:  opencv-devel >= 1.0.0
 BuildRequires:  cairo-devel >= 1.0.0
+BuildRequires:  ninja-build
 
 %description
 It is a minimalist plugin API for video sources and filters. The behavior of
