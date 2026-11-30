@@ -108,4 +108,4 @@ packages: cosmic-icons, cosmic-wallpapers, cosmic-sound-theme, cosmic-randr
 [gnome-desktop]
 summary: the GNOME desktop environment
 maintainer: sk1lld
-packages: libsecret, adwaita-fonts, mozjs140, gjs, gnome-autoar, gnome-backgrounds
+packages: libsecret, gcr, adwaita-fonts, mozjs140, gjs, gnome-autoar, gnome-backgrounds
