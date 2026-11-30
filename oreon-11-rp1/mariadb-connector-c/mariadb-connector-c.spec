@@ -56,6 +56,7 @@ Recommends:     %{name}-doc = %{version}-%{release}
 Requires:       openssl-devel
 Requires:       zlib-devel
 BuildRequires:  multilib-rpm-config
+BuildRequires:  ninja-build
 Conflicts:      mysql-devel-any
 
 %description devel
