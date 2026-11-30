@@ -63,6 +63,7 @@ files, ICC profiles and PostScript library files that it needs at run time.
 %package -n     libgs-devel
 Summary:        Development files for the Ghostscript library
 Requires:       libgs%{?_isa} = %{version}-%{release}
+Provides:       ghostscript-devel%{?_isa} = %{version}-%{release}
 
 %description -n libgs-devel
 Header files and the shared library link for developing applications that use
