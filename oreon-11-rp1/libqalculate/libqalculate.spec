@@ -30,6 +30,7 @@ BuildRequires:  libicu-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  mpfr-devel
 BuildRequires:  readline-devel
+BuildRequires:  make
 
 %description
 A multi-purpose desktop calculator library and the qalc command-line program.
