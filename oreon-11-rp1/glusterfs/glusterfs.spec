@@ -152,7 +152,7 @@ BuildRequires:    rpcgen
 BuildRequires:    userspace-rcu-devel >= 0.7
 BuildRequires:    libuuid-devel
 %if ( 0%{?_with_cmocka:1} )
-BuildRequires:    libcmocka-devel >= 1.0.1
+BuildRequires:    cmocka-devel >= 1.0.1
 %endif
 %if ( 0%{!?_without_georeplication:1} )
 BuildRequires:    libattr-devel
