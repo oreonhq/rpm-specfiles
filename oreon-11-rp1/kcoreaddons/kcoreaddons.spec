@@ -26,6 +26,10 @@ BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 
+BuildRequires:  python3-devel
+BuildRequires:  cmake(Shiboken6)
+BuildRequires:  cmake(PySide6)
+
 %description
 KCoreAddons provides classes built on top of QtCore to perform various tasks commonly needed in applications.
 
@@ -43,8 +47,7 @@ Headers and CMake config files for kcoreaddons.
 
 %build
 %cmake \
-  -DBUILD_TESTING=ON \
-  -DBUILD_PYTHON_BINDINGS=OFF
+  -DBUILD_TESTING=ON
 %cmake_build
 
 %install
@@ -63,6 +66,8 @@ Headers and CMake config files for kcoreaddons.
 %{_libdir}/libKF6CoreAddons.so.6*
 %{_qt6_archdatadir}/qml/org/kde/coreaddons/
 %{_datadir}/qlogging-categories6/
+
+%{python3_sitearch}/KCoreAddons*
 
 %files devel
 %{_includedir}/KF6/
