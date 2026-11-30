@@ -43,6 +43,7 @@ at runtime, with user-defined variables, constants and functions.
 %oreon_filelist
 
 %check
+export LD_LIBRARY_PATH=$PWD/oreon-build
 %oreon_ctest
 
 %files -f %{_builddir}/%{name}.files
