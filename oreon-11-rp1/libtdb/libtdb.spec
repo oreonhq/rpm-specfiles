@@ -65,6 +65,7 @@ zcat %{SOURCE0} | gpgv2 --quiet --keyring %{SOURCE2} %{SOURCE1} -
 
 %build
 export PYTHONARCHDIR=%{python3_sitearch}
+export LDFLAGS="%{build_ldflags} -Wl,--undefined-version"
 %configure --disable-rpath \
            --bundled-libraries=NONE \
            --builtin-libraries=replace
