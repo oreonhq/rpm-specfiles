@@ -66,7 +66,9 @@ BuildRequires: cairo-devel
 BuildRequires: cups-devel
 BuildRequires: dbus-devel
 BuildRequires: expat-devel
-BuildRequires: ffmpeg-devel
+BuildRequires: pkgconfig(libavcodec)
+BuildRequires: pkgconfig(libavformat)
+BuildRequires: pkgconfig(libavutil)
 BuildRequires: fontconfig-devel
 BuildRequires: freetype-devel
 BuildRequires: harfbuzz-devel
