@@ -22,6 +22,7 @@ BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  doxygen
 BuildRequires:  libtool
+BuildRequires:  make
 
 %description
 Libklvanc is a library which can be used for parsing/generation of Vertical
