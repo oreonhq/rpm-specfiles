@@ -35,6 +35,7 @@ BuildRequires: boost-devel
 
 BuildRequires: cmake(Eigen3)
 BuildRequires: cmake(Catch2)
+BuildRequires: ninja-build
 
 %global base_description \
 pybind11 is a lightweight header-only library that exposes C++ types \
