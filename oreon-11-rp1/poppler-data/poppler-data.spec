@@ -17,6 +17,7 @@ Source0: https://poppler.freedesktop.org/poppler-data-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros >= 1-14
 BuildRequires: cmake
+BuildRequires: ninja-build
 
 Provides: pkgconfig(poppler-data) = %{version}
 
