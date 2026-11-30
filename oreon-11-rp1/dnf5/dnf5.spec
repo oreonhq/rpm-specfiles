@@ -828,6 +828,7 @@ License:        LGPL-2.1-or-later
 Requires:       libdnf5%{?_isa} = %{version}-%{release}
 BuildRequires:  pkgconfig(sdbus-c++) >= 0.8.1
 BuildRequires:  oreon-rpm-macros
+BuildRequires:  ninja-build
 
 %description -n libdnf5-plugin-systemd-inhibit
 Libdnf5 plugin that acquires a systemd inhibitor lock during a package
