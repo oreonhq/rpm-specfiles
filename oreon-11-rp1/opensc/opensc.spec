@@ -33,7 +33,7 @@ BuildRequires:  libtool
 BuildRequires:  clang
 BuildRequires:  bash-completion
 BuildRequires:  zlib-devel
-BuildRequires:  libcmocka-devel
+BuildRequires:  cmocka-devel
 BuildRequires:  vim-common
 BuildRequires:  softhsm
 BuildRequires:  openpace-devel
