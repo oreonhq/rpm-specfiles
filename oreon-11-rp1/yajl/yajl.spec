@@ -34,6 +34,7 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: cmake
 BuildRequires: git
+BuildRequires: ninja-build
 
 %package devel
 Summary: Libraries, includes, etc to develop with YAJL
