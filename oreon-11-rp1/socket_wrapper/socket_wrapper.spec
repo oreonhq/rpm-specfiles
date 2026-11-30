@@ -6,7 +6,6 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%undefine _fortify_level
 
 Name:           socket_wrapper
 Version:        1.5.2
@@ -17,6 +16,7 @@ URL:            https://cwrap.org/
 Source0:        https://ftp.samba.org/pub/cwrap/%{name}-%{version}.tar.gz
 Source1:        socket_wrapper-1.5.2.tar.gz.asc
 Source2:        socket_wrapper.keyring
+Patch0:         socket_wrapper-unfortified-headers.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake

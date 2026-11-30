@@ -1,0 +1,13 @@
+--- a/src/socket_wrapper.c	2025-12-09 01:07:05.000000000 -0800
++++ b/src/socket_wrapper.c	2026-11-30 15:55:29.798553961 -0800
+@@ -49,6 +49,10 @@
+  * variants
+  */
+ #undef _FILE_OFFSET_BITS
++#undef _FORTIFY_SOURCE
++#ifdef __USE_FORTIFY_LEVEL
++# undef __USE_FORTIFY_LEVEL
++#endif
+ 
+ #include <sys/types.h>
+ #include <sys/time.h>
