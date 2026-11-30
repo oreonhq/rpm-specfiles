@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Oreon HQ
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 05deb3f91fee952c342f8a2861d5840bf41178a94e2e4d97acf51aa896b7ab98
 
@@ -37,6 +37,7 @@ BuildRequires: doxygen
 BuildRequires: python3dist(breathe)
 BuildRequires: python3dist(sphinx)
 BuildRequires: python3dist(sphinx-rtd-theme)
+BuildRequires: ninja-build
 %endif
 
 %description
