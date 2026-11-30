@@ -50,6 +50,7 @@ Requires: python3-GitPython
 Requires: python3-libarchive-c
 %endif
 BuildRequires: wget
+BuildRequires: make
 
 %description
 The libabigail package comprises seven command line utilities:
