@@ -140,6 +140,7 @@ HDF5 parallel mpich static libraries
 Summary: HDF5 openmpi libraries
 BuildRequires: openmpi-devel
 BuildRequires: make
+BuildRequires: ninja-build
 Provides: %{name}-openmpi = %{_hdf5_compat_version}
 Provides: %{name}-openmpi%{?_isa} = %{_hdf5_compat_version}
 
