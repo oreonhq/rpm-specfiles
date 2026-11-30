@@ -39,6 +39,7 @@ Summary:        Python bindings for the %{name} barcode library
 BuildRequires:  python3-devel
 BuildRequires:  pybind11-devel
 BuildRequires:  chrpath
+BuildRequires:  ninja-build
 
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 
