@@ -24,6 +24,7 @@ BuildRequires:  gcc
 BuildRequires:  pkgconf
 BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  pkgconfig(libplist-2.0)
+BuildRequires:  make
 
 %description
 libtatsu is a library to communicate with Apple's Tatsu Signing Server (TSS),
