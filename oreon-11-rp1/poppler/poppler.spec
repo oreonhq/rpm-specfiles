@@ -51,6 +51,7 @@ BuildRequires: pkgconfig(Qt6Gui) >= 6.4
 BuildRequires: pkgconfig(Qt6Test) >= 6.4
 BuildRequires: pkgconfig(Qt6Widgets) >= 6.4
 BuildRequires: pkgconfig(zlib)
+BuildRequires: ninja-build
 
 %description
 Poppler is a PDF rendering library.
