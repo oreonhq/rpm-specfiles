@@ -41,7 +41,7 @@ BuildRequires: cmake
 BuildRequires: ninja-build
 BuildRequires: qt6-rpm-macros >= %{version}
 BuildRequires: qt6-qtbase-static >= %{version}
-BuildRequires: qt6-qtbase-devel
+BuildRequires: qt6-qtbase-private-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: qt6-qtdeclarative-devel
 BuildRequires: qt6-qtdeclarative-static
