@@ -33,6 +33,7 @@ BuildRequires:	gtest-devel
 BuildRequires:	valgrind
 %endif
 BuildRequires:	doxygen
+BuildRequires:	ninja-build
 
 %description
 RapidJSON is a fast JSON parser and generator for C++.  It was		
