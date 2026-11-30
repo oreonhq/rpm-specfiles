@@ -105,6 +105,8 @@ Requires:       perl(Net::HTTP) >= 6.18
 Requires:       perl(URI) >= 1.10
 Requires:       perl(URI::Escape)
 Requires:       perl(WWW::RobotRules) >= 6
+Provides:       perl(LWP) = %{version}
+Provides:       perl(LWP::UserAgent) = %{version}
 Provides:       perl(LWP::Debug::TraceHTTP::Socket) = %{version}
 Provides:       perl(LWP::Protocol::http::Socket) = %{version}
 Provides:       perl(LWP::Protocol::http::SocketMethods) = %{version}
