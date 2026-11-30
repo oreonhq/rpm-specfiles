@@ -25,7 +25,7 @@ BuildRequires:  pkgconf
 BuildRequires:  kcoreaddons-devel
 BuildRequires:  knotifications-devel
 BuildRequires:  kwidgetsaddons-devel
-BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  python3-devel
 BuildRequires:  cmake(Shiboken6)
