@@ -23,6 +23,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires: cmake
+BuildRequires: ninja-build
 %description
 %{summary}.
 
