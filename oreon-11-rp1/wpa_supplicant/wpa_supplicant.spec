@@ -45,6 +45,7 @@ BuildRequires: libnl3-devel
 BuildRequires: systemd-units
 BuildRequires: docbook-utils
 BuildRequires: clang
+BuildRequires: make
 Requires(post): systemd-sysv
 Requires(post): systemd
 Requires(preun): systemd
