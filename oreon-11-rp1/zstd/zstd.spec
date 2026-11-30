@@ -54,6 +54,7 @@ BuildRequires:  zlib-devel
 BuildRequires:  execstack
 %endif
 BuildRequires:  oreon-rpm-macros
+BuildRequires:  ninja-build
 
 %description
 Zstd, short for Zstandard, is a fast lossless compression algorithm,
