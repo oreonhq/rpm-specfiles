@@ -23,7 +23,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  extra-cmake-modules
 BuildRequires:  pkgconf
 BuildRequires:  kwindowsystem-devel
-BuildRequires:  qt6-qtbase-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  python3-devel
 BuildRequires:  cmake(Shiboken6)
