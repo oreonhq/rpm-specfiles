@@ -23,6 +23,7 @@ BuildRequires:  clang
 BuildRequires:  gcc
 BuildRequires:  flex
 BuildRequires:  pkgconf
+BuildRequires:  make
 
 %description
 libdmtx is an open source software library for reading and writing
