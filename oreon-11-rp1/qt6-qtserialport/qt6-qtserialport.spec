@@ -40,7 +40,7 @@ BuildRequires: qt6-rpm-macros
 BuildRequires: qt6-qtbase-devel >= %{version}
 BuildRequires: pkgconfig(libudev)
 
-BuildRequires: qt6-qtbase-private-devel
+BuildRequires: qt6-qtbase-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 
 %description
