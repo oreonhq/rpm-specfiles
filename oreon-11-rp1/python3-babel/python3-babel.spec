@@ -22,6 +22,8 @@ BuildRequires: python3-installer
 BuildRequires: python3-wheel
 BuildRequires: python3-setuptools
 Requires: python3
+Provides: python3dist(babel) = %{version}
+Provides: python3dist(Babel) = %{version}
 
 %description
 Internationalization utilities
