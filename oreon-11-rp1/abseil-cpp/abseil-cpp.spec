@@ -13,7 +13,7 @@
 
 Name:           abseil-cpp
 Version:        20260817.0
-Release:        %{autorelease}
+Release:        1%{?dist}
 Summary:        C++ Common Libraries
 
 License:        Apache-2.0 AND LicenseRef-Fedora-Public-Domain
@@ -22,24 +22,10 @@ Source0:        https://github.com/abseil/abseil-cpp/archive/%{version}/abseil-c
 
 Patch:          abseil-cpp-20260817.0-cctz-mingw.patch
 
-BuildSystem:    cmake
-
-BuildOption(conf): -DABSL_ENABLE_INSTALL:BOOL=ON
-BuildOption(conf): -DABSL_FIND_GOOGLETEST:BOOL=ON
-BuildOption(conf): -DABSL_USE_EXTERNAL_GOOGLETEST:BOOL=ON
-BuildOption(conf): -DCMAKE_BUILD_TYPE:STRING=None
-BuildOption(conf): -DCMAKE_CXX_STANDARD:STRING=17
-%if %{defined ctest}
-BuildOption(conf): -DABSL_BUILD_TESTING:BOOL=ON
-%else
-BuildOption(conf): -DABSL_BUILD_TESTING:BOOL=OFF
-%endif
-BuildOption(conf): -DABSL_BUILD_TEST_HELPERS:BOOL=ON
-BuildOption(check): --exclude-regex "${skips}"
-
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
+BuildRequires:  cmake
 BuildRequires:  ninja-build
 
 BuildRequires:  gmock-devel
@@ -115,19 +101,33 @@ MinGW Windows abseil-cpp library.
 %oreon_sha256
 %autosetup -p1
 
+%build
+%oreon_cmake \
+  -DABSL_ENABLE_INSTALL:BOOL=ON \
+  -DABSL_FIND_GOOGLETEST:BOOL=ON \
+  -DABSL_USE_EXTERNAL_GOOGLETEST:BOOL=ON \
+  -DCMAKE_BUILD_TYPE:STRING=None \
+  -DCMAKE_CXX_STANDARD:STRING=17 \
+%if %{with ctest}
+  -DABSL_BUILD_TESTING:BOOL=ON \
+%else
+  -DABSL_BUILD_TESTING:BOOL=OFF \
+%endif
+  -DABSL_BUILD_TEST_HELPERS:BOOL=ON
+%oreon_cmake_build
 %if %{with mingw}
-%build -a
 %mingw_cmake -GNinja -DABSL_BUILD_TESTING:BOOL=OFF
 %mingw_ninja --verbose
 %endif
 
+%install
+%oreon_cmake_install
 %if %{with mingw}
-%install -a
 %mingw_ninja_install
 %mingw_debug_install_post
 %endif
 
-%check -p
+%check
 skips='^($.'
 %ifarch ppc64le %{ix86}
 skips="${skips}|absl_failure_signal_handler_test"
@@ -138,6 +138,9 @@ skips="${skips}|absl_kernel_timeout_internal_test"
 skips="${skips}|absl_raw_hash_set_test"
 %endif
 skips="${skips})$"
+%if %{with ctest}
+%oreon_ctest --exclude-regex "${skips}"
+%endif
 
 %files
 %license LICENSE
