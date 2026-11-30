@@ -47,6 +47,7 @@ BuildRequires:  stb_image-devel
 BuildRequires:  stb_image-static
 BuildRequires:  utf8cpp-devel
 BuildRequires:  utf8cpp-static
+BuildRequires:  ninja-build
 
 Provides: bundled(polyclipping) = 4.8.8
 Provides: bundled(open3dgc)
