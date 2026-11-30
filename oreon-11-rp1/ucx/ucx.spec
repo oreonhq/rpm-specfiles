@@ -21,7 +21,7 @@
 %bcond_with    efa
 
 %ifarch x86_64
-%bcond_without rocm
+%bcond rocm %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %else
 %bcond_with rocm
 %endif
