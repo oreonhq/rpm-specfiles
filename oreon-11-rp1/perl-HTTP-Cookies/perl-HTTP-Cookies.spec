@@ -30,8 +30,7 @@ BuildRequires:  perl(HTTP::Request)
 BuildRequires:  perl(locale)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(HTTP::Response)
-BuildRequires:  perl(Test::More) =>
-BuildRequires:  0.96
+BuildRequires:  perl(Test::More) >= 0.96
 BuildRequires:  perl(URI)
 Requires:       perl(Carp)
 Requires:       perl(HTTP::Date) >= 6
