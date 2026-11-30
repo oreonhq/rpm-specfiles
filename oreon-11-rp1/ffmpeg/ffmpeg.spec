@@ -149,7 +149,9 @@ BuildRequires:  pkgconfig(ffnvcodec)
 BuildRequires:  pkgconfig(flac)
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(freetype2)
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(frei0r)
+%endif
 BuildRequires:  pkgconfig(fribidi)
 BuildRequires:  pkgconfig(gl)
 BuildRequires:  pkgconfig(gnutls)
@@ -187,7 +189,9 @@ BuildRequires:  pkgconfig(librabbitmq)
 BuildRequires:  pkgconfig(librist)
 BuildRequires:  pkgconfig(librsvg-2.0)
 BuildRequires:  pkgconfig(libssh)
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(libv4l2)
+%endif
 BuildRequires:  pkgconfig(libva)
 BuildRequires:  pkgconfig(libva-drm)
 BuildRequires:  pkgconfig(libva-x11)
@@ -202,7 +206,9 @@ BuildRequires:  pkgconfig(lv2)
 %endif
 BuildRequires:  pkgconfig(oapv)
 BuildRequires:  pkgconfig(ogg)
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(openal)
+%endif
 BuildRequires:  pkgconfig(opencore-amrnb)
 BuildRequires:  pkgconfig(OpenCL)
 BuildRequires:  pkgconfig(openh264)
@@ -714,7 +720,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
     --enable-cuvid \
 %endif
     --enable-decklink \
+%if !%{with bootstrap}
     --enable-frei0r \
+%else
+    --disable-frei0r \
+%endif
     --enable-gcrypt \
     --enable-gmp \
     --enable-gnutls \
@@ -812,7 +822,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
     --disable-libtorch \
     --disable-libuavs3d \
     --enable-libtwolame \
+%if !%{with bootstrap}
     --enable-libv4l2 \
+%else
+    --disable-libv4l2 \
+%endif
     --enable-libvidstab \
 %if %{with vmaf}
     --enable-libvmaf \
@@ -862,7 +876,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
     --enable-nvdec \
     --enable-nvenc \
 %endif
+%if !%{with bootstrap}
     --enable-openal \
+%else
+    --disable-openal \
+%endif
     --disable-openssl \
     --enable-pthreads \
 %if !%{with bootstrap}
