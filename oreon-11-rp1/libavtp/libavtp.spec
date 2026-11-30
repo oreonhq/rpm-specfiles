@@ -18,7 +18,7 @@ Source0:	%{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
-BuildRequires:	libcmocka-devel
+BuildRequires:	cmocka-devel
 BuildRequires:	meson
 
 %description
