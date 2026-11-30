@@ -22,6 +22,7 @@ BuildRequires:  clamav-devel
 %endif
 BuildRequires:  libcurl-devel
 BuildRequires:  systemd-rpm-macros
+BuildRequires:  ninja-build
 
 Requires:       qt6-qtbase
 Requires:       qt6-qtbase-gui
