@@ -34,6 +34,7 @@ BuildRequires: zlib-devel
 BuildRequires: bzip2-devel
 BuildRequires: libzstd-devel
 BuildRequires: xz-devel
+BuildRequires: ninja-build
 
 %description
 Minizip-ng zlib-ng contribution that includes:
