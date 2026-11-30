@@ -23,6 +23,7 @@ BuildRequires:  libtool
 BuildRequires:  clang
 BuildRequires:  openssl
 BuildRequires:  openssl-devel
+BuildRequires:  make
 
 %description
 OpenPACE implements Extended Access Control (EAC) version 2 as specified in
