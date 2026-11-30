@@ -32,6 +32,7 @@ BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  qt6-qtbase-devel
+BuildRequires:  make
 
 %description
 pinentry is a collection of dialog programs that allow GnuPG to read
