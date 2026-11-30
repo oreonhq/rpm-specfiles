@@ -174,6 +174,7 @@ BuildRequires: flatbuffers-compiler
 %if %{with tests}
 BuildRequires:  xorg-x11-drv-dummy
 BuildRequires:  mesa-dri-drivers
+BuildRequires:  ninja-build
 %endif
 
 Requires:       opencv-core%{_isa} = %{version}-%{release}
