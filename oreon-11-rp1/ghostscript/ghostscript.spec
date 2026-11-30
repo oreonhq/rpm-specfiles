@@ -106,12 +106,14 @@ rm -rf brotli freetype jbig2dec jpeg leptonica libpng openjpeg tesseract tiff zl
         --with-x \
         --without-libidn \
         --without-tesseract
-%make_build so
+%make_build all so
 
 %install
-make DESTDIR=%{buildroot} soinstall
+make DESTDIR=%{buildroot} install soinstall
 
-mv %{buildroot}%{_bindir}/gsc %{buildroot}%{_bindir}/gs
+if [ -e %{buildroot}%{_bindir}/gsc ]; then
+  mv -f %{buildroot}%{_bindir}/gsc %{buildroot}%{_bindir}/gs
+fi
 
 for font in %{buildroot}%{_datadir}/ghostscript/%{version}/Resource/Font/*; do
   name=$(basename "$font")
@@ -177,6 +179,8 @@ grep -q '0123456789' gstest/alphabet.txt
 %{_bindir}/ps2ps2
 %{_bindir}/unix-lpr.sh
 %{_mandir}/man1/*.1*
+%{_libdir}/cups
+%{_datadir}/cups
 
 %files -n libgs
 %license LICENSE
