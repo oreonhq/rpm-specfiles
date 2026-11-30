@@ -46,6 +46,7 @@ BuildRequires:  make
 BuildRequires:  python3-sphinx
 BuildRequires:  python3-markupsafe
 BuildRequires:  oreon-rpm-macros
+BuildRequires:  ninja-build
 
 
 %description
