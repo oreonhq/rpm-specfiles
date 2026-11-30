@@ -12,8 +12,8 @@
 %global released_kernel 1
 
 # define buildid .local
-%define specversion 7.3.6
-%define tarfile_release 7.3.6
+%define specversion %{version}
+%define tarfile_release %{version}
 # This is needed to do merge window version magic
 # This allows pkg_release to have configurable %%{?dist} tag
 %define specrelease 300%{?buildid}%{?dist}
