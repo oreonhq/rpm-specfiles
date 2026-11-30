@@ -25,6 +25,7 @@ BuildRequires:  doxygen
 BuildRequires:  graphviz
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires:  make
 
 %description
 A D-Bus service that performs user authentication on behalf of client applications.
