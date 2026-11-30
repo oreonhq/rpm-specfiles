@@ -6,7 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond qt 1
+%bcond qt %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %define with_dvb 1
 
