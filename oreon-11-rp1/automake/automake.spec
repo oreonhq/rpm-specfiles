@@ -81,6 +81,7 @@ BuildRequires:  perl(threads)
 BuildArch:  noarch
 
 # for better tests coverage:
+%if %{without bootstrap}
 %if %{with check}
 %if %{with automake_enables_optional_test}
 BuildRequires: automake
@@ -103,6 +104,7 @@ BuildRequires: ncompress
 BuildRequires:  oreon-rpm-macros
 %endif
 %endif
+%endif
 
 # remove bogus Automake perl dependencies and provides
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\(Automake::
@@ -121,7 +123,7 @@ Makefiles.
 %oreon_sha256
 
 %autosetup -p1
-%if %{with check} && %{with automake_enables_optional_test}
+%if %{without bootstrap} && %{with check} && %{with automake_enables_optional_test}
 autoreconf -iv
 %endif
 
@@ -142,7 +144,7 @@ cp contrib/multilib/README README.multilib
 
 %check
 # %%global TESTS_FLAGS t/preproc-errmsg t/preproc-basics
-%if %{with check}
+%if %{without bootstrap} && %{with check}
 make -k %{?_smp_mflags} check %{?TESTS_FLAGS: TESTS="%{TESTS_FLAGS}"} \
     || ( cat ./test-suite.log && false )
 %endif
