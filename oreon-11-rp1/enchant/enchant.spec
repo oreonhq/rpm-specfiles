@@ -33,6 +33,7 @@ BuildRequires:  vala
 BuildRequires:  groff
 BuildRequires:  doxygen
 BuildRequires:  aspell-en
+BuildRequires:  make
 
 %description
 Enchant is a library (and command-line program) that wraps a number of
