@@ -26,6 +26,7 @@ BuildRequires:  gettext-devel
 BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires:  pkgconfig(ogg)
+BuildRequires:  ninja-build
 
 %description
 FLAC stands for Free Lossless Audio Codec. Grossly oversimplified, FLAC
