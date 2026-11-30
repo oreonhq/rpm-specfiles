@@ -26,6 +26,7 @@ BuildRequires:  cmocka-devel
 BuildRequires:  pam-devel
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires:  ninja-build
 
 Recommends:     cmake
 Recommends:     pkgconfig
