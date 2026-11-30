@@ -29,6 +29,7 @@ BuildRequires: mingw32-gcc-c++
 
 BuildRequires: mingw64-filesystem
 BuildRequires: mingw64-gcc-c++
+BuildRequires: ninja-build
 %endif
 
 %description
