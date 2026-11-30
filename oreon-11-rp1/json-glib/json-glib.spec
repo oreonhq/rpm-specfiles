@@ -24,6 +24,9 @@ BuildRequires: pkgconfig(gobject-2.0)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: gtk-doc
 BuildRequires: python3-docutils
+BuildRequires: gi-docgen
+BuildRequires: gettext
+BuildRequires: python3-devel
 
 %description
 JSON-GLib is a library for serializing and deserializing JSON using GLib
