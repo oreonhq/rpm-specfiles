@@ -17,6 +17,7 @@ Source0:        https://ftp.gnu.org/gnu/aspell/dict/en/aspell6-en-%{version}-0.t
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  aspell
+BuildRequires:  make
 Requires:       aspell
 
 %description
