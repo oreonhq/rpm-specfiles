@@ -14,8 +14,6 @@ Summary:        Fast and safe spellchecking library
 License:        LGPL-3.0-or-later
 URL:            https://nuspell.github.io
 Source0:        https://github.com/nuspell/nuspell/archive/v%{version}.tar.gz
-Source1:        nuspell.1
-Patch0:         nuspell-man-without-pandoc.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
@@ -26,8 +24,6 @@ BuildRequires:  pkgconf
 BuildRequires:  cmake(Catch2)
 BuildRequires:  pkgconfig(icu-uc)
 BuildRequires:  pkgconfig(icu-i18n)
-BuildRequires:  doxygen
-BuildRequires:  graphviz
 
 %description
 Nuspell is a fast and safe spelling checker software program. It is designed
@@ -45,16 +41,13 @@ Headers, pkg-config, and CMake config for nuspell.
 %prep
 %oreon_sha256
 %autosetup -p1
-cp -a %{SOURCE1} docs/nuspell.1
 
 %build
 %cmake \
   -DBUILD_SHARED_LIBS=ON \
   -DBUILD_TESTING=ON \
   -DBUILD_TOOLS=ON \
-  -DBUILD_DOCS=ON \
-  -DBUILD_MAN=ON \
-  -DBUILD_API_DOCS=ON
+  -DBUILD_DOCS=OFF
 %cmake_build
 
 %install
@@ -70,8 +63,6 @@ cp -a %{SOURCE1} docs/nuspell.1
 %doc README.md
 %{_bindir}/nuspell
 %{_libdir}/libnuspell.so.5*
-%{_mandir}/man1/nuspell.1*
-%{_docdir}/nuspell/
 
 %files devel
 %{_includedir}/nuspell/
