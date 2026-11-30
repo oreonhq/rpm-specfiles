@@ -6,7 +6,6 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%undefine _fortify_level
 
 Name:           nss_wrapper
 Version:        1.1.16
@@ -18,6 +17,7 @@ Source0:        https://ftp.samba.org/pub/cwrap/%{name}-%{version}.tar.gz
 Source1:        nss_wrapper-1.1.16.tar.gz.asc
 Source2:        nss_wrapper.keyring
 Patch0:         nwrap-fix-tests.patch
+Patch1:         nwrap-call-gethostname-symbol.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
