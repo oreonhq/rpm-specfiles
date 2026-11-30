@@ -21,7 +21,7 @@
 %global kimage arch/arm64/boot/vmlinuz.efi
 %endif
 
-%global kobj ../kbuild
+%global kobj build
 %global kmake %{__make} %{?_smp_mflags} ARCH=%{karch} LLVM=1 LLVM_IAS=1 HOSTLDFLAGS="%{_build_id_flags}" O="$(cd %{kobj} && pwd)"
 %global tools_make %{__make} CC=%{__cc} HOSTCC=%{__cc} LD=%{__cc}
 %ifarch aarch64
