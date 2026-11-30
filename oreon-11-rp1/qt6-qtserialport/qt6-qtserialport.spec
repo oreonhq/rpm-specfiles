@@ -37,7 +37,7 @@ BuildRequires: gcc-c++
 BuildRequires: gcc
 BuildRequires: ninja-build
 BuildRequires: qt6-rpm-macros
-BuildRequires: qt6-qtbase-devel >= %{version}
+BuildRequires: qt6-qtbase-private-devel >= %{version}
 BuildRequires: pkgconfig(libudev)
 
 BuildRequires: qt6-qtbase-devel
