@@ -32,6 +32,7 @@ BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwebengine-devel
 BuildRequires:  signond-devel
+BuildRequires:  make
 
 Requires:       qt6-qtwebchannel
 Requires:       qt6-qtwebengine
