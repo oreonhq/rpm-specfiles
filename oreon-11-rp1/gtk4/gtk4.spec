@@ -21,45 +21,61 @@ BuildRequires:  oreon-rpm-macros
 BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  clang
+BuildRequires:  gcc
 BuildRequires:  gcc-c++
+BuildRequires:  glibc-devel
+BuildRequires:  patchelf
 BuildRequires:  pkgconf
 BuildRequires:  gettext
 BuildRequires:  perl
 BuildRequires:  gi-docgen
+BuildRequires:  python3
 BuildRequires:  python3-docutils
 BuildRequires:  sassc
 BuildRequires:  desktop-file-utils
 BuildRequires:  pkgconfig(shaderc)
-BuildRequires:  pkgconfig(glib-2.0)
+BuildRequires:  /usr/bin/glslc
+BuildRequires:  /usr/bin/g-ir-scanner
+BuildRequires:  /usr/bin/glib-compile-resources
+BuildRequires:  pkgconfig(glib-2.0) >= 2.89.3
+BuildRequires:  pkgconfig(gio-2.0) >= 2.89.3
+BuildRequires:  pkgconfig(gmodule-2.0) >= 2.89.3
+BuildRequires:  pkgconfig(gobject-2.0) >= 2.89.3
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
-BuildRequires:  pkgconfig(cairo)
-BuildRequires:  pkgconfig(cairo-gobject)
+BuildRequires:  pkgconfig(cairo) >= 1.18.2
+BuildRequires:  pkgconfig(cairo-gobject) >= 1.18.2
 BuildRequires:  pkgconfig(pango)
-BuildRequires:  pkgconfig(harfbuzz)
-BuildRequires:  pkgconfig(fribidi)
-BuildRequires:  pkgconfig(gdk-pixbuf-2.0)
-BuildRequires:  pkgconfig(graphene-gobject-1.0)
-BuildRequires:  pkgconfig(epoxy)
-BuildRequires:  pkgconfig(wayland-client)
+BuildRequires:  pkgconfig(pangocairo)
+BuildRequires:  pkgconfig(pangoft2)
+BuildRequires:  pkgconfig(harfbuzz) >= 8.4.0
+BuildRequires:  pkgconfig(harfbuzz-subset) >= 8.4.0
+BuildRequires:  pkgconfig(fribidi) >= 1.0.6
+BuildRequires:  pkgconfig(gdk-pixbuf-2.0) >= 2.30.0
+BuildRequires:  pkgconfig(graphene-gobject-1.0) >= 1.10.0
+BuildRequires:  pkgconfig(epoxy) >= 1.4
+BuildRequires:  pkgconfig(fontconfig)
+BuildRequires:  pkgconfig(wayland-client) >= 1.24.0
 BuildRequires:  pkgconfig(wayland-cursor)
 BuildRequires:  pkgconfig(wayland-egl)
-BuildRequires:  pkgconfig(wayland-protocols)
-BuildRequires:  pkgconfig(xkbcommon)
+BuildRequires:  pkgconfig(wayland-protocols) >= 1.48
+BuildRequires:  pkgconfig(xkbcommon) >= 0.2.0
 BuildRequires:  pkgconfig(xcursor)
 BuildRequires:  pkgconfig(xdamage)
 BuildRequires:  pkgconfig(xext)
 BuildRequires:  pkgconfig(xfixes)
 BuildRequires:  pkgconfig(xi)
 BuildRequires:  pkgconfig(xinerama)
-BuildRequires:  pkgconfig(xrandr)
+BuildRequires:  pkgconfig(xrandr) >= 1.5
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xcomposite)
+BuildRequires:  pkgconfig(xrender)
 BuildRequires:  cmake(VulkanHeaders)
-BuildRequires:  pkgconfig(vulkan)
+BuildRequires:  pkgconfig(vulkan) >= 1.3
 BuildRequires:  pkgconfig(cloudproviders)
 BuildRequires:  pkgconfig(colord)
 BuildRequires:  cups-devel
 BuildRequires:  pkgconfig(sysprof-capture-4)
+BuildRequires:  pkgconfig(libdrm)
 %if %{with tracker}
 BuildRequires:  pkgconfig(tinysparql-3.0)
 %endif
@@ -68,7 +84,9 @@ BuildRequires:  pkgconfig(libjpeg)
 BuildRequires:  pkgconfig(libpng)
 BuildRequires:  pkgconfig(libtiff-4)
 BuildRequires:  pkgconfig(gstreamer-1.0)
-BuildRequires:  pkgconfig(gstreamer-gl-1.0)
+BuildRequires:  pkgconfig(gstreamer-allocators-1.0) >= 1.28.0
+BuildRequires:  pkgconfig(gstreamer-gl-1.0) >= 1.28.0
+BuildRequires:  pkgconfig(gstreamer-play-1.0) >= 1.28.0
 BuildRequires:  pkgconfig(gstreamer-player-1.0)
 BuildRequires:  pkgconfig(gstreamer-audio-1.0)
 BuildRequires:  pkgconfig(gstreamer-video-1.0)
@@ -104,7 +122,7 @@ Demo and widget factory applications for GTK 4.
 %autosetup -n gtk-%{version} -p1
 
 %build
-%meson \
+%oreon_meson \
   -Dx11-backend=true \
   -Dwayland-backend=true \
   -Dbroadway-backend=true \
@@ -124,15 +142,24 @@ Demo and widget factory applications for GTK 4.
   -Dbuild-testsuite=true \
   -Dbuild-examples=true \
   -Dbuild-tests=true
-%meson_build
+%oreon_meson_build
 
 %install
-%meson_install
+%oreon_meson_install
+rm -f %{buildroot}%{_libdir}/*.la
+find %{buildroot} -type f | while read -r f; do
+  file -b "$f" | grep -q '^ELF' || continue
+  r=$(patchelf --print-rpath "$f")
+  if [ -n "$r" ]; then
+    chmod u+w "$f"
+    patchelf --remove-rpath "$f"
+  fi
+done
 %find_lang gtk40
 %find_lang gtk40-properties
 
 %check
-%meson_test
+%oreon_meson_test
 
 %ldconfig_scriptlets
 

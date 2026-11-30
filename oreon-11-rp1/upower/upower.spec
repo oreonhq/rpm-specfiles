@@ -3,30 +3,42 @@
 
 %global source0_hash d900f175e39fbc0dfd8632f7c70606e10f79903ee4171d199aa777dfa3a396e2
 
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
+%bcond bootstrap 0
+%oreon_bootstrap
+
 Name: upower
 Version: 1.91.5
 Release: 1%{?dist}
 Summary: Power management service
 License: GPL-2.0-or-later
-URL: https://gitlab.freedesktop.org/upower/upower
+URL: https://upower.freedesktop.org
 Source0: https://gitlab.freedesktop.org/upower/upower/-/archive/v%{version}/upower-v%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: meson
 BuildRequires: ninja-build
 BuildRequires: gcc
+BuildRequires: glibc-devel
+BuildRequires: patchelf
 BuildRequires: pkgconfig
 BuildRequires: gtk-doc
 BuildRequires: gobject-introspection
+BuildRequires: docbook-style-xsl
 BuildRequires: gettext
-BuildRequires: pkgconfig(glib-2.0)
-BuildRequires: pkgconfig(gobject-2.0)
-BuildRequires: pkgconfig(gio-2.0)
-BuildRequires: pkgconfig(gudev-1.0)
+BuildRequires: pkgconfig(glib-2.0) >= 2.76
+BuildRequires: pkgconfig(gobject-2.0) >= 2.76
+BuildRequires: pkgconfig(gio-2.0) >= 2.76
+BuildRequires: pkgconfig(gio-unix-2.0) >= 2.76
+BuildRequires: pkgconfig(gobject-introspection-1.0)
+BuildRequires: pkgconfig(gudev-1.0) >= 238
 BuildRequires: pkgconfig(libimobiledevice-1.0)
 BuildRequires: pkgconfig(libsystemd)
-BuildRequires: pkgconfig(polkit-gobject-1)
+BuildRequires: pkgconfig(systemd)
+BuildRequires: pkgconfig(udev)
+BuildRequires: pkgconfig(polkit-gobject-1) >= 0.103
 BuildRequires: pkgconfig(umockdev-1.0)
+BuildRequires: /usr/bin/xsltproc
 BuildRequires: python3
 BuildRequires: python-dbus
 BuildRequires: python3-gobject
@@ -34,34 +46,46 @@ BuildRequires: python3-dbusmock
 Requires: systemd
 
 %description
-UPower enumerates power sources and notifies applications of power events.
+UPower is a D-Bus service that enumerates power sources such as batteries
+and AC adapters, and reports their state to desktop environments.
 
 %package devel
-Summary: Development files for %{name}
-Requires: %{name}%{?_isa} = %{version}-%{release}
+Summary: Development files for upower
+Requires: upower%{?_isa} = %{version}-%{release}
+
 %description devel
-%{summary}.
+Headers, pkg-config file and GObject introspection data for libupower-glib.
 
 %package devel-docs
 Summary: API documentation for %{name}
 BuildArch: noarch
+
 %description devel-docs
-%{summary}.
+API documentation for upower.
 
 %prep
 %oreon_sha256
 %autosetup -n upower-v%{version} -p1
 
 %build
-%meson
-%meson_build
+%oreon_meson
+%oreon_meson_build
 
 %install
-%meson_install
+%oreon_meson_install
+rm -f %{buildroot}%{_libdir}/*.la
+find %{buildroot} -type f | while read -r f; do
+  file -b "$f" | grep -q '^ELF' || continue
+  r=$(patchelf --print-rpath "$f")
+  if [ -n "$r" ]; then
+    chmod u+w "$f"
+    patchelf --remove-rpath "$f"
+  fi
+done
 %find_lang upower
 
 %check
-%meson_test
+%oreon_meson_test
 
 %ldconfig_scriptlets
 %systemd_post upower.service

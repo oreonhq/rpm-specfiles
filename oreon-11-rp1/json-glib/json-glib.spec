@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Oreon HQ
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 55c5c141a564245b8f8fbe7698663c87a45a7333c2a2c56f06f811ab73b212dd
 
@@ -23,6 +23,10 @@ BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: pkgconfig(gobject-2.0)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: gtk-doc
+BuildRequires: python3-docutils
+BuildRequires: gi-docgen
+BuildRequires: gettext
+BuildRequires: python3-devel
 
 %description
 JSON-GLib is a library for serializing and deserializing JSON using GLib
@@ -36,6 +40,13 @@ Provides: pkgconfig(json-glib-1.0) = %{version}
 %description devel
 Headers and pkgconfig for %{name}.
 
+%package tests
+Summary: Installed tests for %{name}
+Requires: %{name}%{?_isa} = %{version}-%{release}
+
+%description tests
+Tests for %{name} that can be run on an installed system.
+
 %prep
 %oreon_sha256
 %autosetup -p1
@@ -46,13 +57,16 @@ Headers and pkgconfig for %{name}.
 
 %install
 %meson_install
+%find_lang json-glib-1.0
 
 %check
 %meson_test
 
-%files
+%files -f json-glib-1.0.lang
 %license COPYING
 %doc NEWS README.md
+%{_bindir}/json-glib-format
+%{_bindir}/json-glib-validate
 %{_libdir}/libjson-glib-1.0.so.*
 %{_libdir}/girepository-1.0/Json-1.0.typelib
 %{_datadir}/gir-1.0/Json-1.0.gir
@@ -61,6 +75,11 @@ Headers and pkgconfig for %{name}.
 %{_libdir}/libjson-glib-1.0.so
 %{_includedir}/json-glib-1.0/
 %{_libdir}/pkgconfig/json-glib-1.0.pc
+%{_docdir}/json-glib-1.0/
+
+%files tests
+%{_libexecdir}/installed-tests/json-glib-1.0/
+%{_datadir}/installed-tests/json-glib-1.0/
 
 %changelog
 %autochangelog
