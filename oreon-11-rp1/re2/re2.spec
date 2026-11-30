@@ -16,7 +16,7 @@ Name:           re2
 %global py_version 1.1.%{base_version}
 Version:        %{base_version}
 Epoch:          2
-Release:        %{autorelease}
+Release:        1%{?dist}
 Summary:        C++ fast alternative to backtracking RE engines
 
 License:        BSD-3-Clause
@@ -24,14 +24,11 @@ SourceLicense:  %{license} AND Apache-2.0
 URL:            https://github.com/google/re2
 Source0:        %{url}/archive/%{tag}/re2-%{tag}.tar.gz
 
-BuildSystem:    cmake
-BuildOption(conf): -DRE2_BENCHMARK:BOOL=OFF
-BuildOption(conf): -DRE2_USE_ICU:BOOL=ON
-BuildOption(conf): -DRE2_TEST:BOOL=%{with ctest}
-
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
+BuildRequires:  cmake
+BuildRequires:  ninja-build
 BuildRequires:  abseil-cpp-devel
 BuildRequires:  pkgconfig(icu-uc)
 %if %{with ctest}
@@ -97,36 +94,43 @@ Known differences between this module’s API and the re module’s API:
   • The pattern string cannot be str if the options specify Latin-1 encoding.
 %endif
 
-%prep -a
+%prep
+%oreon_sha256
+%autosetup -n re2-%{tag} -p1
 rm lib/git/commit-msg.hook
 
 %if %{with python}
-%generate_buildrequires -a
+%generate_buildrequires
 %pyproject_buildrequires --directory python
 %endif
 
-%if %{with python}
-%conf -a
-cat >> python/setup.cfg <<EOF
-[build_ext]
-include_dirs=${PWD}
-library_dirs=${PWD}/%{_vpath_builddir}
-EOF
+%build
+%oreon_cmake \
+  -DRE2_BENCHMARK:BOOL=OFF \
+  -DRE2_USE_ICU:BOOL=ON \
+%if %{with ctest}
+  -DRE2_TEST:BOOL=ON
+%else
+  -DRE2_TEST:BOOL=OFF
 %endif
-
+%oreon_cmake_build
 %if %{with python}
-%build -a
+printf '[build_ext]\ninclude_dirs=%s\nlibrary_dirs=%s/oreon-build\n' "$PWD" "$PWD" >> python/setup.cfg
 %pyproject_wheel --directory python
 %endif
 
+%install
+%oreon_cmake_install
 %if %{with python}
-%install -a
 %pyproject_install
 %pyproject_save_files --assert-license re2
 %endif
 
+%check
+%if %{with ctest}
+%oreon_ctest
+%endif
 %if %{with python}
-%check -a
 ln --symbolic python/re2_test.py
 LD_LIBRARY_PATH='%{buildroot}%{_libdir}' %pytest re2_test.py
 %endif
