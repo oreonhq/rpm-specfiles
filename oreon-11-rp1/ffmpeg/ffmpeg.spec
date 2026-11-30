@@ -46,7 +46,7 @@
 %endif
 
 %bcond chromaprint %{?with_bootstrap:0}%{!?with_bootstrap:1}
-%bcond flite 1
+%bcond flite %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %bcond lcms2 1
 %bcond placebo 1
