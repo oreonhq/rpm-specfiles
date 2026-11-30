@@ -346,6 +346,7 @@ rm PerlMagick/demo/Generic.ttf
 %doc NOTICE AUTHORS.txt
 %license LICENSE
 %{_bindir}/[a-z]*
+%{_bindir}/convert
 %{_mandir}/man[145]/[a-z]*
 %{_mandir}/man1/%{name}.*
 
