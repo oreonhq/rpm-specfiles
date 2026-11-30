@@ -51,6 +51,7 @@ Shared libraries for ICU.
 Summary: Development files for ICU
 Requires: libicu%{?_isa} = %{version}-%{release}
 Provides: libicu-devel%{?_isa} = %{version}-%{release}
+Provides: icu-devel%{?_isa} = %{version}-%{release}
 Provides: pkgconfig(icu-i18n) = %{version}
 Provides: pkgconfig(icu-uc) = %{version}
 Provides: pkgconfig(icu-io) = %{version}
