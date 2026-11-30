@@ -51,6 +51,7 @@ BuildRequires:  xxhash-devel
 # clang for additional tests
 BuildRequires:  clang clang-tools-extra
 BuildRequires:  oreon-rpm-macros
+BuildRequires:  ninja-build
 # coreutils for triggerin, triggerpostun
 Requires:       coreutils
 # For groupadd
