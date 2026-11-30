@@ -36,7 +36,7 @@ BuildRequires: clang
 BuildRequires: ninja-build
 BuildRequires: qt6-rpm-macros
 BuildRequires: qt6-qtbase-devel >= %{version}
-BuildRequires: qt6-qtbase-private-devel%{?_isa}
+BuildRequires: qt6-qtbase-devel%{?_isa}
 BuildRequires: qt6-qtlanguageserver-devel >= %{version}
 BuildRequires: qt6-qtshadertools-devel >= %{version}
 BuildRequires: qt6-qtsvg-devel >= %{version}
