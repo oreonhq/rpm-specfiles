@@ -6,6 +6,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%undefine _fortify_level
 
 Name:           socket_wrapper
 Version:        1.5.2
