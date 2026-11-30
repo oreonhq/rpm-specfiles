@@ -37,7 +37,7 @@ BuildRequires:  layer-shell-qt-devel
 BuildRequires:  libkscreen-devel
 BuildRequires:  libplasma-devel
 BuildRequires:  plasma5support-devel
-BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtsensors-devel
 BuildRequires:  qt6-qtwayland-devel
 BuildRequires:  wayland-protocols
