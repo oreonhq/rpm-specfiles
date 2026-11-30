@@ -45,7 +45,7 @@ BuildRequires: speech-dispatcher-devel >= 0.8
 BuildRequires: flite-devel
 %endif
 
-BuildRequires: qt6-qtbase-private-devel
+BuildRequires: qt6-qtbase-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 
 %if %{with flite}
