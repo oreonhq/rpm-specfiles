@@ -26,6 +26,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 %description
 Experimental version of LPCNet that has been used to develop FreeDV 2020 - a HF
 radio Digial Voice mode for over the air experimentation with Neural Net speech
