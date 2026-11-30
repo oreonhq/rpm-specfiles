@@ -48,7 +48,7 @@ packages: perl, perl-Carp, perl-constant, perl-Exporter, perl-Digest-SHA, perl-b
 [languages]
 summary: other language runtimes and the generators that wrap them
 maintainer: Brandon Lester
-packages: lua, rust, mpdecimal, fmt, toml11, cargo2rpm, vala, erlang, java-25-openjdk-portable, javapackages-tools, ruby, rubygem-asciidoctor, rubygem-test-unit, java-25-openjdk
+packages: lua, rust, mpdecimal, fmt, toml11, cargo2rpm, vala, erlang, java-25-openjdk-portable, javapackages-tools, ruby, rubygem-asciidoctor, rubygem-test-unit, java-25-openjdk, nodejs
 
 [texlive]
 summary: tex live base and the collections other specs build against
