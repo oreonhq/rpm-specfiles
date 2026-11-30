@@ -24,6 +24,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  pkgconf
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  signond-devel
+BuildRequires:  make
 
 %description
 A signond plugin that implements the OAuth 1.0 and OAuth 2.0 authentication methods.
