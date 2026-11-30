@@ -107,6 +107,7 @@ Requires: %{name} = %{epoch}:%{version}-%{release}
 BuildRequires: qt6-qtbase-devel
 BuildRequires: qt6-qtsvg-devel
 BuildRequires:  oreon-rpm-macros
+BuildRequires:  ninja-build
 
 %description doxywizard
 Doxywizard is a GUI for creating and editing configuration files that
