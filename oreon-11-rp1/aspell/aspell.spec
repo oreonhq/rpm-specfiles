@@ -25,6 +25,7 @@ BuildRequires:  gettext
 BuildRequires:  perl
 BuildRequires:  pkgconf
 BuildRequires:  pkgconfig(ncurses)
+BuildRequires:  make
 
 %description
 GNU Aspell is a spell checker designed to eventually replace Ispell.
