@@ -1,0 +1,92 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Brandon Lester <boostyconnect@oreonproject.org>
+Date: Mon, 30 Nov 2026 09:30:00 -0800
+Subject: [PATCH 17/17] Handle allocation failure in hybrid ML-KEM property query
+
+---
+diff --git a/crypto/ml_kem/ml_kem.c b/crypto/ml_kem/ml_kem.c
+index 0000000..0000000 100644
+--- a/crypto/ml_kem/ml_kem.c
++++ b/crypto/ml_kem/ml_kem.c
+@@ -1701,14 +1701,18 @@
+     if ((key = OPENSSL_malloc(sizeof(*key))) == NULL)
+         return NULL;
+ 
+-    adjusted_propq = get_adjusted_propq(properties);
+     key->vinfo = vinfo;
+     key->libctx = libctx;
+     key->prov_flags = ML_KEM_KEY_PROV_FLAGS_DEFAULT;
+     key->d = key->z = key->rho = key->pkhash = key->encoded_dk = key->seedbuf = NULL;
+     key->s = key->m = key->t = NULL;
+     key->shake128_md = key->shake256_md = key->sha3_256_md = key->sha3_512_md = NULL;
+-    if (ossl_ml_kem_key_fetch_digest(key, adjusted_propq ? adjusted_propq : properties)) {
++    adjusted_propq = get_adjusted_propq(properties);
++    if (adjusted_propq == NULL) {
++        ossl_ml_kem_key_free(key);
++        return NULL;
++    }
++    if (ossl_ml_kem_key_fetch_digest(key, adjusted_propq)) {
+         OPENSSL_free(adjusted_propq);
+         return key;
+     }
+diff --git a/providers/implementations/kem/mlx_kem.c b/providers/implementations/kem/mlx_kem.c
+index 0000000..0000000 100644
+--- a/providers/implementations/kem/mlx_kem.c
++++ b/providers/implementations/kem/mlx_kem.c
+@@ -226,7 +226,9 @@
+     cbuf = ctext + ml_kem_slot * key->xinfo->pubkey_bytes;
+     sbuf = shsec + ml_kem_slot * key->xinfo->shsec_bytes;
+     adjusted_propq = get_adjusted_propq(key->propq);
+-    ctx = EVP_PKEY_CTX_new_from_pkey(key->libctx, key->mkey, adjusted_propq ? adjusted_propq : key->propq);
++    if (adjusted_propq == NULL)
++        goto end;
++    ctx = EVP_PKEY_CTX_new_from_pkey(key->libctx, key->mkey, adjusted_propq);
+     if (ctx == NULL
+         || EVP_PKEY_encapsulate_init(ctx, NULL) <= 0
+         || EVP_PKEY_encapsulate(ctx, cbuf, &encap_clen, sbuf, &encap_slen) <= 0)
+@@ -354,7 +356,9 @@
+     cbuf = ctext + ml_kem_slot * key->xinfo->pubkey_bytes;
+     sbuf = shsec + ml_kem_slot * key->xinfo->shsec_bytes;
+     adjusted_propq = get_adjusted_propq(key->propq);
+-    ctx = EVP_PKEY_CTX_new_from_pkey(key->libctx, key->mkey, adjusted_propq ? adjusted_propq : key->propq);
++    if (adjusted_propq == NULL)
++        goto end;
++    ctx = EVP_PKEY_CTX_new_from_pkey(key->libctx, key->mkey, adjusted_propq);
+     if (ctx == NULL
+         || EVP_PKEY_decapsulate_init(ctx, NULL) <= 0
+         || EVP_PKEY_decapsulate(ctx, sbuf, &decap_slen, cbuf, decap_clen) <= 0)
+diff --git a/providers/implementations/keymgmt/mlx_kmgmt.c b/providers/implementations/keymgmt/mlx_kmgmt.c
+index 0000000..0000000 100644
+--- a/providers/implementations/keymgmt/mlx_kmgmt.c
++++ b/providers/implementations/keymgmt/mlx_kmgmt.c
+@@ -388,7 +388,7 @@
+     int selection, MLX_KEY *key, int slot, const uint8_t *in,
+     int mbytes, int xbytes)
+ {
+-    EVP_PKEY_CTX *ctx;
++    EVP_PKEY_CTX *ctx = NULL;
+     EVP_PKEY **ppkey;
+     OSSL_PARAM parr[] = { OSSL_PARAM_END, OSSL_PARAM_END, OSSL_PARAM_END };
+     const char *alg;
+@@ -405,6 +405,8 @@
+         off = slot * xbytes;
+         len = mbytes;
+         adjusted_propq = get_adjusted_propq(propq);
++        if (adjusted_propq == NULL)
++            goto err;
+     } else {
+         alg = key->xinfo->algorithm_name;
+         group = (char *)key->xinfo->group_name;
+@@ -769,7 +771,11 @@
+ 
+     /* For now, using the same "propq" for all components */
+     adjusted_propq = get_adjusted_propq(propq);
+-    key->mkey = EVP_PKEY_Q_keygen(key->libctx, adjusted_propq ? adjusted_propq : key->propq,
++    if (adjusted_propq == NULL) {
++        mlx_kem_key_free(key);
++        return NULL;
++    }
++    key->mkey = EVP_PKEY_Q_keygen(key->libctx, adjusted_propq,
+         key->minfo->algorithm_name);
+     OPENSSL_free(adjusted_propq);
+     key->xkey = EVP_PKEY_Q_keygen(key->libctx, key->propq,

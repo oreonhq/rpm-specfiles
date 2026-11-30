@@ -61,6 +61,7 @@ Patch0013:        0013-FIPS-PKCS12-PBMAC1-defaults.patch
 Patch0014:        0014-FIPS-EC-disable-weak-curves.patch
 Patch0015:        0015-Make-openssl-speed-run-in-FIPS-mode.patch
 Patch0016:        0016-Allow-hybrid-MLKEM-in-FIPS-mode.patch
+Patch0017:        0017-Handle-allocation-failure-in-hybrid-ML-KEM-property-query.patch
 
 License: Apache-2.0
 URL: http://www.openssl.org/
