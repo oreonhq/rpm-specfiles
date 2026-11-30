@@ -20,6 +20,7 @@ BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:	cmake
 BuildRequires:	libsysfs-devel
+BuildRequires:	ninja-build
 
 Requires:	%{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes:	%{name}-xmms < %{version}-%{release}
