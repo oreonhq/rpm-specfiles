@@ -22,7 +22,7 @@ BuildRequires: gettext
 BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: pkgconfig(gobject-2.0)
 BuildRequires: pkgconfig(gio-2.0)
-BuildRequires: pkgconfig(libgudev-1.0)
+BuildRequires: pkgconfig(gudev-1.0)
 BuildRequires: pkgconfig(libimobiledevice-1.0)
 BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(polkit-gobject-1)
