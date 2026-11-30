@@ -29,6 +29,7 @@ BuildRequires:  pkgconfig(libdv) >= 0.9
 BuildRequires:  pkgconfig(gtk+-2.0) >= 2.4.0
 BuildRequires:  pkgconfig(sdl) >= 1.1.3
 BuildRequires:  SDL_gfx-devel
+BuildRequires:  make
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Requires:       /usr/bin/ffmpeg
