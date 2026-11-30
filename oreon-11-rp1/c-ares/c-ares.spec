@@ -26,6 +26,7 @@ BuildRequires: gtest-devel
 BuildRequires: gmock-devel
 BuildRequires: make
 BuildRequires: glibc-devel
+BuildRequires: ninja-build
 
 %description
 c-ares is a C library for asynchronous DNS requests.
