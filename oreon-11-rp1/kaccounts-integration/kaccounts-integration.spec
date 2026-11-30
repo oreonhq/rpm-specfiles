@@ -36,6 +36,7 @@ BuildRequires:  signond-devel
 
 Requires:       signon-kwallet-extension
 Requires:       signon-plugin-oauth2
+Requires:       signon-ui
 
 %description
 KDE integration for the Accounts-SSO and SignOn-SSO frameworks.
