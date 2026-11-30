@@ -2705,7 +2705,7 @@ fi
 %files pmda-oracle -f pcp-pmda-oracle-files.rpm
 %endif
 
-%if !%{disable_perl}
+%if !%{disable_snmp}
 %files pmda-snmp -f pcp-pmda-snmp-files.rpm
 %endif
 
