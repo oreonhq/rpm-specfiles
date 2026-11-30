@@ -65,6 +65,8 @@ Patch0016:        0016-Allow-hybrid-MLKEM-in-FIPS-mode.patch
 License: Apache-2.0
 URL: http://www.openssl.org/
 BuildRequires: gcc gcc-c++
+BuildRequires: make
+BuildRequires: pkgconf
 BuildRequires: coreutils, perl-interpreter, sed, zlib-devel, /usr/bin/cmp
 BuildRequires: lksctp-tools-devel
 BuildRequires: /usr/bin/rename
@@ -197,18 +199,38 @@ sslarch=linux64-loongarch64
 %endif
 
 
-# Add -Wa,--noexecstack here so that libcrypto's assembler modules will be
-# marked as not requiring an executable stack.
-# Also add -DPURIFY to make using valgrind with openssl easier as we do not
-# want to depend on the uninitialized memory as a source of entropy anyway.
-RPM_OPT_FLAGS="$RPM_OPT_FLAGS -Wa,--noexecstack -Wa,--generate-missing-build-notes=yes -DPURIFY $RPM_LD_FLAGS"
+case "$CC" in
+*clang*) CFLAGS="${CFLAGS} -Qunused-arguments -fno-strict-aliasing" ;;
+*) CFLAGS="${CFLAGS} -fno-strict-aliasing" ;;
+esac
+CFLAGS="${CFLAGS} -Wa,--noexecstack -DPURIFY"
+CXXFLAGS="${CXXFLAGS} -fno-strict-aliasing"
+_filtered=
+for _flag in $CFLAGS; do
+  case $_flag in
+  -flto|-flto=*|-ffat-lto-objects) ;;
+  *) _filtered="${_filtered} ${_flag}" ;;
+  esac
+done
+CFLAGS=${_filtered# }
+_filtered=
+for _flag in $CXXFLAGS; do
+  case $_flag in
+  -flto|-flto=*|-ffat-lto-objects) ;;
+  *) _filtered="${_filtered} ${_flag}" ;;
+  esac
+done
+CXXFLAGS=${_filtered# }
+_filtered=
+for _flag in $LDFLAGS; do
+  case $_flag in
+  -flto|-flto=*|-ffat-lto-objects) ;;
+  *) _filtered="${_filtered} ${_flag}" ;;
+  esac
+done
+LDFLAGS=${_filtered# }
+export CFLAGS CXXFLAGS LDFLAGS HASHBANGPERL=/usr/bin/perl
 
-export HASHBANGPERL=/usr/bin/perl
-
-# ia64, x86_64, ppc are OK by default
-# Configure the build tree.  Override OpenSSL defaults with known-good defaults
-# usable on all platforms.  The Configure script already knows to use -fPIC and
-# RPM_OPT_FLAGS, so we can skip specifiying them here.
 ./Configure \
 	--prefix=%{_prefix} --openssldir=%{_sysconfdir}/pki/tls ${sslflags} \
 %ifarch riscv64 loongarch64
@@ -218,7 +240,7 @@ export HASHBANGPERL=/usr/bin/perl
 	zlib enable-camellia enable-seed enable-rfc3779 enable-sctp enable-sslkeylog \
 	enable-cms enable-md2 enable-rc5 ${ktlsopt} -D_GNU_SOURCE\
 	no-mdc2 no-ec2m no-sm2 no-sm3 no-sm4 enable-buildtest-c++\
-	shared  ${sslarch} $RPM_OPT_FLAGS '-DDEVRANDOM="\"/dev/urandom\""' -DOPENSSL_PEDANTIC_ZEROIZATION
+	shared  ${sslarch} '-DDEVRANDOM="\"/dev/urandom\""' -DOPENSSL_PEDANTIC_ZEROIZATION
 
 # Do not run this in a production package the FIPS symbols must be patched-in
 #util/mkdef.pl crypto update
