@@ -22,6 +22,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  cmake >= 3.12
+BuildRequires:  ninja-build
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
 %description
