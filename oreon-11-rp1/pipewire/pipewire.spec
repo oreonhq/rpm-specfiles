@@ -66,7 +66,7 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  gettext
 BuildRequires:  meson >= 0.59.0
-BuildRequires:  g++
+BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(dbus-1)
