@@ -20,6 +20,7 @@ Source0:        https://www.freedesktop.org/software/%{name}/releases/%{name}-%{
 BuildRequires: oreon-rpm-macros
 BuildRequires:  clang
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 
 %description
 Uchardet is a C language binding of the original C++ implementation of the
