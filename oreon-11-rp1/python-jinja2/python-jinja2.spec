@@ -38,6 +38,8 @@ environments.}
 Summary:        %{summary}
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
+BuildRequires:  python3-markupsafe >= 2
+BuildRequires:  python3-babel >= 2.7
 BuildRequires:  python3-pytest
 %if %{with asyncio_tests}
 BuildRequires:  python3-trio
