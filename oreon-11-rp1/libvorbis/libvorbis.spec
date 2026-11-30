@@ -51,6 +51,7 @@ BuildRequires:	mingw64-binutils
 BuildRequires:	mingw64-filesystem >= 95
 BuildRequires:	mingw64-gcc
 BuildRequires:	mingw64-libogg
+BuildRequires:	ninja-build
 %endif
 
 %description
