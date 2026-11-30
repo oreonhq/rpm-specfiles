@@ -46,6 +46,7 @@ BuildRequires:	libxslt-devel
 BuildRequires:	ruby-devel
 BuildRequires:	gtest-devel
 BuildRequires:	rubygem(racc)
+BuildRequires:	make
 
 %description
 Nokogiri parses and searches XML/HTML very quickly, and also has
