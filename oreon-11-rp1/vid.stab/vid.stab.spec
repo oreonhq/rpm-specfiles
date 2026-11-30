@@ -25,6 +25,7 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires:  cmake
 BuildRequires:  orc-devel
+BuildRequires:  ninja-build
 Requires:       glibc
 Provides:	%{name}-libs = %{version}-%{release}
 Obsoletes:	%{name}-libs < %{version}-%{release}
