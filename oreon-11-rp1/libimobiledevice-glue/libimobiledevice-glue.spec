@@ -23,6 +23,7 @@ BuildRequires:  clang
 BuildRequires:  gcc
 BuildRequires:  pkgconf
 BuildRequires:  pkgconfig(libplist-2.0)
+BuildRequires:  make
 
 %description
 A library with common code used by the libraries and tools around the
