@@ -274,12 +274,40 @@ export OPENSSL_SYSTEM_CIPHERS_OVERRIDE
 echo "[fips_sect]" > test/fipsmodule.cnf
 echo "activate=1" >> test/fipsmodule.cnf
 
-# Build tests with LTO disabled and run them
-make -s %{?_smp_mflags} build_programs \
-    CFLAGS="%{build_cflags} -fno-lto" \
-    CXXFLAGS="%{build_cxxflags} -fno-lto"
+case "$CC" in
+*clang*) CFLAGS="${CFLAGS} -Qunused-arguments -fno-strict-aliasing" ;;
+*) CFLAGS="${CFLAGS} -fno-strict-aliasing" ;;
+esac
+CFLAGS="${CFLAGS} -Wa,--noexecstack -DPURIFY"
+CXXFLAGS="${CXXFLAGS} -fno-strict-aliasing"
+_filtered=
+for _flag in $CFLAGS; do
+  case $_flag in
+  -flto|-flto=*|-ffat-lto-objects) ;;
+  *) _filtered="${_filtered} ${_flag}" ;;
+  esac
+done
+CFLAGS=${_filtered# }
+_filtered=
+for _flag in $CXXFLAGS; do
+  case $_flag in
+  -flto|-flto=*|-ffat-lto-objects) ;;
+  *) _filtered="${_filtered} ${_flag}" ;;
+  esac
+done
+CXXFLAGS=${_filtered# }
+_filtered=
+for _flag in $LDFLAGS; do
+  case $_flag in
+  -flto|-flto=*|-ffat-lto-objects) ;;
+  *) _filtered="${_filtered} ${_flag}" ;;
+  esac
+done
+LDFLAGS=${_filtered# }
+export CFLAGS CXXFLAGS LDFLAGS
 
-make test HARNESS_JOBS=8
+make -s %{?_smp_mflags} build_programs
+make -j1 HARNESS_JOBS="$(nproc)" VFP=1 test
 
 %define __provides_exclude_from %{_libdir}/openssl
 
