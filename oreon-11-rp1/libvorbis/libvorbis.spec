@@ -139,7 +139,7 @@ install -D -p -m 0644 ./vorbis.m4 %{buildroot}%{mingw64_datadir}/aclocal/vorbis.
 %{_datadir}/aclocal/vorbis.m4
 
 %files devel-docs
-%{_pkgdocdir}/*
+%doc doc
 
 %if %{with mingw}
 %files -n mingw32-%{name}
@@ -172,8 +172,6 @@ install -D -p -m 0644 ./vorbis.m4 %{buildroot}%{mingw64_datadir}/aclocal/vorbis.
 %{mingw64_libdir}/pkgconfig/vorbisfile.pc
 %{mingw64_datadir}/aclocal/vorbis.m4
 %endif
-
-%autochangelog
 
 %changelog
 %autochangelog
