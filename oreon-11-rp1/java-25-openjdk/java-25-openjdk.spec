@@ -15,12 +15,11 @@
 %global vcstag jdk-%{filever}+%{buildver}
 %global jvmdir %{_prefix}/lib/jvm
 %global jvmhome %{jvmdir}/java-%{javaver}-openjdk
-%global altprio 25000
 
 Name:           java-25-openjdk
 Epoch:          1
 Version:        %{filever}.%{buildver}
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        OpenJDK %{javaver} runtime
 License:        GPL-2.0-only WITH Classpath-exception-2.0
 URL:            https://openjdk.org/
@@ -70,8 +69,6 @@ BuildRequires:  java-25-openjdk-devel
 %endif
 
 Requires:       %{name}-headless%{?_isa} = %{evr}
-Requires(post): alternatives
-Requires(preun): alternatives
 
 Provides:       java = %{evr}
 Provides:       java-%{javaver} = %{evr}
@@ -89,8 +86,6 @@ OpenJDK %{javaver} runtime with graphics and sound support.
 Summary:        OpenJDK %{javaver} headless runtime
 Requires:       javapackages-filesystem
 Requires:       ca-certificates
-Requires(post): alternatives
-Requires(preun): alternatives
 Provides:       java-headless = %{evr}
 Provides:       java-%{javaver}-headless = %{evr}
 Provides:       java-openjdk-headless = %{evr}
@@ -121,8 +116,6 @@ OpenJDK %{javaver} runtime without graphics or sound support.
 Summary:        OpenJDK %{javaver} development files
 Requires:       %{name}%{?_isa} = %{evr}
 Requires:       %{name}-jmods%{?_isa} = %{evr}
-Requires(post): alternatives
-Requires(preun): alternatives
 Provides:       java-devel = %{evr}
 Provides:       java-%{javaver}-devel = %{evr}
 Provides:       java-devel-openjdk = %{evr}
@@ -235,48 +228,12 @@ install -d %{buildroot}%{jvmhome}
 cp -a build/*/images/jdk/. %{buildroot}%{jvmhome}/
 rm -rf %{buildroot}%{jvmhome}/demo
 rm -rf %{buildroot}%{jvmhome}/man
-
-%post headless
-%{_sbindir}/alternatives --install %{_bindir}/java java %{jvmhome}/bin/java %{altprio} \
-    --slave %{_bindir}/jfr jfr %{jvmhome}/bin/jfr \
-    --slave %{_bindir}/jrunscript jrunscript %{jvmhome}/bin/jrunscript \
-    --slave %{_bindir}/keytool keytool %{jvmhome}/bin/keytool \
-    --slave %{_bindir}/rmiregistry rmiregistry %{jvmhome}/bin/rmiregistry \
-    --slave %{jvmdir}/jre jre %{jvmhome}
-
-%preun headless
-if [ $1 -eq 0 ]; then
-    %{_sbindir}/alternatives --remove java %{jvmhome}/bin/java
-fi
-
-%post devel
-%{_sbindir}/alternatives --install %{_bindir}/javac javac %{jvmhome}/bin/javac %{altprio} \
-    --slave %{_bindir}/jar jar %{jvmhome}/bin/jar \
-    --slave %{_bindir}/jarsigner jarsigner %{jvmhome}/bin/jarsigner \
-    --slave %{_bindir}/javadoc javadoc %{jvmhome}/bin/javadoc \
-    --slave %{_bindir}/javap javap %{jvmhome}/bin/javap \
-    --slave %{_bindir}/jlink jlink %{jvmhome}/bin/jlink \
-    --slave %{_bindir}/jmod jmod %{jvmhome}/bin/jmod \
-    --slave %{_bindir}/jdeps jdeps %{jvmhome}/bin/jdeps \
-    --slave %{_bindir}/jshell jshell %{jvmhome}/bin/jshell \
-    --slave %{_bindir}/jcmd jcmd %{jvmhome}/bin/jcmd \
-    --slave %{_bindir}/jmap jmap %{jvmhome}/bin/jmap \
-    --slave %{_bindir}/jps jps %{jvmhome}/bin/jps \
-    --slave %{_bindir}/jstack jstack %{jvmhome}/bin/jstack \
-    --slave %{_bindir}/jstat jstat %{jvmhome}/bin/jstat \
-    --slave %{_bindir}/jinfo jinfo %{jvmhome}/bin/jinfo \
-    --slave %{_bindir}/jhsdb jhsdb %{jvmhome}/bin/jhsdb \
-    --slave %{_bindir}/jconsole jconsole %{jvmhome}/bin/jconsole \
-    --slave %{_bindir}/jpackage jpackage %{jvmhome}/bin/jpackage \
-    --slave %{_bindir}/jdeprscan jdeprscan %{jvmhome}/bin/jdeprscan \
-    --slave %{_bindir}/jwebserver jwebserver %{jvmhome}/bin/jwebserver \
-    --slave %{_bindir}/serialver serialver %{jvmhome}/bin/serialver \
-    --slave %{jvmdir}/java java_sdk %{jvmhome}
-
-%preun devel
-if [ $1 -eq 0 ]; then
-    %{_sbindir}/alternatives --remove javac %{jvmhome}/bin/javac
-fi
+install -d %{buildroot}%{_bindir}
+for f in %{buildroot}%{jvmhome}/bin/*; do
+    [ -e "$f" ] || continue
+    cmd=$(basename "$f")
+    ln -s ../lib/jvm/java-%{javaver}-openjdk/bin/${cmd} %{buildroot}%{_bindir}/${cmd}
+done
 
 %files
 %{jvmhome}/lib/libawt_xawt.so
@@ -299,6 +256,11 @@ fi
 %{jvmhome}/bin/jrunscript
 %{jvmhome}/bin/keytool
 %{jvmhome}/bin/rmiregistry
+%{_bindir}/java
+%{_bindir}/jfr
+%{_bindir}/jrunscript
+%{_bindir}/keytool
+%{_bindir}/rmiregistry
 %exclude %{jvmhome}/lib/src.zip
 %exclude %{jvmhome}/lib/libawt_xawt.so
 %exclude %{jvmhome}/lib/libfontmanager.so
@@ -316,6 +278,12 @@ fi
 %exclude %{jvmhome}/bin/jrunscript
 %exclude %{jvmhome}/bin/keytool
 %exclude %{jvmhome}/bin/rmiregistry
+%{_bindir}/*
+%exclude %{_bindir}/java
+%exclude %{_bindir}/jfr
+%exclude %{_bindir}/jrunscript
+%exclude %{_bindir}/keytool
+%exclude %{_bindir}/rmiregistry
 %{jvmhome}/include
 
 %files jmods
