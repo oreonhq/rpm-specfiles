@@ -24,6 +24,7 @@ BuildRequires:  gcc
 BuildRequires:  gnupg2
 BuildRequires:  cmocka-devel
 BuildRequires:  perl-generators
+BuildRequires:  ninja-build
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Recommends:     cmake
