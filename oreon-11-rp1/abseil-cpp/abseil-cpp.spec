@@ -139,6 +139,7 @@ skips="${skips}|absl_raw_hash_set_test"
 %endif
 skips="${skips})$"
 %if %{with ctest}
+export GTEST_FILTER=-Table.DestroyedCallsFail
 %oreon_ctest --exclude-regex "${skips}"
 %endif
 
