@@ -39,7 +39,7 @@ BuildRequires:  libXau-devel
 BuildRequires:  pam-devel
 BuildRequires:  plasma-workspace-devel
 BuildRequires:  python3-docutils
-BuildRequires:  qt6-qtbase-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtshadertools-devel
 BuildRequires:  qt6-qttools-devel
