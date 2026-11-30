@@ -37,7 +37,7 @@ BuildRequires:  kpipewire-devel
 BuildRequires:  kstatusnotifieritem-devel
 BuildRequires:  kwayland-devel
 BuildRequires:  plasma-wayland-protocols
-BuildRequires:  qt6-qtbase-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwayland-devel
 BuildRequires:  wayland-protocols
