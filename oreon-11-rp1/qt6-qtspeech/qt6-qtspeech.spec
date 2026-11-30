@@ -37,7 +37,7 @@ BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: ninja-build
-BuildRequires: qt6-qtbase-devel >= %{version}
+BuildRequires: qt6-qtbase-private-devel >= %{version}
 BuildRequires: qt6-qtmultimedia-devel >= %{version}
 BuildRequires: qt6-qtdeclarative-devel >= %{version}
 BuildRequires: speech-dispatcher-devel >= 0.8
