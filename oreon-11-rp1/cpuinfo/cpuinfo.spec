@@ -44,6 +44,7 @@ BuildRequires:  cmake
 BuildRequires:  gtest-devel
 %endif
 BuildRequires:  make
+BuildRequires:  ninja-build
 
 %description
 cpuinfo is a library to detect essential for performance
