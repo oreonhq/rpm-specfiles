@@ -16,7 +16,7 @@
 
 %bcond aom 1
 %bcond extras 0
-%bcond opencv 1
+%bcond opencv %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %bcond openh264 1
 %bcond svtav1 1
 %bcond webrtc 1
