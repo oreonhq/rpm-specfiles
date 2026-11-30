@@ -36,7 +36,7 @@ BuildRequires:  kunitconversion-devel
 BuildRequires:  libksysguard-devel
 BuildRequires:  networkmanager-qt-devel
 BuildRequires:  plasma-activities-devel
-BuildRequires:  qt6-qtbase-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  solid-devel
 
