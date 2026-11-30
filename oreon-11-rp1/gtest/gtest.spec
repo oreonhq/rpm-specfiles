@@ -20,6 +20,7 @@ BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: make
 BuildRequires: python3-devel
+BuildRequires: ninja-build
 
 %description
 Framework for writing C++ tests on a variety of platforms. Based on the xUnit
