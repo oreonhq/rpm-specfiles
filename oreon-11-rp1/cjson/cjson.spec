@@ -21,6 +21,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 
 %description
 cJSON aims to be the dumbest possible parser that you can get your job
