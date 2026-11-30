@@ -8,7 +8,6 @@
 %oreon_bootstrap
 # hardening breaks the set-interpreter-long test on i686, x86_64, ppc64le, s390x
 %undefine _hardened_build
-%global _lto_cflags %{nil}
 
 Name:           patchelf
 Version:        0.19.3
@@ -19,14 +18,13 @@ Summary:        A utility for patching ELF binaries
 License:        GPL-3.0-or-later
 URL:            http://nixos.org/patchelf.html
 Source0:        https://github.com/NixOS/patchelf/releases/download/%{version}/patchelf-%{version}.tar.gz
-Patch0:         patchelf-contiguous-note-build-id.patch
-Patch1:         patchelf-shared-rpath-dynstr.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  autoconf
 BuildRequires:  automake
+BuildRequires:  binutils
 BuildRequires:  coreutils
 BuildRequires:  libacl-devel
 BuildRequires:  libattr-devel
@@ -44,14 +42,13 @@ of an executable and change the RPATH of an executable or library.
 
 # package ships elf.h - delete to use glibc-headers one
 rm src/elf.h
-autoreconf -fi
 
 %build
 %configure
 %make_build
 
 %check
-make check || (cat tests/*.log; exit 1)
+make check LDFLAGS="%{?build_ldflags} -fuse-ld=bfd" || (cat tests/*.log; exit 1)
 
 %install
 %make_install
