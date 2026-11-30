@@ -86,6 +86,7 @@ BuildRequires:  pkgconfig(vulkan)
 BuildRequires:  mesa-libgbm-devel
 BuildRequires:  libdrm-devel
 BuildRequires:	libXtst-devel
+BuildRequires:	ninja-build
 
 Requires:       (libdecor-%{libdecor_majver}.so.%{libdecor_majver}%{libsymbolsuffix} if libwayland-client)
 
