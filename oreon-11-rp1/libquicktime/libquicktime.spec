@@ -48,6 +48,7 @@ BuildRequires:  libvorbis-devel
 BuildRequires:  libXaw-devel
 BuildRequires:  libXt-devel
 BuildRequires:  libXv-devel
+BuildRequires:  make
 %{?with_schroedinger:BuildRequires:  schroedinger-devel}
 
 %package utils
