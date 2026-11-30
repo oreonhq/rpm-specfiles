@@ -25,6 +25,10 @@ BuildRequires:  pkgconf
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qttools-devel
 
+BuildRequires:  python3-devel
+BuildRequires:  cmake(Shiboken6)
+BuildRequires:  cmake(PySide6)
+
 %description
 A large set of desktop widgets for Qt Widget-based applications, plus a Qt Designer plugin.
 
@@ -42,8 +46,7 @@ Headers and CMake config files for kwidgetsaddons.
 
 %build
 %cmake \
-  -DBUILD_TESTING=ON \
-  -DBUILD_PYTHON_BINDINGS=OFF
+  -DBUILD_TESTING=ON
 %cmake_build
 
 %install
@@ -62,6 +65,8 @@ Headers and CMake config files for kwidgetsaddons.
 %{_libdir}/libKF6WidgetsAddons.so.6*
 %{_qt6_plugindir}/designer/
 %{_datadir}/qlogging-categories6/
+
+%{python3_sitearch}/KWidgetsAddons*
 
 %files devel
 %{_includedir}/KF6/
