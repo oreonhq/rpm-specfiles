@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond tracker %{?with_bootstrap:0}%{!?with_bootstrap:1}
+
 Name:           gtk4
 Version:        4.24.2
 Release:        1%{?dist}
@@ -58,7 +60,9 @@ BuildRequires:  pkgconfig(cloudproviders)
 BuildRequires:  pkgconfig(colord)
 BuildRequires:  cups-devel
 BuildRequires:  pkgconfig(sysprof-capture-4)
+%if %{with tracker}
 BuildRequires:  pkgconfig(tinysparql-3.0)
+%endif
 BuildRequires:  pkgconfig(iso-codes)
 BuildRequires:  pkgconfig(libjpeg)
 BuildRequires:  pkgconfig(libpng)
@@ -109,7 +113,8 @@ Demo and widget factory applications for GTK 4.
   -Dvulkan=enabled \
   -Dcloudproviders=enabled \
   -Dsysprof=enabled \
-  -Dtracker=enabled \
+  %{?with_tracker:-Dtracker=enabled} \
+  %{!?with_tracker:-Dtracker=disabled} \
   -Dcolord=enabled \
   -Df16c=enabled \
   -Dintrospection=enabled \
