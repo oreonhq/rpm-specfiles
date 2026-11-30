@@ -25,6 +25,7 @@ BuildRequires:  pkgconf
 BuildRequires:  boost-devel
 BuildRequires:  pkgconfig(zlib)
 BuildRequires:  cppunit-devel
+BuildRequires:  make
 
 %description
 A base library for filters that convert between document formats via a reverse-engineered API.
