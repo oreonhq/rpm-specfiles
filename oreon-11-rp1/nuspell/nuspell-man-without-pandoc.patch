@@ -1,0 +1,38 @@
+--- a/docs/CMakeLists.txt
++++ b/docs/CMakeLists.txt
+@@ -1,17 +1,24 @@
+ if (BUILD_MAN)
+-	find_program(PANDOC_EXECUTABLE pandoc REQUIRED)
++	find_program(PANDOC_EXECUTABLE pandoc)
+ 
+ 	if (BUILD_TOOLS)
+-		add_custom_command(OUTPUT nuspell.1
+-			COMMAND ${PANDOC_EXECUTABLE}
+-			        ${CMAKE_CURRENT_SOURCE_DIR}/nuspell.1.md
+-				--standalone --output=nuspell.1
+-				"--metadata=footer:Nuspell ${PROJECT_VERSION}"
+-			MAIN_DEPENDENCY ${CMAKE_CURRENT_SOURCE_DIR}/nuspell.1.md
+-			COMMENT "Building manpage nuspell.1")
+-		add_custom_target(man_pages ALL DEPENDS nuspell.1)
+-		install(FILES ${CMAKE_CURRENT_BINARY_DIR}/nuspell.1
+-			DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
++		if (PANDOC_EXECUTABLE)
++			add_custom_command(OUTPUT nuspell.1
++				COMMAND ${PANDOC_EXECUTABLE}
++				        ${CMAKE_CURRENT_SOURCE_DIR}/nuspell.1.md
++					--standalone --output=nuspell.1
++					"--metadata=footer:Nuspell ${PROJECT_VERSION}"
++				MAIN_DEPENDENCY ${CMAKE_CURRENT_SOURCE_DIR}/nuspell.1.md
++				COMMENT "Building manpage nuspell.1")
++			add_custom_target(man_pages ALL DEPENDS nuspell.1)
++			install(FILES ${CMAKE_CURRENT_BINARY_DIR}/nuspell.1
++				DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
++		elseif (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/nuspell.1)
++			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/nuspell.1
++				DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
++		else()
++			message(FATAL_ERROR "pandoc not found and prebuilt man page missing")
++		endif()
+ 	endif()
+ endif()
+ 

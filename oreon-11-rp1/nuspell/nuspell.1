@@ -1,0 +1,88 @@
+.TH NUSPELL 1 "2026-09-11" "Nuspell 5.1.9" "User Commands"
+.SH NAME
+nuspell \- Command-line tool for spellchecking.
+.SH SYNOPSIS
+.B nuspell
+.RB [ \-d
+.IR dict_NAME ]
+.RI [ OPTION ]...
+.RI [ FILE ]...
+.br
+.B nuspell
+.BR \-D | \-\-help | \-\-version
+.SH DESCRIPTION
+Check spelling of each
+.IR FILE .
+If no
+.I FILE
+is specified, check standard input.
+The text in the input is first segmented into words with an algorithm
+that recognizes punctuation and then each word is checked.
+.SH OPTIONS
+.TP
+.BR \-d ", " \-\-dictionary= di_CT
+Use
+.I di_CT
+dictionary. Only one is supported. A dictionary consists of two files
+with extensions .dic and .aff. The
+.B \-d
+option accepts either a dictionary name without filename extension,
+usually a language tag, or a path (with slash) to the .aff file including
+the filename extension. When just a name is given, it will be searched
+among the list of dictionaries in the default directories (see option
+.BR \-D ).
+When a path to .aff is given, only the dictionary under the path is
+considered. When
+.B \-d
+is not present, the CLI tool tries to load a dictionary using the
+language tag from the active locale.
+.TP
+.BR \-D ", " \-\-list-dictionaries
+Print search paths and available dictionaries and exit.
+.TP
+.BI \-\-encoding= ENC
+Set both input and output encoding.
+.TP
+.BI \-\-input-encoding= ENC
+Set input encoding, default is UTF-8.
+.TP
+.BI \-\-output-encoding= ENC
+Set output encoding, default is UTF-8.
+.TP
+.B \-\-help
+Print short help.
+.TP
+.B \-\-version
+Print version number.
+.SH EXIT STATUS
+Returns error if the argument syntax is invalid, if the dictionary can
+not be loaded or if some input file can not be opened. Otherwise, spell
+checking has occurred and returns success.
+.SH ENVIRONMENT
+.TP
+.B DICTIONARY
+Specify dictionary, same as option
+.BR \-d .
+.TP
+.B DICPATH
+Path to additional directory to search for dictionaries.
+.SH CAVEATS
+The CLI tool is primarily intended to be used interactively by a human.
+The input is plain text and the output is mostly plain text with some
+symbols and words that are meant to be read by a human and not by a
+machine. The format of the output is not strictly defined and may change,
+thus it is not machine-readable. Other programs should use the C++
+library directly which has a stable API.
+.SH EXAMPLES
+.nf
+nuspell -d en_US file.txt
+nuspell -d ../../subdir/di_CT.aff
+.fi
+.SH REPORTING BUGS
+Bug reports: <https://github.com/nuspell/nuspell/issues>
+.SH COPYRIGHT
+Copyright 2016-2026 Nuspell authors.
+.SH SEE ALSO
+Full documentation: <https://github.com/nuspell/nuspell/wiki>
+.br
+Home page: <http://nuspell.github.io/>
