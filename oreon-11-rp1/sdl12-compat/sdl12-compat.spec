@@ -29,6 +29,7 @@ BuildRequires:  make
 BuildRequires:  SDL2-devel
 BuildRequires:  mesa-libGL-devel
 BuildRequires:  mesa-libGLU-devel
+BuildRequires:  ninja-build
 Obsoletes:      SDL < 1.2.15-49
 Conflicts:      SDL < 1.2.50
 Provides:       SDL = %{version}
