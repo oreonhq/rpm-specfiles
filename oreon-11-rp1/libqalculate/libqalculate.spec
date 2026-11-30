@@ -26,7 +26,7 @@ BuildRequires:  intltool
 BuildRequires:  pkgconf
 BuildRequires:  curl-devel
 BuildRequires:  gmp-devel
-BuildRequires:  icu-devel
+BuildRequires:  libicu-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  mpfr-devel
 BuildRequires:  readline-devel
