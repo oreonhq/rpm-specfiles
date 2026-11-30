@@ -22,7 +22,7 @@ BuildRequires:  cmake
 BuildRequires:  doxygen
 BuildRequires:  gcc
 BuildRequires:  gnupg2
-BuildRequires:  libcmocka-devel
+BuildRequires:  cmocka-devel
 BuildRequires:  pam-devel
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
