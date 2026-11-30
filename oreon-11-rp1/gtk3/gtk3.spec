@@ -299,6 +299,11 @@ gtk-query-immodules-3.0-%{__isa_bits} --update-cache &>/dev/null || :
 %{_libdir}/pkgconfig/gdk-x11-3.0.pc
 %{_libdir}/pkgconfig/gtk+-3.0.pc
 %{_libdir}/pkgconfig/gtk+-unix-print-3.0.pc
+%{_libdir}/pkgconfig/gtk+-wayland-3.0.pc
+%{_libdir}/pkgconfig/gtk+-x11-3.0.pc
+%if 0%{?with_broadway}
+%{_libdir}/pkgconfig/gtk+-broadway-3.0.pc
+%endif
 %{_bindir}/gtk3-demo
 %{_bindir}/gtk3-icon-browser
 %{_bindir}/gtk-builder-tool
