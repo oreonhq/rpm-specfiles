@@ -106,7 +106,7 @@ MinGW Windows abseil-cpp library.
   -DABSL_ENABLE_INSTALL:BOOL=ON \
   -DABSL_FIND_GOOGLETEST:BOOL=ON \
   -DABSL_USE_EXTERNAL_GOOGLETEST:BOOL=ON \
-  -DCMAKE_BUILD_TYPE:STRING=None \
+  -DCMAKE_BUILD_TYPE:STRING=RelWithDebInfo \
   -DCMAKE_CXX_STANDARD:STRING=17 \
 %if %{with ctest}
   -DABSL_BUILD_TESTING:BOOL=ON \
@@ -139,7 +139,6 @@ skips="${skips}|absl_raw_hash_set_test"
 %endif
 skips="${skips})$"
 %if %{with ctest}
-export GTEST_FILTER=-Table.DestroyedCallsFail
 %oreon_ctest --exclude-regex "${skips}"
 %endif
 
