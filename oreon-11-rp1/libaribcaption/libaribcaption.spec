@@ -21,6 +21,7 @@ BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  cmake
 BuildRequires:  pkgconfig(fontconfig)
+BuildRequires:  ninja-build
 
 %description
 Decoder and renderer for handling ARIB STD-B24 based broadcast captions, making
