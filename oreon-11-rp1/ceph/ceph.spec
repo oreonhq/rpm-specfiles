@@ -2592,7 +2592,7 @@ fi
 %endif
 %dir %{_sysconfdir}/ceph
 
-%ldconfig_scriptlets librados2
+%ldconfig_scriptlets -n librados2
 
 %files -n librados-devel
 %dir %{_includedir}/rados
@@ -2625,7 +2625,7 @@ fi
 %files -n libcephsqlite
 %{_libdir}/libcephsqlite.so
 
-%ldconfig_scriptlets libcephsqlite
+%ldconfig_scriptlets -n libcephsqlite
 
 %files -n libcephsqlite-devel
 %{_includedir}/libcephsqlite.h
@@ -2634,7 +2634,7 @@ fi
 %files -n libradosstriper1
 %{_libdir}/libradosstriper.so.*
 
-%ldconfig_scriptlets libradosstriper1
+%ldconfig_scriptlets -n libradosstriper1
 
 %files -n libradosstriper-devel
 %dir %{_includedir}/radosstriper
@@ -2652,7 +2652,7 @@ fi
 %dir %{_libdir}/ceph/librbd
 %{_libdir}/ceph/librbd/libceph_*.so*
 
-%ldconfig_scriptlets librbd1
+%ldconfig_scriptlets -n librbd1
 
 %files -n librbd-devel
 %dir %{_includedir}/rbd
@@ -2671,7 +2671,7 @@ fi
 %{_libdir}/librgw_rados_tp.so.*
 %endif
 
-%ldconfig_scriptlets librgw2
+%ldconfig_scriptlets -n librgw2
 
 %files -n librgw-devel
 %dir %{_includedir}/rados
@@ -2695,7 +2695,7 @@ fi
 %{_libdir}/libcephfs.so.*
 %dir %{_sysconfdir}/ceph
 
-%ldconfig_scriptlets libcephfs2
+%ldconfig_scriptlets -n libcephfs2
 
 %files -n libcephfs-proxy2
 %{_libdir}/libcephfs_proxy.so.*
@@ -2784,7 +2784,7 @@ fi
 %files -n libcephfs_jni1
 %{_libdir}/libcephfs_jni.so.*
 
-%ldconfig_scriptlets libcephfs_jni1
+%ldconfig_scriptlets -n libcephfs_jni1
 
 %files -n libcephfs_jni-devel
 %{_libdir}/libcephfs_jni.so
