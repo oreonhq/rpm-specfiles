@@ -75,6 +75,7 @@ Uninstall revert the action.
 Summary:        SELinux support for %{name}
 
 BuildRequires:  selinux-policy-devel
+BuildRequires:  make
 
 Requires:       %{name} = %{version}-%{release}
 Requires:       selinux-policy-%{selinuxtype}
