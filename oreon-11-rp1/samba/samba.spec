@@ -198,7 +198,7 @@ BuildRequires: libarchive-devel
 BuildRequires: libattr-devel
 BuildRequires: libcap-devel
 BuildRequires: libicu-devel
-BuildRequires: libcmocka-devel
+BuildRequires: cmocka-devel
 BuildRequires: libtirpc-devel
 BuildRequires: libuuid-devel
 BuildRequires: libxcrypt-devel
