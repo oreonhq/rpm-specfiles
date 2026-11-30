@@ -23,6 +23,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 Provides:       bundled(pffft)
 
 %description
