@@ -23,7 +23,12 @@ BuildRequires:  gcc-c++
 BuildRequires:  extra-cmake-modules
 BuildRequires:  pkgconf
 BuildRequires:  gettext
-BuildRequires:  ffmpeg-devel
+BuildRequires:  pkgconfig(libavcodec)
+BuildRequires:  pkgconfig(libavformat)
+BuildRequires:  pkgconfig(libavfilter)
+BuildRequires:  pkgconfig(libavutil)
+BuildRequires:  pkgconfig(libswscale)
+BuildRequires:  pkgconfig(gbm)
 BuildRequires:  kcoreaddons-devel
 BuildRequires:  ki18n-devel
 BuildRequires:  libva-devel
