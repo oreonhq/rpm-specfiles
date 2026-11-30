@@ -308,7 +308,7 @@ LDFLAGS=${_filtered# }
 export CFLAGS CXXFLAGS LDFLAGS
 
 make -s %{?_smp_mflags} build_programs
-make -j1 HARNESS_JOBS="$(nproc)" VFP=1 test
+make -j1 HARNESS_JOBS=%{_smp_build_ncpus} VFP=1 test
 
 %define __provides_exclude_from %{_libdir}/openssl
 
