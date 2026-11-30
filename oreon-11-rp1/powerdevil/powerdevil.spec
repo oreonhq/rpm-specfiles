@@ -46,7 +46,7 @@ BuildRequires:  plasma-activities-devel
 BuildRequires:  plasma-wayland-protocols
 BuildRequires:  plasma-workspace-devel
 BuildRequires:  qcoro-devel
-BuildRequires:  qt6-qtbase-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtwayland-devel
 Requires:       upower
 
