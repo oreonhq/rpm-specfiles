@@ -25,7 +25,7 @@ BuildRequires: docbook-style-xsl
 BuildRequires: doxygen
 BuildRequires: clang
 BuildRequires: gnupg2
-BuildRequires: libcmocka-devel >= 1.1.3
+BuildRequires: cmocka-devel >= 1.1.3
 BuildRequires: libtalloc-devel >= %{talloc_version}
 BuildRequires: libxslt
 BuildRequires: make
