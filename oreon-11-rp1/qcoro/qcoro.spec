@@ -21,7 +21,7 @@ BuildRequires:  ninja-build
 BuildRequires:  clang
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconf
-BuildRequires:  qt6-qtbase-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwebsockets-devel
 
