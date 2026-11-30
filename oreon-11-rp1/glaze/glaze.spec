@@ -33,7 +33,8 @@ using compile-time reflection. It is a header-only library.
 
 %build
 %oreon_cmake \
-  -DCMAKE_SKIP_RPATH=ON
+  -DCMAKE_SKIP_RPATH=ON \
+  -Dglaze_DEVELOPER_MODE=OFF
 %oreon_cmake_build
 
 %install
