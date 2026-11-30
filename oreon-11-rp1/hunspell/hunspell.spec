@@ -21,6 +21,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  gettext
 BuildRequires:  pkgconfig(ncursesw)
 BuildRequires:  pkgconfig(readline)
+BuildRequires:  make
 
 %description
 Hunspell is a spell checker and morphological analyzer designed for
