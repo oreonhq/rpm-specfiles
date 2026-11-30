@@ -52,7 +52,7 @@ BuildRequires: python3.15
 BuildRequires: python3-html5lib
 BuildRequires: qt6-rpm-macros
 BuildRequires: qt6-qtbase-devel >= %{version}
-BuildRequires: qt6-qtbase-private-devel
+BuildRequires: qt6-qtbase-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: qt6-qtdeclarative-devel
 BuildRequires: qt6-qttools-devel
@@ -72,7 +72,7 @@ BuildRequires: pkgconfig(libavutil)
 BuildRequires: fontconfig-devel
 BuildRequires: freetype-devel
 BuildRequires: harfbuzz-devel
-BuildRequires: icu-devel
+BuildRequires: libicu-devel
 BuildRequires: krb5-devel
 BuildRequires: lcms2-devel
 BuildRequires: libdrm-devel
