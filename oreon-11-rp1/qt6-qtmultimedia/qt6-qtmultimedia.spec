@@ -8,9 +8,9 @@
 
 %global qt_module qtmultimedia
 
-%global gst 0.10
+%global gst 1.0
 
-%bcond_without ffmpeg
+%bcond ffmpeg %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %if 0%{?unstable}
 %global prerelease rc
@@ -59,7 +59,7 @@ BuildRequires: pkgconfig(gstreamer-app-%{gst})
 BuildRequires: pkgconfig(gstreamer-audio-%{gst})
 BuildRequires: pkgconfig(gstreamer-base-%{gst})
 BuildRequires: pkgconfig(gstreamer-pbutils-%{gst})
-BuildRequires: pkgconfig(gstreamer-plugins-bad-%{gst})
+BuildRequires: gstreamer1-plugins-bad-free-devel
 BuildRequires: pkgconfig(gstreamer-video-%{gst})
 BuildRequires: pkgconfig(libpulse)
 BuildRequires: pkgconfig(libpulse-mainloop-glib)
@@ -109,6 +109,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %build
 %cmake_qt6 \
+  -DQT_FEATURE_ffmpeg=%{?with_ffmpeg:ON}%{!?with_ffmpeg:OFF} \
   -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
   -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
 
