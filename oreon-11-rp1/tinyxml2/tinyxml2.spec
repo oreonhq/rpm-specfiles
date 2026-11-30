@@ -19,6 +19,7 @@ Source0:        %{url}/archive/%{version}/tinyxml2-%{version}.tar.gz
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  clang
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 
 %description
 TinyXML-2 is a simple, small, efficient, C++ XML parser that can be easily
