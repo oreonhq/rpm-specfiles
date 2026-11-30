@@ -31,7 +31,7 @@ BuildRequires:  kglobalaccel-devel
 BuildRequires:  kio-devel
 BuildRequires:  kservice-devel
 BuildRequires:  kwindowsystem-devel
-BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
 
 %description
