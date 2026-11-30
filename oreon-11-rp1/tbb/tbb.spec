@@ -30,6 +30,7 @@ BuildRequires: hwloc-devel
 BuildRequires: python3-devel
 BuildRequires: %{py3_dist setuptools}
 BuildRequires: swig
+BuildRequires: ninja-build
 
 Provides: oneTBB = %{version}-%{release}
 
