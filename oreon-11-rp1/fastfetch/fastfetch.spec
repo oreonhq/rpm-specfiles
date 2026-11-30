@@ -47,6 +47,7 @@ BuildRequires:  yyjson-devel
 BuildRequires:  efl-devel
 BuildRequires:  libva-devel
 BuildRequires:  libvdpau-devel
+BuildRequires:  ninja-build
 %endif
 
 Recommends:     hwdata
