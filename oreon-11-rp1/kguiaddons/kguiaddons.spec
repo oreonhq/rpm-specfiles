@@ -32,6 +32,10 @@ BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xcb)
 
+BuildRequires:  python3-devel
+BuildRequires:  cmake(Shiboken6)
+BuildRequires:  cmake(PySide6)
+
 %description
 KGuiAddons provides utilities for graphical user interfaces, including Wayland and X11 helpers, a geo URI handler, and QML bindings.
 
@@ -49,8 +53,7 @@ Headers and CMake config files for kguiaddons.
 
 %build
 %cmake \
-  -DBUILD_TESTING=ON \
-  -DBUILD_PYTHON_BINDINGS=OFF
+  -DBUILD_TESTING=ON
 %cmake_build
 
 %install
@@ -69,6 +72,8 @@ Headers and CMake config files for kguiaddons.
 %{_datadir}/applications/*geo-handler.desktop
 %{_qt6_archdatadir}/qml/org/kde/guiaddons/
 %{_datadir}/qlogging-categories6/
+
+%{python3_sitearch}/KGuiAddons*
 
 %files devel
 %{_includedir}/KF6/
