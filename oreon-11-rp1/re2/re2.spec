@@ -32,10 +32,10 @@ BuildOption(conf): -DRE2_TEST:BOOL=%{with ctest}
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
-BuildRequires:  cmake(absl)
+BuildRequires:  abseil-cpp-devel
 BuildRequires:  pkgconfig(icu-uc)
 %if %{with ctest}
-BuildRequires:  cmake(GTest)
+BuildRequires:  gtest-devel
 %endif
 
 %if %{with python}
