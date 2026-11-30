@@ -24,6 +24,7 @@ BuildRequires: ninja-build
 BuildRequires: gettext
 BuildRequires: python3-devel
 BuildRequires: python3
+BuildRequires: python3-gobject
 %endif
 
 %description
