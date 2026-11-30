@@ -34,6 +34,7 @@ Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: ninja-build
 
 %description
 This package contains an implementation of the image compression
