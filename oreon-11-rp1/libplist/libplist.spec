@@ -26,6 +26,7 @@ BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  python3-devel
 BuildRequires:  python3-cython
 BuildRequires:  python3-setuptools
+BuildRequires:  make
 
 %description
 libplist is a library to handle Apple Property List format in binary or XML.
