@@ -35,6 +35,7 @@ BuildRequires:	make
 BuildRequires:	python3-devel
 BuildRequires:	swig
 BuildRequires:	systemd
+BuildRequires:	ninja-build
 Requires:	systemd
 
 %description
