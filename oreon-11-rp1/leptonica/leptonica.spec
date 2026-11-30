@@ -55,6 +55,7 @@ BuildRequires: mingw64-libpng
 BuildRequires: mingw64-zlib
 BuildRequires: mingw64-giflib
 BuildRequires: mingw64-libwebp
+BuildRequires: ninja-build
 %endif
 
 %description
