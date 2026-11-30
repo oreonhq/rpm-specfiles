@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Oreon HQ
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 25cb043240f828a8c51beb830569634bc7ac603978e0f69d6b63558dadefd49a
 
@@ -19,6 +19,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: cmake
 BuildRequires: gcc-c++
 BuildRequires: make
+BuildRequires: ninja-build
 
 %description
 yaml-cpp is a YAML parser and emitter in C++ matching the YAML 1.2 spec.
