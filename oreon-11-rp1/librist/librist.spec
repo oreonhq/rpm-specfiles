@@ -26,7 +26,7 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  meson
 BuildRequires:  ninja-build
-BuildRequires:  libcmocka-devel
+BuildRequires:  cmocka-devel
 BuildRequires:  gnutls-devel
 BuildRequires:  nettle-devel
 BuildRequires:  pkgconfig(libcjson)
