@@ -30,6 +30,7 @@ BuildRequires:  pkgconfig(libssl)
 BuildRequires:  python3-devel
 BuildRequires:  python3-cython
 BuildRequires:  python3-setuptools
+BuildRequires:  make
 
 %description
 libimobiledevice is a software library that talks the protocols to support
