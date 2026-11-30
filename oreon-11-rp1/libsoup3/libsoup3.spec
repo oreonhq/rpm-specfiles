@@ -38,7 +38,6 @@ BuildRequires: pkgconfig(libnghttp2)
 BuildRequires: pkgconfig(libpsl)
 BuildRequires: pkgconfig(sqlite3)
 BuildRequires: pkgconfig(sysprof-capture-4)
-BuildRequires: /usr/bin/ntlm_auth
 
 Recommends: glib-networking%{?_isa} >= %{glib2_version}
 
@@ -135,7 +134,7 @@ This is the MinGW build of libsoup3
 %autosetup -p1 -n libsoup-%{version}
 
 %build
-%meson -Ddocs=enabled -Dautobahn=disabled
+%meson -Ddocs=enabled -Dautobahn=disabled -Dntlm=disabled
 %meson_build
 
 %if %{with_mingw}
