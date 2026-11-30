@@ -24,6 +24,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 %global _description %{expand:
 CppUTest is a C/C++ based unit xUnit test framework for unit testing and for
 test-driving your code. It is written in C++ but is used in C and C++ projects
