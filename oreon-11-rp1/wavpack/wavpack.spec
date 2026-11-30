@@ -37,6 +37,7 @@ BuildRequires: mingw32-filesystem >= 95
 BuildRequires: mingw32-gcc
 BuildRequires: mingw64-filesystem >= 95
 BuildRequires: mingw64-gcc
+BuildRequires: ninja-build
 %endif
 
 %description
