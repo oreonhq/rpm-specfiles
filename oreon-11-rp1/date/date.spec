@@ -24,6 +24,7 @@ BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  cmake >= 3.7
 BuildRequires:  tzdata
+BuildRequires:  ninja-build
 
 %global _description %{expand:
 This is actually several separate C++11/C++14/C++17 libraries:
