@@ -64,7 +64,7 @@ Patch0016:        0016-Allow-hybrid-MLKEM-in-FIPS-mode.patch
 
 License: Apache-2.0
 URL: http://www.openssl.org/
-BuildRequires: gcc g++
+BuildRequires: gcc gcc-c++
 BuildRequires: coreutils, perl-interpreter, sed, zlib-devel, /usr/bin/cmp
 BuildRequires: lksctp-tools-devel
 BuildRequires: /usr/bin/rename
