@@ -49,6 +49,7 @@ Patch0:        json-c_mingw-libver.patch
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  ninja-build
+BuildRequires:  xxd
 %ifarch %{valgrind_arches}
 BuildRequires:  valgrind
 %endif
