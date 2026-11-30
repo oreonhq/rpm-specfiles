@@ -46,7 +46,7 @@ BuildRequires: desktop-file-utils
 BuildRequires: /usr/bin/file
 BuildRequires: appstream
 BuildRequires: qt6-rpm-macros >= %{version}
-BuildRequires: qt6-qtbase-private-devel%{?_isa}
+BuildRequires: qt6-qtbase-devel%{?_isa}
 %if %{with qml}
 BuildRequires: qt6-qtdeclarative-devel >= %{version}
 %endif
