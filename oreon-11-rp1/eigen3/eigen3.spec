@@ -83,6 +83,7 @@ BuildRequires:  mingw64-gcc-gfortran
 BuildRequires:  mingw64-fftw
 BuildRequires:  mingw64-gmp
 BuildRequires:  mingw64-mpfr
+BuildRequires:  ninja-build
 %endif
 
 %description
