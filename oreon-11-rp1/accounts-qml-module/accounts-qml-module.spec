@@ -27,6 +27,7 @@ BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  libaccounts-qt-devel
 BuildRequires:  signond-devel
+BuildRequires:  make
 
 %description
 QML bindings for the Accounts-SSO and SignOn-SSO stack.
