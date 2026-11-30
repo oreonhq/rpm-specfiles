@@ -1,0 +1,11 @@
+--- a/tests/Makefile.am
++++ b/tests/Makefile.am
+@@ -238,7 +238,7 @@
+ no_rpath_LDFLAGS =
+ 
+ contiguous_note_sections_SOURCES = contiguous-note-sections.s contiguous-note-sections.ld
+-contiguous_note_sections_LDFLAGS = -nostdlib -T $(srcdir)/contiguous-note-sections.ld
++contiguous_note_sections_LDFLAGS = -nostdlib -T $(srcdir)/contiguous-note-sections.ld -Wl,--build-id=none
+ contiguous_note_sections_CFLAGS = -pie
+ 
+ phdr_corruption_so_SOURCES = void.c phdr-corruption.ld
