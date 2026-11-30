@@ -21,6 +21,7 @@ BuildRequires:  cmake
 BuildRequires:  cmake(GTest)
 BuildRequires:  gmock-devel
 BuildRequires:  cmake(gflags)
+BuildRequires:  ninja-build
 
 %description
 Google glog is a library that implements application-level
