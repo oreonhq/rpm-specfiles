@@ -38,8 +38,7 @@ BuildRequires:  perl(Encode::Locale)
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(HTML::Entities)
-BuildRequires:  perl(HTML::HeadParser) =>
-BuildRequires:  3.71
+BuildRequires:  perl(HTML::HeadParser) >= 3.71
 BuildRequires:  perl(HTTP::Config)
 BuildRequires:  perl(HTTP::Cookies) >= 6
 BuildRequires:  perl(HTTP::Date) >= 6
