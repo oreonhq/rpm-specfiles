@@ -27,7 +27,7 @@ Summary:	Python bindings to the libevdev evdev device wrapper library
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:	python3-devel
-BuildRequires:	python3dist(hatchling)
+BuildRequires:	python3-hatchling
 Requires:	libevdev
 
 %{?python_provide:%python_provide python3-libevdev}
