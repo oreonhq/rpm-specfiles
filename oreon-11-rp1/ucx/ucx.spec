@@ -90,6 +90,7 @@ BuildRequires: fuse3-devel
 %if %{with mad}
 BuildRequires: libibmad-devel
 BuildRequires: libibumad-devel
+BuildRequires: make
 %endif
 
 %description
