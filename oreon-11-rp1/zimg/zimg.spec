@@ -38,6 +38,7 @@ programmer to adapt "z" to many scenarios.
 %package        devel
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Provides:       pkgconfig(libzimg) = %{version}
 
 %description    devel
 The %{name}-devel package contains libraries and header files for
@@ -57,6 +58,7 @@ autoreconf -vif
 %install
 %make_install
 install -m 755 -p -D testapp %{buildroot}%{_bindir}/testapp
+ln -s %{name}.pc %{buildroot}%{_libdir}/pkgconfig/libzimg.pc
 
 find %{buildroot} -name '*.la' -delete
 
@@ -77,6 +79,7 @@ rm -fr %{buildroot}%{_docdir}/%{name}
 %{_includedir}/zimg++.hpp
 %{_libdir}/lib%{name}.so
 %{_libdir}/pkgconfig/%{name}.pc
+%{_libdir}/pkgconfig/libzimg.pc
 
 %changelog
 %autochangelog
