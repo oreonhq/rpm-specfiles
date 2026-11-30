@@ -27,7 +27,7 @@ BuildRequires: cmake3
 BuildRequires: cmake
 %endif
 BuildRequires: dbus-devel
-BuildRequires: g++
+BuildRequires: gcc-c++
 BuildRequires:  jack-audio-connection-kit-devel
 BuildRequires: ladspa-devel
 BuildRequires: libsndfile-devel
