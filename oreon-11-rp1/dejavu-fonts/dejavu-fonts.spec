@@ -17,6 +17,9 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: fonts-srpm-macros
 BuildRequires: libxml2
 Requires: fontconfig
+Provides: dejavu-sans-fonts = %{version}-%{release}
+Provides: dejavu-sans-mono-fonts = %{version}-%{release}
+Provides: dejavu-serif-fonts = %{version}-%{release}
 
 %description
 The DejaVu fonts are based on the Bitstream Vera fonts and provide a wider
