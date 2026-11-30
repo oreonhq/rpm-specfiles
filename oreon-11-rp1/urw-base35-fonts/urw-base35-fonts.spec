@@ -24,6 +24,7 @@ BuildRequires:  libxml2
 BuildRequires:  oreon-rpm-macros
 
 Requires:       fontconfig
+Provides:       urw-base35-fonts-devel = %{version}-%{release}
 
 %description
 The (URW)++ Core Font Set Level 2 contains 35 freely distributable fonts that
