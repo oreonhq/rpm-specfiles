@@ -32,6 +32,7 @@ BuildRequires:  help2man
 BuildRequires:  openssl
 BuildRequires:  perl-File-Slurp
 BuildRequires:  sbsigntools
+BuildRequires:  make
 
 Requires:       coreutils
 Requires:       mtools
