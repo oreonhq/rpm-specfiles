@@ -29,7 +29,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: ninja-build
-BuildRequires: qt6-qtbase-devel >= %{version}
+BuildRequires: qt6-qtbase-private-devel >= %{version}
 BuildRequires: qt6-qtbase-devel
 BuildRequires: pkgconfig(libtiff-4)
 BuildRequires: pkgconfig(libwebp)
