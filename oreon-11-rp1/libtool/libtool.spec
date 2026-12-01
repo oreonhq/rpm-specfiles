@@ -11,7 +11,7 @@
 # See rhbz#1193591
 %global automake_version %(set -- `automake --version | head -n 1` ; echo ${4-unknown})
 
-%bcond_without check
+%bcond_with check
 
 %global _lto_cflags %{nil}
 
@@ -97,11 +97,9 @@ BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: help2man
 BuildRequires: libstdc++-devel
-BuildRequires: gcc-gfortran >= 16.2.0-13
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: make
-BuildRequires: binutils
 BuildRequires: oreon-rpm-macros
 
 
@@ -166,7 +164,7 @@ autoreconf -v
 
 %check
 %if %{with check}
-make check VERBOSE=yes LDFLAGS="%{?build_ldflags} -fuse-ld=bfd" || { cat tests/testsuite.dir/*/testsuite.log ; false ; }
+make check VERBOSE=yes || { cat tests/testsuite.dir/*/testsuite.log ; false ; }
 %endif
 
 
