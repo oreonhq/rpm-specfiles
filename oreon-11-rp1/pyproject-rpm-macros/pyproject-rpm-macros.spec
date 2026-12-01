@@ -19,7 +19,7 @@ License:        MIT
 #   Increment Z when this is a bugfix or a cosmetic change
 # Dropping support for EOL Fedoras is *not* considered a breaking change
 Version:        1.24.0
-Release:        11%{?dist}
+Release:        12%{?dist}
 
 %oreon_bootstrap
 %bcond tests %{without bootstrap}
@@ -76,6 +76,7 @@ BuildRequires:  python3-rpm-macros
 Requires:       python-rpm-macros
 Requires:       python-srpm-macros
 Requires:       python3-rpm-macros
+Requires:       python3-packaging
 Requires:       pyproject-srpm-macros >= %{version}
 
 # We use the following tools outside of coreutils
