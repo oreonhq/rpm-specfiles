@@ -24,6 +24,7 @@ BuildArch:      noarch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
+BuildRequires:  python3-packaging
 BuildRequires:  python3-pip
 BuildRequires:  python-rpm-macros
 BuildRequires:  pyproject-rpm-macros
