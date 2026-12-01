@@ -101,6 +101,7 @@ BuildRequires: gcc-gfortran >= 16.2.0-13
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: make
+BuildRequires: binutils
 BuildRequires: oreon-rpm-macros
 
 
@@ -165,7 +166,7 @@ autoreconf -v
 
 %check
 %if %{with check}
-make check VERBOSE=yes || { cat tests/testsuite.dir/*/testsuite.log ; false ; }
+make check VERBOSE=yes LDFLAGS="%{?build_ldflags} -fuse-ld=bfd" || { cat tests/testsuite.dir/*/testsuite.log ; false ; }
 %endif
 
 
