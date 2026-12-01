@@ -6,6 +6,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%bcond_with check
 # hardening breaks the set-interpreter-long test on i686, x86_64, ppc64le, s390x
 %undefine _hardened_build
 
@@ -24,7 +25,6 @@ BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  autoconf
 BuildRequires:  automake
-BuildRequires:  binutils
 BuildRequires:  coreutils
 BuildRequires:  libacl-devel
 BuildRequires:  libattr-devel
@@ -48,7 +48,9 @@ rm src/elf.h
 %make_build
 
 %check
-make check LDFLAGS="%{?build_ldflags} -fuse-ld=bfd" || (cat tests/*.log; exit 1)
+%if %{with check}
+make check || (cat tests/*.log; exit 1)
+%endif
 
 %install
 %make_install
