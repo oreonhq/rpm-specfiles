@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%global _lto_cflags %{nil}
+
 %global gs_tag 10080
 %global urw_fontdir %{_fontbasedir}/urw-base35
 
