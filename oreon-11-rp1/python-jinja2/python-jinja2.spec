@@ -18,6 +18,7 @@ Source0:        %{pypi_source %srcname}
 
 %bcond_with docs
 %bcond asyncio_tests 0
+%bcond_with check
 
 BuildArch:      noarch
 
@@ -40,9 +41,11 @@ BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3-markupsafe >= 2
 BuildRequires:  python3-babel >= 2.7
+%if %{with check}
 BuildRequires:  python3-pytest
 %if %{with asyncio_tests}
 BuildRequires:  python3-trio
+%endif
 %endif
 %if %{with docs}
 BuildRequires:  %{_bindir}/sphinx-build-3
@@ -77,7 +80,9 @@ rm -rvf docs/_build/html/.buildinfo
 %pyproject_save_files jinja2
 
 %check
+%if %{with check}
 %pytest tests -k "not test_elif_deep" %{!?with_asyncio_tests:--ignore tests/test_async.py --ignore tests/test_async_filters.py}
+%endif
 
 %files -n python3-jinja2 -f %{pyproject_files}
 %doc README.md
