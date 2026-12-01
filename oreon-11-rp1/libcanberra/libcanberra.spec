@@ -113,7 +113,9 @@ Gtk+ 3.x bindings for libcanberra
 %package devel
 Summary: Development Files for libcanberra Client Development
 Requires: %{name}%{?_isa} = %{version}-%{release}
+%if %{with gtk3}
 Requires: %{name}-gtk3%{?_isa} = %{version}-%{release}
+%endif
 %if %{with gtk2}
 Requires: %{name}-gtk2%{?_isa} = %{version}-%{release}
 Requires: gtk2-devel
@@ -206,19 +208,23 @@ rm $RPM_BUILD_ROOT%{_docdir}/libcanberra/README
 
 %files devel
 %doc %{_datadir}/gtk-doc
-%{_includedir}/canberra-gtk.h
 %{_includedir}/canberra.h
 %{_libdir}/libcanberra.so
 %{_libdir}/pkgconfig/libcanberra.pc
+%if %{with gtk2} || %{with gtk3}
+%{_includedir}/canberra-gtk.h
+%{_datadir}/vala/vapi/libcanberra-gtk.vapi
+%endif
 %if %{with gtk2}
 %{_libdir}/libcanberra-gtk.so
 %{_libdir}/pkgconfig/libcanberra-gtk.pc
 %endif
+%if %{with gtk3}
 %{_libdir}/libcanberra-gtk3.so
 %{_libdir}/pkgconfig/libcanberra-gtk3.pc
+%endif
 %dir %{_datadir}/vala
 %dir %{_datadir}/vala/vapi
-%{_datadir}/vala/vapi/libcanberra-gtk.vapi
 %{_datadir}/vala/vapi/libcanberra.vapi
 
 %changelog
