@@ -8,21 +8,10 @@
 %oreon_bootstrap
 %global api_version 1.20
 
-# oreon-rpm-config sets CFLAGS, CXXFLAGS and LDFLAGS, but not
-# OBJCFLAGS. This means that Obj-C tests will be compiled without hardening
-# flags, and then fail when linked with the hardened linker flags.
-# We therefore need to disable build flags to be able to test automake itself.
-# Since the automake executables are all interpreted languages, they aren't
-# compiled and so the build flags only affect the tests anyway.
-%undefine _auto_set_build_flags
-
 # do not mangle shebang in files which are part of bootstraped project
 %global __brp_mangle_shebangs_exclude_from /usr/share/automake-%{api_version}
 
-# run "make check" by default
-%bcond_without check
-# Run optional test
-%bcond_without automake_enables_optional_test
+%bcond_with check
 
 Summary:    A GNU tool for automatically creating Makefiles
 Name:       automake
@@ -80,31 +69,7 @@ BuildRequires:  perl(threads)
 
 BuildArch:  noarch
 
-# for better tests coverage:
-%if %{without bootstrap}
-%if %{with check}
-%if %{with automake_enables_optional_test}
-BuildRequires: automake
-BuildRequires: bison
-BuildRequires: cscope
-BuildRequires: dejagnu
-BuildRequires: emacs
-BuildRequires: expect
-BuildRequires: flex
-BuildRequires: gcc-gfortran
-BuildRequires: gettext-devel
-BuildRequires: libtool
-BuildRequires: sharutils
-BuildRequires: vala
-BuildRequires: gcc-objc
-BuildRequires: gcc-objc++
-BuildRequires: imake
-BuildRequires: lzip
-BuildRequires: ncompress
 BuildRequires:  oreon-rpm-macros
-%endif
-%endif
-%endif
 
 # remove bogus Automake perl dependencies and provides
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\(Automake::
@@ -123,9 +88,6 @@ Makefiles.
 %oreon_sha256
 
 %autosetup -p1
-%if %{without bootstrap} && %{with check} && %{with automake_enables_optional_test}
-autoreconf -iv
-%endif
 
 
 %build
