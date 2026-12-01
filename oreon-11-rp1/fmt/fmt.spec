@@ -28,9 +28,16 @@ Obsoletes:      cppformat < %{?epoch:%{epoch}:}%{version}-%{release}
 C++ Format is an open-source formatting library for C++. It can be used as a
 safe alternative to printf or as a fast alternative to IOStreams.
 
+%package        devel-static
+Summary:        Static libraries for %{name}
+
+%description    devel-static
+Static libraries for %{name}.
+
 %package        devel
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       %{name}-devel-static%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 # for usage with -DFMT_HEADER_ONLY
 Provides:       %{name}-static = %{?epoch:%{epoch}:}%{version}-%{release}
 
@@ -64,6 +71,9 @@ This package contains the header file for using %{name}.
 %license LICENSE
 %doc ChangeLog.md README.md
 %{_libdir}/lib%{name}.so.12*
+
+%files devel-static
+%{_libdir}/*.a
 
 %files devel
 %{_includedir}/%{name}
