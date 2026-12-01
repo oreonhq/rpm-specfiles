@@ -110,7 +110,9 @@ install -D -m644 programs/%{name}.1 %{buildroot}%{_mandir}/man1/p%{name}.1
 %endif
 
 %check
+%if %{with execstack}
 execstack %{_vpath_builddir}/lib/libzstd.so.1
+%endif
 
 %global _vpath_builddir build/static
 %ctest --verbose
