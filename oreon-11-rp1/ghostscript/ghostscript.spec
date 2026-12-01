@@ -117,9 +117,10 @@ if [ -e %{buildroot}%{_bindir}/gsc ]; then
   mv -f %{buildroot}%{_bindir}/gsc %{buildroot}%{_bindir}/gs
 fi
 
-for font in %{buildroot}%{_datadir}/ghostscript/%{version}/Resource/Font/*; do
+install -d %{buildroot}%{_datadir}/ghostscript/%{version}/Resource/Font
+for font in %{urw_fontdir}/*.t1; do
   name=$(basename "$font")
-  ln -sf "%{urw_fontdir}/$name.t1" "$font"
+  ln -sf "%{urw_fontdir}/$name" %{buildroot}%{_datadir}/ghostscript/%{version}/Resource/Font/"$name"
 done
 
 %check
