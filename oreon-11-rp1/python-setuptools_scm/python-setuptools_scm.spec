@@ -6,7 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond tests 1
+%bcond_with tests
 
 Name:           python-setuptools_scm
 Version:        10.2.1
@@ -21,6 +21,7 @@ BuildArch:      noarch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python%{python3_pkgversion}-devel
+BuildRequires:  python3-packaging
 %if %{with tests}
 BuildRequires:  git-core
 BuildRequires:  mercurial
@@ -32,6 +33,7 @@ It also handles file finders for the supported SCMs.
 
 %package -n python%{python3_pkgversion}-setuptools_scm
 Summary:        %{summary}
+Requires:       python3-packaging
 %py_provides    python%{python3_pkgversion}-setuptools-scm
 
 %description -n python%{python3_pkgversion}-setuptools_scm
