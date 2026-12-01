@@ -13,6 +13,8 @@
 
 %bcond_without check
 
+%global _lto_cflags %{nil}
+
 Summary: The GNU Portable Library Tool
 Name:    libtool
 Version:        2.6.2
