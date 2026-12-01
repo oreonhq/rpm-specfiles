@@ -111,7 +111,9 @@ rm -rf brotli freetype jbig2dec jpeg leptonica libpng openjpeg tesseract tiff zl
 %make_build all so
 
 %install
-make DESTDIR=%{buildroot} install soinstall
+make DESTDIR=%{buildroot} install soinstall \
+        cups_serverroot=%{buildroot}%{_sysconfdir}/cups \
+        cups_serverbin=%{buildroot}%{_libdir}/cups
 
 if [ -e %{buildroot}%{_bindir}/gsc ]; then
   mv -f %{buildroot}%{_bindir}/gsc %{buildroot}%{_bindir}/gs
