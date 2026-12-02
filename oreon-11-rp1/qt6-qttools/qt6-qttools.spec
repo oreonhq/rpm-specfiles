@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %bcond qml %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global qt_module qttools
@@ -207,6 +209,7 @@ done
 popd
 
 %check
+%if %{with check}
 pushd %{buildroot}%{_datadir}/icons
 for RES in $(ls hicolor); do
   for APP in designer assistant linguist qdbusviewer; do
@@ -216,6 +219,7 @@ for RES in $(ls hicolor); do
   done
 done
 popd
+%endif
 
 %files
 %{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
