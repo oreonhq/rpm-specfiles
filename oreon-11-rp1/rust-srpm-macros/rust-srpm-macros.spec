@@ -9,7 +9,7 @@ Version: 28.5
 Release: 1%{?dist}
 Summary: SRPM macros for Rust packages
 License: MIT
-URL: https://pagure.io/fedora-rust/rust-packaging
+URL: https://codeberg.org/rust2rpm
 BuildArch: noarch
 Source0: macros.rust-srpm
 Source1: macros.rust
