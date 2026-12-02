@@ -11,7 +11,7 @@ Version:        0.8.9.2
 Release:        %{autorelease}
 Epoch:          1
 Summary:        Modplug mod music file format library
-License:        LicenseRef-Fedora-Public-Domain
+License:        LicenseRef-Oreon-Public-Domain
 URL:            https://modplug-xmms.sourceforge.net/
 Source0:        https://github.com/Konstanty/libmodplug/archive/refs/tags/v%{version}/%{name}-%{version}.tar.gz
 
