@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash bb9021c8e100a376f5070ecca727f83a29b5f652dfe381793b88daa79a3b98a2
+%global source0_hash 3e60308e459ef4767f4ceebe711cf06b6ca5c20115e38a89d4289c4df482ed9c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -12,7 +12,7 @@ Release:        %{autorelease}
 Summary:        Process Management Interface Exascale (PMIx)
 License:        BSD-3-Clause
 URL:            https://pmix.org/
-Source0:        https://github.com/openpmix/openpmix/releases/download/v%{version}/%{name}-%{version}.tar.bz2
+Source0:        https://github.com/openpmix/openpmix/archive/refs/tags/v%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -67,7 +67,7 @@ based starters (e.g., mpirun).
 
 %prep
 %oreon_sha256
-%autosetup -p1
+%autosetup -p1 -n openpmix-%{version}
 
 find src -name \*.l -print -exec touch --no-create {} \;
 
