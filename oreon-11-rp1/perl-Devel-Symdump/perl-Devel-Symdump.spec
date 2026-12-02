@@ -37,6 +37,7 @@ BuildRequires:  perl(Test::Harness) >= 3.04
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(warnings)
 # Author Tests
+%if !%{with bootstrap}
 %if 0%{!?perl_bootstrap:1}
 # Compress::Zlib (IO-Compress) ⇒ Test::NoWarnings ⇒ Devel::StackTrace ⇒
 #   Test::NoTabs ⇒ Test::Pod::Coverage ⇒ Pod::Coverage ⇒ Devel::Symdump
@@ -44,6 +45,7 @@ BuildRequires:  perl(Compress::Zlib)
 BuildRequires:  perl(Test::Pod) >= 1.00
 # Test::Pod::Coverage ⇒ Pod::Coverage ⇒ Devel::Symdump
 BuildRequires:  perl(Test::Pod::Coverage)
+%endif
 %endif
 # Runtime
 Requires:       perl(B)
@@ -92,7 +94,7 @@ chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 
 %check
 export HARNESS_OPTIONS=j$(perl -e 'if ($ARGV[0] =~ /.*-j([0-9][0-9]*).*/) {print $1} else {print 1}' -- '%{?_smp_mflags}')
-make test %{!?perl_bootstrap:AUTHOR_TEST=1}
+make test %{!?with_bootstrap:%{!?perl_bootstrap:AUTHOR_TEST=1}}
 
 %files
 %doc Changes README
