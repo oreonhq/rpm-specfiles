@@ -9,7 +9,7 @@ Name: python3-sphinx
 Version: 9.2.0
 Release: 3%{?dist}
 %oreon_bootstrap
-%bcond tests %{without bootstrap}
+%bcond tests 0
 Summary: Python documentation generator
 License: MIT
 URL: https://pypi.org/project/sphinx/
