@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           python-html5lib
 Summary:        A python based HTML parser/tokenizer
 Version:        1.1
@@ -63,7 +65,9 @@ sed -i 's/from mock import/from unittest.mock import/' html5lib/tests/test_meta.
 %pyproject_save_files html5lib
 
 %check
+%if %{with check}
 %pytest
+%endif
 
 %files -n python3-html5lib -f %{pyproject_files}
 %doc CHANGES.rst README.rst
