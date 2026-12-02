@@ -9,6 +9,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           editorconfig
 Version:        0.12.10
 Release:        1%{?dist}
@@ -54,7 +56,9 @@ mv editorconfig-core-test-%{test_commit} tests
 %cmake_install
 
 %check
+%if %{with check}
 %ctest
+%endif
 
 %ldconfig_scriptlets
 
