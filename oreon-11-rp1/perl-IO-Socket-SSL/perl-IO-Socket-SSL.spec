@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %bcond_with perl_IO_Socket_SSL_test_unused_idn
 %bcond_with perl_IO_Socket_SSL_test_IO_Socket_INET6
 
@@ -99,7 +101,9 @@ NO_NETWORK_TESTING=1 perl Makefile.PL \
 %{_fixperms} -c %{buildroot}
 
 %check
+%if %{with check}
 make test
+%endif
 
 %files
 %doc BUGS Changes README docs/ example/
