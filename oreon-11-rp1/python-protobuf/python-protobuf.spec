@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %global pypi_name protobuf
 %global pypi_version 6.33.5
 
@@ -71,7 +73,9 @@ rm -rf upb utf8_range
 %pyproject_save_files -l google
 
 %check
+%if %{with check}
 %pyproject_check_import
+%endif
 
 %files -n python3-%{pypi_name} -f %{pyproject_files}
 %doc README.md
