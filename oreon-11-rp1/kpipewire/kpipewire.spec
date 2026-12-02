@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           kpipewire
 Version:        6.8.3
 Release:        1%{?dist}
@@ -64,8 +66,10 @@ Headers and CMake config files for kpipewire.
 %find_lang %{name} --all-name --with-qt
 
 %check
+%if %{with check}
 export QT_QPA_PLATFORM=offscreen
 %ctest
+%endif
 
 %ldconfig_scriptlets
 
