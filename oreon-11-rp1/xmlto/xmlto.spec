@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 6000d8e8f0f9040426c4f85d7ad86789bc88d4aeaef585c4d4110adb0b214f21
+%global source0_hash ccf0657f71f874d01a28729e7c08ea468ae705e087a4e12d1dcacb6b54a5d25d
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,8 +11,8 @@ Version: 0.0.29
 Release: 1%{?dist}
 Summary: Convert XML documents to other formats
 License: GPL-2.0-or-later
-URL: https://pagure.io/xmlto
-Source0: http://deb.debian.org/debian/pool/main/x/xmlto/xmlto_0.0.29.orig.tar.bz2
+URL: https://codeberg.org/xmlto/xmlto
+Source0: https://codeberg.org/xmlto/xmlto/archive/%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
@@ -34,7 +34,7 @@ xmlto runs an XSL stylesheet over an XML file. DocBook man pages use it.
 
 %prep
 %oreon_sha256
-%autosetup -n xmlto-%{version}
+%autosetup -n xmlto
 
 %build
 autoreconf -fi
