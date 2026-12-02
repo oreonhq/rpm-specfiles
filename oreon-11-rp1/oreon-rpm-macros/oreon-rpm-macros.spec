@@ -3,7 +3,7 @@
 
 Name:           oreon-rpm-macros
 Version:        1
-Release:        19%{?dist}
+Release:        20%{?dist}
 Summary:        Build macros for Oreon packages
 License:        MIT
 URL:            https://github.com/oreonhq/rpm-specfiles
@@ -17,6 +17,7 @@ Source5:        oreon-pythondeps
 Source6:        oreon-bootstrap
 
 BuildArch:      noarch
+Requires:       python3-dnf
 Provides:       gpgverify = %{version}-%{release}
 Provides:       openpgpverify = %{version}-%{release}
 
