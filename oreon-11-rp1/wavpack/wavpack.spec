@@ -19,7 +19,7 @@ Name:		wavpack
 Summary:	A completely open audiocodec
 Version:	5.9.0
 Release:        %{autorelease}
-License:	BSD-3-Clause AND BSD-2-Clause AND LicenseRef-Fedora-Public-Domain
+License:	BSD-3-Clause AND BSD-2-Clause AND LicenseRef-Oreon-Public-Domain
 Url:		https://www.wavpack.com/
 Source0:        https://www.wavpack.com/%{name}-%{version}.tar.bz2
 Patch1:		wavpack-0001-fix-for-MinGW.patch
