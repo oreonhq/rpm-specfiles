@@ -13,7 +13,7 @@
 
 Name:           abseil-cpp
 Version:        20260817.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        C++ Common Libraries
 
 License:        Apache-2.0 AND LicenseRef-Fedora-Public-Domain
@@ -73,6 +73,7 @@ Provides:       bundled(cctz)
 Summary:        Development files for abseil-cpp
 Requires:       abseil-cpp%{?_isa} = %{version}-%{release}
 Requires:       abseil-cpp-testing%{?_isa} = %{version}-%{release}
+Provides:       cmake(absl) = %{version}
 
 Provides:       bundled(cctz)
 
