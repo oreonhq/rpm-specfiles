@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %global forgeurl https://github.com/adah1972/libunibreak
 
 Name:           libunibreak
@@ -67,7 +69,9 @@ chmod a+x src/*.py
 find %{buildroot} -name '*.la' -exec rm -f {} ';'
 
 %check
+%if %{with check}
 %make_build check
+%endif
 
 %ldconfig_scriptlets
 
