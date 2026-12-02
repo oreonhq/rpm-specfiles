@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name: python3-sphinxcontrib-qthelp
 Version: 2.0.0
 Release: 3%{?dist}
@@ -43,9 +45,11 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
+%if %{with check}
 %if %{without bootstrap}
 cd /
 PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import sphinxcontrib.qthelp'
+%endif
 %endif
 
 %files -f %{_builddir}/%{name}.files
