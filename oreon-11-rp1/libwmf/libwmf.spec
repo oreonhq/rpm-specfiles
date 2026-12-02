@@ -22,6 +22,8 @@ Requires: %{name}-lite = %{version}-%{release}
 Requires: gdk-pixbuf2%{?_isa} >= 2.31.5-2.fc24
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: autoconf
+BuildRequires: automake
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: freetype-devel
