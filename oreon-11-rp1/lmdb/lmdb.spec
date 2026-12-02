@@ -13,6 +13,9 @@ Release: 1%{?dist}
 Summary: Lightning Memory-Mapped Database
 License: OLDAP-2.8
 URL: https://www.symas.com/lmdb
+
+Provides: liblmdb.so.0()(64bit)
+Provides: liblmdb.so.0.0.0()(64bit)
 Source0: https://github.com/LMDB/lmdb/archive/refs/tags/LMDB_%{version}.tar.gz#/lmdb-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
