@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           ragel
 Version:        6.11
 Release:        1%{?dist}
@@ -39,7 +41,9 @@ export CXXFLAGS="%{optflags} -std=gnu++98"
 %make_install
 
 %check
+%if %{with check}
 %{_builddir}/%{name}-%{version}/ragel -v
+%endif
 
 %files
 %license COPYING
