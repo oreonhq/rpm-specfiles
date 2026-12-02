@@ -1,6 +1,6 @@
 %global source0_hash a8d584394cf069bf8f17cba3dd5099003b097fce316c31fb094f1b1c171c08a3
 
-%{bcond_without perl_YAML_Tiny_enables_JSON_MaybeX_test}
+%{bcond_with perl_YAML_Tiny_enables_JSON_MaybeX_test}
 
 Name:           perl-YAML-Tiny
 Version:        1.76
