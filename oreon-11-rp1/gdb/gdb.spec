@@ -150,8 +150,6 @@ BuildRequires: zlib-devel%{buildisa} libselinux-devel%{buildisa}
   %global __python %{__python3}
 BuildRequires: python3-devel%{buildisa}
 %endif
-BuildRequires: texinfo-tex
-BuildRequires: texlive-base
 # Permit rebuilding *.[0-9] files even if they are distributed in gdb-*.tar:
 BuildRequires: /usr/bin/pod2man
 %if %{defined use_guile}
