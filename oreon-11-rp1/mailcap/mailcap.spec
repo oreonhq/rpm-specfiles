@@ -1,13 +1,13 @@
-%global source0_hash 9a4032202fc0d2b0858f41b167389a9cfe52ac24ec282e6479b90765319de113
+%global source0_hash 71ff0cbada4c56e9b80de8f4f433925ff93c47d517da4fe3bc30fade5599f1ae
 
 Name:           mailcap
 Version:        2.1.54
 Release:        10%{?dist}
 Summary:        Helper application and MIME type associations for file types
 
-License:        LicenseRef-Fedora-Public-Domain AND MIT AND metamail
-URL:            https://pagure.io/mailcap
-Source0:        mailcap-%{version}.tar.xz
+License:        LicenseRef-Oreon-Public-Domain AND MIT AND metamail
+URL:            https://github.com/InfrastructureServices/mailcap
+Source0:        https://github.com/InfrastructureServices/mailcap/archive/refs/tags/r2-1-54.tar.gz
 BuildRequires: make
 BuildRequires:  perl-interpreter
 # the test script is written in python
@@ -28,7 +28,7 @@ by several applications e.g. to determine MIME types for filenames.
 
 %package     -n nginx-mimetypes
 Summary:        MIME type mappings for nginx
-License:        LicenseRef-Fedora-Public-Domain
+License:        LicenseRef-Oreon-Public-Domain
 Requires:       nginx-filesystem
 
 %description -n nginx-mimetypes
@@ -37,7 +37,7 @@ MIME type mappings for nginx.
 
 %prep
 test "%{source0_hash}" = "none" || { f="%{SOURCE0}"; test -f "$f" || { echo "oreon: missing Source0 $f" >&2; exit 1; }; h=$(sha256sum "$f" | awk '{print $1}'); test "$h" = "%{source0_hash}" || { echo "oreon: Source0 hash mismatch" >&2; exit 1; }; }
-%setup -q
+%setup -q -n mailcap-r2-1-54
 
 
 %build
