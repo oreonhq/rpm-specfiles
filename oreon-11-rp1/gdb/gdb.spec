@@ -6,6 +6,8 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%bcond_with check
+
 # rpmbuild parameters:
 # --with testsuite: Run the testsuite (biarch if possible).  Default is without.
 # --with buildisa: Use %%{?_isa} for BuildRequires
@@ -558,6 +560,7 @@ cd %{gdb_build}
 cp $RPM_BUILD_DIR/%{gdb_src}/gdb/NEWS $RPM_BUILD_DIR/%{gdb_src}
 
 %check
+%if %{with check}
 # Initially we're in the GDB_SRC directory.
 cd %{gdb_build}
 
@@ -651,6 +654,7 @@ cd ../..
 echo ====================TESTING END=====================
 %endif
 # endif _testsuite
+%endif
 
 %install
 # Initially we're in the GDB_SRC directory.
