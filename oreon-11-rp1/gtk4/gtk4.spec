@@ -8,6 +8,7 @@
 %oreon_bootstrap
 
 %bcond tracker %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%global _lto_cflags %{nil}
 
 Name:           gtk4
 Version:        4.24.2
