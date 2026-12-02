@@ -5,6 +5,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%global _lto_cflags %{nil}
 
 Name:		fuse
 Version:	2.9.9
@@ -12,7 +13,7 @@ Release:	1%{?dist}
 Summary:	File System in Userspace (FUSE) v2 utilities
 License:	GPL-1.0-or-later
 URL:		https://github.com/libfuse/libfuse/
-Source0:	https://github.com/libfuse/libfuse/releases/download/%{name}-%{version}.tar.gz
+Source0:	https://github.com/libfuse/libfuse/releases/download/%{name}-%{version}/%{name}-%{version}.tar.gz
 
 Patch1: fuse2-0001-More-parentheses.patch
 Patch2: fuse2-0002-add-fix-for-namespace-conflict-in-fuse_kernel.h.patch
