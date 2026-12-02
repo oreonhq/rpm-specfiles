@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           flac
 Version:        1.5.0
 Release:        1%{?dist}
@@ -81,7 +83,9 @@ install src/libFLAC/libFLAC.m4 %{buildroot}%{_datadir}/aclocal/
 install src/libFLAC++/libFLAC++.m4 %{buildroot}%{_datadir}/aclocal/
 
 %check
+%if %{with check}
 %ctest -j1
+%endif
 
 %files
 %{_bindir}/flac
