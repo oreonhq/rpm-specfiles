@@ -8,13 +8,14 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%global _lto_cflags %{nil}
 
 Name:           libbsd
 Version:        0.12.2
 Release:        1%{?dist}
 Summary:        Library providing BSD-compatible functions for portability
 URL:            https://libbsd.freedesktop.org/
-License:        Beerware AND BSD-2-Clause AND BSD-3-Clause AND ISC AND libutil-David-Nugent AND MIT AND LicenseRef-Fedora-Public-Domain
+License:        Beerware AND BSD-2-Clause AND BSD-3-Clause AND ISC AND libutil-David-Nugent AND MIT AND LicenseRef-Oreon-Public-Domain
 
 Source0:        https://libbsd.freedesktop.org/releases/libbsd-%{version}.tar.xz
 Source1:        https://libbsd.freedesktop.org/releases/libbsd-%{version}.tar.xz.asc
