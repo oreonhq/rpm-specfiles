@@ -16,7 +16,7 @@ Version:            4.3.0
 Release:        %{autorelease}
 Summary:            %{sum}
 
-License:            Apache-2.0 AND LicenseRef-Fedora-Public-Domain
+License:            Apache-2.0 AND LicenseRef-Oreon-Public-Domain
 URL:                https://pypi.python.org/pypi/bcrypt
 Source0:            %pypi_source bcrypt
 Source1:            bcrypt-%{version}-vendor.tar.xz
@@ -30,7 +30,7 @@ Patch:          python-bcrypt-4.3.0-pyo3.patch
 %package -n python3-%{modname}
 Summary:            %{sum}
 License:            %{shrink:
-    Apache-2.0 AND LicenseRef-Fedora-Public-Domain AND
+    Apache-2.0 AND LicenseRef-Oreon-Public-Domain AND
     BSD-3-Clause AND
     MIT AND
     (Apache-2.0 OR MIT) AND
