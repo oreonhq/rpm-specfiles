@@ -7,7 +7,7 @@
 %oreon_bootstrap
 
 %bcond blake3 1
-%bcond stemming 1
+%bcond stemming 0
 
 Summary: Utilities to generate, maintain and access the AppStream database
 Name: appstream
@@ -31,24 +31,16 @@ BuildRequires: gperf
 BuildRequires: itstool
 BuildRequires: libxslt
 BuildRequires: meson >= 0.62
-%bcond_with rich_ui
-%if %{with rich_ui}
-BuildRequires: gtk-doc
 BuildRequires: qt6-linguist
 BuildRequires: vala
-%if %{with stemming}
-BuildRequires: libstemmer-devel
-%endif
 %if %{with blake3}
 BuildRequires: pkgconfig(libblake3)
 %endif
 BuildRequires: pkgconfig(gdk-pixbuf-2.0)
-BuildRequires: pkgconfig(gi-docgen) >= 2021.1
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(librsvg-2.0)
 BuildRequires: pkgconfig(pango)
 BuildRequires: pkgconfig(Qt6Core) >= 6.2.4
-%endif
 BuildRequires: pkgconfig(bash-completion)
 BuildRequires: pkgconfig(cairo)
 BuildRequires: pkgconfig(fontconfig)
@@ -132,6 +124,7 @@ Development files for the %{name}-qt bindings.
  -Dcompose=true \
  -Dqt=true \
  -Dvapi=true \
+ -Dapidocs=false \
  -Dblake3-support=%{?with_blake3:true}%{!?with_blake3:false} \
  -Dstemming=%{?with_stemming:true}%{!?with_stemming:false} \
 %endif
@@ -190,8 +183,6 @@ touch %{buildroot}/var/cache/swcatalog/cache.watch
 %dir %{_datadir}/vala/vapi
 %{_datadir}/vala/vapi/appstream.deps
 %{_datadir}/vala/vapi/appstream.vapi
-%{_docdir}/appstream/html/
-%exclude %{_datadir}/gtk-doc/html/appstream
 %{_datadir}/installed-tests/appstream/metainfo-validate.test
 %endif
 
@@ -209,9 +200,6 @@ touch %{buildroot}/var/cache/swcatalog/cache.watch
 %{_libdir}/libappstream-compose.so
 %{_libdir}/pkgconfig/appstream-compose.pc
 %{_datadir}/gir-1.0/AppStreamCompose-1.0.gir
-%dir %{_datadir}/gtk-doc/
-%dir %{_datadir}/gtk-doc/html/
-%{_datadir}/gtk-doc/html/appstream-compose
 
 %files qt
 %{_libdir}/libAppStreamQt.so.3
