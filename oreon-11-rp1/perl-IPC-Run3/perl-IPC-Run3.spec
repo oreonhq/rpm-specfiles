@@ -33,8 +33,6 @@ BuildRequires:  perl(strict)
 BuildRequires:  perl(Test::Pod::Coverage)
 BuildRequires:  perl(Test::Pod)
 
-Patch0:         0001-test-and-fix-for-RT-52317-Calling-run3-garbles-STDIN.patch
-
 Provides:       perl(IPC::Run3) = %{version}
 
 %description
