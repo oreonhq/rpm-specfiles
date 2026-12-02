@@ -13,7 +13,7 @@ Summary: System-level performance monitoring and performance management
 License: GPL-2.0-or-later AND LGPL-2.1-or-later AND CC-BY-3.0
 URL:     https://pcp.io
 
-Source0: https://github.com/performancecopilot/pcp/releases/pcp-%{version}.tar.gz
+Source0: https://github.com/performancecopilot/pcp/archive/refs/tags/%{version}.tar.gz
 ExcludeArch: %{ix86}
 
 Patch1: pcp-libbpf.patch
