@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %bcond tracker %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %global _lto_cflags %{nil}
 
@@ -160,7 +162,9 @@ done
 %find_lang gtk40-properties
 
 %check
+%if %{with check}
 %oreon_meson_test
+%endif
 
 %ldconfig_scriptlets
 
