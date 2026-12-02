@@ -18,6 +18,7 @@ Source0:        https://github.com/dyne/frei0r/archive/v%{version}/frei0r-plugin
 Buildrequires:  cmake
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: cmake
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  gavl-devel >= 0.2.3
