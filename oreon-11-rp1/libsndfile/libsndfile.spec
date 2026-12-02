@@ -21,6 +21,8 @@ Patch2:	libsndfile-1.2.2-stdbool.patch
 Patch3: libsndfile-1.2.2-tests-opus.patch
 
 BuildRequires:	alsa-lib-devel
+BuildRequires: autoconf
+BuildRequires: automake
 BuildRequires:	flac-devel
 BuildRequires:	libogg-devel
 BuildRequires:	libvorbis-devel
