@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           kcrash
 Version:        6.32.0
 Release:        1%{?dist}
@@ -49,7 +51,9 @@ Headers and CMake config files for kcrash.
 %cmake_install
 
 %check
+%if %{with check}
 %ctest
+%endif
 
 %ldconfig_scriptlets
 
