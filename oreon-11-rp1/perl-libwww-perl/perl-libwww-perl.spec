@@ -108,6 +108,7 @@ Requires:       perl(WWW::RobotRules) >= 6
 Provides:       perl(LWP) = %{version}
 Provides:       perl(LWP::Simple) = %{version}
 Provides:       perl(LWP::UserAgent) = %{version}
+Provides:       perl(LWP::RobotUA)
 Provides:       perl(LWP::Debug::TraceHTTP::Socket) = %{version}
 Provides:       perl(LWP::Protocol::http::Socket) = %{version}
 Provides:       perl(LWP::Protocol::http::SocketMethods) = %{version}
