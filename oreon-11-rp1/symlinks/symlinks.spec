@@ -13,7 +13,7 @@ URL: http://ibiblio.org/pub/Linux/utils/file/
 Version: 1.7
 Release: 1%{?dist}
 License: Symlinks
-Source0: http://ibiblio.org/pub/Linux/utils/file/%{name}-%{version}.tar.gz
+Source0: https://src.fedoraproject.org/repo/pkgs/symlinks/symlinks-1.7.tar.gz/sha512/4a60440fc10f74256639086b28de52fdda8cad41d0935bd49729b0e4c787b40f6a75dc0fbc8b775c7a860d2929a808b1a165c05aa5b885e3c1eb0f05ab49cc5e/symlinks-1.7.tar.gz
 Source1: symlinks-LICENSE.txt
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
