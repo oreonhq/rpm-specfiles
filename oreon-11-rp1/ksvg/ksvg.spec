@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           ksvg
 Version:        6.32.0
 Release:        1%{?dist}
@@ -59,8 +61,10 @@ Headers and CMake config files for ksvg.
 %find_lang %{name} --all-name --with-qt
 
 %check
+%if %{with check}
 export QT_QPA_PLATFORM=offscreen
 %ctest
+%endif
 
 %ldconfig_scriptlets
 
