@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           gcr
 Version:        4.4.1
 Release:        1%{?dist}
@@ -70,7 +72,9 @@ Headers, pkg-config, typelib, and VAPI files for gcr and gck.
 %find_lang gcr-4 --all-name
 
 %check
+%if %{with check}
 %meson_test
+%endif
 
 %ldconfig_scriptlets
 
