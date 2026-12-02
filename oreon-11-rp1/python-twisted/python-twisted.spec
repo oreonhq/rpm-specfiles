@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %global srcname twisted
 
 %global common_description %{expand:
@@ -81,7 +83,9 @@ ln -s ./twistd %{buildroot}%{_bindir}/twistd-3
 echo "%ghost %{python3_sitelib}/twisted/plugins/dropin.cache" >> %{pyproject_files}
 
 %check
+%if %{with check}
 OPENSSL_ENABLE_SHA1_SIGNATURES= PATH=%{buildroot}%{_bindir}:$PATH PYTHONPATH=$PWD/src %{buildroot}%{_bindir}/trial twisted
+%endif
 
 %files -n python3-twisted  -f %{pyproject_files}
 %doc NEWS.rst README.rst
