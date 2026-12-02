@@ -14,7 +14,7 @@ Name:           v4l-utils
 Version:        1.32.0
 Release:        1%{?dist}
 Summary:        Utilities for video4linux and DVB devices
-License:        GPL-2.0-or-later AND GPL-2.0-only AND (GPL-2.0-only OR BSD-3-Clause) AND LicenseRef-Fedora-Public-Domain AND HPND-sell-variant
+License:        GPL-2.0-or-later AND GPL-2.0-only AND (GPL-2.0-only OR BSD-3-Clause) AND LicenseRef-Oreon-Public-Domain AND HPND-sell-variant
 URL:            http://www.linuxtv.org/downloads/v4l-utils/
 
 Source0:        %{url}/v4l-utils-%{version}.tar.xz
