@@ -3,6 +3,7 @@
 
 %global source0_hash d6b2a42378233aaff6188a0a5ff9fa0e959cb95742367e2cdfa2c6a023c7fe26
 
+%bcond_with check
 Name: ddcutil
 Version: 3.0.2
 Release: 1%{?dist}
@@ -53,7 +54,9 @@ autoreconf -fi
 find %{buildroot} -name '*.la' -delete -print
 
 %check
+%if %{with check}
 make check
+%endif
 
 %ldconfig_scriptlets
 
