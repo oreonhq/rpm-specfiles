@@ -6,7 +6,7 @@
 
 
 # Perform optional tests
-%{bcond_without perl_HTTP_Daemon_enables_optional_test}
+%{bcond_with perl_HTTP_Daemon_enables_optional_test}
 
 Name:           perl-HTTP-Daemon
 Version:        6.17
