@@ -6,6 +6,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%global _lto_cflags %{nil}
 
 Name:           unittest-cpp
 Version:        2.0.0
