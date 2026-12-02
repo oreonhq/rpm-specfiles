@@ -26,15 +26,6 @@ Also included in this package is the mime.types file which contains a
 list of MIME types and their filename "extension" associations, used
 by several applications e.g. to determine MIME types for filenames.
 
-%package     -n nginx-mimetypes
-Summary:        MIME type mappings for nginx
-License:        LicenseRef-Oreon-Public-Domain
-Requires:       nginx-filesystem
-
-%description -n nginx-mimetypes
-MIME type mappings for nginx.
-
-
 %prep
 test "%{source0_hash}" = "none" || { f="%{SOURCE0}"; test -f "$f" || { echo "oreon: missing Source0 $f" >&2; exit 1; }; h=$(sha256sum "$f" | awk '{print $1}'); test "$h" = "%{source0_hash}" || { echo "oreon: Source0 hash mismatch" >&2; exit 1; }; }
 %setup -q -n mailcap-r2-1-54
@@ -58,13 +49,8 @@ make check
 %doc NEWS
 %config(noreplace) %{_sysconfdir}/mailcap
 %config(noreplace) %{_sysconfdir}/mime.types
-%{_mandir}/man5/mailcap.*
-
-%files -n nginx-mimetypes
-%license COPYING
-%doc NEWS
 %config(noreplace) %{_sysconfdir}/nginx/mime.types
-
+%{_mandir}/man5/mailcap.*
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 2.1.54-10
