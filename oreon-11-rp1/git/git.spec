@@ -32,7 +32,7 @@ BuildRequires: oreon-rpm-macros
 %global use_perl_interpreter 1
 
 # Build with Rust support
-%bcond_without              rust
+%bcond_with                   rust
 
 # Allow cvs subpackage to be toggled via --with/--without
 # Disable cvs subpackage by default on EL >= 8
@@ -55,7 +55,7 @@ BuildRequires: oreon-rpm-macros
 
 Name:           git
 Version:        2.56.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Fast Version Control System
 License:        BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT
 URL:            https://git-scm.com/
@@ -140,10 +140,6 @@ BuildRequires:  pcre2-devel
 %if %{with rust}
 BuildRequires:  cargo
 BuildRequires:  rust
-%endif
-%bcond_with perl_error
-%if %{with perl_error}
-BuildRequires:  perl(Error)
 %endif
 BuildRequires:  perl(lib)
 %if %{use_perl_generators}
@@ -430,6 +426,7 @@ Requires:       git = %{version}-%{release}
 Summary:        Perl interface to Git
 BuildArch:      noarch
 Requires:       git = %{version}-%{release}
+Provides:       perl(Error)
 %if %{with perl_modcompat}
 Requires:       perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
 %endif
@@ -511,7 +508,6 @@ ETC_GITCONFIG = %{_sysconfdir}/gitconfig
 INSTALL_SYMLINKS = 1
 GITWEB_PROJECTROOT = %{_localstatedir}/lib/git
 GNU_ROFF = 1
-NO_PERL_CPAN_FALLBACKS = 1
 %if %{with python3}
 PYTHON_PATH = %{__python3}
 %else
@@ -549,11 +545,6 @@ EOF
 
 # Exclude sample hook files from automatic dependency detection
 %global __requires_exclude_from ^%{_datadir}/git-core/templates/hooks/.*sample$
-
-# Remove Git::LoadCPAN to ensure we use only system perl modules.  This also
-# allows the dependencies to be automatically processed by rpm.
-rm -rf perl/Git/LoadCPAN{.pm,/}
-grep -rlZ '^use Git::LoadCPAN::' | xargs -r0 sed -i 's/Git::LoadCPAN:://g'
 
 # Update gitweb default home link string
 sed -i 's@"++GITWEB_HOME_LINK_STR++"@$ENV{"SERVER_NAME"} ? "git://" . $ENV{"SERVER_NAME"} : "projects"@' \
