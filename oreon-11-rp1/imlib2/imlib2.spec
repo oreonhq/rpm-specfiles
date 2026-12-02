@@ -15,6 +15,8 @@ URL:            http://docs.enlightenment.org/api/imlib2/html/
 Source0:        http://downloads.sourceforge.net/enlightenment/%{name}-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: autoconf
+BuildRequires: automake
 BuildRequires: clang
 BuildRequires:  doxygen
 BuildRequires:  giflib-devel
