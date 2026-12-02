@@ -17,7 +17,7 @@ Version:        26.06
 Release:        %{autorelease}
 Summary:        A file archiver
 
-License:        LGPL-2.1-or-later AND BSD-3-Clause AND BSD-2-Clause AND LicenseRef-Fedora-Public-Domain
+License:        LGPL-2.1-or-later AND BSD-3-Clause AND BSD-2-Clause AND LicenseRef-Oreon-Public-Domain
 URL:            https://7-zip.org
 %if %{with github_source}
 Source0:        https://github.com/ip7z/7zip/archive/%{version}/%{name}-%{version}.tar.gz
