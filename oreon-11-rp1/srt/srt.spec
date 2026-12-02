@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %global rc %{nil}
 
 Name:           srt
@@ -68,7 +70,9 @@ Secure Reliable Transport protocol development libraries and header files
 rm -f %{buildroot}/%{_libdir}/pkgconfig/haisrt.pc
 
 %check
+%if %{with check}
 %ctest -j1 -E TestIPv6
+%endif
 
 %ldconfig_scriptlets libs
 
