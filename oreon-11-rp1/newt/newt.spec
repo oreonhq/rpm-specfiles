@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 6984c9bd754be2fbcf896a0a8bd5b659cd231935a3cce7b8554bfc25ceac91e7
+%global source0_hash ef0ca9ee27850d1a5c863bb7ff9aa08096c9ed312ece9087b30f3a426828de82
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -12,8 +12,8 @@ Version:        0.52.25
 Release:        1%{?dist}
 Summary:        A library for text mode user interfaces
 License:        LGPL-2.0-only
-URL:            https://pagure.io/newt
-Source0:        https://github.com/mlichvar/newt/archive/r0-52-25/newt-%{version}.tar.gz
+URL:            https://gitlab.com/newt-ui/newt
+Source0:        https://gitlab.com/newt-ui/newt/-/releases/%{version}/downloads/newt-%{version}.tar.gz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  autoconf
@@ -63,7 +63,7 @@ providing a python API for creating text mode interfaces.
 
 %prep
 %oreon_sha256
-%autosetup -n newt-r0-52-25
+%autosetup -n newt-%{version}
 ./autogen.sh
 
 %build
