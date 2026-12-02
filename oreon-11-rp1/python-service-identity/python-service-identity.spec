@@ -39,6 +39,7 @@ Summary:        %{summary}
 
 %description -n python3-service-identity %{common_description}
 
+%if %{with docs}
 %package doc
 Summary:        Documentation for %{name}
 
@@ -46,6 +47,7 @@ Summary:        Documentation for %{name}
 %{common_description}
 
 This is the documentation package for %{name}.
+%endif
 
 %pyproject_extras_subpkg -n python3-service-identity idna
 
