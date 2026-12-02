@@ -63,6 +63,7 @@ Source0:        https://mirror.cs.odu.edu/gnu/gawk/gawk-%{version}.tar.xz
 Source1:          LICENSE.GPLv2
 Source2:          LICENSE.LGPLv2
 Source3:          LICENSE.BSD
+Patch0:           gawk-5.4.1-no-mpfr-node.patch
 
 Provides:         /bin/awk
 Provides:         /bin/gawk
@@ -72,10 +73,8 @@ Provides:         gawk(abi) = %{gawk_api_major}.%{gawk_api_minor}
 # Safeguard to allow this package to be installed only on UsrMove enabled
 Requires:         filesystem >= 3
 
-BuildRequires:    git
 BuildRequires:    gcc
 BuildRequires:    grep
-BuildRequires:    ghostscript
 
 # Extending GAWK possibilities:
 BuildRequires:    mpfr-devel
@@ -103,6 +102,8 @@ BuildRequires:    bison
 # packages to correctly finish the build. These should not be needed in the
 # future, once upstream fixes their requirement on 'aclocal-1.15'.
 BuildRequires:    automake
+BuildRequires:    gettext-devel
+BuildRequires:    libtool
 BuildRequires: make
 BuildRequires:  oreon-rpm-macros
 
@@ -166,10 +167,7 @@ The base package of gawk comes pre-installed with `GAWK: Effective AWK
 Programming` and `TCP/IP Internetworking with gawk` user's guides, and you can
 access them via info pages.
 
-However, this way of displaying information is less convenient for printing or
-displaying images. Therefore, this doc subpackage can provide you with HTML, PDF
-and PS versions of those documents, which might be useful when you need to
-access them regularly, and/or when you do not have access to Internet.
+This subpackage also includes additional examples for the gawk utility.
 
 # ---------------
 
@@ -183,18 +181,11 @@ contains additional localisation files.
 
 # === BUILD INSTRUCTIONS ======================================================
 
-# Call the 'autosetup' macro to prepare the environment, but do not patch the
-# source code yet -- we need to copy the LICENSE.* files into the directory:
 %prep
 %oreon_sha256
 
-%autosetup -N -S git
+%autosetup -p1
 cp -a %{SOURCE1} %{SOURCE2} %{SOURCE3} .
-
-# Add and amend the copied files to the initial commit, patch the source code:
-git add --all --force .
-git commit --all --amend --no-edit > /dev/null
-%autopatch -p1
 
 # ---------------
 
@@ -205,11 +196,6 @@ autoreconf --force --verbose
 
 %configure
 %make_build
-
-# Build the documentation in PDF, postscript and HTML versions:
-mkdir -p html/gawk html/gawkinet
-makeinfo --html -I doc -o html/gawk     doc/gawk.texi
-makeinfo --html -I doc -o html/gawkinet doc/gawkinet.texi
 
 # ---------------
 
@@ -236,13 +222,7 @@ ln -sf /usr/libexec/awk %{buildroot}%{_libexecdir}/gawk
 # Install NLS language files:
 %find_lang %{name}
 
-# Install the all the documentation in the same folder - /usr/share/doc/gawk:
-install -m 0755 -d %{buildroot}%{_docdir}/%{name}/html/gawk/
-install -m 0755 -d %{buildroot}%{_docdir}/%{name}/html/gawkinet/
 install -m 0755 -d %{buildroot}%{_docdir}/%{name}/eg/data/
-
-install -m 0644 -p html/gawk/*           %{buildroot}%{_docdir}/%{name}/html/gawk/
-install -m 0644 -p html/gawkinet/*       %{buildroot}%{_docdir}/%{name}/html/gawkinet/
 
 install -m 0644 -p awklib/eg/data/* %{buildroot}%{_docdir}/%{name}/eg/data/
 
@@ -278,7 +258,6 @@ install -m 0644 -p awklib/eg/data/* %{buildroot}%{_docdir}/%{name}/eg/data/
 
 # NOTE: For some reason, adding all files in one line causes RPM build to fail.
 %files doc
-%doc %{_docdir}/%{name}/html
 %doc %{_docdir}/%{name}/eg
 %doc %{_infodir}/gawk_*
 
