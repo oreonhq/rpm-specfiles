@@ -34,8 +34,10 @@ BuildRequires:  perl(Encode::Locale) >= 1
 BuildRequires:  perl(Exporter) >= 5.57
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(HTTP::Date) >= 6
+%if !%{with bootstrap}
 %if %{with perl_HTTP_Message_enables_IO_Compress_Brotli}
 BuildRequires:  perl(IO::Compress::Brotli)
+%endif
 %endif
 BuildRequires:  perl(IO::Compress::Bzip2) >= 2.021
 BuildRequires:  perl(IO::Compress::Deflate)
