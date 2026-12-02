@@ -170,10 +170,12 @@ BuildRequires:  clang
 BuildRequires:  gcc-c++ >= 14.1
 %endif
 
+%if !%{with bootstrap}
 %if %{with tests}
 BuildRequires:  createrepo_c
 BuildRequires:  pkgconfig(cppunit)
 BuildRequires:  rpm-build
+%endif
 %endif
 
 %if %{with modulemd}
@@ -189,11 +191,13 @@ BuildRequires:  systemd-devel
 BuildRequires:  systemd
 %endif
 
+%if !%{with bootstrap}
 %if %{with html} || %{with man}
 BuildRequires:  python3dist(breathe)
 BuildRequires:  python3dist(sphinx) >= 4.1.2
 BuildRequires:  python3dist(sphinx-autoapi)
 BuildRequires:  python3dist(sphinx-rtd-theme)
+%endif
 %endif
 
 %if %{with sanitizers}
