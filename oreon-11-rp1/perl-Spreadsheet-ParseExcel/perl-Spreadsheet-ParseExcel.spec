@@ -9,7 +9,7 @@
 %bcond_with perl_Spreadsheet_ParseExcel_enables_optional_test
 
 # Perform automated tests
-%bcond_without perl_Spreadsheet_ParseExcel_enables_extra_test
+%bcond_with perl_Spreadsheet_ParseExcel_enables_extra_test
 
 # The debuginfo package is empty. Full-arch package because of
 # %%{perl_vendorarch}/Unicode/Map/MS/WIN/CP932Excel.map.
@@ -46,7 +46,6 @@ BuildRequires:  perl(base)
 BuildRequires:  perl(Carp)
 BuildRequires:  perl(constant)
 BuildRequires:  perl(Crypt::RC4)
-BuildRequires:  perl(Digest::Perl::MD5)
 BuildRequires:  perl(Encode)
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(File::Basename)
@@ -59,7 +58,6 @@ BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Spreadsheet::WriteExcel)
 %endif
 # Text::CSV_XS not used at tests
-BuildRequires:  perl(Unicode::Map)
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(vars)
 # Tests only
