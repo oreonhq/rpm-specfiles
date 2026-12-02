@@ -39,10 +39,12 @@ BuildRequires:  libjpeg-devel
 BuildRequires:  libXpm-devel
 BuildRequires:  ghostscript
 
+%if !%{with bootstrap}
 %if %{with tests}
 BuildRequires:  GraphicsMagick
 BuildRequires:  ImageMagick
 BuildRequires:  netpbm-progs
+%endif
 %endif
 
 %description
