@@ -12,7 +12,7 @@ Summary:        Library that provides message digest functions from BSD systems
 Name:           libmd
 Version:        1.3.0
 Release:        1%{?dist}
-License:        BSD-2-Clause AND BSD-3-Clause AND ISC AND Beerware AND LicenseRef-Fedora-Public-Domain
+License:        BSD-2-Clause AND BSD-3-Clause AND ISC AND Beerware AND LicenseRef-Oreon-Public-Domain
 URL:            https://www.hadrons.org/software/libmd/
 Source0:        https://libbsd.freedesktop.org/releases/%{name}-%{version}.tar.xz
 Source1:        https://libbsd.freedesktop.org/releases/%{name}-%{version}.tar.xz.asc
