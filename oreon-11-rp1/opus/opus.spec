@@ -22,6 +22,8 @@ Source1:  https://www.rfc-editor.org/rfc/rfc6716.txt
 Source2:  https://www.rfc-editor.org/rfc/rfc8251.txt
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: autoconf
+BuildRequires: automake
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: make
