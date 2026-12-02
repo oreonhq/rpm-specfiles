@@ -17,7 +17,7 @@
 
 Name: libcanberra
 Version: 0.30
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary: Portable Sound Event Library
 Source0: http://0pointer.de/lennart/projects/libcanberra/libcanberra-%{version}.tar.xz
 Patch0: 0001-gtk-Don-t-assume-all-GdkDisplays-are-GdkX11Displays-.patch
