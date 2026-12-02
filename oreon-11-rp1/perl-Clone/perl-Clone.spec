@@ -59,6 +59,7 @@ BuildRequires:  perl(Taint::Runtime)
 %endif
 
 %{?perl_default_filter}
+Provides:       perl(Clone) = %{version}
 
 %description
 This module provides a clone() method that makes recursive
