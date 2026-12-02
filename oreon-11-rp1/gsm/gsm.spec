@@ -9,6 +9,7 @@
 %global ver_major 1
 %global ver_minor 0
 %global ver_patch 24
+%global _lto_cflags %{nil}
 
 Name:           gsm
 Version:        1.0.24
