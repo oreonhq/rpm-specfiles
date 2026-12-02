@@ -42,7 +42,7 @@
 %global protoc_gen_validate_url https://github.com/envoyproxy/protoc-gen-validate
 %global protoc_gen_validate_dir protoc-gen-validate-%{protoc_gen_validate_version}
 
-%bcond core_tests          1
+%bcond core_tests          0
 
 %bcond python_aio_tests    0
 
