@@ -8,7 +8,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond_without tests
+%bcond_with tests
 
 %bcond_without libheif
 
