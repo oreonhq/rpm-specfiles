@@ -39,6 +39,8 @@ Conflicts:      perl-libwww-perl < 6
 
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}perl\\((HTTP::Date|HTTP::Headers::Util|Win32)\\)$
 
+Provides:       perl(HTTP::Cookies) = %{version}
+
 %description
 This class is for objects that represent a "cookie jar" -- that is, a
 database of all the HTTP cookies that a given LWP::UserAgent object
