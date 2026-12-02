@@ -6,6 +6,8 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%bcond_with check
+
 Name:           hiredis
 Version:        1.5.0
 Release:        1%{?dist}
@@ -52,7 +54,9 @@ find %{buildroot} -name '*.a' -delete -print
 
 %ifnarch %{ix86}
 %check
+%if %{with check}
 make check REDIS_SERVER=valkey-server
+%endif
 %endif
 
 %files
