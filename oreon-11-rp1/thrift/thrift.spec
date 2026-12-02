@@ -70,7 +70,7 @@ URL:     https://thrift.apache.org/
 Source0: https://archive.apache.org/dist/%{name}/%{version}/%{name}-%{version}.tar.gz
 
 Source1: https://repo1.maven.org/maven2/org/apache/thrift/lib%{name}/%{version}/lib%{name}-%{version}.pom
-Source2: https://raw.githubusercontent.com/apache/%{name}/%{version}/bootstrap.sh
+Source2: https://raw.githubusercontent.com/apache/%{name}/v%{version}/bootstrap.sh
 
 Patch: configure-java-prefix.patch
 Patch: no-pip-install.patch
