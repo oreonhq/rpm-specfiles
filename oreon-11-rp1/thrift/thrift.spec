@@ -77,6 +77,7 @@ Patch: no-pip-install.patch
 
 %if 0%{?want_java} > 0
 BuildRequires: oreon-rpm-macros
+BuildRequires: pkgconf
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires: ant >= 1.7
