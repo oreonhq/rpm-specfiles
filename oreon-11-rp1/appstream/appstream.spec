@@ -31,7 +31,6 @@ BuildRequires: gperf
 BuildRequires: itstool
 BuildRequires: libxslt
 BuildRequires: meson >= 0.62
-BuildRequires: qt6-linguist
 BuildRequires: vala
 %if %{with blake3}
 BuildRequires: pkgconfig(libblake3)
