@@ -38,7 +38,7 @@ Name:           openmpi%{?_cc_name_suffix}
 Version:        5.0.11
 Release:        %{autorelease}
 Summary:        Open Message Passing Interface
-License:        BSD-3-Clause-Open-MPI AND mpich2 AND BSD-3-Clause AND LicenseRef-Fedora-Public-Domain AND BSD-4-Clause-UC
+License:        BSD-3-Clause-Open-MPI AND mpich2 AND BSD-3-Clause AND LicenseRef-Oreon-Public-Domain AND BSD-4-Clause-UC
 URL:            http://www.open-mpi.org/
 ExcludeArch:    %{ix86}
 
