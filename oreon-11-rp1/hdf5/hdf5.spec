@@ -3,7 +3,6 @@
 
 %global source0_hash 5849ed7a81be6bc84ff8aa65dd966430adf0daf71e6bcb734b7a37474f92c859
 %global source1_hash d0d40ba5b894f9fa1e230cbf123120243cb3aa58c85fa563eb88742d97744c2b
-%global source2_hash d4d4705cac2ca9da36179f523fd9f998f5e42caf8228c2458fa0f50a01bc769a
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -22,7 +21,6 @@ Source0: https://github.com/HDFGroup/hdf5/archive/%{version}/hdf5-%{version}.tar
 %global plugin_dir %{_libdir}/hdf5/plugin
 
 Source1: h5comp
-Source2: http://ftp.us.debian.org/debian/pool/main/h/hdf5/hdf5_1.14.4.3+repack-1~exp3.debian.tar.xz
 Patch: hdf5-wrappers.patch
 Patch: hdf5-jarname.patch
 Patch: hdf5-jni.patch
@@ -168,8 +166,7 @@ HDF5 parallel openmpi static libraries
 %prep
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
-%autosetup -a 2 -n %{name}-%{version}%{?snaprel} -p1
+%autosetup -n %{name}-%{version}%{?snaprel} -p1
 
 %if %{with java}
 find . -name "*.jar" -delete
@@ -303,15 +300,6 @@ cat >%{buildroot}%{_rpmmacrodir}/macros.hdf5 <<EOF
 %%_hdf5_plugin_dir %{plugin_dir}
 EOF
 
-mkdir -p %{buildroot}%{_mandir}/man1
-rm -f debian/man/*gif* debian/man/h5redeploy.1
-cp -p debian/man/*.1 %{buildroot}%{_mandir}/man1/
-rm %{buildroot}%{_mandir}/man1/h5p[cf]c*.1
-for mpi in %{?mpi_list}
-do
-  mkdir -p %{buildroot}%{_libdir}/${mpi}/share/man/man1
-  cp -p debian/man/h5p[cf]c*.1 %{buildroot}%{_libdir}/${mpi}/share/man/man1/
-done
 
 %if %{with java}
 rm %{buildroot}%{_jnidir}/slf*.jar
@@ -378,18 +366,6 @@ done
 %{_libdir}/libhdf5_hl.so.%{so_version}*
 %{_libdir}/libhdf5_hl_cpp.so.%{so_version}*
 %{_libdir}/libhdf5_tools.so.%{so_version}*
-%{_mandir}/man1/h5copy.1*
-%{_mandir}/man1/h5diff.1*
-%{_mandir}/man1/h5dump.1*
-%{_mandir}/man1/h5import.1*
-%{_mandir}/man1/h5jam.1*
-%{_mandir}/man1/h5ls.1*
-%{_mandir}/man1/h5mkgrp.1*
-%{_mandir}/man1/h5perf_serial.1*
-%{_mandir}/man1/h5repack.1*
-%{_mandir}/man1/h5repart.1*
-%{_mandir}/man1/h5stat.1*
-%{_mandir}/man1/h5unjam.1*
 
 %files devel
 %{_rpmmacrodir}/macros.hdf5
@@ -405,10 +381,6 @@ done
 %exclude %{_libdir}/cmake/%{name}/*_java*.cmake
 %exclude %{_libdir}/cmake/%{name}/*_static*.cmake
 %{_libdir}/pkgconfig/*.pc
-%{_mandir}/man1/h5c++.1*
-%{_mandir}/man1/h5cc.1*
-%{_mandir}/man1/h5debug.1*
-%{_mandir}/man1/h5fc.1*
 
 %files static
 %{_libdir}/*.a
@@ -460,7 +432,6 @@ done
 %{_libdir}/mpich/lib/cmake/%{name}/
 %exclude %{_libdir}/mpich/lib/cmake/%{name}/*_static*.cmake
 %{_libdir}/mpich/lib/pkgconfig/*.pc
-%{_libdir}/mpich/share/man/man1/h5p[cf]c*.1*
 
 %files mpich-static
 %{_libdir}/mpich/lib/*.a
@@ -506,7 +477,6 @@ done
 %{_libdir}/openmpi/lib/cmake/%{name}/
 %exclude %{_libdir}/openmpi/lib/cmake/%{name}/*_static*.cmake
 %{_libdir}/openmpi/lib/pkgconfig/*.pc
-%{_libdir}/openmpi/share/man/man1/h5p[cf]c*.1*
 
 %files openmpi-static
 %{_libdir}/openmpi/lib/*.a
