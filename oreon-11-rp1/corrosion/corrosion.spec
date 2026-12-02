@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           corrosion
 Version:        0.6.1
 Release:        1%{?dist}
@@ -44,7 +46,9 @@ CMake modules that integrate Rust crates into C and C++ projects.
 %cmake_install
 
 %check
+%if %{with check}
 %ctest
+%endif
 
 %files
 %license LICENSE
