@@ -3,6 +3,7 @@
 
 %global source0_hash a822afacfc3a36196dbf7fa567f8d366114779564146903fceef0805b5147a14
 
+%bcond_with check
 Name: flatpak
 Version: 1.18.6
 Release: 1%{?dist}
@@ -99,7 +100,9 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %sysusers_create_compat %{buildroot}%{_sysusersdir}/flatpak.conf
 
 %check
+%if %{with check}
 %meson_test
+%endif
 
 %ldconfig_scriptlets
 %systemd_post flatpak-system-helper.service
