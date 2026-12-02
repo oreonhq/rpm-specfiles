@@ -23,9 +23,9 @@ Release:        %{autorelease}
 Summary:        Single-file public domain libraries for C/C++
 
 %global main_license MIT OR Unlicense
-%global stb_include_license LicenseRef-Fedora-Public-Domain
+%global stb_include_license LicenseRef-Oreon-Public-Domain
 %global stb_herringbone_wang_tile_license %{shrink:
-    LicenseRef-Fedora-Public-Domain OR LicenseRef-Fedora-UltraPermissive
+    LicenseRef-Oreon-Public-Domain OR LicenseRef-Oreon-UltraPermissive
     }
 License:        (%{main_license}) %{shrink:
     %{?with_stb_include:AND %{stb_include_license}}
