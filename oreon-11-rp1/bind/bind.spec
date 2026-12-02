@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 9e1443a40a72a30272cbc3196d020a6b2e26937111c83e59e101e82e1e3b4fef
+%global _lto_cflags %{nil}
 
 Name: bind
 Version: 9.20.30
