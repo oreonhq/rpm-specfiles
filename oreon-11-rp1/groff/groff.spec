@@ -395,6 +395,8 @@ fi
 %{_datadir}/%{name}/%{version}/tmac/pdfpic.tmac
 %{_datadir}/%{name}/%{version}/tmac/pic.tmac
 %{_datadir}/%{name}/%{version}/tmac/ps.tmac
+%{_datadir}/%{name}/%{version}/tmac/X.tmac
+%{_datadir}/%{name}/%{version}/tmac/Xps.tmac
 %{_datadir}/%{name}/%{version}/tmac/psatk.tmac
 %{_datadir}/%{name}/%{version}/tmac/psold.tmac
 %{_datadir}/%{name}/%{version}/tmac/pspic.tmac
@@ -484,8 +486,6 @@ fi
 %files x11
 # data
 %{_datadir}/%{name}/%{version}/font/devX*/
-%{_datadir}/%{name}/%{version}/tmac/X.tmac
-%{_datadir}/%{name}/%{version}/tmac/Xps.tmac
 %{_datadir}/X11/app-defaults/GXditview
 %{_datadir}/X11/app-defaults/GXditview-color
 %{_datadir}/%{name}/%{version}/font/FontMap-X11
