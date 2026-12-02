@@ -10,7 +10,7 @@
 Name:           augeas
 Version:        1.15.0
 Summary:        A library for changing configuration files
-License:        LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND (GPL-3.0-or-later WITH Bison-exception-2.2) AND Kazlib AND GPL-2.0-or-later AND BSD-2-Clause AND LicenseRef-Fedora-Public-Domain
+License:        LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND (GPL-3.0-or-later WITH Bison-exception-2.2) AND Kazlib AND GPL-2.0-or-later AND BSD-2-Clause AND LicenseRef-Oreon-Public-Domain
 
 %global forgeurl https://github.com/rwmjones/augeas
 %global commit 8e7cb3a9a2002144081c90647e3a2bc17fb9705f
