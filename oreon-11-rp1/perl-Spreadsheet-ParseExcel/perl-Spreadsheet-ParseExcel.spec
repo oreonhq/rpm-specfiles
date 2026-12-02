@@ -6,7 +6,7 @@
 
 
 # Perform optional tests
-%bcond_without perl_Spreadsheet_ParseExcel_enables_optional_test
+%bcond_with perl_Spreadsheet_ParseExcel_enables_optional_test
 
 # Perform automated tests
 %bcond_without perl_Spreadsheet_ParseExcel_enables_extra_test
@@ -55,7 +55,9 @@ BuildRequires:  perl(IO::File)
 BuildRequires:  perl(Jcode)
 BuildRequires:  perl(OLE::Storage_Lite) >= 0.19
 BuildRequires:  perl(Scalar::Util)
+%if %{with perl_Spreadsheet_ParseExcel_enables_optional_test}
 BuildRequires:  perl(Spreadsheet::WriteExcel)
+%endif
 # Text::CSV_XS not used at tests
 BuildRequires:  perl(Unicode::Map)
 BuildRequires:  perl(utf8)
