@@ -46,6 +46,9 @@ Requires:       perl(IO::File)
 Requires:       perl(URI)
 
 %{?perl_default_filter}
+Provides:       perl(HTML::Parser) = %{version}
+Provides:       perl(HTML::Entities)
+Provides:       perl(HTML::HeadParser)
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}perl\\(HTML::Tagset\\)$
 
 %description
