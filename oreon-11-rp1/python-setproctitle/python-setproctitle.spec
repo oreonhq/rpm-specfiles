@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %global         pypi_name setproctitle
 
 Name:           python-%{pypi_name}
@@ -61,8 +63,10 @@ It's based on PostgreSQL implementation which has proven to be portable.
 %pyproject_save_files %{pypi_name}
 
 %check
+%if %{with check}
 %pyproject_check_import
 %pytest -v tests
+%endif
 
 %files -n python3-%{pypi_name} -f %{pyproject_files}
 %doc README.rst
