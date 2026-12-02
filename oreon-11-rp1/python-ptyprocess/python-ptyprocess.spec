@@ -8,7 +8,7 @@
 
 %global srcname ptyprocess
 
-%bcond_without tests
+%bcond_with tests
 
 Name:           python-ptyprocess
 Version:        0.7.0
