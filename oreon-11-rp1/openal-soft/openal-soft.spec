@@ -12,7 +12,7 @@ Version:        1.24.2
 Release:        %{autorelease}
 Summary:        Software implementation of the OpenAL 3D audio API
 
-License:        LGPL-2.0-or-later AND BSD-3-Clause AND GPL-2.0-or-later AND Apache-2.0 AND (LGPL-2.0-or-later AND BSD-3-Clause) AND (MIT WITH fmt-exception) AND NCL AND MIT AND LicenseRef-Fedora-Public-Domain
+License:        LGPL-2.0-or-later AND BSD-3-Clause AND GPL-2.0-or-later AND Apache-2.0 AND (LGPL-2.0-or-later AND BSD-3-Clause) AND (MIT WITH fmt-exception) AND NCL AND MIT AND LicenseRef-Oreon-Public-Domain
 URL:            https://openal-soft.org/
 VCS:            https://github.com/kcat/openal-soft
 Source0:        openal-soft-1.24.2-clean.tar.xz
