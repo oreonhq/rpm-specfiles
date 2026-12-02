@@ -25,7 +25,7 @@ BuildRequires:  pkgconf
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwayland-devel
-BuildRequires:  wayland-protocols
+BuildRequires:  pkgconfig(wayland-protocols)
 
 %description
 A Qt 6 library that exposes the Wayland wl-layer-shell protocol.
