@@ -8,6 +8,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%global _lto_cflags %{nil}
 Name:           rust
 Version:        1.100.0
 Release:        1%{?dist}
