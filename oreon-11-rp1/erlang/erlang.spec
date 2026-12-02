@@ -17,6 +17,7 @@
 %global __with_java %{with java}
 %global jinterface_ver 1.14.1
 %global __with_wxwidgets %{with wx}
+%global _lto_cflags %{nil}
 
 Name:		erlang
 Version:	27.3.4.19
