@@ -12,8 +12,8 @@ Version:        0.3.113
 Release:        1%{?dist}
 Summary:        Linux-native asynchronous I/O access library
 License:        LGPL-2.1-or-later
-URL:            https://pagure.io/libaio
-Source0:        http://ftp.de.debian.org/debian/pool/main/liba/libaio/libaio_%{version}.orig.tar.gz
+URL:            https://codeberg.org/jmoyer/libaio
+Source0:        https://codeberg.org/jmoyer/libaio/releases/download/libaio-%{version}/libaio-%{version}.tar.gz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  gcc
