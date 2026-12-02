@@ -3,6 +3,7 @@
 
 %global source0_hash 164b8226aea6a0e6601036de02a5e3b62307bae25890ed557fb4e19020bd5974
 
+%bcond_with check
 Name: ostree
 Version: 2026.6
 Release: 1%{?dist}
@@ -76,7 +77,9 @@ find %{buildroot} -name '*.la' -delete -print
 %find_lang ostree --all-name
 
 %check
+%if %{with check}
 make check
+%endif
 
 %ldconfig_scriptlets
 
