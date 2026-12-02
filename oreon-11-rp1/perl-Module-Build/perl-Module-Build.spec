@@ -1,5 +1,10 @@
 %global source0_hash 66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f
 
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
+%bcond bootstrap 0
+%oreon_bootstrap
+
+
 %global cpan_version_major 0.42
 %global cpan_version_minor 34
 %global cpan_version %{cpan_version_major}%{?cpan_version_minor}
@@ -18,6 +23,7 @@ Source0:        https://cpan.metacpan.org/authors/id/L/LE/LEONT/Module-Build-0.4
 # Handle missing ExtUtils::CBuilder as a missing compiler, bug #1547165.
 Patch1:         Module-Build-0.4231-Do-not-die-on-missing-ExtUtils-CBuilder-in-have_c_co.patch
 BuildArch:      noarch
+BuildRequires: oreon-rpm-macros
 BuildRequires:  coreutils
 BuildRequires:  perl-devel
 BuildRequires:  perl-generators
