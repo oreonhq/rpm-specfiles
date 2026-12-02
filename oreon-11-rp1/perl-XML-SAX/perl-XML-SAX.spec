@@ -53,6 +53,9 @@ Requires:       perl(LWP::UserAgent)
 %global __requires_exclude ^perl\\(XML::SAX::PurePerl
 %global __provides_exclude ^perl\\(XML::SAX::PurePerl\\)$
 
+Provides:       perl(XML::SAX) = %{version}
+Provides:       perl(XML::SAX::ParserFactory)
+
 %description
 XML::SAX consists of several framework classes for using and building
 Perl SAX2 XML parsers, filters, and drivers. It is designed around the
