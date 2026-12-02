@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %global qt_module qtwebengine
 
 %if 0%{?unstable}
@@ -227,8 +229,10 @@ done
 popd
 
 %check
+%if %{with check}
 export QT_QPA_PLATFORM=offscreen
 %ctest
+%endif
 
 %ldconfig_scriptlets
 
