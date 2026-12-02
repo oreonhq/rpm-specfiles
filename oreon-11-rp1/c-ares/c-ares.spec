@@ -9,7 +9,7 @@
 
 Name: c-ares
 Version: 1.34.9
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Library for asynchronous DNS requests
 License: MIT
 URL: https://c-ares.org/
@@ -36,6 +36,7 @@ Summary: Development files for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Provides: c-ares-devel%{?_isa} = %{version}-%{release}
 Provides: pkgconfig(libcares) = %{version}
+Provides: cmake(c-ares) = %{version}
 
 %description devel
 Headers and libraries for %{name}.
