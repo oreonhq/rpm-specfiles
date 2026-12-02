@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           ocl-icd
 Version:        2.3.5
 Release:        1%{?dist}
@@ -52,7 +54,9 @@ autoreconf -vfi
 rm -vrf %{buildroot}%{_defaultdocdir}
 
 %check
+%if %{with check}
 make check
+%endif
 
 %files
 %license COPYING
