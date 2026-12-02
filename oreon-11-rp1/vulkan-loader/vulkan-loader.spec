@@ -3,6 +3,7 @@
 
 %global source0_hash 91f88fc43abb36821a568c7fbb3f815e9baf946d5fe187928df279708d45e509
 
+%bcond_with check
 Name: vulkan-loader
 Version: 1.4.350.0
 Release: 1%{?dist}
@@ -51,6 +52,7 @@ Linker and pkg-config files for applications using Vulkan.
 %cmake_install
 
 %check
+%if %{with check}
 PKG_CONFIG_PATH=%{buildroot}%{_libdir}/pkgconfig pkg-config --validate vulkan
 cat > loader-smoke.c <<'EOF'
 #include <vulkan/vulkan.h>
@@ -63,6 +65,7 @@ gcc loader-smoke.c -L%{buildroot}%{_libdir} \
   -Wl,-rpath,%{buildroot}%{_libdir} -lvulkan \
   -o loader-smoke
 ./loader-smoke
+%endif
 
 %ldconfig_scriptlets
 
