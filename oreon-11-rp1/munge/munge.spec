@@ -79,7 +79,6 @@ echo '%{source4_hash}  %{SOURCE4}' | sha256sum -c -
 %autosetup -N -S git
 cp "%{SOURCE4}"  README-Oreon.md
 
-%autopatch
 
 %build
 %configure  --disable-static --with-crypto-lib=openssl --runstatedir="%{_rundir}" --with-systemdunitdir="%{_unitdir}"  --with-sysconfigdir="%{_sysconfdir}/sysconfig/" --with-logrotateddir="%{_sysconfdir}/logrotate.d/"
