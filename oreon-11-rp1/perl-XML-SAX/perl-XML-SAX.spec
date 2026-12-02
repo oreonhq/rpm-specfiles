@@ -55,6 +55,7 @@ Requires:       perl(LWP::UserAgent)
 
 Provides:       perl(XML::SAX) = %{version}
 Provides:       perl(XML::SAX::ParserFactory)
+Provides:       perl(XML::SAX::DocumentLocator)
 
 %description
 XML::SAX consists of several framework classes for using and building
