@@ -2,6 +2,7 @@
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
+%bcond_with check
 %oreon_bootstrap
 
 
@@ -44,6 +45,8 @@ BuildRequires:	perl(Data::Dumper)
 BuildRequires:	perl(Test::More) >= 0.62
 BuildRequires:	perl(threads)
 # Extra Tests
+%if %{with check}
+%if !%{with bootstrap}
 %if !%{defined perl_bootstrap}
 BuildRequires:	perl(Test::Pod) >= 1.14
 BuildRequires:	perl(Test::Pod::Coverage) >= 1.04
@@ -51,6 +54,8 @@ BuildRequires:	perl(Test::Spellunker)
 BuildRequires:	perl(Test::Synopsis)
 %if 0%{?with_valgrind}
 BuildRequires:	perl(Test::Valgrind)
+%endif
+%endif
 %endif
 %endif
 # Dependencies
