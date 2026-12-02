@@ -1106,7 +1106,6 @@ mv -v %{buildroot}/usr/sbin/* %{buildroot}%{_bindir}/
 %endif
 
 %if %{without upstream}
-# This requires https://pagure.io/setup/pull-request/50
 # We skip this on upstream builds so that new users and groups
 # can be added without breaking the build.
 IGNORED=empower \
