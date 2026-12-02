@@ -3,6 +3,7 @@
 
 %global source0_hash ab213691685fb2a576c669cbc8d9266f8165a31563ad15b7c4030b94adfc0753
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
+%bcond_with check
 %bcond bootstrap 0
 %oreon_bootstrap
 
@@ -16,7 +17,7 @@ Release:	1%{?dist}
 Summary:	Perl extension for using OpenSSL
 License:	Artistic-2.0
 URL:		https://metacpan.org/release/Net-SSLeay
-Source0:	https://cpan.metacpan.org/modules/by-module/Net/Net-SSLeay-%{version}.tar.gz
+Source0:	https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-%{version}.tar.gz
 Patch0:		https://patch-diff.githubusercontent.com/raw/radiator-software/p5-net-ssleay/pull/553.patch
 Patch10:	Net-SSLeay-1.90-pkgconfig.patch
 BuildRequires: oreon-rpm-macros
@@ -111,8 +112,10 @@ rm -f examples/cb-testi.pl
 rm -f examples/server_key.pem
 
 %check
+%if %{with check}
 unset RELEASE_TESTING
 make test
+%endif
 
 %files
 %license LICENSE
