@@ -28,6 +28,8 @@ Requires:       bc
 Requires:       netpbm-progs
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: autoconf
+BuildRequires: automake
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  make
