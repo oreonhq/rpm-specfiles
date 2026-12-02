@@ -21,7 +21,7 @@ Release:        %{autorelease}
 Summary:        Instrument file software library
 
 URL:            http://www.swamiproject.org/
-License:        LGPL-2.1-only AND LicenseRef-Fedora-Public-Domain
+License:        LGPL-2.1-only AND LicenseRef-Oreon-Public-Domain
 SourceLicense:  %{license} AND GPL-2.0-only
 
 %global forgeurl https://github.com/swami/libinstpatch
