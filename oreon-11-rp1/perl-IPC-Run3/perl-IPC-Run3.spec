@@ -35,6 +35,8 @@ BuildRequires:  perl(Test::Pod)
 
 Patch0:         0001-test-and-fix-for-RT-52317-Calling-run3-garbles-STDIN.patch
 
+Provides:       perl(IPC::Run3) = %{version}
+
 %description
 This module allows you to run a subprocess and redirect stdin, stdout,
 and/or stderr to files and perl data structures. It aims to satisfy 99% of
@@ -43,7 +45,7 @@ API and none of the bloat and rarely used features of IPC::Run.
 
 %prep
 %oreon_sha256
-%setup -q -n IPC-Run3-%{version}
+%autosetup -p1 -n IPC-Run3-%{version}
 
 %build
 %{__perl} Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
