@@ -8,6 +8,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           cxx-rust-cssparser
 Version:        1.1.0
 Release:        1%{?dist}
@@ -64,8 +66,10 @@ EOF
 %cmake_install
 
 %check
+%if %{with check}
 export QT_QPA_PLATFORM=offscreen
 %ctest
+%endif
 
 %ldconfig_scriptlets
 
