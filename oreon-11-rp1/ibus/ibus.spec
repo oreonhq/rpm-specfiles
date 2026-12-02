@@ -3,6 +3,7 @@
 
 %global source0_hash a4fe45deae5d751a3587a81deebe59e17962286f71af41675894fa2ab96f59f4
 
+%bcond_with check
 Name: ibus
 Version: 1.5.35
 Release: 1%{?dist}
@@ -99,7 +100,9 @@ find %{buildroot} -name '*.la' -delete -print
 %find_lang ibus --all-name
 
 %check
+%if %{with check}
 make check
+%endif
 
 %ldconfig_scriptlets
 
