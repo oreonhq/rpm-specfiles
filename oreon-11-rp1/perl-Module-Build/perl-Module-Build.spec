@@ -66,11 +66,13 @@ BuildRequires:  perl(Parse::CPAN::Meta) >= 1.4401
 BuildRequires:  perl(Perl::OSType) >= 1
 BuildRequires:  perl(strict)
 # Optional tests:
+%if !%{with bootstrap}
 %if !%{defined perl_bootstrap}
 %if %{with perl_Module_Build_enables_optional_test}
 BuildRequires:  perl(Archive::Zip)
 BuildRequires:  perl(File::ShareDir) >= 1.00
 BuildRequires:  perl(PAR::Dist)
+%endif
 %endif
 %endif
 BuildRequires:  perl(TAP::Harness)
@@ -100,10 +102,12 @@ Requires:       perl(Module::Metadata) >= 1.000002
 Requires:       perl(Perl::OSType) >= 1
 Requires:       perl(TAP::Harness::Env)
 Requires:       perl(Test::Harness)
+%if !%{with bootstrap}
 %if !%{defined perl_bootstrap}
 # Optional run-time needed for Software::License license identifier,
 # bug #1152319
 Requires:       perl(Software::License)
+%endif
 %endif
 # Optional run-time needed for generating documentation from POD:
 Requires:       perl(Pod::Html)
@@ -148,11 +152,13 @@ Summary:        Tests for %{name}
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       perl-Test-Harness
 # Optional tests:
+%if !%{with bootstrap}
 %if !%{defined perl_bootstrap}
 %if %{with perl_Module_Build_enables_optional_test}
 Requires:       perl(Archive::Zip)
 Requires:       perl(File::ShareDir) >= 1.00
 Requires:       perl(PAR::Dist)
+%endif
 %endif
 %endif
 Requires:       perl(TAP::Harness)
