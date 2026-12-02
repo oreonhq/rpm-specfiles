@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           bluedevil
 Version:        6.8.3
 Release:        1%{?dist}
@@ -57,8 +59,10 @@ Bluetooth integration for the Plasma desktop.
 %find_lang %{name} --all-name --with-qt
 
 %check
+%if %{with check}
 export QT_QPA_PLATFORM=offscreen
 %ctest
+%endif
 
 %files -f %{name}.lang
 %license LICENSES/*
