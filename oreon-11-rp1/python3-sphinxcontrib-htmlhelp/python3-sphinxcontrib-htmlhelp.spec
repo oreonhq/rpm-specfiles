@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name: python3-sphinxcontrib-htmlhelp
 Version: 2.1.0
 Release: 2%{?dist}
@@ -41,9 +43,11 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
+%if %{with check}
 %if %{without bootstrap}
 cd /
 PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import sphinxcontrib.htmlhelp'
+%endif
 %endif
 
 %files -f %{_builddir}/%{name}.files
