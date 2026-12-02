@@ -8,15 +8,13 @@
 
 %undefine __cmake_in_source_build
 
-%bcond_with     bootstrap
-
 Name:           codec2
 Version:        1.2.0
 Release:        1%{?dist}
 Summary:        Next-Generation Digital Voice for Two-Way Radio
 License:        LGPL-2.1-only
 
-URL:            http://rowetel.com/codec2.html
+URL:            https://github.com/drowe67/codec2
 Source0:        https://github.com/drowe67/codec2/archive/%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
@@ -25,9 +23,6 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires:  cmake
 BuildRequires:  libsamplerate-devel
-%if %{without bootstrap}
-BuildRequires:  lpcnetfreedv-devel
-%endif
 BuildRequires:  speex-devel
 BuildRequires:  speexdsp-devel
 BuildRequires:  ninja-build
@@ -59,9 +54,7 @@ Example code for Codec 2
 
 %build
 %cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-%if %{without bootstrap}
-       -DLPCNET=ON
-%endif
+       -DLPCNET=OFF
 
 %cmake_build
 
