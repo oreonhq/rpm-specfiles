@@ -10,7 +10,7 @@ Name:           perl-IO-HTML
 Version:        1.004
 Release:        1%{?dist}
 Summary:        Open an HTML file with automatic character set detection
-License:        (GPL-1.0-or-later OR Artistic-1.0-Perl) AND LicenseRef-Fedora-Public-Domain
+License:        (GPL-1.0-or-later OR Artistic-1.0-Perl) AND LicenseRef-Oreon-Public-Domain
 URL:            https://metacpan.org/release/IO-HTML
 Source0:        https://cpan.metacpan.org/authors/id/C/CJ/CJM/IO-HTML-%{version}.tar.gz
 Patch0:         IO-HTML-1.004-Normalize-a-shebang.patch
