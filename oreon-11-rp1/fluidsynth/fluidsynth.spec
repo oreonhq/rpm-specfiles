@@ -13,7 +13,7 @@ Version:      2.6.3
 Release:      1%{?dist}
 URL:          http://www.fluidsynth.org/
 Source0:      https://github.com/Fluidsynth/fluidsynth/archive/v%{version}/fluidsynth-%{version}.tar.gz
-Source1:      https://github.com/kthohr/gcem/archive/refs/tags/gcem-1.18.0.tar.gz
+Source1:      https://github.com/kthohr/gcem/archive/refs/tags/v1.18.0.tar.gz
 License:      LGPL-2.1-or-later
 Requires:     fluidsynth-libs%{?_isa} = %{version}-%{release}
 Recommends:   fluid-soundfont-gm
