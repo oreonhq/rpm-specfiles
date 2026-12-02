@@ -26,7 +26,7 @@
 
 Name: gcc
 Version: 16.2.0
-Release: 15%{?dist}
+Release: 16%{?dist}
 %global gcc_major %(echo %{version} | cut -d. -f1)
 %ifarch aarch64
 %global gcc_target_platform aarch64-unknown-linux-gnu
