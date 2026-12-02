@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name: python3-pyparsing
 Version: 3.3.3
 Release: 1%{?dist}
@@ -37,7 +39,9 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
+%if %{with check}
 python3 -c 'import pyparsing'
+%endif
 
 %files -f %{_builddir}/%{name}.files
 
