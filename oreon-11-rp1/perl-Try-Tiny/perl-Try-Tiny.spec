@@ -41,6 +41,8 @@ Requires:	perl(Sub::Util)
 
 %global __provides_exclude_from %{?__provides_exclude_from:%__provides_exclude_from|}^%{_docdir}/
 
+Provides:       perl(Try::Tiny) = %{version}
+
 %description
 This module provides bare bones try/catch statements that are designed to
 minimize common mistakes with eval blocks, and NOTHING else.
