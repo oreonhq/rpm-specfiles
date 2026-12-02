@@ -10,7 +10,16 @@
 %global annobin_ver 13.33
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
+%bcond_with ada
+%bcond_with d
 %oreon_bootstrap
+%global gcc_host_languages c,c++,fortran,objc,obj-c++,go,m2,cobol,algol68,lto
+%if %{with d}
+%global gcc_host_languages c,c++,fortran,objc,obj-c++,go,d,m2,cobol,algol68,lto
+%endif
+%if %{with ada}
+%global gcc_host_languages %{gcc_host_languages},ada
+%endif
 %global gcc_3stage 0
 %global __brp_python_bytecompile %{nil}
 %global __strip %{_builddir}/gcc-host-strip
@@ -57,10 +66,14 @@ BuildRequires: file
 BuildRequires: python3
 BuildRequires: libxml2-devel
 BuildRequires: doxygen
+%if %{with ada}
 BuildRequires: gcc-gnat
 BuildRequires: libgnat
+%endif
+%if %{with d}
 BuildRequires: gcc-gdc
 BuildRequires: libgphobos-static
+%endif
 %ifarch x86_64
 BuildRequires: llvm
 BuildRequires: lld
@@ -320,12 +333,14 @@ Requires: libgcc%{?_isa} = %{version}-%{release}
 Objective-C runtime library.
 
 %if %{without bootstrap} && !0%{?bootstrap}
+%if %{with d}
 %package -n gcc-gdc
 Summary: GNU D compiler
 Requires: gcc%{?_isa} = %{version}-%{release}
 Requires: libgphobos%{?_isa} = %{version}-%{release}
 %description -n gcc-gdc
 D support for the GNU Compiler Collection.
+%endif
 
 %package -n gcc-gm2
 Summary: GNU Modula-2 compiler
@@ -348,12 +363,14 @@ Requires: libga68%{?_isa} = %{version}-%{release}
 %description -n gcc-algol68
 Algol 68 support for the GNU Compiler Collection.
 
+%if %{with ada}
 %package -n gcc-gnat
 Summary: GNU Ada compiler
 Requires: gcc-c++%{?_isa} = %{version}-%{release}
 Requires: libgnat%{?_isa} = %{version}-%{release}
 %description -n gcc-gnat
 Ada support for the GNU Compiler Collection.
+%endif
 
 %package -n gcc-go
 Summary: GNU Go compiler
@@ -368,6 +385,7 @@ License: GFDL-1.3-or-later
 %description -n libstdc++-docs
 Documentation for the GNU Standard C++ Library.
 
+%if %{with d}
 %package -n libgphobos
 Summary: GNU D runtime
 License: GPL-3.0-or-later WITH GCC-exception-3.1
@@ -381,6 +399,7 @@ License: GPL-3.0-or-later WITH GCC-exception-3.1
 Requires: libgphobos%{?_isa} = %{version}-%{release}
 %description -n libgphobos-static
 Static D runtime library.
+%endif
 
 %package -n libgm2
 Summary: GNU Modula-2 runtime
@@ -424,6 +443,7 @@ Requires: libga68%{?_isa} = %{version}-%{release}
 %description -n libga68-static
 Static Algol 68 runtime library.
 
+%if %{with ada}
 %package -n libgnat
 Summary: GNU Ada runtime
 License: GPL-3.0-or-later WITH GCC-exception-3.1
@@ -445,6 +465,7 @@ License: GPL-3.0-or-later WITH GCC-exception-3.1
 Requires: libgnat-devel%{?_isa} = %{version}-%{release}
 %description -n libgnat-static
 Static Ada runtime library.
+%endif
 
 %package -n libgo
 Summary: Go runtime
@@ -665,7 +686,7 @@ cd %{_builddir}/gcc-build
 step host-configure common \
   --enable-shared \
   --with-linker-hash-style=gnu \
-  --enable-languages=c,c++,fortran,objc,obj-c++,go,d,m2,cobol,algol68,ada,lto \
+  --enable-languages=%{gcc_host_languages} \
   --enable-default-pie \
   --enable-linker-build-id \
 %if %{gcc_3stage}
@@ -1130,7 +1151,13 @@ req="cpp gcc gcc-c++ gcc-gdb-plugin gcc-plugin-devel gcc-plugin-annobin libgcc l
 req="$req libquadmath libquadmath-devel libquadmath-static"
 %endif
 %if %{without bootstrap} && !0%{?bootstrap}
-req="$req gcc-gdc gcc-gm2 gcc-gcobol gcc-algol68 gcc-gnat gcc-go libstdc++-docs libgphobos libgphobos-static libgm2 libgm2-static libgcobol libgcobol-static libga68 libga68-static libgnat libgnat-devel libgnat-static libgo libgo-devel libgo-static libgccjit libgccjit-devel libgdiagnostics libgdiagnostics-devel"
+req="$req gcc-gm2 gcc-gcobol gcc-algol68 gcc-go libstdc++-docs libgm2 libgm2-static libgcobol libgcobol-static libga68 libga68-static libgo libgo-devel libgo-static libgccjit libgccjit-devel libgdiagnostics libgdiagnostics-devel"
+%if %{with d}
+req="$req gcc-gdc libgphobos libgphobos-static"
+%endif
+%if %{with ada}
+req="$req gcc-gnat libgnat libgnat-devel libgnat-static"
+%endif
 %ifarch x86_64
 req="$req libgomp-offload-nvptx libgomp-offload-amdgcn gcc-offload-nvptx gcc-offload-amdgcn"
 %endif
@@ -1160,11 +1187,15 @@ done
 %if %{without bootstrap} && !0%{?bootstrap}
 %ldconfig_scriptlets -n libgccjit
 %ldconfig_scriptlets -n libgdiagnostics
+%if %{with d}
 %ldconfig_scriptlets -n libgphobos
+%endif
 %ldconfig_scriptlets -n libgm2
 %ldconfig_scriptlets -n libgcobol
 %ldconfig_scriptlets -n libga68
+%if %{with ada}
 %ldconfig_scriptlets -n libgnat
+%endif
 %ldconfig_scriptlets -n libgo
 %endif
 
@@ -1239,23 +1270,29 @@ done
 %files -n libobjc -f %{_builddir}/gcc-split/libobjc.files
 %license COPYING.RUNTIME COPYING3.LIB
 %if %{without bootstrap} && !0%{?bootstrap}
+%if %{with d}
 %files -n gcc-gdc -f %{_builddir}/gcc-split/gcc-gdc.files
 %license COPYING3
+%endif
 %files -n gcc-gm2 -f %{_builddir}/gcc-split/gcc-gm2.files
 %license COPYING3
 %files -n gcc-gcobol -f %{_builddir}/gcc-split/gcc-gcobol.files
 %license COPYING3
 %files -n gcc-algol68 -f %{_builddir}/gcc-split/gcc-algol68.files
 %license COPYING3
+%if %{with ada}
 %files -n gcc-gnat -f %{_builddir}/gcc-split/gcc-gnat.files
 %license COPYING3
+%endif
 %files -n gcc-go -f %{_builddir}/gcc-split/gcc-go.files
 %license COPYING3
 %files -n libstdc++-docs -f %{_builddir}/gcc-split/libstdc++-docs.files
+%if %{with d}
 %files -n libgphobos -f %{_builddir}/gcc-split/libgphobos.files
 %license COPYING.RUNTIME COPYING3.LIB
 %files -n libgphobos-static -f %{_builddir}/gcc-split/libgphobos-static.files
 %license COPYING.RUNTIME COPYING3.LIB
+%endif
 %files -n libgm2 -f %{_builddir}/gcc-split/libgm2.files
 %license COPYING.RUNTIME COPYING3.LIB
 %files -n libgm2-static -f %{_builddir}/gcc-split/libgm2-static.files
@@ -1268,12 +1305,14 @@ done
 %license COPYING.RUNTIME COPYING3.LIB
 %files -n libga68-static -f %{_builddir}/gcc-split/libga68-static.files
 %license COPYING.RUNTIME COPYING3.LIB
+%if %{with ada}
 %files -n libgnat -f %{_builddir}/gcc-split/libgnat.files
 %license COPYING.RUNTIME COPYING3.LIB
 %files -n libgnat-devel -f %{_builddir}/gcc-split/libgnat-devel.files
 %license COPYING3
 %files -n libgnat-static -f %{_builddir}/gcc-split/libgnat-static.files
 %license COPYING.RUNTIME COPYING3.LIB
+%endif
 %files -n libgo -f %{_builddir}/gcc-split/libgo.files
 %license libgo/LICENSE
 %files -n libgo-devel -f %{_builddir}/gcc-split/libgo-devel.files
