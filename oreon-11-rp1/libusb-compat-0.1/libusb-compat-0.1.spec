@@ -15,6 +15,8 @@ URL:            https://github.com/libusb/libusb-compat-0.1
 Source0:        https://github.com/libusb/libusb-compat-0.1/releases/download/v%{version}/libusb-compat-%{version}.tar.bz2
 Patch0:         libusb-config-multilib.patch
 BuildRequires: oreon-rpm-macros
+BuildRequires: autoconf
+BuildRequires: automake
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  libtool
