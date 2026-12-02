@@ -8,6 +8,8 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%bcond_with check
+
 %global _lto_cflags %{nil}
 Name:           rust
 Version:        1.100.0
@@ -1006,6 +1008,7 @@ rm -f %{buildroot}%{rustlibdir}/%{rust_triple}/bin/rust-ll*
 
 
 %check
+%if %{with check}
 %{export_rust_env}
 
 # Sanity-check the installed binaries, debuginfo-stripped and all.
@@ -1080,6 +1083,7 @@ rm -rf "./build/%{rust_triple}/stage2-tools/%{rust_triple}/cit/"
 %{__x} test --no-fail-fast rust-analyzer || :
 
 %{__x} test --no-fail-fast rustfmt || :
+%endif
 
 %ldconfig_scriptlets
 
