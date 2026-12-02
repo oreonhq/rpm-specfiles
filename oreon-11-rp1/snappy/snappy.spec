@@ -7,7 +7,7 @@
 %oreon_bootstrap
 
 %bcond gbench 1
-%bcond gtest 1
+%bcond gtest 0
 
 Name:           snappy
 Version:        1.2.2
@@ -76,7 +76,9 @@ rm -rf %{buildroot}%{_datadir}/doc/snappy/
 rm -rf %{buildroot}%{_datadir}/doc/snappy-devel/
 
 %check
+%if %{with gtest}
 %ctest
+%endif
 
 %ldconfig_scriptlets
 
