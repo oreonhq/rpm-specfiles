@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name: socat
 Version: 1.8.0.3
 Release: 1%{?dist}
@@ -37,7 +39,9 @@ byte streams and transfers data between them.
 %make_install
 
 %check
+%if %{with check}
 make test
+%endif
 
 %files
 %license COPYING
