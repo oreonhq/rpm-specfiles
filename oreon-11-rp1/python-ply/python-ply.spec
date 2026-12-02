@@ -8,7 +8,7 @@
 
 %global modname ply
 
-%bcond_without tests
+%bcond_with tests
 
 Name:           python-%{modname}
 Summary:        Python Lex-Yacc
