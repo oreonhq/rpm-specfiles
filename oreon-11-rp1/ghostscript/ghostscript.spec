@@ -184,8 +184,6 @@ grep -q '0123456789' gstest/alphabet.txt
 %{_bindir}/ps2ps2
 %{_bindir}/unix-lpr.sh
 %{_mandir}/man1/*.1*
-%{_libdir}/cups
-%{_datadir}/cups
 
 %files -n libgs
 %license LICENSE
