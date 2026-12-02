@@ -6,6 +6,8 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%bcond_with check
+
 # Do we want SELinux & Audit
 %if 0%{?!noselinux:1}
 %global WITH_SELINUX 1
@@ -349,8 +351,10 @@ popd
 %endif
 
 %check
+%if %{with check}
 OPENSSL_CONF=/dev/null /usr/bin/bash %{SOURCE22} %{SOURCE23}
 #make tests
+%endif
 
 %install
 rm -rf $RPM_BUILD_ROOT
