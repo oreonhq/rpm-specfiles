@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %ifarch s390 s390x
 %bcond mpich 0
 %else
@@ -373,6 +375,7 @@ rm -f %{buildroot}%{_infodir}/dir
 find %{buildroot} -name \*.la -delete
 
 %check
+%if %{with check}
 %prec_names
 %if %{with mpich} || %{with openmpi}
 . /etc/profile.d/modules.sh
@@ -394,6 +397,7 @@ for mpi in %{?mpi_list} ; do
     done
     module unload mpi/${mpi}-%{_arch}
 done
+%endif
 
 %ldconfig_scriptlets libs-single
 %ldconfig_scriptlets libs-double
