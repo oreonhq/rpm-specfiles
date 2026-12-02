@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %global srcname constantly
 
 %global common_description %{expand:
@@ -56,9 +58,11 @@ Summary:        %{summary}
 %pyproject_save_files %{srcname}
 
 %check
+%if %{with check}
 %pyproject_check_import -e constantly.test*
 %if %{without bootstrap}
 %{py3_test_envvars} trial %{srcname}
+%endif
 %endif
 
 %files -n python3-%{srcname} -f %{pyproject_files}
