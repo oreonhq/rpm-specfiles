@@ -8,6 +8,7 @@
 
 %bcond bootstrap 1
 %bcond devel_docs %[%{without bootstrap} && 1]
+%global _lto_cflags %{nil}
 
 Name:           libtheora
 Epoch:          1
