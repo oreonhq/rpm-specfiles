@@ -75,10 +75,20 @@ Requires:       perl(MIME::QuotedPrint)
 Requires:       perl(URI) >= 1.10
 Conflicts:      perl-libwww-perl < 6
 
+Provides:       perl(HTTP::Config) = %{version}
+Provides:       perl(HTTP::Headers) = %{version}
+Provides:       perl(HTTP::Headers::Auth) = %{version}
+Provides:       perl(HTTP::Headers::ETag) = %{version}
+Provides:       perl(HTTP::Headers::Util) = %{version}
+Provides:       perl(HTTP::Message) = %{version}
+Provides:       perl(HTTP::Request) = %{version}
+Provides:       perl(HTTP::Request::Common) = %{version}
+Provides:       perl(HTTP::Response) = %{version}
+Provides:       perl(HTTP::Status) = %{version}
+
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\((Clone|Exporter|HTTP::Date|URI)\\)$
-%global __provides_exclude %{?__provides_exclude:%__provides_exclude|}^perl\\(HTTP::Headers\\)$
 %global __requires_exclude %{__requires_exclude}|^perl\\((Secret|Time::Local)\\)
-%global __provides_exclude %{__provides_exclude}|^perl\\(Secret\\)$
+%global __provides_exclude %{?__provides_exclude:%__provides_exclude|}^perl\\(Secret\\)$
 
 %description
 The HTTP-Message distribution contains classes useful for representing the
