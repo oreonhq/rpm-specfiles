@@ -18,6 +18,7 @@ Summary: Library for working with RPM manifests
 License: LGPL-2.1-or-later
 URL: https://github.com/rpm-software-management/libpkgmanifest
 Source0: https://github.com/rpm-software-management/libpkgmanifest/archive/v%{version}/libpkgmanifest-%{version}.tar.gz
+Patch:         libpkgmanifest-0.6.2-unused-field.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: cmake
