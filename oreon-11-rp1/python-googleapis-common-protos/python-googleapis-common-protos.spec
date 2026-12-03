@@ -17,7 +17,7 @@ Summary:        Common protobufs used in Google APIs
 
 License:        Apache-2.0
 URL:            https://github.com/googleapis/google-cloud-python
-Source0:        %{pypi_source googleapis-common-protos}
+Source0:        %{pypi_source googleapis_common_protos}
 BuildArch:      noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
