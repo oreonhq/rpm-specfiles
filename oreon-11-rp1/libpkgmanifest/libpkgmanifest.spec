@@ -88,7 +88,6 @@ Python 3 bindings for %{name}.
 %license COPYING.LIB
 %doc README.md
 %{_libdir}/libpkgmanifest.so.0
-%{_libdir}/libpkgmanifest.so.0.*
 
 %files devel
 %{_libdir}/libpkgmanifest.so
