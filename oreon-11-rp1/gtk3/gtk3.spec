@@ -182,7 +182,11 @@ export CFLAGS='-fno-strict-aliasing %optflags'
         -Dbroadway_backend=true \
 %endif
         -Dbuiltin_immodules=wayland,waylandgtk \
-        -Dcolord=%{?with_colord:yes}%{!?with_colord:no} \
+%if 0%{?with_colord}
+        -Dcolord=yes \
+%else
+        -Dcolord=no \
+%endif
 %if 0%{?with_cloudproviders}
         -Dcloudproviders=true \
 %else
