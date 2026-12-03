@@ -19,7 +19,7 @@ Summary:    Convert man pages to HTML - CGI scripts
 License:    GPL-2.0-or-later AND GPL-1.0-or-later AND man2html
 
 URL:        http://www.kapiti.co.nz/michael/vhman2html.html
-Source0:    http://primates.ximian.com/~flucifredi/man/man-%{version}%{posttag}.tar.gz
+Source0:    https://deb.debian.org/debian/pool/main/m/man2html/man2html_%{version}%{posttag}.orig.tar.gz
 Source1:    https://ftp.debian.org/debian/pool/main/m/man2html/man2html_%{version}%{posttag}-%{debian_release}.debian.tar.xz
 Source2:    man2html.conf
 
