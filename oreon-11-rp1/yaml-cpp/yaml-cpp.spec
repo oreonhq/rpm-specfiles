@@ -14,6 +14,7 @@ Summary: YAML parser and emitter in C++
 License: MIT
 URL: https://github.com/jbeder/yaml-cpp
 Source0: https://github.com/jbeder/yaml-cpp/archive/refs/tags/yaml-cpp-%{version}.tar.gz#/yaml-cpp-%{version}.tar.gz
+Patch:         yaml-cpp-0.9.0-char-narrowing.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: cmake
