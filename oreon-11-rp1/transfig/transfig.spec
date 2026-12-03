@@ -1,24 +1,21 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8f1abd0426c043d0f034daec3e810f42f0e5f3f7c38d0a4bf4bb3159daf5bbc0
+%global source0_hash 61e185393176852f03b901b3b05b19fbc5ad8258ff142f3da6e70b1b83513326
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 %bcond_without tests
 
-%global git_commit ee3f4d841d1ba7d5b1b57544c5068822ca92b1af
-%global git_short_commit %(echo %{git_commit} | cut -c -7)
-
 Name:           transfig
-Version:        3.2.9a^20250619.%{git_short_commit}
-Release:        %{autorelease}
+Version:        3.2.9a
+Release:        1%{?dist}
 Epoch:          1
 Summary:        Utility for converting FIG files (made by xfig) to other formats
 License:        Xfig
 URL:            https://sourceforge.net/projects/mcj/
-Source0:        https://sourceforge.net/code-snapshots/git/m/mc/mcj/fig2dev.git/mcj-fig2dev-%{git_commit}.zip
+Source0:        https://downloads.sourceforge.net/project/mcj/fig2dev-%{version}.tar.xz
 
 Patch:          0001-Avoid-integer-overflow.patch
 Patch:          0002-Fix-invalid-value-passed-to-strchr.patch
@@ -58,7 +55,7 @@ certain graphics languages.
 
 %prep
 %oreon_sha256
-%autosetup -p1 -C
+%autosetup -p1 -n fig2dev-%{version}
 autoreconf -i
 
 iconv -f ISO-8859-15 -t UTF-8 man/fig2dev.1.in -o fig2dev.1.in.new
