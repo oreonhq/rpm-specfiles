@@ -1,14 +1,10 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b66935dc7d775f36b1d36267ac69d3687decf2a2f191b86747622b152ea83e06
+%global source0_hash 1c53359c33b31347b4d7b00d3611463fe5e942cae3ec0fefe0d2fd413fd47368
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-
-%global date 20240202
-%global commit 2213b76712c8e08d885482d117f904d570c990aa
-%global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %bcond libdv 1
 
@@ -18,11 +14,11 @@
 
 Summary:    Library for reading and writing Quicktime files
 Name:       libquicktime
-Version:    1.2.4^%{date}git%{shortcommit}
+Version:    1.2.4
 Release:    1%{?dist}
 License:    GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:        http://libquicktime.sourceforge.net/
-Source0:    https://sourceforge.net/code-snapshots/git/l/li/libquicktime/git.git/libquicktime-git-%{commit}.zip
+Source0:    https://downloads.sourceforge.net/project/libquicktime/libquicktime/%{version}/libquicktime-%{version}.tar.gz
 Patch0:     %{name}-modern-c.patch
 
 BuildRequires: oreon-rpm-macros
@@ -83,7 +79,7 @@ enhancements. This package contains development files for %{name}.
 
 %prep
 %oreon_sha256
-%autosetup -n %{name}-git-%{commit}
+%autosetup -n %{name}-%{version}
 
 %build
 ./autogen.sh
