@@ -10,7 +10,14 @@ def gated_requires(full, boot):
     return out
 
 def unmet(reqs, probe):
-    return [req for req in reqs if not probe(req)]
+    out = []
+    for req in reqs:
+        verdict = probe(req)
+        if verdict is None:
+            return None
+        if not verdict and req not in out:
+            out.append(req)
+    return out
 
 def cmdline_of(pid):
     try:
@@ -105,7 +112,6 @@ def buildrequires(spec, extra):
     return [line.strip() for line in r.stdout.splitlines() if line.strip()]
 
 def available(req):
-    """True only if dnf can depsolve an install from configured repos."""
     import shutil
     import tempfile
     name = req.split()[0]
@@ -115,7 +121,7 @@ def available(req):
         import dnf
         import dnf.exceptions
     except ImportError:
-        return False
+        return None
     tmp = tempfile.mkdtemp(prefix="oreon-bootstrap-")
     base = dnf.Base()
     try:
@@ -124,14 +130,27 @@ def available(req):
         base.conf.cachedir = os.path.join(tmp, "cache")
         base.conf.persistdir = os.path.join(tmp, "persist")
         base.conf.logdir = os.path.join(tmp, "log")
+        for folder in (base.conf.cachedir, base.conf.persistdir, base.conf.logdir):
+            os.makedirs(folder, exist_ok=True)
         base.read_all_repos()
         base.fill_sack(load_system_repo=False)
+        if not base.sack.query().filterm(name__eq="glibc"):
+            sys.stderr.write("oreon-bootstrap: no repo metadata loaded, cannot check %s\n" % name)
+            return None
+        if name.startswith("/") and not base.sack.query().filterm(file__glob="/usr/bin/env"):
+            sys.stderr.write("oreon-bootstrap: no filelists loaded, cannot check %s\n" % name)
+            return None
         base.install(req)
         base.resolve()
         return True
-    except (dnf.exceptions.PackageNotFoundError, dnf.exceptions.MarkingError,
-            dnf.exceptions.DepsolveError, dnf.exceptions.Error, Exception):
+    except dnf.exceptions.RepoError as exc:
+        sys.stderr.write("oreon-bootstrap: repo error while checking %s: %s\n" % (name, exc))
+        return None
+    except dnf.exceptions.Error:
         return False
+    except OSError as exc:
+        sys.stderr.write("oreon-bootstrap: %s while checking %s\n" % (exc, name))
+        return None
     finally:
         try:
             base.close()
@@ -155,7 +174,11 @@ def main():
     if full is None or boot is None:
         return 0
     gap = gated_requires(full, boot)
-    if unmet(gap, available):
+    missing = unmet(gap, available)
+    if missing is None:
+        sys.stderr.write("oreon-bootstrap: could not reach the repos, not deciding bootstrap\n")
+        return 1
+    if missing:
         print("1")
     return 0
 
