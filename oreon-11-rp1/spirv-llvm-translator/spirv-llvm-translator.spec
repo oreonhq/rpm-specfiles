@@ -1,17 +1,17 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ecfd7112b14a0a6e6168bf78d1fc2ef1ca35e2ad7eaff6410288b248dc3a3bb8
+%global source0_hash 4cf844918ed514c0ce4d4c9f63c83f561aa150d2d9fb751aad5f3e51f4953cac
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global commit 19a29d4376ab470909ba43ca014ae668fb1156c9
+%global commit db5855d76a0ff33228bcf48032b350b25dcdbcf2
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           spirv-llvm-translator
-Version:        23.1.0
+Version:        23.1.3
 Release:        1%{?dist}
 Summary:        LLVM to SPIRV Translator
 

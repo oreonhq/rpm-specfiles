@@ -1,9 +1,9 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ab38928f7f6248e2a98cc184956021acb927b16a0dee71b4d260dc040a4320ea
-%global source1_hash bbcb04b5076777f16d6210bb015749f605939502c76e71d7a7e1e4f28210ee2a
-%global source2_hash ddf178a29f04e2e14e137a1e1425b1fbfb1458fc3f8c28515b32a5e662285c17
+%global source0_hash 24d18c9af2d1f5a17730b3f8d3f70a5c16e5ac303f5d9d5fe9dc00cf7ca82af2
+%global source1_hash 9687fbf038c67d38b5ada93d0e3be744f3e91fcb01b9261bef6921bdd2f49139
+%global source2_hash a4a898d3e321fd3456a90da8214201c0d2983294842f89c36469de91f97ad36f
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -12,8 +12,8 @@
 
 %global toolchain clang
 
-%global sover_old 0.10
-%global sover 0.11
+%global sover_old 0.11
+%global sover 0.13
 
 %bcond_with gimp_plugin
 %bcond_without tcmalloc
@@ -24,7 +24,7 @@ decoder).}
 
 Name:           jpegxl
 Epoch:          1
-Version:        0.11.2
+Version:        0.13.0
 Release:        %{autorelease}
 Summary:        JPEG XL image format reference implementation
 
@@ -63,7 +63,7 @@ BuildRequires:  python3-devel
 BuildRequires:  libjxl < %{epoch}:%{version}
 %endif
 
-Provides:       bundled(sjpeg) = 0-0.1.20250403git94e0df6
+Provides:       bundled(sjpeg) = 0-0.1.20261108gitdd4d985
 Provides:       bundled(skcms) = 0-0.1.20250916git96d9171
 
 %description
@@ -177,6 +177,7 @@ cp -p %{_libdir}/libjxl.so.%{sover_old}*     \
 %{_bindir}/cjxl
 %{_bindir}/djxl
 %{_bindir}/jxlinfo
+%{_bindir}/jxltran
 %{_mandir}/man1/cjxl.1*
 %{_mandir}/man1/djxl.1*
 

@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ebbddde55c6fb9eb141fca03d0f3c251282ded60351f43933d83e2e2e0bff6de
+%global source0_hash 5a11e1153a9b1d8c0b514d9c341b7509c35ebc2a5b2dcfdff82b925a46b6bbd9
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -12,8 +12,8 @@
 %global somajor 0
 
 Name:           libeconf
-Version:        0.8.7
-Release:        2%{?dist}
+Version:        0.8.8
+Release:        1%{?dist}
 Summary:        Enhanced config file parser library
 
 License:        MIT

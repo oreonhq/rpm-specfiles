@@ -91,6 +91,7 @@ rm -rf brotli freetype jbig2dec jpeg leptonica libpng openjpeg tesseract tiff zl
 
 %build
 %configure \
+        --disable-compile-inits \
         --enable-cups \
         --enable-dbus \
         --enable-fontconfig \

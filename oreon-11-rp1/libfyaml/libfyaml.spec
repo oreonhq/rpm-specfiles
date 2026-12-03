@@ -1,34 +1,37 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9f813cad43777803dc3618d31a2efe3a03fafacf2592fabb383fffa5e185f2ce
+%global source0_hash 2d016379a69f6cf6beaf06d12bcefe1ad1784bab28fbb41a6fa8d49d25f1bc0a
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libfyaml
-Version: 0.8
-Release: 2%{?dist}
+Version: 0.9.6
+Release: 1%{?dist}
 Summary: Complete YAML parser and emitter
 License: MIT AND GPL-2.0-only AND BSD-2-Clause
 URL: https://github.com/pantoniou/libfyaml
 Source0: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1: LICENSE-GPL-2.0
 Source2: LICENSE-BSD-2-Clause
-Patch0: obsolete-macros-update.patch
+
+# Backports from upstream (via Fedora)
+Patch0001: 0001-utf8-Guard-against-NULL-pointer-in-fy_utf8_split_pos.patch
+Patch0002: 0002-parse-Fix-UB-in-treaming_alias_collection_state.patch
+Patch0003: 0003-test-Add-fuzzing-test-for-treaming_alias_collection_.patch
+Patch0005: 0005-Fix-32-bit-build-by-removing-stray-parameter-to-fy_s.patch
+Patch0006: 0006-Fix-C11-atomics-detection-and-buggy-macros-for-C-com.patch
+Patch0007: 0007-fix-folded-scalars-emit-spurious-trailing-blank-line.patch
+Patch0009: 0009-test-gate-fuzz_parser_streaming_alias_collection_sta.patch
+Patch0010: 0010-vlsize-Handle-decoding-when-size_t-sizeof-uint64_t.patch
 
 BuildRequires: oreon-rpm-macros
-BuildRequires: autoconf
-BuildRequires: automake
-BuildRequires: check
+BuildRequires: check-devel
+BuildRequires: cmake
 BuildRequires: gcc
-BuildRequires: libtool
-BuildRequires: libtool-ltdl-devel
 BuildRequires: libyaml-devel
-BuildRequires: make
-BuildRequires: python3-sphinx
-BuildRequires: python3-sphinxcontrib-serializinghtml
 BuildRequires: sed
 
 Provides: bundled(libxxhash)
@@ -65,17 +68,20 @@ cp %{SOURCE1} .
 cp %{SOURCE2} .
 
 %build
-autoreconf -fi
-%configure --disable-static
-sed -i -e 's! -shared ! -Wl,--as-needed\0!g' libtool
-%make_build
+# 0.9 builds with cmake; the autotools build would move the soname to .so.2.
+# Tests that need network are off, and the portable target keeps the
+# hand-written per-arch acceleration code from raising the CPU baseline.
+# The sphinx man pages need linuxdoc, which Oreon lacks, and the install step
+# fails hard if sphinx-build is merely present, so never look for it.
+%cmake -DENABLE_NETWORK:BOOL=OFF -DENABLE_PORTABLE_TARGET:BOOL=ON \
+       -DSPHINX_EXECUTABLE:FILEPATH=OFF
+%cmake_build
 
 %install
-%make_install
-find %{buildroot} -name '*.la' -delete
+%cmake_install
 
 %check
-make check
+%ctest
 
 %files
 %license LICENSE
@@ -83,7 +89,8 @@ make check
 %license LICENSE-BSD-2-Clause
 %doc README.md
 %doc AUTHORS
-%{_libdir}/libfyaml.so.0*
+%{_libdir}/libfyaml.so.0
+%{_libdir}/libfyaml.so.%{version}
 
 %files -n fyaml-utils
 %{_bindir}/fy-compose
@@ -93,16 +100,11 @@ make check
 %{_bindir}/fy-testsuite
 %{_bindir}/fy-tool
 %{_bindir}/fy-ypath
-%{_mandir}/man1/fy-compose.1*
-%{_mandir}/man1/fy-dump.1*
-%{_mandir}/man1/fy-filter.1*
-%{_mandir}/man1/fy-join.1*
-%{_mandir}/man1/fy-testsuite.1*
-%{_mandir}/man1/fy-tool.1*
-%{_mandir}/man1/fy-ypath.1*
 
 %files devel
 %{_includedir}/libfyaml.h
+%{_includedir}/libfyaml/
+%{_libdir}/cmake/libfyaml/
 %{_libdir}/libfyaml.so
 %{_libdir}/pkgconfig/libfyaml.pc
 

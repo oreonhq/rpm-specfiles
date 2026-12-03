@@ -1,21 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4401d4e231d842c2de8242395a74a395ca468cd96f5f610d822df33594898a70
+%global source0_hash 661f225be4c667abc4962f075717db4252b63c84480f6d37b26050d029da8fa0
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           desktop-file-utils
-Version:        0.28
+Version:        0.29
 Release:        1%{?dist}
 Summary:        Utilities for manipulating .desktop files
 License:        GPL-2.0-or-later
 URL:            https://www.freedesktop.org/software/desktop-file-utils
 Source0:        https://www.freedesktop.org/software/desktop-file-utils/releases/%{name}-%{version}.tar.xz
 Source1:        desktop-entry-mode-init.el
-Patch0:         0001-validate-Add-Phosh-to-list-of-valid-OnlyShowIn-envir.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  gcc

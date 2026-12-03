@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 49551aff3b22cbc5c5a9ed3dbc92f0e23ea50a0f7325b0d198b705e8ee3fc305
+%global source0_hash 5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -37,8 +37,8 @@
 Name: boost
 %global real_name boost
 Summary: The free peer-reviewed portable C++ source libraries
-Version: 1.90.0
-Release: 4%{?dist}
+Version: 1.92.0
+Release: 1%{?dist}
 License: BSL-1.0 AND MIT AND Python-2.0.1
 
 %global version_enc %{lua:
@@ -117,14 +117,10 @@ BuildRequires: openssl-devel
 BuildRequires: which
 
 Patch0: boost-1.81.0-build-optflags.patch
-Patch1: boost-1.90.0-no-rpath.patch
+Patch1: boost-1.92.0-no-rpath.patch
 Patch2: boost-1.73.0-cmakedir.patch
 Patch3: boost-1.78.0-b2-build-flags.patch
 Patch5: boost-1.76.0-fix-narrowing-conversions-for-ppc.patch
-Patch6: boost-1.90-system.patch
-Patch7: boost-1.90.0-range.patch
-Patch8: boost-1.90.0-multi_index-utf8.patch
-Patch9: boost-1.90.0-bloom-utf8.patch
 Patch10: boost-histogram-visibility.patch
 Patch11: boost-1.90.0-regex-example-in-avail.patch
 

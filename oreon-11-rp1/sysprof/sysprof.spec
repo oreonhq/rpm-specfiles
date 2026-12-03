@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ff04139637785c841948862087a4323b981680d942296409321b574fcb282878
+%global source0_hash f2c8d9c5c8294ce3fdc8be7d9f4be56a72ed71522cb54987f1723a8cfd91637d
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 
 Name: sysprof
-Version: 49.0
-Release: 2%{?dist}
+Version: 51.0
+Release: 1%{?dist}
 %oreon_bootstrap
 %bcond tests %{without bootstrap}
 Summary: Static library for capturing profiling data

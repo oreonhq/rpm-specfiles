@@ -1,7 +1,6 @@
-diff -rupN --no-dereference binutils-2.46.0/binutils/testsuite/binutils-all/ar.exp binutils-2.46.0-new/binutils/testsuite/binutils-all/ar.exp
---- binutils-2.46.0/binutils/testsuite/binutils-all/ar.exp	2026-02-08 01:00:00.000000000 +0100
-+++ binutils-2.46.0-new/binutils/testsuite/binutils-all/ar.exp	2026-03-21 22:42:47.301051653 +0100
-@@ -1049,7 +1049,7 @@ symbol_table
+--- binutils.orig/binutils/testsuite/binutils-all/ar.exp	2024-02-07 13:02:23.490031197 +0000
++++ binutils-2.42/binutils/testsuite/binutils-all/ar.exp	2024-02-07 13:03:10.285034069 +0000
+@@ -1017,7 +1017,7 @@ symbol_table
  argument_parsing
  deterministic_archive
  replacing_deterministic_member

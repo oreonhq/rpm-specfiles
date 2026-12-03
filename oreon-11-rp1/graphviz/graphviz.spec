@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash afc7c28dd43d3639910f58820bdce7d89655aa9ac0a4961ac67ffcf77e6a9ac3
+%global source0_hash 9780938f03659e2effbbfbbaec94940108e794199b73196fa339ca911890e8c9
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: graphviz
-Version: 15.1.1
-Release: 7%{?dist}
+Version: 16.1.2
+Release: 1%{?dist}
 Summary: Graph Visualization Tools
 License: EPL-1.0
 URL: https://www.graphviz.org/
@@ -71,7 +71,7 @@ cp -p AUTHORS CHANGELOG.md README.md %{buildroot}%{_docdir}/%{name}/
 
 %postun
 if [ "$1" -eq 0 ]; then
-  rm -f %{_libdir}/graphviz/config6
+  rm -f %{_libdir}/graphviz/config8
 fi
 
 %check
@@ -88,7 +88,7 @@ fi
 %{_libdir}/libpathplan.so.*
 %{_libdir}/libxdot.so.*
 %{_libdir}/graphviz/
-%ghost %{_libdir}/graphviz/config6
+%ghost %{_libdir}/graphviz/config8
 %{_datadir}/graphviz/
 %{_mandir}/man1/*
 %{_mandir}/man3/*

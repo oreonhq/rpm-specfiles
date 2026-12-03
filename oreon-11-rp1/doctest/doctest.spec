@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d4ebd26061d5a5d05355f52289c3f595d744aac8d70c547a012b2be96bc2f014
+%global source0_hash 174ebc4e769928959614789c5b4e9c3d0a0f81a62bb608756b127bfebfb21331
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,8 +10,8 @@
 %global debug_package %{nil}
 
 Name: doctest
-Version: 2.5.1
-Release: 3%{?dist}
+Version: 2.5.3
+Release: 1%{?dist}
 Summary: Feature-rich header-only C++ testing framework
 # logo is CC-BY-4.0
 # doctest/doctest.h and doctest/parts/doctest_fwd.h include BSL-1.0

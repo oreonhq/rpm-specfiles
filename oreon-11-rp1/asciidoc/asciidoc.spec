@@ -1,20 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 684ea53c1f5b71d6d1ac6086bbc96906b1f709ecc7ab536615b0f0c9e1baa3cc
+%global source0_hash 8e1fb9691952cc4f13357e1ef58172e566c5f88e3c44222d4a8693585f884507
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           asciidoc
-Version:        10.2.0
+Version:        10.2.1
 Release:        1%{?dist}
 Summary:        Text based document generation
 License:        GPL-2.0-or-later
 URL:            https://asciidoc-py.github.io/
 Source0:        https://github.com/asciidoc-py/asciidoc-py/archive/%{version}/%{name}-py-%{version}.tar.gz
-Patch0:         asciidoc-table-separator.patch
 
 BuildArch:      noarch
 

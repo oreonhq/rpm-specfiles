@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: MIT
 
-%global source0_hash 52733c1f5262fca35f64e7d5060c6fcd81a880ba8e1e65c9621cf0727afb5d11
+%global source0_hash 127067f521d3ee467b97bcb145aeba1078e2454d448e8748eb984d5b397bde24
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libXdamage
-Version: 1.1.6
+Version: 1.1.7
 Release: 1%{?dist}
 Summary: X Damage extension library
 License: MIT

@@ -1,18 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4db53b1fde9abecbb74d91230d32ab626d94f6badfc575d6db9194a49df29968
+%global source0_hash 746f5060322511280a1e50eb76846ed6bf2342984b2ac04dc42caa1a8d78799e
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: python3-docutils
-Version: 0.22.4
-Release: 2%{?dist}
+Version: 0.23
+Release: 1%{?dist}
 Summary: Docutils -- Python Documentation Utilities
 License: BSD License
 URL: https://pypi.org/project/docutils/
-Source0: https://files.pythonhosted.org/packages/ae/b6/03bb70946330e88ffec97aefd3ea75ba575cb2e762061e0e62a213befee8/docutils-0.22.4.tar.gz
+Source0: https://files.pythonhosted.org/packages/39/a4/5180d9afc57e8fca05601dd652bdff19604c218814037fe90ffc7625a50a/docutils-%{version}.tar.gz
 Patch0001: 0001-build-with-flit_core-4.patch
 BuildArch: noarch
 
@@ -29,7 +29,7 @@ Docutils -- Python Documentation Utilities
 
 %prep
 %oreon_sha256
-%autosetup -p1 -n docutils-0.22.4
+%autosetup -p1 -n docutils-%{version}
 
 %build
 python3 -m build --wheel --no-isolation

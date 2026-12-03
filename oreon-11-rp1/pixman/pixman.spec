@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d075209d18728b1ca5d0bb864aa047a262a1fde206da8a677d6af75b2ee1ae98
+%global source0_hash a098c33924754ad43f981b740f6d576c70f9ed1006e12221b1845431ebce1239
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: pixman
-Version: 0.46.2
+Version: 0.46.4
 Release: 1%{?dist}
 Summary: Pixel manipulation library
 License: MIT

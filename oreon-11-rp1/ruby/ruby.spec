@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a8057adb39f51ad6dc3106237504c93dd792bb515837b4fe7817ae21ed7e51f4
+%global source0_hash 1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
 %global source10_hash 206284a08ad798e61f86d7ca3e376718d52c0bc944626b2349266f239f820587
 %global source11_hash c64ff16d9788119805cbc6a3f4b6d87cc22417c2d25976a3330de136896b5469
 %global source12_hash bf538ca6d367ff5b0d85a87fdb5c0c6038f2cd1308a0eeba07476caa02d22f35
@@ -29,8 +29,8 @@
 %global gem_extdir_mri %{_libdir}/gems/ruby
 
 Name:           ruby
-Version:        4.0.9
-Release:        3%{?dist}
+Version:        4.0.10
+Release:        1%{?dist}
 %{lua:rpm.define("ruby_version " .. rpm.expand("%{version}"))}
 Summary:        Ruby programming language interpreter
 License:        (Ruby OR BSD-2-Clause) AND BSD-2-Clause AND BSD-3-Clause AND MIT AND Unicode-3.0 AND CC0-1.0 AND Zlib AND ISC

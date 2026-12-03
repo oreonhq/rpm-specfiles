@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1e330571690191874eca415ec76889dd11bab9887a2302d6a3665cd081c4d77b
+%global source0_hash f2d810eefa84ac99da63215eb873eab38b31e856a01b927514e439f51570b992
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libpaper
-Version:        2.2.8
+Version:        2.3.0
 Release:        1%{?dist}
 Summary:        Library and tools for handling paper characteristics
 License:        MIT AND GPL-3.0-or-later AND GPL-2.0-only
@@ -36,12 +36,10 @@ link needed to develop applications that use libpaper.
 %package -n     paper
 Summary:        Tools for getting and setting the system paper size
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-Provides:       paperconf = %{version}-%{release}
-Provides:       paperconf%{?_isa} = %{version}-%{release}
 
 %description -n paper
-The paper and paperconf programs print the paper size catalogue and set or
-report the default paper size for the system or the user.
+The paper program prints the paper size catalogue and sets or
+reports the default paper size for the system or the user.
 
 %prep
 %oreon_sha256
@@ -74,7 +72,6 @@ rm -rf %{buildroot}%{_docdir}/libpaper
 
 %files -n paper
 %{_bindir}/paper
-%{_bindir}/paperconf
 %{_mandir}/man1/paper.1*
 
 %changelog

@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a8c1516e741562cf95aa4479c64916c3d4d2623e24fdc35e414e2320e7300aae
+%global source0_hash c94145d3c22e67cff9a3325dc036b4545a49a42231553995be4947d52cf2ef57
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 Name:		libcbor
-Version:        0.14.0
+Version:        0.15.0
 Release:        1%{?dist}
 Summary:	A CBOR parsing library
 
@@ -65,7 +65,7 @@ cp doc/build/man/libcbor.3 %{buildroot}%{_mandir}/man3/
 %files
 %license LICENSE.md
 %doc README.md
-%{_libdir}/libcbor.so.0.14{,.*}
+%{_libdir}/libcbor.so.0.15{,.*}
 
 %files devel
 %{_includedir}/cbor.h

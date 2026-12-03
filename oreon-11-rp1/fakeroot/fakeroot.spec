@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1af13a9745d5c2b5ef691623c9a435417fb5549d549f17633723463c34095162
+%global source0_hash 0822bd5a9f0cf19d2ba0546b88b0432d4d3d9917db62c57b74044ccadba06e49
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -12,7 +12,7 @@
 
 Summary: Gives a fake root environment
 Name: fakeroot
-Version:        1.37.1
+Version:        2.1.4
 Release:        1%{?dist}
 # setenv.c: LGPLv2+
 # contrib/Fakeroot-Stat-1.8.8: Perl (GPL+ or Artistic)
@@ -21,10 +21,8 @@ Release:        1%{?dist}
 License: GPL-3.0-or-later AND LicenseRef-Callaway-LGPLv2+ AND (GPL-1.0-or-later OR Artistic-1.0-Perl)
 # Source code: https://salsa.debian.org/clint/fakeroot/-/tree/upstream
 URL: https://tracker.debian.org/pkg/fakeroot
-Source0:        https://snapshot.debian.org/archive/debian/20250316T205041Z/pool/main/f/fakeroot/fakeroot_%{version}.orig.tar.gz
+Source0:        https://snapshot.debian.org/archive/debian/20260710T022047Z/pool/main/f/fakeroot/fakeroot_%{version}.orig.tar.xz
 
-# Debian package patches, from debian.tar.xz
-Patch2:        debian_fix-shell-in-fakeroot.patch
 # git commit 8ce7846 2013-07-26  Address some POSIX-types related problems.
 # Patch4: fakeroot-inttypes.patch
 Patch5:        fakeroot-multilib.patch
@@ -101,6 +99,7 @@ chmod +x configure
   --disable-static \
   --libdir=%{_libdir}/libfakeroot \
   --with-ipc=$type \
+  --with-sh=/bin/sh \
   --program-suffix=-$type
 make
 cd ..

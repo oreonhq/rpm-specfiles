@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8afebb6f7eb6bb8542929458841f5c7e6f240e30c86358c1fbcefbea076c87d9
+%global source0_hash 7c10ac705433c740af91264fc29eee471090ead63a408541ab9736284a8c9deb
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,7 +10,7 @@
 
 Summary: Tools for searching and reading man pages
 Name: man-db
-Version:        2.13.1
+Version:        2.13.3
 Release:        1%{?dist}
 # GPLv2+ .. man-db
 # GPLv3+ .. gnulib
@@ -18,7 +18,7 @@ License: GPL-2.0-or-later AND GPL-3.0-or-later
 URL: http://www.nongnu.org/man-db/
 
 Source0:        http://download.savannah.gnu.org/releases/man-db/man-db-%{version}.tar.xz
-Source1:        man-db-2.13.1.tar.xz.asc
+Source1:        man-db-2.13.3.tar.xz.asc
 # Man-db GPG key is stored in a different name which makes it hard to fetch
 # It was downloaded here: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xac0a4ff12611b6fccf01c111393587d97d86500b
 Source2: 0xac0a4ff12611b6fccf01c111393587d97d86500b

@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash bd4efc89ee01aca8ff771cae268d84333b7594c2d4afee50bb13b859f1113c3f
+%global source0_hash 8c383fca3ccc1c37c4103ecc7b10e8bfad5663bd4968237d02e9fd8367c8dae5
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -12,8 +12,8 @@
 %endif
 
 Name:          tpm2-tss
-Version:        4.2.2
-Release:        3%{?dist}
+Version:        4.2.3
+Release:        1%{?dist}
 Summary:       TPM2.0 Software Stack
 
 License:       BSD-2-Clause

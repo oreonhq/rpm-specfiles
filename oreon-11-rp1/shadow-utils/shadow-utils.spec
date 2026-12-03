@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 623be9429f64fa2165bfc5957c6a642ec309c5cf23c0d53855c99f7591922297
+%global source0_hash 639d03cd7821b4086deba50485a1b8041acbb0d1d3c33c20ebd4708e0eeb9bc7
 %global source5_hash edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -9,7 +9,7 @@
 %oreon_bootstrap
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
-Version:        4.20.3
+Version:        4.20.4
 Release:        1%{?dist}
 Epoch: 2
 License: BSD-3-Clause AND GPL-2.0-or-later

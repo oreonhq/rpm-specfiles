@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 70270d10bf2c1e074a06ee37a50b75d332993d1b80a1d9526eeed2da6d82ed22
+%global source0_hash a63c6efc6f611e46aa83d65947398d548a718d3a32075e7b2238a930b3a42ced
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: vulkan-headers
-Version: 1.4.350.0
+Version: 1.4.369
 Release: 1%{?dist}
 Summary: Vulkan Header files and API registry
 License: Apache-2.0
 URL: https://github.com/KhronosGroup/Vulkan-Headers
-Source0: %{url}/archive/vulkan-sdk-%{version}.tar.gz#/Vulkan-Headers-sdk-%{version}.tar.gz
+Source0: %{url}/archive/v%{version}.tar.gz#/Vulkan-Headers-%{version}.tar.gz
 
 BuildArch: noarch
 
@@ -29,7 +29,7 @@ Vulkan Header files and API registry
 %prep
 %oreon_sha256
 
-%autosetup -n Vulkan-Headers-vulkan-sdk-%{version} -p1
+%autosetup -n Vulkan-Headers-%{version} -p1
 
 %build
 %cmake \

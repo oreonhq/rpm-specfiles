@@ -1,22 +1,22 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 21a9fa95043631db5331ad9202d8c7e7475f7d8d94fdf92c01624563c88502b4
+%global source0_hash d37c4871ec83d72f5b98450458d09eb57e068a0b148a7f7cf5f6fa928af9664f
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global nspr_version 4.39.0
-%global nss_version 3.133.0
+%global nspr_version 4.41.0
+%global nss_version 3.134.0
 # NOTE: To avoid NVR clashes of nspr* packages:
 # - reset %%{nspr_release} to 1, when updating %%{nspr_version}
 # - increment %%{nspr_version}, when updating the NSS part only
-%global baserelease 3
+%global baserelease 1
 %global nss_release %baserelease
 # use "%%global nspr_release %%[%%baserelease+n]" to handle offsets when
 # release number between nss and nspr are different.
-%global nspr_release %[%baserelease+9]
+%global nspr_release %[%baserelease+0]
 # only need to update this as we added new
 # algorithms under nss policy control
 %global crypto_policies_version 20240521
@@ -166,7 +166,6 @@ Patch100:         nspr-config-pc.patch
 Patch101:         nspr-gcc-atomics.patch
 Patch71:          nss-3.127-disable-dtls13-clientcert-test.patch
 Patch72:          nss-3.133-fipstest-self-tests-ran.patch
-Patch73:          nss-3.133-httpserv-unused-set.patch
 
 %description
 Network Security Services (NSS) is a set of libraries designed to
@@ -768,7 +767,7 @@ do
 done
 
 # Copy the binaries we ship as unsupported
-for file in bltest dbtool ecperf fbectest fipstest shlibsign atob btoa derdump listsuites ocspclnt pp selfserv signtool strsclnt symkeyutil tstclnt vfyserv vfychain
+for file in bltest dbtool ecperf fbectest fipstest shlibsign atob btoa derdump listsuites ocspclnt pp selfserv strsclnt symkeyutil tstclnt vfyserv vfychain
 do
   install -p -m 755 dist/${LOBJDIR}/bin/$file $RPM_BUILD_ROOT/%{unsupported_tools_directory}
 done
@@ -815,7 +814,7 @@ for f in %{configFiles}; do
    install -c -m 644 ${f}.1 $RPM_BUILD_ROOT%{_mandir}/man1/${f}.1
 done
 # Copy the man pages for the nss tools
-for f in certutil cmsutil crlutil derdump modutil pk12util signtool signver ssltap vfychain vfyserv; do
+for f in certutil cmsutil crlutil derdump modutil pk12util signver ssltap vfychain vfyserv; do
   install -c -m 644 ./dist/docs/nroff/${f}.1 $RPM_BUILD_ROOT%{_mandir}/man1/${f}.1
 done
 install -c -m 644 ./dist/docs/nroff/pp.1 $RPM_BUILD_ROOT%{_datadir}/doc/nss-tools/pp.1
@@ -892,7 +891,6 @@ fi
 %{unsupported_tools_directory}/ocspclnt
 %{unsupported_tools_directory}/pp
 %{unsupported_tools_directory}/selfserv
-%{unsupported_tools_directory}/signtool
 %{unsupported_tools_directory}/strsclnt
 %{unsupported_tools_directory}/symkeyutil
 %{unsupported_tools_directory}/tstclnt
@@ -908,7 +906,6 @@ fi
 %doc %{_mandir}/man1/signver.1*
 # unsupported tools
 %doc %{_mandir}/man1/derdump.1*
-%doc %{_mandir}/man1/signtool.1*
 %dir %{_datadir}/doc/nss-tools
 %doc %{_datadir}/doc/nss-tools/pp.1
 %doc %{_mandir}/man1/ssltap.1*
@@ -930,9 +927,6 @@ fi
 %{_includedir}/nss3/cryptohi.h
 %{_includedir}/nss3/cryptoht.h
 %{_includedir}/nss3/sechash.h
-%{_includedir}/nss3/jar-ds.h
-%{_includedir}/nss3/jar.h
-%{_includedir}/nss3/jarfile.h
 %{_includedir}/nss3/key.h
 %{_includedir}/nss3/keyhi.h
 %{_includedir}/nss3/keyt.h

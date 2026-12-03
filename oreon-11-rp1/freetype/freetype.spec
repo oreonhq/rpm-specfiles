@@ -1,9 +1,9 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f
-%global source1_hash 66a988d8bbb58f83efafe555678ac172f70f0b060cf61424fe5460157470fd21
-%global source2_hash 1ac96a066c39108f2b0cc8aa805106ed2c38146c8913dc2396dc242e91e35686
+%global source0_hash 93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5
+%global source1_hash 151b3f0a221b39775a0b2aa8e5893a60c4ef5ed7081371c5cce27250808bdff5
+%global source2_hash 9b77c9ccf3965d2c5e65383c7c7fdb411d6239c402426f32f7411fade396c268
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -11,10 +11,10 @@
 %bcond harfbuzz 0
 %bcond ftinspect 0
 
-%global pc_version 26.6.20
+%global pc_version 26.7.20
 
 Name: freetype
-Version: 2.14.3
+Version: 2.15.0
 Release: 1%{?dist}
 Summary: A free and portable font rendering engine
 License: (FTL OR GPL-2.0-or-later) AND BSD-3-Clause AND MIT AND MIT-Modern-Variant AND LicenseRef-Fedora-Public-Domain AND Zlib

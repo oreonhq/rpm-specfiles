@@ -1,7 +1,7 @@
-diff -rupN --no-dereference binutils-2.46.0/ltmain.sh binutils-2.46.0-new/ltmain.sh
---- binutils-2.46.0/ltmain.sh	2026-02-08 01:00:00.000000000 +0100
-+++ binutils-2.46.0-new/ltmain.sh	2026-03-21 22:42:43.957646485 +0100
-@@ -7125,6 +7125,7 @@ EOF
+diff -rup binutils.orig/ltmain.sh binutils-2.37/ltmain.sh
+--- binutils.orig/ltmain.sh	2022-01-27 16:23:09.304207432 +0000
++++ binutils-2.37/ltmain.sh	2022-01-27 16:23:18.380143759 +0000
+@@ -7103,6 +7103,7 @@ EOF
  	  rpath="$finalize_rpath"
  	  test "$mode" != relink && rpath="$compile_rpath$rpath"
  	  for libdir in $rpath; do
@@ -9,7 +9,7 @@ diff -rupN --no-dereference binutils-2.46.0/ltmain.sh binutils-2.46.0-new/ltmain
  	    if test -n "$hardcode_libdir_flag_spec"; then
  	      if test -n "$hardcode_libdir_separator"; then
  		if test -z "$hardcode_libdirs"; then
-@@ -7820,6 +7821,7 @@ EOF
+@@ -7798,6 +7799,7 @@ EOF
        rpath=
        hardcode_libdirs=
        for libdir in $compile_rpath $finalize_rpath; do
@@ -17,7 +17,7 @@ diff -rupN --no-dereference binutils-2.46.0/ltmain.sh binutils-2.46.0-new/ltmain
  	if test -n "$hardcode_libdir_flag_spec"; then
  	  if test -n "$hardcode_libdir_separator"; then
  	    if test -z "$hardcode_libdirs"; then
-@@ -7871,6 +7873,7 @@ EOF
+@@ -7849,6 +7851,7 @@ EOF
        rpath=
        hardcode_libdirs=
        for libdir in $finalize_rpath; do
@@ -25,3 +25,4 @@ diff -rupN --no-dereference binutils-2.46.0/ltmain.sh binutils-2.46.0-new/ltmain
  	if test -n "$hardcode_libdir_flag_spec"; then
  	  if test -n "$hardcode_libdir_separator"; then
  	    if test -z "$hardcode_libdirs"; then
+Only in binutils-2.37: ltmain.sh.orig

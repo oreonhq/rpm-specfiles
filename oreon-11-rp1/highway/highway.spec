@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 07b3c1ba2c1096878a85a31a5b9b3757427af963b1141ca904db2f9f4afe0bc2
+%global source0_hash e72241ac9524bb653ae52ced768b508045d4438726a303f10181a38f764a453c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -13,17 +13,13 @@ applying the same operation to 'lanes'.}
 %global toolchain clang
 
 Name:           highway
-Version:        1.3.0
+Version:        1.4.0
 Release:        %{autorelease}
 Summary:        Efficient and performance-portable SIMD
 
 License:        Apache-2.0
 URL:            https://github.com/google/highway
 Source0:        %url/archive/%{version}/%{name}-%{version}.tar.gz
-
-Patch: 0001-Detect-clang-19-20-21-also-allow-user-override.patch
-Patch: 0002-Detect-not-yet-released-clang-22-for-users-building-.patch
-Patch: 0003-SVE-still-broken-on-Clang-22-msan-fail-on-svcnt.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang

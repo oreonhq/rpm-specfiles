@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash aeb951964c2f7ecc08174cb5517962d157595e9e3f38fc4a130b91dc2f9fec18
+%global source0_hash acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,8 +10,8 @@
 %global tarball_name xkbcommon
 
 Name: libxkbcommon
-Version: 1.13.1
-Release: 3%{?dist}
+Version: 1.13.2
+Release: 1%{?dist}
 Summary: X.Org X11 XKB parsing library
 License: MIT AND X11 AND MIT-CMU
 URL: https://xkbcommon.org

@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1dd5567b315e19cf4cfb2c32931e535fd65b326960a8770f351d7655439b1eb8
+%global source0_hash b3ecd75437342ee932f71792bbbdd09cd336659324f94ad0e81e527af74d8c5c
 %global source1_hash 59cdcaf255add4721de38eb411d4ecfe779356b61fb671aee63c7dec78054c2b
 %global source2_hash f4a8d27429458a529148f90ebafcd1ae9b1968fa323f9e5e40d579a5c8c0288f
 %global source3_hash 8ad598c73ad796e0d8280b082cebd82a630d73e73cd3c70057938a6501bba5d7
@@ -10,8 +10,8 @@
 %oreon_bootstrap
 
 %global javaver 25
-%global filever 25.0.4.1
-%global buildver 1
+%global filever 25.0.5.1
+%global buildver 2
 %global vcstag jdk-%{filever}+%{buildver}
 %global jvmdir %{_prefix}/lib/jvm
 %global jvmhome %{jvmdir}/java-%{javaver}-openjdk
@@ -20,7 +20,7 @@
 Name:           java-25-openjdk
 Epoch:          1
 Version:        %{filever}.%{buildver}
-Release:        4%{?dist}
+Release:        1%{?dist}
 Summary:        OpenJDK %{javaver} runtime
 License:        GPL-2.0-only WITH Classpath-exception-2.0
 URL:            https://openjdk.org/
@@ -32,8 +32,6 @@ Source0:        https://github.com/openjdk/jdk%{javaver}u/archive/refs/tags/%{vc
 Source1:        https://download.java.net/java/GA/jdk25/bd75d5f9689641da8e1daabeccb5528b/36/GPL/openjdk-25_linux-x64_bin.tar.gz
 Source2:        https://download.java.net/java/GA/jdk25/bd75d5f9689641da8e1daabeccb5528b/36/GPL/openjdk-25_linux-aarch64_bin.tar.gz
 Source3:        https://github.com/google/googletest/archive/v1.14.0/googletest-1.14.0.tar.gz
-Patch0:         jdk8347901-c2_unused_leaf_removal.patch
-Patch1:         jdk8378713-c2_missing_pow_constant_folding.patch
 Patch2:         jdk8367051-clang_noexcept_includes.patch
 
 BuildRequires:  oreon-rpm-macros

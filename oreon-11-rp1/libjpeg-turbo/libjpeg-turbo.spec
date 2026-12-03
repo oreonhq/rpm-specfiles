@@ -1,19 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ecae8008e2cc9ade2f2c1bb9d5e6d4fb73e7c433866a056bd82980741571a022
+%global source0_hash 6f5819c51649bce2571a23b1b0cd41eae2f57fc3f8908c7ec9e7047efb65ca13
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libjpeg-turbo
-Version: 3.1.4.1
-Release: 6%{?dist}
+Version: 3.2.1
+Release: 1%{?dist}
 Summary: SIMD-accelerated JPEG image codec
 License: IJG AND BSD-3-Clause AND Zlib
 URL: https://github.com/libjpeg-turbo/libjpeg-turbo
-Source0: https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/%{version}/libjpeg-turbo-%{version}.tar.gz
+# The release tarball has the same contents as the tag archive
+Source0: https://github.com/libjpeg-turbo/libjpeg-turbo/archive/%{version}/libjpeg-turbo-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
@@ -23,6 +24,9 @@ BuildRequires: make
 
 Provides: libjpeg = 6b-47%{?dist}
 Provides: libjpeg%{?_isa} = 6b-47%{?dist}
+# 3.2 builds in-tree copies of libspng and zlib for PNG I/O in the tools
+Provides: bundled(libspng) = 0.7.4
+Provides: bundled(zlib) = 1.3.2
 
 %description
 libjpeg-turbo is a JPEG image codec that uses SIMD instructions.

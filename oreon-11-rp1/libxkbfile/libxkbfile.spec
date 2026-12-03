@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a9b63eea997abb9ee6a8b4fbb515831c841f471af845a09de443b28003874bec
+%global source0_hash 7f71884e5faf56fb0e823f3848599cf9b5a9afce51c90982baeb64f635233ebf
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libxkbfile
-Version: 1.1.3
-Release: 2%{?dist}
+Version: 1.2.0
+Release: 1%{?dist}
 Summary: XKB file library
 License: MIT
 URL: https://www.x.org
@@ -17,12 +17,8 @@ Source0: https://www.x.org/pub/individual/lib/libxkbfile-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
-BuildRequires: make
-BuildRequires: autoconf
-BuildRequires: automake
-BuildRequires: libtool
+BuildRequires: meson
 BuildRequires: pkgconfig
-BuildRequires: xorg-x11-util-macros
 BuildRequires: xorgproto
 BuildRequires: libX11-devel
 
@@ -43,15 +39,15 @@ Headers and pkgconfig for libxkbfile.
 %autosetup -p1
 
 %build
-%configure --disable-static
-%make_build
+# 1.2.0 dropped the autotools build; upstream ships meson only now
+%meson
+%meson_build
 
 %install
-%make_install
-rm -f %{buildroot}%{_libdir}/*.la
+%meson_install
 
 %check
-%make_build check
+%meson_test
 
 %files
 %license COPYING

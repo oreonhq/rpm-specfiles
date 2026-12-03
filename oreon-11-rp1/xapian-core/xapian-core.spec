@@ -1,11 +1,11 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c55c9bc8613ad3ec2c218eafca088c218ab7cddcba7ef08f3af0e542f4e521bc
+%global source0_hash 8e1259586d342e3d12b5e1f772e9185a10f2ba16e541566b5c3c239f71b8aacc
 
 Name: xapian-core
-Version: 1.4.29
-Release: 3%{?dist}
+Version: 2.1.0
+Release: 1%{?dist}
 Summary: Search engine library
 License: GPL-2.0-or-later
 URL: https://xapian.org/
@@ -53,7 +53,7 @@ make -j1 check
 %license COPYING
 %doc AUTHORS NEWS README
 %{_bindir}/copydatabase
-%{_bindir}/quest
+%{_bindir}/xapian-quest
 %{_bindir}/simpleexpand
 %{_bindir}/simpleindex
 %{_bindir}/simplesearch
@@ -68,7 +68,6 @@ make -j1 check
 %{_bindir}/xapian-tcpsrv
 %{_libdir}/libxapian.so.*
 %{_mandir}/man1/copydatabase.1*
-%{_mandir}/man1/quest.1*
 %{_mandir}/man1/xapian-*.1*
 %{_datadir}/xapian-core/
 

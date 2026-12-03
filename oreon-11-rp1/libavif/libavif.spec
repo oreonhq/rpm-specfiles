@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 0a545e953cc049bf5bcf4ee467306a2f113a75110edf59e61248873101cd26c1
-%global source1_hash c26a772ba2cb52829759db4636c67ca318e1dd95c19254488353ed9021f366cc
+%global source0_hash 2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d
+%global source1_hash 7727b0498851e5b6a6fcd734eb667a8a231897e2c86a357aec51cc0664813060
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,7 +10,7 @@
 %bcond bootstrap 0
 
 %global libargparse_url     https://github.com/maryla-uc/libargparse
-%global libargparse_commit  81998ffafb9c2ac8cf488d31e536a2e6fd6b3fdf
+%global libargparse_commit  ee74d1b53bd680748af14e737378de57e2a0a954
 
 %if %{with bootstrap}
 %bcond aom 0
@@ -25,7 +25,7 @@
 %bcond check 1
 
 Name:           libavif
-Version:        1.3.0
+Version:        1.4.2
 Release:        %{autorelease}
 Summary:        Library for encoding and decoding .avif files
 

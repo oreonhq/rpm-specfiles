@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e71d93de41e8e4b2554c36d2ae51758112a21ecf3a8c98605a2c689251e62987
+%global source0_hash 7d5964e7e91a2bc04725cf8fb7f4b0481d528e797dbf2ef60a095cc1b82123e7
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %bcond_with extras
 Name:           fastfetch
-Version:        2.71.0
+Version:        2.72.0
 Release:        1%{?dist}
 Summary:        Fast neofetch-like system information tool
 

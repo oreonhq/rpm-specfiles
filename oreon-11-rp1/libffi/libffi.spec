@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 81e879c094cc5ec3186c48510c6385ac6b3e866192e8bc71a35245703757ee40
+%global source0_hash a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -11,8 +11,8 @@
 %global multilib_arches %{ix86} x86_64
 
 Name:		libffi
-Version:        3.8.1
-Release:        2%{?dist}
+Version:        3.8.2
+Release:        1%{?dist}
 Summary:	A portable foreign function interface library
 # No license change for 3.5.2
 # No license change for 3.5.1

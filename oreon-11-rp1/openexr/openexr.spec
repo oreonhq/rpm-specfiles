@@ -1,17 +1,17 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1ed0cee48ac8c77da235c8ca8ab85d031d43cd790eda36af87fed4cf316cf2df
+%global source0_hash c31d62f76cec06f738d4521f4062b51977e3cf6fb2644a1d505de3d291d78e2d
 %global source1_hash d810b855bed2aaf8741aa7145f3fa0d54bcdecbd33401b1fa09ea6373b920164
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 %{?!python3_pkgversion:%global python3_pkgversion 3}
-%global sover 33
+%global sover 34
 
 Name:           openexr
-Version:        3.4.13
+Version:        3.5.5
 Release:        1%{?dist}
 Summary:        Provides the specification and reference implementation of the EXR file format
 
@@ -142,20 +142,20 @@ EXCLUDE_REGEX='Iex'
 %files libs
 %doc CHANGES.md CONTRIBUTING.md GOVERNANCE.md SECURITY.md CODE_OF_CONDUCT.md CONTRIBUTORS.md README.md
 %license LICENSE.md
-%{_libdir}/libIex-3_4.so.%{sover}{,.*}
-%{_libdir}/libIlmThread-3_4.so.%{sover}{,.*}
-%{_libdir}/libOpenEXR-3_4.so.%{sover}{,.*}
-%{_libdir}/libOpenEXRCore-3_4.so.%{sover}{,.*}
-%{_libdir}/libOpenEXRUtil-3_4.so.%{sover}{,.*}
+%{_libdir}/libIex-3_5.so.%{sover}{,.*}
+%{_libdir}/libIlmThread-3_5.so.%{sover}{,.*}
+%{_libdir}/libOpenEXR-3_5.so.%{sover}{,.*}
+%{_libdir}/libOpenEXRCore-3_5.so.%{sover}{,.*}
+%{_libdir}/libOpenEXRUtil-3_5.so.%{sover}{,.*}
 
 %files devel
 %{_docdir}/OpenEXR/
 %{_includedir}/OpenEXR/
-%{_libdir}/libIex{,-3_4}.so
-%{_libdir}/libIlmThread{,-3_4}.so
-%{_libdir}/libOpenEXR{,-3_4}.so
-%{_libdir}/libOpenEXRCore{,-3_4}.so
-%{_libdir}/libOpenEXRUtil{,-3_4}.so
+%{_libdir}/libIex{,-3_5}.so
+%{_libdir}/libIlmThread{,-3_5}.so
+%{_libdir}/libOpenEXR{,-3_5}.so
+%{_libdir}/libOpenEXRCore{,-3_5}.so
+%{_libdir}/libOpenEXRUtil{,-3_5}.so
 %{_libdir}/cmake/OpenEXR/
 %{_libdir}/pkgconfig/OpenEXR.pc
 

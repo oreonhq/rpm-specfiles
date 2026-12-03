@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 04bfe8ef75db7d629a33de767599765cecadc56274a39822d5d081030d577685
+%global source0_hash f227a044b75688e449b58ddedf0582255cc562899ff69f173a8ef76439744b4e
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 Name:           libmicrohttpd
-Version:        1.0.10
+Version:        1.0.11
 Release:        1%{?dist}
 Epoch:          1
 Summary:        Lightweight library for embedding a webserver in applications

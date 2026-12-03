@@ -1,17 +1,17 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8a1bc258f3149b5729c2f4f8ffd337c0e57f09096e4ba9784329f40c4a9035da
+%global source0_hash e10c12b3f21f45bf08e09d4215d9c7691368d747beebd840de0b6fefed2df9f8
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 %global srcname Imath
-%global sover 29
+%global sover 30
 %global pyver_under %(%{python3} -Esc "import sys; sys.stdout.write('{0.major}_{0.minor}'.format(sys.version_info))")
 
 Name:           imath
-Version:        3.1.12
+Version:        3.2.3
 Release:        1%{?dist}
 Summary:        Library of 2D and 3D vector, matrix, and math operations for computer graphics
 
@@ -82,10 +82,10 @@ Requires:       python3-devel
 %files
 %license LICENSE.md
 %doc CHANGES.md CODE_OF_CONDUCT.md CONTRIBUTING.md CONTRIBUTORS.md README.md SECURITY.md
-%{_libdir}/libImath-3_1.so.%{sover}*
+%{_libdir}/libImath-3_2.so.%{sover}*
 
 %files -n python3-%{name}
-%{_libdir}/libPyImath_Python%{pyver_under}-3_1.so.%{sover}*
+%{_libdir}/libPyImath_Python%{pyver_under}-3_2.so.%{sover}*
 %{python3_sitearch}/imath.so
 %{python3_sitearch}/imathnumpy.so
 
@@ -95,8 +95,8 @@ Requires:       python3-devel
 %{_libdir}/pkgconfig/PyImath.pc
 %{_libdir}/cmake/Imath/
 %{_libdir}/libImath.so
-%{_libdir}/libImath-3_1.so
-%{_libdir}/libPyImath_Python%{pyver_under}-3_1.so
+%{_libdir}/libImath-3_2.so
+%{_libdir}/libPyImath_Python%{pyver_under}-3_2.so
 
 %changelog
 %autochangelog

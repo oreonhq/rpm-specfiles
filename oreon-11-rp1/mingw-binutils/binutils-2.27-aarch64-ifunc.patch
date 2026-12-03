@@ -1,7 +1,7 @@
-diff -rupN --no-dereference binutils-2.46.0/bfd/elfnn-aarch64.c binutils-2.46.0-new/bfd/elfnn-aarch64.c
---- binutils-2.46.0/bfd/elfnn-aarch64.c	2026-02-08 01:00:00.000000000 +0100
-+++ binutils-2.46.0-new/bfd/elfnn-aarch64.c	2026-03-21 22:42:40.388479463 +0100
-@@ -5783,6 +5783,7 @@ elfNN_aarch64_final_link_relocate (reloc
+diff -rup binutils.orig/bfd/elfnn-aarch64.c binutils-2.27/bfd/elfnn-aarch64.c
+--- binutils.orig/bfd/elfnn-aarch64.c	2017-02-21 10:45:19.311956006 +0000
++++ binutils-2.27/bfd/elfnn-aarch64.c	2017-02-21 11:55:07.517922655 +0000
+@@ -4947,6 +4947,7 @@ elfNN_aarch64_final_link_relocate (reloc
       it here if it is defined in a non-shared object.  */
    if (h != NULL
        && h->type == STT_GNU_IFUNC

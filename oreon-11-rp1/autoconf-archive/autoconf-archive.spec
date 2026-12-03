@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7bcd5d001916f3a50ed7436f4f700e3d2b1bade3ed803219c592d62502a57363
-%global source1_hash 3355caad9664b41d39ea11a75de2666096b59d2bcb73d9a2b770ae445209541c
+%global source0_hash 2c18f15e2b3bb79e09622b27391df07d8608ce9f07fbfc7c1143fa683891ab26
+%global source1_hash b87c6beee9ae682d047afef89ea4d335a64794193d5b6e50ad84300587519ccf
 %global source2_hash 255185230570c689dfd98ed5e206ea06c00f7e97b9731e6844a2ab39c30b73a3
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           autoconf-archive
-Version:        2024.10.16
+Version:        2026.11.11
 Release:        1%{?dist}
 Summary:        The Autoconf Macro Archive
 
@@ -23,8 +23,6 @@ BuildRequires: oreon-rpm-macros
 BuildRequires:  gnupg2
 BuildRequires:  make
 Requires:       autoconf
-
-Patch: 0001-ax_check_gl.m4-properly-quote-m4_fatal.patch
 
 %description
 The GNU Autoconf Archive is a collection of more than 450 macros for

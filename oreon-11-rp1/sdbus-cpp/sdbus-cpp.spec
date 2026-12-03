@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 3a289eded586c26d06c1387de72c7bf7c809527a70d51ba6401fe61059b19626
+%global source0_hash 83aa631f6a51646ef3e7b12bb0d2705ae2059ae96c593d493621f27da46338ec
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,7 +9,7 @@
 %global libso_major 2
 
 Name:           sdbus-cpp
-Version:        2.3.1
+Version:        2.4.0
 Release:        1%{?dist}
 Summary:        High-level C++ D-Bus library
 

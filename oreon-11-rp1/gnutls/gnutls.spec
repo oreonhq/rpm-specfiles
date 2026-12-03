@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ffed8ec1bf09c2426d4f14aae377de4753b53e537d685e604e99a8b16ca9c97e
+%global source0_hash 7e2d258071f5db9620aa7ff34259331d004f7beafa3eb18560cfaf60acfbf02a
 %global source300_hash b5057cfb990108c4a9f21832f1f35f3d98115012d1628e00650558e6b49e8285
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -21,8 +21,8 @@ sha256sum:close()
 print(string.sub(hash, 0, 16))
 }
 
-Version:        3.8.13
-Release:        6%{?dist}
+Version:        3.8.14
+Release:        1%{?dist}
 Patch:        gnutls-3.2.7-rpath.patch
 
 # follow https://gitlab.com/gnutls/gnutls/-/issues/1443
@@ -131,7 +131,7 @@ BuildRequires:  mingw64-nettle >= 3.6
 URL: http://www.gnutls.org/
 %define short_version %(echo %{version} | grep -m1 -o "[0-9]*\.[0-9]*" | head -1)
 Source0:        https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-%{version}.tar.xz
-Source1:        gnutls-3.8.13.tar.xz.sig
+Source1:        gnutls-3.8.14.tar.xz.sig
 Source2:        gnutls-release-keyring.gpg
 
 %if %{with bundled_gmp}

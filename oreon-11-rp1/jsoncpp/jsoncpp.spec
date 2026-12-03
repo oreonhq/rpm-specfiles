@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f93b6dd7ce796b13d02c108bc9f79812245a82e577581c4c9aabe57075c90ea2
+%global source0_hash 51828cf3574281d2b79ec2a1c56a9e4c20cc1103711321ea96384cffb8d2d904
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,11 +10,11 @@
 %bcond_with docs
 
 %global jsondir json
-%global sover 26
+%global sover 27
 
 Name:           jsoncpp
-Version:        1.9.6
-Release:        2%{?dist}
+Version:        1.9.8
+Release:        1%{?dist}
 Summary:        JSON library implemented in C++
 License:        MIT OR LicenseRef-Public-Domain
 URL:            https://github.com/open-source-parsers/jsoncpp

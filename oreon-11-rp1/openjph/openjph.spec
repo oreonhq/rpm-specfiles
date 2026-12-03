@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5cb1ebe18e5ee1322d23ff2130b37562d447d1ad5586c3d16cf84be3ae30f719
+%global source0_hash 3437f296ff8531b35558650b0ed7fde45cad39394329eef4064a3d4900cf101f
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,14 +10,12 @@
 %bcond mingw 0
 
 Name:           openjph
-Version:        0.32.0
+Version:        0.33.0
 Release:        %{autorelease}
 Summary:        Open-source implementation of JPEG2000 Part-15 (or JPH or HTJ2K)
 License:        BSD-2-Clause
 URL:            https://openjph.org/
 Source0:        https://github.com/aous72/%{real_name}/archive/refs/tags/%{version}/%{real_name}-%{version}.tar.gz
-
-Patch:          0001-Use-SSE1-intrinsics-in-sse_mem_clear.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -120,7 +118,7 @@ BuildArch:     noarch
 
 %files -n lib%{name}
 %license LICENSE
-%{_libdir}/lib%{name}.so.0.32
+%{_libdir}/lib%{name}.so.0.33
 %{_libdir}/lib%{name}.so.%{version}
 
 %files -n lib%{name}-devel

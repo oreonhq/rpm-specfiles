@@ -8,5 +8,5 @@
 -                   get_option('tests'))
 +                   get_option('tools'))
  
- dex_req = '0.9'
+ dex_req = '1.2'
  glib_req = '2.76.0'

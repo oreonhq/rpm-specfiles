@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 90dab90b8084eb57c35ae2b1d0b70c8e5138ace6023b22c60a5a400f586f63b2
+%global source0_hash 0478d9d8c0e462dfc51bc277c77dab80de8f93d83a39ad8f258bf92e6678a5ad
 %global source2_hash e54b09a439647e006b4831eec9785cbaaf3e07ab371c3a6ee6a68e1bdb9fbc6b
 %global source10_hash 21bc47f96cf0eb535e532697dce4cdfdbc91f59223bdc00d8495d191888c5fe8
 
@@ -9,7 +9,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 Name:           rust
-Version:        1.100.0
+Version:        1.100.1
 Release:        1%{?dist}
 Summary:        The Rust Programming Language
 License:        (Apache-2.0 OR MIT) AND (Artistic-2.0 AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0 AND Unicode-3.0)
@@ -117,7 +117,7 @@ end}
 end}
 
 Source0:        https://static.rust-lang.org/dist/rustc-%{version}-src.tar.xz
-Source1:        rustc-1.100.0-src.tar.xz.asc
+Source1:        rustc-1.100.1-src.tar.xz.asc
 Source2:        https://static.rust-lang.org/rust-key.gpg.ascii
 
 Source10:        https://github.com/WebAssembly/wasi-libc/archive/wasi-sdk-34/wasi-libc-wasi-sdk-34.tar.gz

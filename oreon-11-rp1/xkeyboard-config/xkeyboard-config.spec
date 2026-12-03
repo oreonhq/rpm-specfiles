@@ -1,19 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b77041324f0109f77161ee43743fe04baa485866af8460d31e476ad3f7648fd5
+%global source0_hash dea89e6bd28e227a69a73bc950f8104ffc4257bbb86709b176973d7acc4a263d
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           xkeyboard-config
-Version:        2.48
-Release:        3%{?dist}
+Version:        2.49
+Release:        1%{?dist}
 Summary:        X Keyboard Extension configuration data
 License:        MIT
 URL:            https://www.freedesktop.org/wiki/Software/XKeyboardConfig/
-Source0:        https://www.x.org/releases/individual/data/xkeyboard-config/xkeyboard-config-%{version}.tar.xz
+# 2.49 has no x.org release tarball; use the upstream gitlab tag archive
+Source0:        https://gitlab.freedesktop.org/%{name}/%{name}/-/archive/%{name}-%{version}/%{name}-%{name}-%{version}.tar.bz2
 
 BuildArch:      noarch
 
@@ -34,7 +35,7 @@ including keymaps, rules, and symbols for many keyboards and layouts.
 
 %prep
 %oreon_sha256
-%autosetup
+%autosetup -n %{name}-%{name}-%{version}
 
 %build
 %meson
