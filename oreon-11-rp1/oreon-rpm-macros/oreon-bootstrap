@@ -113,7 +113,6 @@ def buildrequires(spec, extra):
 
 def available(req):
     import shutil
-    import tempfile
     name = req.split()[0]
     if not name or name.startswith(("%", "(")):
         return False
@@ -122,16 +121,15 @@ def available(req):
         import dnf.exceptions
     except ImportError:
         return None
-    tmp = tempfile.mkdtemp(prefix="oreon-bootstrap-")
+    tmp = "/tmp/oreon-bootstrap"
     base = dnf.Base()
     try:
         base.conf.install_weak_deps = False
         base.conf.best = False
-        base.conf.cachedir = os.path.join(tmp, "cache")
-        base.conf.persistdir = os.path.join(tmp, "persist")
+        base.conf.cachedir = "/var/cache/dnf"
+        base.conf.persistdir = "/var/lib/dnf"
         base.conf.logdir = os.path.join(tmp, "log")
-        for folder in (base.conf.cachedir, base.conf.persistdir, base.conf.logdir):
-            os.makedirs(folder, exist_ok=True)
+        os.makedirs(base.conf.logdir, exist_ok=True)
         base.read_all_repos()
         base.fill_sack(load_system_repo=False)
         if not base.sack.query().filterm(name__eq="glibc"):
