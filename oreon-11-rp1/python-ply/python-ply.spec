@@ -16,7 +16,7 @@ Version:        3.11
 Release:        1%{?dist}
 License:        BSD-3-Clause
 URL:            http://www.dabeaz.com/ply/
-Source0:        http://www.dabeaz.com/ply/%{modname}-%{version}.tar.gz
+Source0:        https://files.pythonhosted.org/packages/source/p/ply/ply-%{version}.tar.gz
 Patch0:		262.patch
 Patch1:		python-ply-py315-fix.patch
 Patch2:   CVE-2025-56005.patch
