@@ -173,7 +173,7 @@ BuildRequires:  gcc-c++ >= 14.1
 %if !%{with bootstrap}
 %if %{with tests}
 BuildRequires:  createrepo_c
-BuildRequires:  pkgconfig(cppunit)
+BuildRequires:  cppunit-devel
 BuildRequires:  rpm-build
 %endif
 %endif
