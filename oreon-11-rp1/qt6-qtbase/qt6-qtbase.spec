@@ -14,6 +14,7 @@ Summary: Qt6 - QtBase components
 License: LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 URL: https://www.qt.io/
 Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/qtbase-everywhere-src-%{version}.tar.xz
+Patch:         qt6-qtbase-helper-backtrace-frames.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
