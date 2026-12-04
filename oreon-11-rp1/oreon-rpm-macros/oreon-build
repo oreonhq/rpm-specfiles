@@ -395,6 +395,121 @@ with open(out, "w", encoding="utf-8") as fh:
 PY
 }
 
+autosplit_is_devel() {
+  local rel=$1
+  local path=$2
+  case "$rel" in
+    */include/*|*/pkgconfig/*|*/aclocal/*|*/cmake/*|*/config-[0-9]*|*.a|*.h|*.pc)
+      return 0
+      ;;
+    */share/gir-*/*|*/share/vala/vapi/*|*/share/installed-tests/*)
+      return 0
+      ;;
+    *.so)
+      case "$rel" in
+        */lib-dynload/*|*/site-packages/*) return 1 ;;
+      esac
+      if [ -L "$path" ] || ! head -c 4 "$path" | grep -q 'ELF'; then
+        return 0
+      fi
+      return 1
+      ;;
+  esac
+  return 1
+}
+
+autosplit_emit() {
+  local rel=$1
+  local target=$2
+  local base
+  case "$rel" in
+    "$mandir"/*|"$infodir"/*)
+      base=$(basename "$rel")
+      base=${base%.gz}
+      base=${base%.bz2}
+      base=${base%.xz}
+      base=${base%.zst}
+      printf '%s\n' "$(dirname "$rel")/${base}*" >> "$target"
+      ;;
+    *\ *)
+      printf '"%s"\n' "$rel" >> "$target"
+      ;;
+    *)
+      printf '%s\n' "$rel" >> "$target"
+      ;;
+  esac
+}
+
+autosplit_run() {
+  local spec name pat target matched
+  local -A wanted=()
+  need_destdir
+  if [ -z "$out" ] || [ -z "$devel_out" ]; then
+    echo "oreon-build: autosplit needs --out and --devel-out" >&2
+    exit 2
+  fi
+  if [ -s "$out" ]; then
+    return 0
+  fi
+  for spec in "${extra[@]}"; do
+    case "$spec" in
+      *:*)
+        name=${spec%%:*}
+        pat=${spec#*:}
+        if [ -z "$name" ] || [ -z "$pat" ] || [ "$name" = "devel" ]; then
+          echo "oreon-build: bad split $spec" >&2
+          exit 2
+        fi
+        wanted["$name"]=1
+        ;;
+      *)
+        echo "oreon-build: split must be name:pattern, got $spec" >&2
+        exit 2
+        ;;
+    esac
+  done
+  rm -f "$destdir$infodir/dir"
+  find "$destdir" -name '*.la' -delete
+  : > "$out"
+  : > "$devel_out"
+  for name in "${!wanted[@]}"; do
+    : > "${out%.files}-$name.files"
+  done
+  while IFS= read -r -d '' path; do
+    rel=${path#"$destdir"}
+    case "$rel" in
+      */share/licenses/*|/var/cache/swcatalog|/var/cache/swcatalog/*) continue ;;
+    esac
+    target=$out
+    matched=0
+    for spec in "${extra[@]}"; do
+      name=${spec%%:*}
+      pat=${spec#*:}
+      case "$rel" in
+        $pat|$pat/*)
+          target="${out%.files}-$name.files"
+          matched=1
+          break
+          ;;
+      esac
+    done
+    if [ "$matched" -eq 0 ] && autosplit_is_devel "$rel" "$path"; then
+      target=$devel_out
+    fi
+    autosplit_emit "$rel" "$target"
+  done < <(find "$destdir" \( -type f -o -type l \) -print0 | sort -z)
+  sort -u -o "$out" "$out"
+  sort -u -o "$devel_out" "$devel_out"
+  for name in "${!wanted[@]}"; do
+    target="${out%.files}-$name.files"
+    sort -u -o "$target" "$target"
+    if [ ! -s "$target" ]; then
+      echo "oreon-build: split $name matched nothing" >&2
+      exit 1
+    fi
+  done
+}
+
 files_run() {
   need_destdir
   if [ -z "$out" ]; then
@@ -481,6 +596,7 @@ case $cmd in
   cargo-install) cargo_install_bin ;;
   cargo-install-lib) cargo_install_lib ;;
   files) files_run ;;
+  autosplit) autosplit_run ;;
   *)
     echo "oreon-build: unknown command $cmd" >&2
     exit 2

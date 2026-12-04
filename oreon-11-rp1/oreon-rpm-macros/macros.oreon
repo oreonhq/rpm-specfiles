@@ -42,6 +42,22 @@
 %oreon_filelist %{_oreon_helper} files %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --
 %oreon_filelist_devel %{_oreon_helper} files %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --
 
+%oreon_autosplit %{_oreon_helper} autosplit %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --
+
+%oreon_files() %{lua:
+local sub = rpm.expand("%{?1}")
+local name = rpm.expand("%{name}")
+local builddir = rpm.expand("%{_builddir}")
+local list
+if sub == "" then
+  list = builddir .. "/" .. name .. ".files"
+  print("%files -f " .. list)
+else
+  list = builddir .. "/" .. name .. "-" .. sub .. ".files"
+  print("%files " .. sub .. " -f " .. list)
+end
+}
+
 %oreon_bootstrap %{lua:\
 local probe = rpm.expand("%{?oreon_bootstrap_probe}")\
 local have = rpm.expand("%{?with_bootstrap}")\
