@@ -26,7 +26,7 @@
 
 Name: gcc
 Version: 16.2.0
-Release: 18%{?dist}
+Release: 19%{?dist}
 %global gcc_major %(echo %{version} | cut -d. -f1)
 %ifarch aarch64
 %global gcc_target_platform aarch64-unknown-linux-gnu
@@ -41,6 +41,7 @@ Source1: https://codeload.github.com/MentorEmbedded/nvptx-tools/tar.gz/%{nvptx_r
 Source2: https://codeload.github.com/mirror/newlib-cygwin/tar.gz/%{newlib_rev}#/newlib-cygwin-%{newlib_rev}.tar.gz
 Source3: https://nickc.fedorapeople.org/annobin-%{annobin_ver}.tar.xz
 Patch0: gcc16-csetjmp.patch
+Patch1: gcc16-libstdcxx-no-clang-unroll-pragma.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: make
