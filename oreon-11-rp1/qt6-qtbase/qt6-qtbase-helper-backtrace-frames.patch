@@ -1,11 +1,15 @@
---- a/tests/auto/corelib/global/qlogging/CMakeLists.txt	2026-12-03 17:01:51.403372006 -0800
-+++ b/tests/auto/corelib/global/qlogging/CMakeLists.txt	2026-12-03 17:01:51.164059401 -0800
-@@ -26,6 +26,8 @@
+--- a/tests/auto/corelib/global/qlogging/CMakeLists.txt	2026-12-03 19:07:04.525598274 -0800
++++ b/tests/auto/corelib/global/qlogging/CMakeLists.txt	2026-12-03 19:07:04.534579552 -0800
+@@ -25,7 +25,13 @@
+ if (${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU" AND NOT MINGW)
      target_link_options(qlogging_helper PRIVATE -rdynamic)
  endif()
++# the helper is an executable, so dladdr only names its symbols with -rdynamic
++if (CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
++    target_link_options(qlogging_helper PRIVATE -rdynamic)
++endif()
  set_target_properties(qlogging_helper PROPERTIES CXX_VISIBILITY_PRESET default)
-+# keep the real frames: lto internalizes the helper symbols and sibcalls drop the caller
-+target_compile_options(qlogging_helper PRIVATE -fno-lto -fno-optimize-sibling-calls)
+++target_compile_options(qlogging_helper PRIVATE -fno-optimize-sibling-calls)
  
  qt_internal_add_test(tst_qlogging SOURCES tst_qlogging.cpp
      DEFINES
