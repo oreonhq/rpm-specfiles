@@ -1076,7 +1076,7 @@ DNF5 plugin for working with RPM package manifest files.
     -DTMPFILES_DIR=%{_tmpfilesdir} \
     \
     -DWITH_HTML=%{?with_html:ON}%{!?with_html:OFF} \
-    -DWITH_MAN=%{?with_man:ON}%{!?with_man:OFF} \
+    -DWITH_MAN=%{?with_bootstrap:OFF}%{!?with_bootstrap:%{?with_man:ON}%{!?with_man:OFF}} \
     \
     -DWITH_GO=%{?with_go:ON}%{!?with_go:OFF} \
     -DWITH_PERL5=%{?with_perl5:ON}%{!?with_perl5:OFF} \
@@ -1084,7 +1084,7 @@ DNF5 plugin for working with RPM package manifest files.
     -DWITH_RUBY=%{?with_ruby:ON}%{!?with_ruby:OFF} \
     \
     -DWITH_SANITIZERS=%{?with_sanitizers:ON}%{!?with_sanitizers:OFF} \
-    -DWITH_TESTS=%{?with_tests:ON}%{!?with_tests:OFF} \
+    -DWITH_TESTS=%{?with_bootstrap:OFF}%{!?with_bootstrap:%{?with_tests:ON}%{!?with_tests:OFF}} \
     -DWITH_PERFORMANCE_TESTS=%{?with_performance_tests:ON}%{!?with_performance_tests:OFF} \
     -DWITH_DNF5DAEMON_TESTS=%{?with_dnf5daemon_tests:ON}%{!?with_dnf5daemon_tests:OFF} \
     \
