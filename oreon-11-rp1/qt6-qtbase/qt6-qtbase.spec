@@ -190,6 +190,11 @@ rm -f %{buildroot}%{_qt6_bindir}/write-read-write
 rm -f %{buildroot}%{_qt6_bindir}/test*
 rm -f %{buildroot}%{_qt6_bindir}/tst*
 
+mkdir -p %{buildroot}%{_bindir}
+for i in qmake6 qtpaths6 androiddeployqt6; do
+  ln %{buildroot}%{_qt6_bindir}/${i} %{buildroot}%{_bindir}/${i}
+done
+
 %check
 export QT_QPA_PLATFORM=offscreen
 export QMAKESPEC=$PWD/mkspecs/linux-clang
