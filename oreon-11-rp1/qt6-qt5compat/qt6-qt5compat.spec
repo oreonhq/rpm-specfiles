@@ -31,6 +31,7 @@ Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submod
 %endif
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: qt6-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires: cmake
