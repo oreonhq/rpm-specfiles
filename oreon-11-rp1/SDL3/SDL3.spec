@@ -170,7 +170,7 @@ mv %{buildroot}%{_includedir}/SDL3/SDL_revision.h %{buildroot}%{_includedir}/SDL
 install -p -m 644 %{SOURCE10} %{buildroot}%{_includedir}/SDL3/SDL_revision.h
 
 %check
-%ctest
+%ctest -j1
 
 %files
 %license LICENSE.txt
