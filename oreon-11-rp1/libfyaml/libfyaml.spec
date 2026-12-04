@@ -9,7 +9,7 @@
 
 Name: libfyaml
 Version: 0.8
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Complete YAML parser and emitter
 License: MIT AND GPL-2.0-only AND BSD-2-Clause
 URL: https://github.com/pantoniou/libfyaml
@@ -17,6 +17,8 @@ Source0: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1: LICENSE-GPL-2.0
 Source2: LICENSE-BSD-2-Clause
 Patch0: obsolete-macros-update.patch
+Patch1: libfyaml-0.8-utf8-ungetc.patch
+Patch2: libfyaml-0.8-utf8-number.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: autoconf
