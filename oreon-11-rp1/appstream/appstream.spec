@@ -19,6 +19,7 @@ Source0: https://www.freedesktop.org/software/appstream/releases/AppStream-%{ver
 Source1: AppStream-%{version}.tar.xz.asc
 # Matthias Klumpp release key
 Source2: gpgkey-D33A3F0CA16B0ACC51A60738494C8A5FBF4DECEB.gpg
+Patch0: appstream-1.1.3-fontconfig-orthography.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: cmake
@@ -47,6 +48,7 @@ BuildRequires: pkgconfig(freetype2)
 BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(libcurl) >= 8.21.0
 BuildRequires: pkgconfig(libfyaml)
+BuildRequires: libfyaml >= 0.8-3
 BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: pkgconfig(libzstd)
