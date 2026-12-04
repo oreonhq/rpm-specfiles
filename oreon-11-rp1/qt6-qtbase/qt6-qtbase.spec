@@ -192,7 +192,7 @@ rm -f %{buildroot}%{_qt6_bindir}/tst*
 
 mkdir -p %{buildroot}%{_bindir}
 for i in qmake6 qtpaths6 androiddeployqt6; do
-  ln %{buildroot}%{_qt6_bindir}/${i} %{buildroot}%{_bindir}/${i}
+  [ -e %{buildroot}%{_bindir}/${i} ] || ln %{buildroot}%{_qt6_bindir}/${i} %{buildroot}%{_bindir}/${i}
 done
 
 %check
