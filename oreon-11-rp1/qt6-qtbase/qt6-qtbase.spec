@@ -147,7 +147,7 @@ Requires: pkgconfig(zlib)
 
 %prep
 %oreon_sha256
-%autosetup -n qtbase-everywhere-src-%{version}
+%autosetup -p1 -n qtbase-everywhere-src-%{version}
 
 %build
 %cmake_qt6 \
