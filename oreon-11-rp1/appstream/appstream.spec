@@ -47,8 +47,7 @@ BuildRequires: pkgconfig(fontconfig)
 BuildRequires: pkgconfig(freetype2)
 BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(libcurl) >= 8.21.0
-BuildRequires: pkgconfig(libfyaml)
-BuildRequires: libfyaml >= 0.8-3
+BuildRequires: pkgconfig(libfyaml) >= 0.9.4
 BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: pkgconfig(libzstd)
