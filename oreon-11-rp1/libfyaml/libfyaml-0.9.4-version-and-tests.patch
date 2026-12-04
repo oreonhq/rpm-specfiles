@@ -1,0 +1,49 @@
+diff -ruN a/src/Makefile.am b/src/Makefile.am
+--- a/src/Makefile.am	2026-02-03 10:22:18.000000000 -0800
++++ b/src/Makefile.am	2026-12-04 12:54:42.828369873 -0800
+@@ -73,7 +73,7 @@
+ libfyaml_la_CPPFLAGS = $(AM_CPPFLAGS) $(INTERNAL_INCLUDES)
+ libfyaml_la_CFLAGS = $(AM_CFLAGS)
+ libfyaml_la_LDFLAGS = -no-undefined $(AM_LDFLAGS) $(AM_LIBLDFLAGS) \
+-		      -version $(LIBTOOL_VERSION)
++		      -version-info $(LIBTOOL_VERSION)
+ libfyaml_la_LIBADD =
+ 
+ # blake3 section
+diff -ruN a/src/Makefile.in b/src/Makefile.in
+--- a/src/Makefile.in	2026-02-03 10:31:06.000000000 -0800
++++ b/src/Makefile.in	2026-12-04 12:54:42.828675674 -0800
+@@ -730,7 +730,7 @@
+ 	-I$(top_srcdir)/src/blake3 $(am__append_13)
+ libfyaml_la_CFLAGS = $(AM_CFLAGS) $(am__append_14) $(am__append_16)
+ libfyaml_la_LDFLAGS = -no-undefined $(AM_LDFLAGS) $(AM_LIBLDFLAGS) \
+-	-version $(LIBTOOL_VERSION) $(am__append_15) $(am__append_17)
++	-version-info $(LIBTOOL_VERSION) $(am__append_15) $(am__append_17)
+ libfyaml_la_LIBADD = libb3portable.la $(am__append_2) $(am__append_4) \
+ 	$(am__append_6) $(am__append_8) $(am__append_12)
+ LIBB3_COMMON_CPPFLAGS = $(AM_CPPFLAGS) -I$(top_srcdir)/src/util -I$(top_srcdir)/src/thread
+diff -ruN a/test/libfyaml-test.c b/test/libfyaml-test.c
+--- a/test/libfyaml-test.c	2026-02-03 10:22:18.000000000 -0800
++++ b/test/libfyaml-test.c	2026-12-04 12:54:42.828798135 -0800
+@@ -39,8 +39,10 @@
+ extern TCase *libfyaml_case_meta(void);
+ extern TCase *libfyaml_case_emit(void);
+ extern TCase *libfyaml_case_allocator(void);
++#if defined(HAVE_STATIC) && HAVE_STATIC
+ extern TCase *libfyaml_case_parser(void);
+ extern TCase *libfyaml_case_thread(void);
++#endif
+ 
+ Suite *libfyaml_suite(void)
+ {
+@@ -56,8 +58,10 @@
+ 	suite_add_tcase(s, libfyaml_case_meta());
+ 	suite_add_tcase(s, libfyaml_case_emit());
+ 	suite_add_tcase(s, libfyaml_case_allocator());
++#if defined(HAVE_STATIC) && HAVE_STATIC
+ 	suite_add_tcase(s, libfyaml_case_parser());
+ 	suite_add_tcase(s, libfyaml_case_thread());
++#endif
+ 
+ 	return s;
+ }

@@ -16,6 +16,7 @@ URL: https://github.com/pantoniou/libfyaml
 Source0: %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 Source1: LICENSE-GPL-2.0
 Source2: LICENSE-BSD-2-Clause
+Patch0: libfyaml-0.9.4-version-and-tests.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: libtool
