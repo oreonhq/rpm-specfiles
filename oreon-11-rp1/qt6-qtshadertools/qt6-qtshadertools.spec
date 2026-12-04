@@ -23,6 +23,7 @@ Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submod
 Patch0: qtshadertools-unbundle-glslang.patch
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: qt6-rpm-macros
 BuildRequires: clang
 BuildRequires: cmake
 BuildRequires: ninja-build
