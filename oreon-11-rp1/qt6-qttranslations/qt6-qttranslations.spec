@@ -22,6 +22,7 @@ Url:     http://www.qt.io
 Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: qt6-rpm-macros
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: ninja-build
