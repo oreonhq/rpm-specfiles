@@ -4,8 +4,8 @@
      target_link_options(qlogging_helper PRIVATE -rdynamic)
  endif()
  set_target_properties(qlogging_helper PROPERTIES CXX_VISIBILITY_PRESET default)
-+# keep the caller frame: sibling call elimination drops mySlot1 under lto
-+target_compile_options(qlogging_helper PRIVATE -fno-optimize-sibling-calls)
++# keep the real frames: lto internalizes the helper symbols and sibcalls drop the caller
++target_compile_options(qlogging_helper PRIVATE -fno-lto -fno-optimize-sibling-calls)
  
  qt_internal_add_test(tst_qlogging SOURCES tst_qlogging.cpp
      DEFINES
