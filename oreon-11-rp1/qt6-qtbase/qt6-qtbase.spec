@@ -209,6 +209,9 @@ exclude='(RunCMake.Sbom|tst_selftests|tst_qmake|tst_moc|tst_rcc|tst_qstandardpat
 %license LICENSES/*
 %{_bindir}/qmake6
 %{_bindir}/androiddeployqt6
+%{_bindir}/wasmdeployqt6
+%{_qt6_datadir}
+%{_qt6_docdir}
 %{_libdir}/libQt6Core.so.*
 %{_libdir}/libQt6Concurrent.so.*
 %{_libdir}/libQt6DBus.so.*
