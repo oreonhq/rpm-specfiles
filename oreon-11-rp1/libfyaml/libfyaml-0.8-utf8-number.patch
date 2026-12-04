@@ -17,7 +17,7 @@ diff -ruN a/src/lib/fy-atom.c b/src/lib/fy-atom.c
  	first_zero = false;
  	dec = 0;
 -	while ((c = fy_atom_iter_peekc(&iter)) >= 0 && isdigit(c)) {
-+	while ((c = fy_atom_iter_utf8_peek(&iter)) >= 0 && fy_is_digit(c)) {
++	while ((c = fy_atom_iter_utf8_peek(&iter)) >= 0 && fy_is_num(c)) {
  		if (dec == 0 && c == '0')
  			first_zero = true;
  		else if (dec == 1 && first_zero)
@@ -41,7 +41,7 @@ diff -ruN a/src/lib/fy-atom.c b/src/lib/fy-atom.c
  		/* skip decimal part */
 -		while ((c = fy_atom_iter_peekc(&iter)) >= 0 && isdigit(c)) {
 -			(void)fy_atom_iter_getc(&iter);
-+		while ((c = fy_atom_iter_utf8_peek(&iter)) >= 0 && fy_is_digit(c)) {
++		while ((c = fy_atom_iter_utf8_peek(&iter)) >= 0 && fy_is_num(c)) {
 +			(void)fy_atom_iter_utf8_get(&iter);
  			len++;
  			fract++;
@@ -69,7 +69,7 @@ diff -ruN a/src/lib/fy-atom.c b/src/lib/fy-atom.c
  		/* skip exponent part */
 -		while ((c = fy_atom_iter_peekc(&iter)) >= 0 && isdigit(c)) {
 -			(void)fy_atom_iter_getc(&iter);
-+		while ((c = fy_atom_iter_utf8_peek(&iter)) >= 0 && fy_is_digit(c)) {
++		while ((c = fy_atom_iter_utf8_peek(&iter)) >= 0 && fy_is_num(c)) {
 +			(void)fy_atom_iter_utf8_get(&iter);
  			len++;
  			enot++;
