@@ -24,6 +24,7 @@ Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submod
 %global __provides_exclude_from ^(%{_qt6_archdatadir}/qml/.*\\.so|%{_qt6_plugindir}/.*\\.so)$
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: qt6-rpm-macros
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: ninja-build
