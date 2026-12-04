@@ -21,7 +21,7 @@ Source1: AppStream-%{version}.tar.xz.asc
 Source2: gpgkey-D33A3F0CA16B0ACC51A60738494C8A5FBF4DECEB.gpg
 Patch0: appstream-1.1.3-fontconfig-orthography.patch
 
-BuildRequires: oreon-rpm-macros
+BuildRequires: oreon-rpm-macros >= 1-24
 BuildRequires: cmake
 BuildRequires: docbook5-style-xsl >= 1.79.2-4
 BuildRequires: gcc
@@ -137,7 +137,24 @@ Development files for the %{name}-qt bindings.
 mkdir -p %{buildroot}/var/cache/swcatalog/{icons,gv,xml}
 touch %{buildroot}/var/cache/swcatalog/cache.watch
 
-%find_lang appstream
+%if %{without bootstrap}
+%oreon_autosplit \
+  qt:%{_libdir}/libAppStreamQt.so.* \
+  qt-devel:%{_includedir}/AppStreamQt \
+  qt-devel:%{_libdir}/libAppStreamQt.so \
+  qt-devel:%{_libdir}/cmake/AppStreamQt \
+  compose:%{_libdir}/libappstream-compose.so.* \
+  compose:%{_libexecdir}/appstreamcli-compose \
+  compose:%{_mandir}/man1/appstreamcli-compose.1* \
+  compose:%{_libdir}/girepository-1.0/AppStreamCompose* \
+  compose:%{_metainfodir}/org.freedesktop.appstream.compose* \
+  compose-devel:%{_includedir}/appstream-compose \
+  compose-devel:%{_libdir}/libappstream-compose.so \
+  compose-devel:%{_libdir}/pkgconfig/appstream-compose.pc \
+  compose-devel:%{_datadir}/gir-1.0/AppStreamCompose*
+%else
+%oreon_autosplit
+%endif
 
 %check
 %meson_test
@@ -151,64 +168,28 @@ touch %{buildroot}/var/cache/swcatalog/cache.watch
 %transfiletriggerpostun -- %{_datadir}/swcatalog/xml
 %{_bindir}/appstreamcli refresh --force >& /dev/null ||:
 
-%files -f appstream.lang
+%oreon_files
 %doc AUTHORS
 %license COPYING
-%{_bindir}/appstreamcli
-%{_mandir}/man1/appstreamcli.1*
-%{_datadir}/bash-completion/completions/appstreamcli
-%{_datadir}/appstream/
 %if %{without bootstrap}
 %dir %{_libdir}/girepository-1.0/
-%{_libdir}/girepository-1.0/AppStream-1.0.typelib
 %endif
-%{_libdir}/libappstream.so.5
-%{_libdir}/libappstream.so.%{version}
-%{_metainfodir}/org.freedesktop.appstream.cli.*.xml
-%{_datadir}/gettext/its/metainfo.*
 %ghost /var/cache/swcatalog/cache.watch
 %dir /var/cache/swcatalog/
 %dir /var/cache/swcatalog/icons/
 %dir /var/cache/swcatalog/gv/
 %dir /var/cache/swcatalog/xml/
 
-%files devel
-%{_includedir}/appstream/
-%{_libdir}/libappstream.so
-%{_libdir}/pkgconfig/appstream.pc
+%oreon_files devel
 %if %{without bootstrap}
 %dir %{_datadir}/gir-1.0/
-%{_datadir}/gir-1.0/AppStream-1.0.gir
 %dir %{_datadir}/vala
 %dir %{_datadir}/vala/vapi
-%{_datadir}/vala/vapi/appstream.deps
-%{_datadir}/vala/vapi/appstream.vapi
-%{_datadir}/installed-tests/appstream/metainfo-validate.test
-%endif
 
-%if %{without bootstrap}
-%files compose
-%{_libexecdir}/appstreamcli-compose
-%{_mandir}/man1/appstreamcli-compose.1*
-%{_libdir}/libappstream-compose.so.0
-%{_libdir}/libappstream-compose.so.%{version}
-%{_libdir}/girepository-1.0/AppStreamCompose-1.0.typelib
-%{_metainfodir}/org.freedesktop.appstream.compose.metainfo.xml
-
-%files compose-devel
-%{_includedir}/appstream-compose/
-%{_libdir}/libappstream-compose.so
-%{_libdir}/pkgconfig/appstream-compose.pc
-%{_datadir}/gir-1.0/AppStreamCompose-1.0.gir
-
-%files qt
-%{_libdir}/libAppStreamQt.so.3
-%{_libdir}/libAppStreamQt.so.%{version}
-
-%files qt-devel
-%{_includedir}/AppStreamQt/
-%{_libdir}/cmake/AppStreamQt/
-%{_libdir}/libAppStreamQt.so
+%oreon_files compose
+%oreon_files compose-devel
+%oreon_files qt
+%oreon_files qt-devel
 %endif
 
 %changelog
