@@ -190,9 +190,13 @@ rm -f %{buildroot}%{_qt6_bindir}/write-read-write
 rm -f %{buildroot}%{_qt6_bindir}/test*
 rm -f %{buildroot}%{_qt6_bindir}/tst*
 
-mkdir -p %{buildroot}%{_bindir}
-for i in qmake6 qtpaths6 androiddeployqt6; do
-  [ -e %{buildroot}%{_bindir}/${i} ] || ln %{buildroot}%{_qt6_bindir}/${i} %{buildroot}%{_bindir}/${i}
+for f in %{buildroot}%{_qt6_bindir}/*6; do
+  base=$(basename "$f")
+  plain=${base%6}
+  if [ -e %{buildroot}%{_qt6_bindir}/$plain ] && [ ! -L %{buildroot}%{_qt6_bindir}/$plain ]; then
+    rm -f %{buildroot}%{_qt6_bindir}/$plain
+    ln -s $base %{buildroot}%{_qt6_bindir}/$plain
+  fi
 done
 
 %check
@@ -204,7 +208,6 @@ exclude='(RunCMake.Sbom|tst_selftests|tst_qmake|tst_moc|tst_rcc|tst_qstandardpat
 %files
 %license LICENSES/*
 %{_bindir}/qmake6
-%{_bindir}/qtpaths6
 %{_bindir}/androiddeployqt6
 %{_libdir}/libQt6Core.so.*
 %{_libdir}/libQt6Concurrent.so.*
@@ -248,8 +251,6 @@ exclude='(RunCMake.Sbom|tst_selftests|tst_qmake|tst_moc|tst_rcc|tst_qstandardpat
 
 %files devel
 %{_includedir}/qt6/
-%exclude %{_includedir}/qt6/*/private
-%exclude %{_includedir}/qt6/*/*/private
 %exclude %{_includedir}/qt6/*/*/*/private
 %exclude %{_includedir}/qt6/QtDeviceDiscoverySupport
 %exclude %{_includedir}/qt6/QtFbSupport
@@ -270,8 +271,6 @@ exclude='(RunCMake.Sbom|tst_selftests|tst_qmake|tst_moc|tst_rcc|tst_qstandardpat
 %{_libdir}/pkgconfig/Qt6*.pc
 
 %files private-devel
-%{_includedir}/qt6/*/private
-%{_includedir}/qt6/*/*/private
 %{_includedir}/qt6/*/*/*/private
 %{_libdir}/qt6/metatypes/*private_metatypes.json
 %{_libdir}/qt6/modules/*Private.json
