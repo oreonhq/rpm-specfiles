@@ -22,7 +22,7 @@ Source2: gpgkey-D33A3F0CA16B0ACC51A60738494C8A5FBF4DECEB.gpg
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: cmake
-BuildRequires: docbook5-style-xsl >= 1.79.2-3
+BuildRequires: docbook5-style-xsl >= 1.79.2-4
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: gettext
