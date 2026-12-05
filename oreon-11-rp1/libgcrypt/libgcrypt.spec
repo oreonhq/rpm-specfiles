@@ -13,8 +13,6 @@ URL: https://www.gnupg.org/
 Source0:        https://www.gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-%{version}.tar.bz2
 Source1:        libgcrypt-1.12.4.tar.bz2.sig
 Source2:        signature_key.asc
-# Pass the annobin flags to the libgcrypt.so (#2016349)
-Patch1:        libgcrypt-1.10.1-annobin.patch
 # https://gitlab.com/redhat-crypto/libgcrypt/libgcrypt-mirror/-/merge_requests/19/
 Patch5:        libgcrypt-1.11.0-marvin.patch
 
@@ -56,73 +54,9 @@ applications using libgcrypt.
 
 %oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data %{SOURCE0}
 %setup -q
-%patch 1 -p1
 %patch 5 -p1
 
 %build
-specdir=$PWD/oreon-specs
-wrapdir=$PWD/oreon-cc
-mkdir -p "$specdir" "$wrapdir"
-plugindir=$(/usr/bin/gcc -print-file-name=plugin)
-plugin=
-for cand in "$plugindir/gcc-annobin.so" "$plugindir/annobin.so"; do
-  if [ -e "$cand" ]; then
-    plugin=$cand
-    break
-  fi
-done
-if [ -n "$plugin" ]; then
-  printf '%s\n' '*cc1_options:' "+ -fplugin=$plugin" > "$specdir/annobin-cc1"
-else
-  cp -L %{_rpmconfigdir}/oreon/oreon-annobin-cc1 "$specdir/annobin-cc1"
-fi
-cp -L %{_rpmconfigdir}/oreon/oreon-hardened-cc1 "$specdir/hardened-cc1"
-cp -L %{_rpmconfigdir}/oreon/oreon-hardened-ld "$specdir/hardened-ld"
-cp -L %{_rpmconfigdir}/oreon/oreon-hardened-ld-errors "$specdir/hardened-ld-errors"
-cat > "$wrapdir/ccwrap.py" << 'PY'
-import os, sys
-specdir = os.environ["OREON_SPECDIR"]
-rpm = os.environ["OREON_RPMCONFIG"]
-repl = {
-    rpm + "/redhat/redhat-hardened-cc1": specdir + "/hardened-cc1",
-    rpm + "/oreon/oreon-annobin-cc1": specdir + "/annobin-cc1",
-    rpm + "/redhat/redhat-hardened-ld": specdir + "/hardened-ld",
-    rpm + "/redhat/redhat-hardened-ld-errors": specdir + "/hardened-ld-errors",
-}
-args = []
-for a in sys.argv[1:]:
-    if a.startswith("-specs="):
-        path = a[len("-specs="):]
-        if "annobin-cc1" in path:
-            path = specdir + "/annobin-cc1"
-        else:
-            path = repl.get(path, path)
-        if "/redhat/" in path and not os.path.exists(path):
-            continue
-        a = "-specs=" + path
-    elif a == "-fplugin=annobin" or a.startswith("-fplugin=annobin"):
-        plug = os.environ.get("OREON_ANNOBIN")
-        if plug:
-            a = "-fplugin=" + plug
-    args.append(a)
-os.execv(os.environ["OREON_REAL_CC"], [os.environ["OREON_REAL_CC"], *args])
-PY
-for pair in "gcc:/usr/bin/gcc" "cc:/usr/bin/gcc" "g++:/usr/bin/g++" "c++:/usr/bin/c++"; do
-  name=${pair%%:*}
-  real=${pair#*:}
-  cat > "$wrapdir/$name" << EOF
-#!/bin/sh
-export OREON_SPECDIR="$specdir"
-export OREON_RPMCONFIG="%{_rpmconfigdir}"
-export OREON_ANNOBIN="$plugin"
-export OREON_REAL_CC=$real
-exec /usr/bin/python3 "$wrapdir/ccwrap.py" "\$@"
-EOF
-  chmod +x "$wrapdir/$name"
-done
-export PATH="$wrapdir:$PATH"
-export CC="$wrapdir/gcc"
-export CXX="$wrapdir/g++"
 # should be all algorithms except SM3 and SM4, aria
 export DIGESTS='crc gostr3411-94 md4 md5 rmd160 sha1 sha256 sha512 sha3 tiger whirlpool stribog blake2'
 export CIPHERS='arcfour blowfish cast5 des aes twofish serpent rfc2268 seed camellia idea salsa20 gost28147 chacha20'
