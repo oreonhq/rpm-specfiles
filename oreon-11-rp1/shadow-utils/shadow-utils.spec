@@ -33,6 +33,7 @@ Source7: passwd.pamd
 # Force C locale before regcomp() and regexec()
 # Fixes bogus invalid hash results in Turkish
 Patch:        0001-Force-C-locale-before-regcomp-regexec.patch
+Patch:        0002-nscd-flush-cache-takes-a-string.patch
 
 ### Dependencies ###
 Requires: audit-libs >= 1.6.5
