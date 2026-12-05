@@ -143,6 +143,8 @@ Source9998: _gdb.spec.Patch.include
 
 BuildRequires: readline-devel%{buildisa} >= 7.0
 BuildRequires: ncurses-devel%{buildisa} texinfo gettext flex bison
+BuildRequires: texinfo-tex
+BuildRequires: texlive-pdftex
 BuildRequires: expat-devel%{buildisa}
 # gdb/minidebug.c uses the xz library to handle compressed debuginfo.
 BuildRequires: xz-devel%{buildisa}
