@@ -146,7 +146,7 @@ Provides:       dnf5-command(versionlock) = %{version}-%{release}
 
 # ========== build requires ==========
 
-BuildRequires:  oreon-rpm-macros >= 1-25
+BuildRequires:  oreon-rpm-macros >= 1-26
 BuildRequires:  bash-completion-devel
 BuildRequires:  cmake >= 3.24
 BuildRequires:  doxygen
