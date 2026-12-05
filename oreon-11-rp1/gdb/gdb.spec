@@ -143,8 +143,6 @@ Source9998: _gdb.spec.Patch.include
 
 BuildRequires: readline-devel%{buildisa} >= 7.0
 BuildRequires: ncurses-devel%{buildisa} texinfo gettext flex bison
-BuildRequires: texinfo-tex
-BuildRequires: texlive-pdftex
 BuildRequires: expat-devel%{buildisa}
 # gdb/minidebug.c uses the xz library to handle compressed debuginfo.
 BuildRequires: xz-devel%{buildisa}
@@ -556,9 +554,6 @@ done  # fprofile
 
 cd %{gdb_build}
 
-%make_build \
-     -C gdb/doc {gdb,annotate}{.info,/index.html,.pdf} MAKEHTMLFLAGS=--no-split MAKEINFOFLAGS=--no-split V=1
-
 # Copy the <sourcetree>/gdb/NEWS file to the directory above it.
 cp $RPM_BUILD_DIR/%{gdb_src}/gdb/NEWS $RPM_BUILD_DIR/%{gdb_src}
 
@@ -837,7 +832,6 @@ done
 %endif
 
 %files doc
-%doc %{gdb_build}/gdb/doc/{gdb,annotate}.{html,pdf}
 %{_infodir}/annotate.info*
 %{_infodir}/gdb.info*
 
