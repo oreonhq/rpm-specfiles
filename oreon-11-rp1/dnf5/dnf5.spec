@@ -146,6 +146,7 @@ Provides:       dnf5-command(versionlock) = %{version}-%{release}
 
 # ========== build requires ==========
 
+BuildRequires:  oreon-rpm-macros >= 1-25
 BuildRequires:  bash-completion-devel
 BuildRequires:  cmake >= 3.24
 BuildRequires:  doxygen
@@ -297,152 +298,20 @@ It supports RPM packages%{?with_modulemd:, modulemd modules,} and comps groups &
 %systemd_postun_with_restart dnf5-makecache.timer
 %endif
 
-%files -f dnf5.lang
-%{_bindir}/dnf5
-%if %{with dnf5_obsoletes_dnf}
-%{_bindir}/dnf
-%{_bindir}/yum
-%endif
-%{_unitdir}/dnf*-makecache.service
-%{_unitdir}/dnf*-makecache.timer
-
-%{_bindir}/microdnf
-
+%oreon_files
 %dir %{_sysconfdir}/dnf/dnf5-aliases.d
 %doc %{_sysconfdir}/dnf/dnf5-aliases.d/README
 %dir %{_datadir}/dnf5
 %dir %{_datadir}/dnf5/aliases.d
-%{_datadir}/dnf5/aliases.d/compatibility.conf
 %dir %{_libdir}/dnf5
 %dir %{_libdir}/dnf5/plugins
 %dir %{_datadir}/dnf5/dnf5-plugins
 %dir %{_sysconfdir}/dnf/dnf5-plugins
 %doc %{_libdir}/dnf5/plugins/README
 %dir %{_libdir}/libdnf5/plugins
-%{bash_completions_dir}/dnf*
-%{zsh_completions_dir}/_dnf5
 %license COPYING.md
 %license gpl-2.0.txt
 %doc AUTHORS.md CHANGELOG.md CONTRIBUTING.md README.md
-%if %{with man}
-%{_mandir}/man8/dnf5.8.*
-%{_mandir}/man8/dnf5-advisory.8.*
-%{_mandir}/man8/dnf5-autoremove.8.*
-%{_mandir}/man8/dnf5-check.8.*
-%{_mandir}/man8/dnf5-check-upgrade.8.*
-%{_mandir}/man8/dnf5-clean.8.*
-%{_mandir}/man8/dnf5-debuginfo-install.8.*
-%{_mandir}/man8/dnf5-distro-sync.8.*
-%{_mandir}/man8/dnf5-do.8.*
-%{_mandir}/man8/dnf5-downgrade.8.*
-%{_mandir}/man8/dnf5-download.8.*
-%{_mandir}/man8/dnf5-environment.8.*
-%{_mandir}/man8/dnf5-group.8.*
-%{_mandir}/man8/dnf5-history.8.*
-%{_mandir}/man8/dnf5-info.8.*
-%{_mandir}/man8/dnf5-install.8.*
-%{_mandir}/man8/dnf5-leaves.8.*
-%{_mandir}/man8/dnf5-list.8.*
-%{_mandir}/man8/dnf5-makecache.8.*
-%{_mandir}/man8/dnf5-mark.8.*
-%{_mandir}/man8/microdnf.8.*
-%if %{with modulemd}
-%{_mandir}/man8/dnf5-module.8.*
-%endif
-%{_mandir}/man8/dnf5-offline.8.*
-%{_mandir}/man8/dnf5-provides.8.*
-%{_mandir}/man8/dnf5-reinstall.8.*
-%{_mandir}/man8/dnf5-remove.8.*
-%{_mandir}/man8/dnf5-replay.8.*
-%{_mandir}/man8/dnf5-repo.8.*
-%{_mandir}/man8/dnf5-repoquery.8.*
-%{_mandir}/man8/dnf5-search.8.*
-%{_mandir}/man8/dnf5-status.8.*
-%{_mandir}/man8/dnf5-swap.8.*
-%{_mandir}/man8/dnf5-system-upgrade.8.*
-%{_mandir}/man8/dnf5-upgrade.8.*
-%{_mandir}/man8/dnf5-versionlock.8.*
-%{_mandir}/man7/dnf5-aliases.7.*
-%{_mandir}/man7/dnf5-caching.7.*
-%{_mandir}/man7/dnf5-comps.7.*
-%{_mandir}/man7/dnf5-filtering.7.*
-%{_mandir}/man7/dnf5-forcearch.7.*
-%{_mandir}/man7/dnf5-installroot.7.*
-%if %{with modulemd}
-%{_mandir}/man7/dnf5-modularity.7.*
-%endif
-%{_mandir}/man7/dnf5-specs.7.*
-%{_mandir}/man7/dnf5-system-state.7.*
-%{_mandir}/man7/dnf5-changes-from-dnf4.7.*
-%{_mandir}/man5/dnf5.conf.5.*
-%{_mandir}/man5/dnf5.conf-vendorpolicy*.5.*
-%{_mandir}/man5/dnf5.conf-todo.5.*
-%{_mandir}/man5/dnf5.conf-deprecated.5.*
-
-%if %{with dnf5_obsoletes_dnf}
-# dnf compatibility symlinks
-%{_mandir}/man8/dnf.8.*
-%{_mandir}/man8/dnf-advisory.8.*
-%{_mandir}/man8/dnf-autoremove.8.*
-%{_mandir}/man8/dnf-check.8.*
-%{_mandir}/man8/dnf-check-upgrade.8.*
-%{_mandir}/man8/dnf-clean.8.*
-%{_mandir}/man8/dnf-debuginfo-install.8.*
-%{_mandir}/man8/dnf-distro-sync.8.*
-%{_mandir}/man8/dnf-do.8.*
-%{_mandir}/man8/dnf-downgrade.8.*
-%{_mandir}/man8/dnf-download.8.*
-%{_mandir}/man8/dnf-environment.8.*
-%{_mandir}/man8/dnf-group.8.*
-%{_mandir}/man8/dnf-history.8.*
-%{_mandir}/man8/dnf-info.8.*
-%{_mandir}/man8/dnf-install.8.*
-%{_mandir}/man8/dnf-leaves.8.*
-%{_mandir}/man8/dnf-list.8.*
-%{_mandir}/man8/dnf-makecache.8.*
-%{_mandir}/man8/dnf-mark.8.*
-%if %{with modulemd}
-%{_mandir}/man8/dnf-module.8.*
-%endif
-%{_mandir}/man8/dnf-offline.8.*
-%{_mandir}/man8/dnf-provides.8.*
-%{_mandir}/man8/dnf-reinstall.8.*
-%{_mandir}/man8/dnf-remove.8.*
-%{_mandir}/man8/dnf-replay.8.*
-%{_mandir}/man8/dnf-repo.8.*
-%{_mandir}/man8/dnf-repoquery.8.*
-%{_mandir}/man8/dnf-search.8.*
-%{_mandir}/man8/dnf-status.8.*
-%{_mandir}/man8/dnf-swap.8.*
-%{_mandir}/man8/dnf-system-upgrade.8.*
-%{_mandir}/man8/dnf-upgrade.8.*
-%{_mandir}/man8/dnf-versionlock.8.*
-%{_mandir}/man8/yum.8.*
-%{_mandir}/man7/dnf-aliases.7.*
-%{_mandir}/man7/dnf-caching.7.*
-%{_mandir}/man7/dnf-comps.7.*
-%{_mandir}/man7/dnf-filtering.7.*
-%{_mandir}/man7/dnf-forcearch.7.*
-%{_mandir}/man7/dnf-installroot.7.*
-%if %{with modulemd}
-%{_mandir}/man7/dnf-modularity.7.*
-%endif
-%{_mandir}/man7/dnf-specs.7.*
-%{_mandir}/man7/dnf-system-state.7.*
-%{_mandir}/man7/dnf-changes-from-dnf4.7.*
-%{_mandir}/man5/dnf.conf.5.*
-%{_mandir}/man5/dnf.conf-vendorpolicy*.5.*
-%{_mandir}/man5/dnf.conf-todo.5.*
-%{_mandir}/man5/dnf.conf-deprecated.5.*
-%endif
-%endif
-
-%if %{with systemd}
-%{_unitdir}/dnf5-offline-transaction.service
-%{_unitdir}/dnf5-offline-transaction-cleanup.service
-%{_unitdir}/system-update.target.wants/dnf5-offline-transaction.service
-%endif
-
 %if %{without dnf5_plugins}
 %exclude %{_datadir}/dnf5/aliases.d/compatibility-plugins.conf
 %exclude %{_datadir}/dnf5/aliases.d/compatibility-reposync.conf
@@ -464,7 +333,7 @@ Conflicts:      dnf-data < 4.20.0
 %description -n libdnf5
 Package management library.
 
-%files -n libdnf5 -f libdnf5.lang
+%oreon_files -n libdnf5
 %if %{with dnf5_obsoletes_dnf}
 %config(noreplace) %{_sysconfdir}/dnf/dnf.conf
 %dir %{_sysconfdir}/dnf/vars
@@ -487,7 +356,6 @@ Package management library.
 %dir %{_sysconfdir}/dnf/suggest-reboot.d
 %dir %{_datadir}/dnf5/suggest-reboot.d
 %dir %{_libdir}/libdnf5
-%{_libdir}/libdnf5.so.2*
 %dir %{_prefix}/lib/sysimage/libdnf5
 %attr(0755, root, root) %ghost %dir %{_prefix}/lib/sysimage/libdnf5/comps_groups
 %attr(0755, root, root) %ghost %dir %{_prefix}/lib/sysimage/libdnf5/comps_groups/environments
@@ -507,7 +375,6 @@ Package management library.
 %verify(not md5 size mtime) %attr(0644, root, root) %ghost %{_prefix}/lib/sysimage/libdnf5/transaction_history.sqlite{,-shm,-wal}
 %license lgpl-2.1.txt
 %ghost %attr(0755, root, root) %dir %{_var}/cache/libdnf5
-%{_tmpfilesdir}/libdnf5.conf
 %attr(0755, root, root) %dir %{_sharedstatedir}/dnf
 %verify(not md5 size mtime) %attr(0644, root, root) %{_sharedstatedir}/dnf/system-repo.lock
 
@@ -522,8 +389,7 @@ Requires:       libdnf5%{?_isa} = %{version}-%{release}
 %description -n libdnf5-cli
 Library for working with a terminal in a command-line package manager.
 
-%files -n libdnf5-cli -f libdnf5-cli.lang
-%{_libdir}/libdnf5-cli.so.3*
+%oreon_files -n libdnf5-cli
 %license COPYING.md
 %license lgpl-2.1.txt
 %endif
@@ -540,8 +406,7 @@ Requires:       libdnf5-cli-devel%{?_isa} = %{version}-%{release}
 %description -n dnf5-devel
 Development files for dnf5.
 
-%files -n dnf5-devel
-%{_includedir}/dnf5/
+%oreon_files -n dnf5-devel
 %license COPYING.md
 %license lgpl-2.1.txt
 
@@ -557,11 +422,8 @@ Requires:       libsolv-devel%{?_isa} >= %{libsolv_version}
 %description -n libdnf5-devel
 Development files for libdnf.
 
-%files -n libdnf5-devel
-%{_includedir}/libdnf5/
+%oreon_files -n libdnf5-devel
 %dir %{_libdir}/libdnf5
-%{_libdir}/libdnf5.so
-%{_libdir}/pkgconfig/libdnf5.pc
 %license COPYING.md
 %license lgpl-2.1.txt
 
@@ -576,10 +438,7 @@ Requires:       libdnf5-cli%{?_isa} = %{version}-%{release}
 %description -n libdnf5-cli-devel
 Development files for libdnf5-cli.
 
-%files -n libdnf5-cli-devel
-%{_includedir}/libdnf5-cli/
-%{_libdir}/libdnf5-cli.so
-%{_libdir}/pkgconfig/libdnf5-cli.pc
+%oreon_files -n libdnf5-cli-devel
 %license COPYING.md
 %license lgpl-2.1.txt
 
@@ -596,9 +455,7 @@ Requires:       libdnf5%{?_isa} = %{version}-%{release}
 %description -n perl-libdnf5
 Perl 5 bindings for the libdnf library.
 
-%files -n perl-libdnf5
-%{perl_vendorarch}/libdnf5
-%{perl_vendorarch}/auto/libdnf5
+%oreon_files -n perl-libdnf5
 %license COPYING.md
 %license lgpl-2.1.txt
 %endif
@@ -616,9 +473,7 @@ Requires:       libdnf5-cli%{?_isa} = %{version}-%{release}
 %description -n perl-libdnf5-cli
 Perl 5 bindings for the libdnf5-cli library.
 
-%files -n perl-libdnf5-cli
-%{perl_vendorarch}/libdnf5_cli
-%{perl_vendorarch}/auto/libdnf5_cli
+%oreon_files -n perl-libdnf5-cli
 %license COPYING.md
 %license lgpl-2.1.txt
 %endif
@@ -635,9 +490,7 @@ Requires:       libdnf5%{?_isa} = %{version}-%{release}
 %description -n python3-libdnf5
 Python 3 bindings for the libdnf library.
 
-%files -n python3-libdnf5
-%{python3_sitearch}/libdnf5
-%{python3_sitearch}/libdnf5-*.dist-info
+%oreon_files -n python3-libdnf5
 %license COPYING.md
 %license lgpl-2.1.txt
 %endif
@@ -654,9 +507,7 @@ Requires:       libdnf5-cli%{?_isa} = %{version}-%{release}
 %description -n python3-libdnf5-cli
 Python 3 bindings for the libdnf5-cli library.
 
-%files -n python3-libdnf5-cli
-%{python3_sitearch}/libdnf5_cli
-%{python3_sitearch}/libdnf5_cli-*.dist-info
+%oreon_files -n python3-libdnf5-cli
 %license COPYING.md
 %license lgpl-2.1.txt
 %endif
@@ -675,8 +526,7 @@ Requires:       ruby(release)
 %description -n ruby-libdnf5
 Ruby bindings for the libdnf library.
 
-%files -n ruby-libdnf5
-%{ruby_vendorarchdir}/libdnf5
+%oreon_files -n ruby-libdnf5
 %license COPYING.md
 %license lgpl-2.1.txt
 %endif
@@ -695,8 +545,7 @@ Requires:       ruby(release)
 %description -n ruby-libdnf5-cli
 Ruby bindings for the libdnf5-cli library.
 
-%files -n ruby-libdnf5-cli
-%{ruby_vendorarchdir}/libdnf5_cli
+%oreon_files -n ruby-libdnf5-cli
 %license COPYING.md
 %license lgpl-2.1.txt
 %endif
@@ -713,13 +562,9 @@ Requires:       libdnf5%{?_isa} = %{version}-%{release}
 %description -n libdnf5-plugin-actions
 Libdnf5 plugin that allows to run actions (external executables) on hooks.
 
-%files -n libdnf5-plugin-actions -f libdnf5-plugin-actions.lang
-%{_libdir}/libdnf5/plugins/actions.*
+%oreon_files -n libdnf5-plugin-actions
 %config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/actions.conf
 %dir %{_sysconfdir}/dnf/libdnf5-plugins/actions.d
-%if %{with man}
-%{_mandir}/man8/libdnf5-actions.8.*
-%endif
 %endif
 
 # ========== libdnf5-plugin-appstream ==========
@@ -736,8 +581,7 @@ BuildRequires:  pkgconfig(appstream) >= 0.16
 Libdnf5 plugin that installs repository's AppStream data, for repositories
 which provide them.
 
-%files -n libdnf5-plugin-appstream
-%{_libdir}/libdnf5/plugins/appstream.so
+%oreon_files -n libdnf5-plugin-appstream
 %config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/appstream.conf
 
 %endif
@@ -755,12 +599,8 @@ Requires:       rpm-libs%{?_isa} >= 5.99.90
 %description -n libdnf5-plugin-expired-pgp-keys
 Libdnf5 plugin for detecting and removing expired PGP keys.
 
-%files -n libdnf5-plugin-expired-pgp-keys -f libdnf5-plugin-expired-pgp-keys.lang
-%{_libdir}/libdnf5/plugins/expired-pgp-keys.*
+%oreon_files -n libdnf5-plugin-expired-pgp-keys
 %config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/expired-pgp-keys.conf
-%if %{with man}
-%{_mandir}/man8/libdnf5-expired-pgp-keys.8.*
-%endif
 %endif
 
 # ========== libdnf5-plugin-plugin_rhsm ==========
@@ -777,8 +617,7 @@ Synchronizes the the enrollment with the vendor system. This can change
 the contents of the repositories configuration files according
 to the subscription levels.
 
-%files -n libdnf5-plugin-rhsm -f libdnf5-plugin-rhsm-container.lang
-%{_libdir}/libdnf5/plugins/rhsm-container.so
+%oreon_files -n libdnf5-plugin-rhsm
 %config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/rhsm-container.conf
 %endif
 
@@ -795,8 +634,7 @@ Requires:       python3-libdnf5%{?_isa} = %{version}-%{release}
 %description -n python3-libdnf5-python-plugins-loader
 Libdnf5 plugin that allows loading Python plugins.
 
-%files -n python3-libdnf5-python-plugins-loader
-%{_libdir}/libdnf5/plugins/python_plugins_loader.*
+%oreon_files -n python3-libdnf5-python-plugins-loader
 %config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/python_plugins_loader.conf
 %dir %{_sysconfdir}/dnf/libdnf5-plugins/python_plugins_loader.d
 %dir %{python3_sitelib}/libdnf_plugins/
@@ -816,12 +654,8 @@ Requires:       createrepo_c
 Libdnf5 plugin that automatically copies all downloaded packages to
 a repository on the local filesystem and generates repo metadata.
 
-%files -n libdnf5-plugin-local
-%{_libdir}/libdnf5/plugins/local.*
+%oreon_files -n libdnf5-plugin-local
 %config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/local.conf
-%if %{with man}
-%{_mandir}/man8/libdnf5-local.8.*
-%endif
 %endif
 
 # ========== libdnf5-plugin-systemd-inhibit ==========
@@ -832,7 +666,6 @@ Summary:        Libdnf5 plugin that prevents system shutdown during a package tr
 License:        LGPL-2.1-or-later
 Requires:       libdnf5%{?_isa} = %{version}-%{release}
 BuildRequires:  pkgconfig(sdbus-c++) >= 0.8.1
-BuildRequires:  oreon-rpm-macros
 BuildRequires:  ninja-build
 
 %description -n libdnf5-plugin-systemd-inhibit
@@ -840,8 +673,7 @@ Libdnf5 plugin that acquires a systemd inhibitor lock during a package
 transaction to prevent system shutdown or reboot while packages are being
 installed, removed, or updated.
 
-%files -n libdnf5-plugin-systemd-inhibit
-%{_libdir}/libdnf5/plugins/systemd-inhibit.*
+%oreon_files -n libdnf5-plugin-systemd-inhibit
 %config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/00-systemd-inhibit.conf
 %endif
 
@@ -859,13 +691,9 @@ Requires:       dnf5daemon-server
 %description -n dnf5daemon-client
 Command-line interface for dnf5daemon-server.
 
-%files -n dnf5daemon-client -f dnf5daemon-client.lang
-%{_bindir}/dnf5daemon-client
+%oreon_files -n dnf5daemon-client
 %license COPYING.md
 %license gpl-2.0.txt
-%if %{with man}
-%{_mandir}/man8/dnf5daemon-client.8.*
-%endif
 %endif
 
 
@@ -895,20 +723,10 @@ Package management service with a DBus interface.
 %postun -n dnf5daemon-server
 %systemd_postun_with_restart dnf5daemon-server.service
 
-%files -n dnf5daemon-server -f dnf5daemon-server.lang
+%oreon_files -n dnf5daemon-server
 %config(noreplace) %{_sysconfdir}/dnf/dnf5daemon-server.conf
-%{_sbindir}/dnf5daemon-server
-%{_unitdir}/dnf5daemon-server.service
-%{_datadir}/dbus-1/system.d/org.rpm.dnf.v0.conf
-%{_datadir}/dbus-1/system-services/org.rpm.dnf.v0.service
-%{_datadir}/dbus-1/interfaces/org.rpm.dnf.v0.*.xml
-%{_datadir}/polkit-1/actions/org.rpm.dnf.v0.policy
 %license COPYING.md
 %license gpl-2.0.txt
-%if %{with man}
-%{_mandir}/man8/dnf5daemon-server.8.*
-%{_mandir}/man8/dnf5daemon-dbus-api.8.*
-%endif
 
 
 # ========== dnf5daemon-server-polkit ==========
@@ -924,8 +742,7 @@ BuildArch:      noarch
 Polkit rule to allow active local wheel group members install packages from
 trusted repositories using dnf5daemon-server.
 
-%files -n dnf5daemon-server-polkit
-%{_datadir}/polkit-1/rules.d/org.rpm.dnf.v0.rules
+%oreon_files -n dnf5daemon-server-polkit
 %endif
 
 
@@ -952,27 +769,7 @@ Provides:       dnf5-command(repomanage) = %{version}-%{release}
 Core DNF5 plugins that enhance dnf5 with builddep, changelog, config-manager,
 copr, needs-restarting, repoclosure, repomanage, and reposync commands.
 
-%files -n dnf5-plugins -f dnf5-plugin-builddep.lang -f dnf5-plugin-changelog.lang -f dnf5-plugin-config-manager.lang -f dnf5-plugin-copr.lang -f dnf5-plugin-needs-restarting.lang -f dnf5-plugin-repoclosure.lang -f dnf5-plugin-reposync.lang
-%{_libdir}/dnf5/plugins/builddep_cmd_plugin.so
-%{_libdir}/dnf5/plugins/changelog_cmd_plugin.so
-%{_libdir}/dnf5/plugins/config-manager_cmd_plugin.so
-%{_libdir}/dnf5/plugins/copr_cmd_plugin.so
-%{_libdir}/dnf5/plugins/needs_restarting_cmd_plugin.so
-%{_libdir}/dnf5/plugins/repoclosure_cmd_plugin.so
-%{_libdir}/dnf5/plugins/reposync_cmd_plugin.so
-%{_libdir}/dnf5/plugins/repomanage_cmd_plugin.so
-%if %{with man}
-%{_mandir}/man8/dnf*-builddep.8.*
-%{_mandir}/man8/dnf*-changelog.8.*
-%{_mandir}/man8/dnf*-config-manager.8.*
-%{_mandir}/man8/dnf*-copr.8.*
-%{_mandir}/man8/dnf*-needs-restarting.8.*
-%{_mandir}/man8/dnf*-repoclosure.8.*
-%{_mandir}/man8/dnf*-reposync.8.*
-%{_mandir}/man8/dnf*-repomanage.8.*
-%endif
-%{_datadir}/dnf5/aliases.d/compatibility-plugins.conf
-%{_datadir}/dnf5/aliases.d/compatibility-reposync.conf
+%oreon_files -n dnf5-plugins
 
 
 # ========== dnf5-automatic plugin ==========
@@ -996,23 +793,11 @@ Conflicts:      dnf-automatic < 5
 Alternative command-line interface "dnf upgrade" suitable to be executed
 automatically and regularly from systemd timers, cron jobs or similar.
 
-%files plugin-automatic -f dnf5-plugin-automatic.lang
+%oreon_files plugin-automatic
 %ghost %attr(0644, root, root) %{_sysconfdir}/motd.d/dnf5-automatic
-%{_libdir}/dnf5/plugins/automatic_cmd_plugin.so
-%{_datadir}/dnf5/dnf5-plugins/automatic.conf
-%{_datadir}/dbus-1/system.d/org.rpm.dnf.v0.Automatic.conf
 %ghost %attr(0644, root, root) %config(noreplace) %{_sysconfdir}/dnf/automatic.conf
 %ghost %attr(0644, root, root) %config(noreplace) %{_sysconfdir}/dnf/dnf5-plugins/automatic.conf
-%if %{with man}
-%{_mandir}/man8/dnf*-automatic.8.*
-%endif
-%{_unitdir}/dnf5-automatic.service
-%{_unitdir}/dnf5-automatic.timer
-%{_unitdir}/dnf-automatic.service
-%{_unitdir}/dnf-automatic.timer
-%if %{with dnf5_obsoletes_dnf}
-%{_bindir}/dnf-automatic
-%else
+%if %{without dnf5_obsoletes_dnf}
 %exclude %{_bindir}/dnf-automatic
 %endif
 
@@ -1030,11 +815,7 @@ Provides:       dnf5-command(manifest) = %{version}-%{release}
 %description plugin-manifest
 DNF5 plugin for working with RPM package manifest files.
 
-%files plugin-manifest
-%{_libdir}/dnf5/plugins/manifest_cmd_plugin.so
-%if %{with man}
-%{_mandir}/man8/dnf*-manifest.8.*
-%endif
+%oreon_files plugin-manifest
 %endif
 
 %endif
@@ -1167,35 +948,139 @@ popd
 
 mkdir -p %{buildroot}%{_libdir}/libdnf5/plugins
 
-%find_lang dnf5
-%if %{with dnf5_plugins}
-%find_lang dnf5-plugin-automatic
-%find_lang dnf5-plugin-builddep
-%find_lang dnf5-plugin-changelog
-%find_lang dnf5-plugin-config-manager
-%find_lang dnf5-plugin-copr
-%find_lang dnf5-plugin-needs-restarting
-%find_lang dnf5-plugin-repoclosure
-%find_lang dnf5-plugin-reposync
+%oreon_autosplit \
+  skip:%{_sysconfdir}/dnf/dnf5-aliases.d/README \
+  skip:%{_libdir}/dnf5/plugins/README \
+  skip:%{python3_sitelib}/libdnf_plugins/README \
+  skip:%{_sysconfdir}/dnf/versionlock.toml \
+  skip:%{_prefix}/lib/sysimage/libdnf5 \
+  skip:%{_sharedstatedir}/dnf/system-repo.lock \
+  skip:%{_sysconfdir}/dnf/libdnf5-plugins/actions.conf \
+  skip:%{_sysconfdir}/dnf/libdnf5-plugins/appstream.conf \
+  skip:%{_sysconfdir}/dnf/libdnf5-plugins/expired-pgp-keys.conf \
+  skip:%{_sysconfdir}/dnf/libdnf5-plugins/rhsm-container.conf \
+  skip:%{_sysconfdir}/dnf/libdnf5-plugins/python_plugins_loader.conf \
+  skip:%{_sysconfdir}/dnf/libdnf5-plugins/local.conf \
+  skip:%{_sysconfdir}/dnf/libdnf5-plugins/00-systemd-inhibit.conf \
+  skip:%{_sysconfdir}/dnf/dnf5daemon-server.conf \
+%if %{with dnf5_obsoletes_dnf}
+  skip:%{_sysconfdir}/dnf/dnf.conf \
 %endif
-%if %{with dnf5daemon_client}
-%find_lang dnf5daemon-client
+  libdnf5-devel:%{_includedir}/libdnf5 \
+  libdnf5-devel:%{_libdir}/libdnf5.so \
+  libdnf5-devel:%{_libdir}/pkgconfig/libdnf5.pc \
+  libdnf5:%{_libdir}/libdnf5.so.* \
+  libdnf5:%{_tmpfilesdir}/libdnf5.conf \
+  libdnf5:%{_datadir}/locale/*/LC_MESSAGES/libdnf5.mo \
+%if %{without dnf5_obsoletes_dnf}
+  libdnf5:%{_sysconfdir}/dnf/dnf.conf \
 %endif
-%if %{with dnf5daemon_server}
-%find_lang dnf5daemon-server
-%endif
-%find_lang libdnf5
 %if %{with libdnf_cli}
-%find_lang libdnf5-cli
+  libdnf5-cli-devel:%{_includedir}/libdnf5-cli \
+  libdnf5-cli-devel:%{_libdir}/libdnf5-cli.so \
+  libdnf5-cli-devel:%{_libdir}/pkgconfig/libdnf5-cli.pc \
+  libdnf5-cli:%{_libdir}/libdnf5-cli.so.* \
+  libdnf5-cli:%{_datadir}/locale/*/LC_MESSAGES/libdnf5-cli.mo \
+%endif
+%if %{with perl5}
+  perl-libdnf5:%{perl_vendorarch}/libdnf5 \
+  perl-libdnf5:%{perl_vendorarch}/auto/libdnf5 \
+%if %{with libdnf_cli}
+  perl-libdnf5-cli:%{perl_vendorarch}/libdnf5_cli \
+  perl-libdnf5-cli:%{perl_vendorarch}/auto/libdnf5_cli \
+%endif
+%endif
+%if %{with python3}
+  python3-libdnf5:%{python3_sitearch}/libdnf5 \
+  python3-libdnf5:%{python3_sitearch}/libdnf5-*.dist-info \
+%if %{with libdnf_cli}
+  python3-libdnf5-cli:%{python3_sitearch}/libdnf5_cli \
+  python3-libdnf5-cli:%{python3_sitearch}/libdnf5_cli-*.dist-info \
+%endif
+%endif
+%if %{with ruby}
+  ruby-libdnf5:%{ruby_vendorarchdir}/libdnf5 \
+%if %{with libdnf_cli}
+  ruby-libdnf5-cli:%{ruby_vendorarchdir}/libdnf5_cli \
+%endif
 %endif
 %if %{with plugin_actions}
-%find_lang libdnf5-plugin-actions
+  libdnf5-plugin-actions:%{_libdir}/libdnf5/plugins/actions.* \
+  libdnf5-plugin-actions:%{_mandir}/man8/libdnf5-actions.8* \
+  libdnf5-plugin-actions:%{_datadir}/locale/*/LC_MESSAGES/libdnf5-plugin-actions.mo \
+%endif
+%if %{with plugin_appstream}
+  libdnf5-plugin-appstream:%{_libdir}/libdnf5/plugins/appstream.so \
 %endif
 %if %{with plugin_expired_pgp_keys}
-%find_lang libdnf5-plugin-expired-pgp-keys
+  libdnf5-plugin-expired-pgp-keys:%{_libdir}/libdnf5/plugins/expired-pgp-keys.* \
+  libdnf5-plugin-expired-pgp-keys:%{_mandir}/man8/libdnf5-expired-pgp-keys.8* \
+  libdnf5-plugin-expired-pgp-keys:%{_datadir}/locale/*/LC_MESSAGES/libdnf5-plugin-expired-pgp-keys.mo \
 %endif
 %if %{with plugin_rhsm}
-%find_lang libdnf5-plugin-rhsm-container
+  libdnf5-plugin-rhsm:%{_libdir}/libdnf5/plugins/rhsm-container.so \
+  libdnf5-plugin-rhsm:%{_datadir}/locale/*/LC_MESSAGES/libdnf5-plugin-rhsm-container.mo \
+%endif
+%if %{with python_plugins_loader}
+  python3-libdnf5-python-plugins-loader:%{_libdir}/libdnf5/plugins/python_plugins_loader.* \
+%endif
+%if %{with plugin_local}
+  libdnf5-plugin-local:%{_libdir}/libdnf5/plugins/local.* \
+  libdnf5-plugin-local:%{_mandir}/man8/libdnf5-local.8* \
+%endif
+%if %{with plugin_systemd_inhibit}
+  libdnf5-plugin-systemd-inhibit:%{_libdir}/libdnf5/plugins/systemd-inhibit.* \
+%endif
+%if %{with dnf5daemon_client}
+  dnf5daemon-client:%{_bindir}/dnf5daemon-client \
+  dnf5daemon-client:%{_mandir}/man8/dnf5daemon-client.8* \
+  dnf5daemon-client:%{_datadir}/locale/*/LC_MESSAGES/dnf5daemon-client.mo \
+%endif
+%if %{with dnf5daemon_server}
+  dnf5daemon-server:%{_sbindir}/dnf5daemon-server \
+  dnf5daemon-server:%{_unitdir}/dnf5daemon-server.service \
+  dnf5daemon-server:%{_datadir}/dbus-1/system.d/org.rpm.dnf.v0.conf \
+  dnf5daemon-server:%{_datadir}/dbus-1/system-services/org.rpm.dnf.v0.service \
+  dnf5daemon-server:%{_datadir}/dbus-1/interfaces/org.rpm.dnf.v0.* \
+  dnf5daemon-server:%{_datadir}/polkit-1/actions/org.rpm.dnf.v0.policy \
+  dnf5daemon-server:%{_mandir}/man8/dnf5daemon-server.8* \
+  dnf5daemon-server:%{_mandir}/man8/dnf5daemon-dbus-api.8* \
+  dnf5daemon-server:%{_datadir}/locale/*/LC_MESSAGES/dnf5daemon-server.mo \
+  dnf5daemon-server-polkit:%{_datadir}/polkit-1/rules.d/org.rpm.dnf.v0.rules \
+%endif
+%if %{with dnf5_plugins}
+  plugin-automatic:%{_libdir}/dnf5/plugins/automatic_cmd_plugin.so \
+  plugin-automatic:%{_datadir}/dnf5/dnf5-plugins/automatic.conf \
+  plugin-automatic:%{_datadir}/dbus-1/system.d/org.rpm.dnf.v0.Automatic.conf \
+  plugin-automatic:%{_unitdir}/dnf*-automatic.service \
+  plugin-automatic:%{_unitdir}/dnf*-automatic.timer \
+  plugin-automatic:%{_bindir}/dnf-automatic \
+  plugin-automatic:%{_mandir}/man8/dnf*-automatic.8* \
+  plugin-automatic:%{_datadir}/locale/*/LC_MESSAGES/dnf5-plugin-automatic.mo \
+%if %{with plugin_manifest}
+  plugin-manifest:%{_libdir}/dnf5/plugins/manifest_cmd_plugin.so \
+  plugin-manifest:%{_mandir}/man8/dnf*-manifest.8* \
+%endif
+  dnf5-plugins:%{_libdir}/dnf5/plugins/*_cmd_plugin.so \
+  dnf5-plugins:%{_datadir}/dnf5/aliases.d/compatibility-plugins.conf \
+  dnf5-plugins:%{_datadir}/dnf5/aliases.d/compatibility-reposync.conf \
+  dnf5-plugins:%{_mandir}/man8/dnf*-builddep.8* \
+  dnf5-plugins:%{_mandir}/man8/dnf*-changelog.8* \
+  dnf5-plugins:%{_mandir}/man8/dnf*-config-manager.8* \
+  dnf5-plugins:%{_mandir}/man8/dnf*-copr.8* \
+  dnf5-plugins:%{_mandir}/man8/dnf*-needs-restarting.8* \
+  dnf5-plugins:%{_mandir}/man8/dnf*-repoclosure.8* \
+  dnf5-plugins:%{_mandir}/man8/dnf*-reposync.8* \
+  dnf5-plugins:%{_mandir}/man8/dnf*-repomanage.8* \
+  dnf5-plugins:%{_mandir}/man8/dnf*-deptree.8* \
+  dnf5-plugins:%{_datadir}/locale/*/LC_MESSAGES/dnf5-plugin-builddep.mo \
+  dnf5-plugins:%{_datadir}/locale/*/LC_MESSAGES/dnf5-plugin-changelog.mo \
+  dnf5-plugins:%{_datadir}/locale/*/LC_MESSAGES/dnf5-plugin-config-manager.mo \
+  dnf5-plugins:%{_datadir}/locale/*/LC_MESSAGES/dnf5-plugin-copr.mo \
+  dnf5-plugins:%{_datadir}/locale/*/LC_MESSAGES/dnf5-plugin-needs-restarting.mo \
+  dnf5-plugins:%{_datadir}/locale/*/LC_MESSAGES/dnf5-plugin-repoclosure.mo \
+  dnf5-plugins:%{_datadir}/locale/*/LC_MESSAGES/dnf5-plugin-reposync.mo \
+  dnf5-plugins:%{_datadir}/locale/*/LC_MESSAGES/dnf5-plugin-deptree.mo \
 %endif
 
 %ldconfig_scriptlets -n libdnf5
