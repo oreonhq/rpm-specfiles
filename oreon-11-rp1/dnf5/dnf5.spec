@@ -1100,7 +1100,7 @@ find %{__cmake_builddir} -type f -name '*.ninja' -exec sed -i \
   -e 's| -specs=/usr/lib/rpm/redhat/redhat-annobin-cc1||g' \
   {} +
 %cmake_build
-%if %{with man}
+%if %{without bootstrap} && %{with man}
     %cmake_build --target doc-man
 %endif
 
