@@ -26,6 +26,9 @@ Requires: m4
 BuildRequires: gettext gettext-devel bison m4 help2man gcc gcc-c++ automake libtool
 BuildRequires: make
 BuildRequires: git
+BuildRequires: perl(FileHandle)
+BuildRequires: perl(POSIX)
+BuildRequires: perl(Text::Wrap)
 BuildRequires:  oreon-rpm-macros
 
 Obsoletes: flex-doc < 2.6.4-8
