@@ -58,6 +58,7 @@ Patch0:         gdb-aarch64-opc-null-comment.patch
 Patch1:         gdb-add-index-prefer-minimal.patch
 Patch2:         gdb-function-view-mismatched-tags.patch
 Patch3:         gdb-fileio-switch-enum.patch
+Patch4:         gdb-ada-lex-yyunput.patch
 URL: https://gnu.org/software/gdb/
 
 # For our convenience
