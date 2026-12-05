@@ -44,17 +44,25 @@
 
 %oreon_autosplit %{_oreon_helper} autosplit %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --
 
-%oreon_files() %{lua:
-local sub = rpm.expand("%{?1}")
+%oreon_files(n:) %{lua:
+local nopt = rpm.expand("%{-n*}")
+local a1 = rpm.expand("%{?1}")
 local name = rpm.expand("%{name}")
 local builddir = rpm.expand("%{_builddir}")
 local list
-if sub == "" then
+if nopt ~= "" then
+  if nopt == name .. "-devel" then
+    list = builddir .. "/" .. name .. "-devel.files"
+  else
+    list = builddir .. "/" .. name .. "-" .. nopt .. ".files"
+  end
+  print("%files -n " .. nopt .. " -f " .. list)
+elseif a1 == "" then
   list = builddir .. "/" .. name .. ".files"
   print("%files -f " .. list)
 else
-  list = builddir .. "/" .. name .. "-" .. sub .. ".files"
-  print("%files " .. sub .. " -f " .. list)
+  list = builddir .. "/" .. name .. "-" .. a1 .. ".files"
+  print("%files " .. a1 .. " -f " .. list)
 end
 }
 

@@ -441,8 +441,9 @@ autosplit_emit() {
 }
 
 autosplit_run() {
-  local spec name pat target matched
+  local spec name pat target matched skipped
   local -A wanted=()
+  local -a skips=()
   need_destdir
   if [ -z "$out" ] || [ -z "$devel_out" ]; then
     echo "oreon-build: autosplit needs --out and --devel-out" >&2
@@ -453,10 +454,18 @@ autosplit_run() {
   fi
   for spec in "${extra[@]}"; do
     case "$spec" in
+      skip:*)
+        pat=${spec#skip:}
+        if [ -z "$pat" ]; then
+          echo "oreon-build: bad split $spec" >&2
+          exit 2
+        fi
+        skips+=("$pat")
+        ;;
       *:*)
         name=${spec%%:*}
         pat=${spec#*:}
-        if [ -z "$name" ] || [ -z "$pat" ] || [ "$name" = "devel" ]; then
+        if [ -z "$name" ] || [ -z "$pat" ] || [ "$name" = "devel" ] || [ "$name" = "skip" ]; then
           echo "oreon-build: bad split $spec" >&2
           exit 2
         fi
@@ -480,9 +489,26 @@ autosplit_run() {
     case "$rel" in
       */share/licenses/*|/var/cache/swcatalog|/var/cache/swcatalog/*) continue ;;
     esac
+    skipped=0
+    if [ "${#skips[@]}" -gt 0 ]; then
+      for pat in "${skips[@]}"; do
+        case "$rel" in
+          $pat|$pat/*)
+            skipped=1
+            break
+            ;;
+        esac
+      done
+    fi
+    if [ "$skipped" -eq 1 ]; then
+      continue
+    fi
     target=$out
     matched=0
     for spec in "${extra[@]}"; do
+      case "$spec" in
+        skip:*) continue ;;
+      esac
       name=${spec%%:*}
       pat=${spec#*:}
       case "$rel" in
