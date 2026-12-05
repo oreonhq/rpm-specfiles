@@ -37,6 +37,7 @@ Patch:         0001-flymake.el-Generalize-trusted-content-p-check-to-all.patch
 Patch:         emacs-metainfo-internet.patch
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: autoconf
 BuildRequires: bzip2
 BuildRequires: dbus-devel
 BuildRequires: desktop-file-utils
