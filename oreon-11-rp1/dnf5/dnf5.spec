@@ -777,9 +777,9 @@ Synchronizes the the enrollment with the vendor system. This can change
 the contents of the repositories configuration files according
 to the subscription levels.
 
-%files -n libdnf5-plugin-rhsm -f libdnf5-plugin-rhsm.lang
-%{_libdir}/libdnf5/plugins/rhsm.*
-%config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/rhsm.conf
+%files -n libdnf5-plugin-rhsm -f libdnf5-plugin-rhsm-container.lang
+%{_libdir}/libdnf5/plugins/rhsm-container.so
+%config(noreplace) %{_sysconfdir}/dnf/libdnf5-plugins/rhsm-container.conf
 %endif
 
 
@@ -1064,7 +1064,7 @@ DNF5 plugin for working with RPM package manifest files.
     -DWITH_PLUGIN_APPSTREAM=%{?with_plugin_appstream:ON}%{!?with_plugin_appstream:OFF} \
     -DWITH_PLUGIN_EXPIRED_PGP_KEYS=%{?with_plugin_expired_pgp_keys:ON}%{!?with_plugin_expired_pgp_keys:OFF} \
     -DWITH_PLUGIN_LOCAL=%{?with_plugin_local:ON}%{!?with_plugin_local:OFF} \
-    -DWITH_PLUGIN_RHSM=%{?with_plugin_rhsm:ON}%{!?with_plugin_rhsm:OFF} \
+    -DWITH_PLUGIN_RHSM_CONTAINER=%{?with_plugin_rhsm:ON}%{!?with_plugin_rhsm:OFF} \
     -DWITH_PLUGIN_MANIFEST=%{?with_plugin_manifest:ON}%{!?with_plugin_manifest:OFF} \
     -DWITH_PLUGIN_SYSTEMD_INHIBIT=%{?with_plugin_systemd_inhibit:ON}%{!?with_plugin_systemd_inhibit:OFF} \
     -DWITH_PYTHON_PLUGINS_LOADER=%{?with_python_plugins_loader:ON}%{!?with_python_plugins_loader:OFF} \
@@ -1195,7 +1195,7 @@ mkdir -p %{buildroot}%{_libdir}/libdnf5/plugins
 %find_lang libdnf5-plugin-expired-pgp-keys
 %endif
 %if %{with plugin_rhsm}
-%find_lang libdnf5-plugin-rhsm
+%find_lang libdnf5-plugin-rhsm-container
 %endif
 
 %ldconfig_scriptlets -n libdnf5
