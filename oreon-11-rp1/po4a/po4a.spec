@@ -64,11 +64,8 @@ BuildRequires: perl(Text::WrapI18N)
 BuildRequires: perl(Unicode::GCString)
 BuildRequires: perl(Test::More)
 BuildRequires: perl(Test::Pod)
-%bcond_with extra_perl
-%if %{with extra_perl}
 BuildRequires: perl(Syntax::Keyword::Try)
 BuildRequires: perl(YAML::Tiny)
-%endif
 
 Requires: /usr/bin/xsltproc
 Requires: gettext
@@ -78,6 +75,8 @@ Requires: perl(I18N::Langinfo)
 Requires: perl(Term::ReadKey)
 Requires: perl(Text::WrapI18N)
 Requires: perl(Unicode::GCString)
+Requires: perl(Syntax::Keyword::Try)
+Requires: perl(YAML::Tiny)
 
 %description
 po4a eases translations using gettext tools on documentation.
