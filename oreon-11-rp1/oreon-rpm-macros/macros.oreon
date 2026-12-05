@@ -42,7 +42,7 @@
 %oreon_filelist %{_oreon_helper} files %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --
 %oreon_filelist_devel %{_oreon_helper} files %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --
 
-%oreon_autosplit %{_oreon_helper} autosplit %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --
+%oreon_autosplit %{_oreon_helper} autosplit %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --python-brp %{_rpmconfigdir}/oreon/brp-python-bytecompile --
 
 %oreon_files(n:) %{lua:
 local nopt = rpm.expand("%{-n*}")

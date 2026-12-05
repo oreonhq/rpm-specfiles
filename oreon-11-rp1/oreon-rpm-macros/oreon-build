@@ -23,6 +23,7 @@ destdir="${RPM_BUILD_ROOT:-}"
 cargo_registry=/usr/share/oreon-cargo/registry
 out=
 devel_out=
+python_brp=
 extra=()
 
 if [ $# -lt 1 ]; then
@@ -53,6 +54,7 @@ while [ $# -gt 0 ]; do
     --cargo-registry) cargo_registry=$2; shift 2 ;;
     --out) out=$2; shift 2 ;;
     --devel-out) devel_out=$2; shift 2 ;;
+    --python-brp) python_brp=$2; shift 2 ;;
     --) shift; break ;;
     *)
       echo "oreon-build: unknown option $1" >&2
@@ -451,6 +453,9 @@ autosplit_run() {
   fi
   if [ -s "$out" ]; then
     return 0
+  fi
+  if [ -n "$python_brp" ] && [ -x "$python_brp" ]; then
+    RPM_BUILD_ROOT="$destdir" "$python_brp" "" 1 0
   fi
   for spec in "${extra[@]}"; do
     case "$spec" in
