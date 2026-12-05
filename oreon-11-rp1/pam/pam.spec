@@ -52,7 +52,7 @@ PAM is the pluggable authentication library.
 %autosetup -n Linux-PAM-%{version} -p1
 
 %build
-%oreon_meson -Ddocs=disabled -Delogind=disabled -Ddb=gdbm
+%oreon_meson -Ddocs=disabled -Delogind=disabled -Dpwaccess=disabled -Ddb=gdbm
 %oreon_meson_build
 
 %install
