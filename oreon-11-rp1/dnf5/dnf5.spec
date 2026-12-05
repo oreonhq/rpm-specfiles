@@ -1118,7 +1118,7 @@ find %{__cmake_builddir} -type f -name '*.ninja' -exec sed -i \
 ln -sr %{buildroot}%{_bindir}/dnf5 %{buildroot}%{_bindir}/dnf
 ln -sr %{buildroot}%{_bindir}/dnf5 %{buildroot}%{_bindir}/yum
 ln -sr %{buildroot}%{bash_completions_dir}/dnf5 %{buildroot}%{bash_completions_dir}/dnf
-%if %{with man}
+%if %{without bootstrap} && %{with man}
     for file in %{buildroot}%{_mandir}/man[578]/dnf5[-.]*; do
         dir=$(dirname $file)
         filename=$(basename $file)
