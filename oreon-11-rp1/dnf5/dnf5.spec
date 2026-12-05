@@ -1154,7 +1154,7 @@ mkdir -p %{buildroot}%{_sharedstatedir}/dnf
 touch %{buildroot}%{_sharedstatedir}/dnf/system-repo.lock
 
 ln -sr %{buildroot}%{_bindir}/dnf5 %{buildroot}%{_bindir}/microdnf
-%if %{with man}
+%if %{without bootstrap} && %{with man}
 ln -sr %{buildroot}%{_mandir}/man8/dnf5.8 %{buildroot}%{_mandir}/man8/microdnf.8
 %endif
 
