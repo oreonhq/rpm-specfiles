@@ -24,6 +24,7 @@ Source0:        https://github.com/westes/flex/releases/download/v%{version}/fle
 Requires: m4
 BuildRequires: gettext gettext-devel bison m4 help2man gcc gcc-c++ automake libtool
 BuildRequires: make
+BuildRequires: git
 BuildRequires:  oreon-rpm-macros
 
 Obsoletes: flex-doc < 2.6.4-8
