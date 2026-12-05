@@ -1,0 +1,38 @@
+--- a/modulemd/tests/test-import-headers.sh
++++ b/modulemd/tests/test-import-headers.sh
+@@ -29,7 +29,7 @@ int main (int argc, char **argv)
+ 
+   cat $header.c
+ 
+-  echo "gcc \`pkg-config --cflags gobject-2.0\` \
++  echo "${CC:-gcc} \`pkg-config --cflags gobject-2.0\` \
+             \`pkg-config --cflags yaml-0.1\` \
+             ${CPPFLAGS} \
+             ${CFLAGS} \
+@@ -37,7 +37,7 @@ int main (int argc, char **argv)
+             -I `dirname $arg` \
+             -o $header.out \
+             $header.c"
+-  gcc `pkg-config --cflags gobject-2.0` \
++  ${CC:-gcc} `pkg-config --cflags gobject-2.0` \
+       `pkg-config --cflags yaml-0.1` \
+       ${CPPFLAGS} \
+       ${CFLAGS} \
+@@ -46,7 +46,7 @@ int main (int argc, char **argv)
+       -o $header.out \
+       $header.c
+ 
+-  echo "g++ \`pkg-config --cflags gobject-2.0\` \
++  echo "${CXX:-g++} \`pkg-config --cflags gobject-2.0\` \
+             \`pkg-config --cflags yaml-0.1\` \
+             ${CPPFLAGS} \
+             ${CXXFLAGS} \
+@@ -54,7 +54,7 @@ int main (int argc, char **argv)
+             -I `dirname $arg` \
+             -o $header.out \
+             $header.c"
+-  g++ `pkg-config --cflags gobject-2.0` \
++  ${CXX:-g++} `pkg-config --cflags gobject-2.0` \
+       `pkg-config --cflags yaml-0.1` \
+       ${CPPFLAGS} \
+       ${CXXFLAGS} \
