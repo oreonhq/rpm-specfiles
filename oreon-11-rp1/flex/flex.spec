@@ -139,6 +139,7 @@ echo ============END TESTING===========
 %files -n libfl-devel
 %{_includedir}/FlexLexer.h
 %{_libdir}/libfl.so
+%{_libdir}/pkgconfig/*
 
 %files -n libfl-static
 %dir %{_pkgdocdir}
