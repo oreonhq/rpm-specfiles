@@ -20,6 +20,7 @@ License: BSD-3-Clause-flex AND GPL-3.0-or-later WITH Autoconf-exception-generic-
 
 URL: https://github.com/westes/flex
 Source0:        https://github.com/westes/flex/releases/download/v%{version}/flex-%{version}.tar.gz
+Patch0:         flex-git2cl-warnings.patch
 
 Requires: m4
 BuildRequires: gettext gettext-devel bison m4 help2man gcc gcc-c++ automake libtool

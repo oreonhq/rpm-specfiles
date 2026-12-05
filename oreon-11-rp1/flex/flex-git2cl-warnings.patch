@@ -1,0 +1,29 @@
+--- a/tools/git2cl
++++ b/tools/git2cl
+@@ -281,7 +281,7 @@
+ my @date;
+ my $author;
+ my @files;
+-my $comment;
++my $comment = "";
+ 
+ my $state; # 0-header 1-comment 2-files
+ my $done = 0;
+@@ -342,7 +342,7 @@
+ 	print (strftime ("%Y-%m-%d", @date), "  $author\n\n");
+ 
+ 	my $files = join (", ", @files);
+-	$files = mywrap ("\t", "\t", "* $files"), ": ";
++	$files = mywrap ("\t", "\t", "* $files");
+ 
+ 	if (index($comment, EMPTY_LOG_MESSAGE) > -1 ) {
+ 	    $comment = "[no log message]\n";
+@@ -368,7 +368,7 @@
+ 
+ if (@date + 0)
+ {
+-    print (strftime "%Y-%m-%d  $author\n\n", @date);
++    print (strftime ("%Y-%m-%d", @date), "  $author\n\n");
+     my $msg = wrap_log_entry($comment, "\t", 69, 69);
+     $msg =~ s/[ \t]+\n/\n/g;
+     print "\t* $msg\n";
