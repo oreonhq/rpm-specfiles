@@ -1,0 +1,23 @@
+diff -ru a/dnf5-plugins/deptree_plugin/deptree_graph.cpp b/dnf5-plugins/deptree_plugin/deptree_graph.cpp
+--- a/dnf5-plugins/deptree_plugin/deptree_graph.cpp	2026-12-04 16:43:11.424003217 -0800
++++ b/dnf5-plugins/deptree_plugin/deptree_graph.cpp	2026-12-04 16:43:11.434387025 -0800
+@@ -25,7 +25,6 @@
+     : base(base),
+       available(base, libdnf5::sack::ExcludeFlags::APPLY_EXCLUDES),
+       types(types),
+-      arches(arches),
+       reverse(reverse),
+       show_requires(show_requires),
+       show_duplicates(show_duplicates),
+diff -ru a/dnf5-plugins/deptree_plugin/deptree_graph.hpp b/dnf5-plugins/deptree_plugin/deptree_graph.hpp
+--- a/dnf5-plugins/deptree_plugin/deptree_graph.hpp	2026-12-04 16:43:11.424020442 -0800
++++ b/dnf5-plugins/deptree_plugin/deptree_graph.hpp	2026-12-04 16:43:11.434273809 -0800
+@@ -71,8 +71,6 @@
+     libdnf5::rpm::PackageQuery available;
+     // Enabled dependency relation kinds.
+     const std::set<std::string> & types;
+-    // Exact architecture filter, empty when all architectures are included.
+-    const std::set<std::string> & arches;
+     // Cached latest packages query for reverse traversal.
+     std::optional<libdnf5::rpm::PackageQuery> latest_available;
+     bool reverse;
