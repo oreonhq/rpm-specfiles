@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9f2109854afa45dd144116c11461989c411a17065c63da5068441a1200fb8b21
+%global source0_hash 41bf52c13ab64e69037604187ba8d20463b9d1db292d8e2ad89e1be04a14298d
 
 %global qt_module qtgraphs
 %global examples 1
 
 Summary: Qt6 - 2D and 3D graphs
 Name: qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: 1%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
