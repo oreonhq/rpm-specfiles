@@ -42,6 +42,8 @@ BuildRequires: gettext
 BuildRequires: opensp
 BuildRequires: docbook-dtds >= 1.0-9
 BuildRequires: texlive-kpathsea
+BuildRequires: perl(XML::XPath)
+BuildRequires: perl(XML::XPath::XMLParser)
 BuildRequires: perl(Carp)
 BuildRequires: perl(Config)
 BuildRequires: perl(Cwd)
