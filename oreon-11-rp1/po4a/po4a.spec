@@ -40,7 +40,7 @@ BuildRequires: perl(Module::Build)
 BuildRequires: perl(Pod::Man)
 BuildRequires: gettext
 BuildRequires: opensp
-BuildRequires: docbook-dtds
+BuildRequires: docbook-dtds >= 1.0-9
 BuildRequires: texlive-kpathsea
 BuildRequires: perl(Carp)
 BuildRequires: perl(Config)
