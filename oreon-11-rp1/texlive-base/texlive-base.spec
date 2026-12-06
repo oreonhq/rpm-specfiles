@@ -547,6 +547,7 @@ Patch45: texlive-2026-oreon-texmfcnf.lua.patch
 # Fix interpreter on perl scripts (thanks again to Debian)
 Patch46: texlive-base-20230311-fix-scripts.patch
 Patch47: texlive-base-20260301-icu-i18n-pkgconfig.patch
+Patch48: texlive-base-euptex-prntknj-memory.patch
 
 
 # Can't do this because it causes everything else to be noarch
@@ -6982,6 +6983,7 @@ tar xf %{SOURCE0}
 %patch -P5 -p0
 %patch -P8 -p1 -b .texinfo-fix
 %patch -P30 -p1 -b .out_of_memory
+%patch -P48 -p1
 
 # Setup copies of the licenses
 for l in `unxz -c %{SOURCE3} | tar t`; do
