@@ -10,6 +10,7 @@ Summary: Python GSSAPI bindings
 License: ISC
 URL: https://github.com/pythongssapi/python-gssapi
 Source0: https://files.pythonhosted.org/packages/6b/fb/9492eb37b5786369b7e96fff2cf4040713acb33b96124813e058cbbd4356/gssapi-%{version}.tar.gz
+Patch0: python3-gssapi-cython.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
@@ -32,7 +33,7 @@ Interface.
 
 %prep
 %oreon_sha256
-%autosetup -n gssapi-%{version}
+%autosetup -n gssapi-%{version} -p1
 
 %build
 python3 -m build --wheel --no-isolation
