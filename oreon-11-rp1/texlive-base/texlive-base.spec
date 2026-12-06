@@ -7917,47 +7917,7 @@ test -f %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
 # %%{_bindir}/texmfstart
 %{_mandir}/man1/context.1*
 # %%{_mandir}/man1/luatools.1*
-%{_mandir}/man1/mtxrun-babel.1*
-%{_mandir}/man1/mtxrun-base.1*
-%{_mandir}/man1/mtxrun-bibtex.1*
-%{_mandir}/man1/mtxrun-cache.1*
-%{_mandir}/man1/mtxrun-chars.1*
-%{_mandir}/man1/mtxrun-check.1*
-%{_mandir}/man1/mtxrun-colors.1*
-%{_mandir}/man1/mtxrun-context.1*
-%{_mandir}/man1/mtxrun-convert.1*
-%{_mandir}/man1/mtxrun-ctan.1*
-%{_mandir}/man1/mtxrun-dvi.1*
-%{_mandir}/man1/mtxrun-epub.1*
-%{_mandir}/man1/mtxrun-evohome.1*
-%{_mandir}/man1/mtxrun-fcd.1*
-%{_mandir}/man1/mtxrun-fixpdf.1*
-%{_mandir}/man1/mtxrun-flac.1*
-%{_mandir}/man1/mtxrun-fonts.1*
-%{_mandir}/man1/mtxrun-grep.1*
-%{_mandir}/man1/mtxrun-interface.1*
-%{_mandir}/man1/mtxrun-kpse.1*
-%{_mandir}/man1/mtxrun-metapost.1*
-%{_mandir}/man1/mtxrun-modules.1*
-%{_mandir}/man1/mtxrun-package.1*
-%{_mandir}/man1/mtxrun-patterns.1*
-%{_mandir}/man1/mtxrun-pdf.1*
-%{_mandir}/man1/mtxrun-plain.1*
-%{_mandir}/man1/mtxrun-profile.1*
-%{_mandir}/man1/mtxrun-rsync.1*
-%{_mandir}/man1/mtxrun-scite.1*
-%{_mandir}/man1/mtxrun-server.1*
-%{_mandir}/man1/mtxrun-spell.1*
-%{_mandir}/man1/mtxrun-synctex.1*
-%{_mandir}/man1/mtxrun-texworks.1*
-%{_mandir}/man1/mtxrun-tools.1*
-%{_mandir}/man1/mtxrun-unicode.1*
-%{_mandir}/man1/mtxrun-unzip.1*
-%{_mandir}/man1/mtxrun-update.1*
-%{_mandir}/man1/mtxrun-vscode.1*
-%{_mandir}/man1/mtxrun-watch.1*
-%{_mandir}/man1/mtxrun-youless.1*
-%{_mandir}/man1/mtxrun.1*
+%{_mandir}/man1/mtxrun*.1*
 # %%{_mandir}/man1/texexec.1*
 # %%{_mandir}/man1/texmfstart.1*
 # %%{_texmf_main}/context/
@@ -8585,8 +8545,9 @@ test -f %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
 %files -n %{shortname}-latex-papersize
 %license apache2.txt
 %{_bindir}/latex-papersize
-%{_texmf_main}/scripts/latex-papersize
-%doc %{_texmf_main}/doc/support/latex-papersize/
+%{_texmf_main}/scripts/latex-papersize/
+%{_texmf_main}/tex/latex/latex-papersize/
+%doc %{_texmf_main}/doc/latex/latex-papersize/
 
 %files -n %{shortname}-latex2man
 %license lppl1.3c.txt
@@ -8793,7 +8754,7 @@ test -f %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
 %files -n %{shortname}-lyluatex
 %{_texmf_main}/scripts/lyluatex/
 %{_texmf_main}/tex/luatex/lyluatex/
-%doc %{_texmf_main}/doc/support/lyluatex/
+%doc %{_texmf_main}/doc/lualatex/lyluatex/
 
 %files -n %{shortname}-make4ht
 %license lppl1.3c.txt
@@ -8871,7 +8832,7 @@ test -f %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
 %{_bindir}/inimf
 %{_bindir}/mf
 %{_bindir}/mf-nowin
-%{_mandir}/man1/inimf.1.*
+%{_mandir}/man1/inimf.1*
 %{_mandir}/man1/mf-nowin.1*
 %{_mandir}/man1/mf.1*
 %{_texmf_main}/metafont/
