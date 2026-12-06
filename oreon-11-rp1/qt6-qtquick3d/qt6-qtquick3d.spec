@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 3ab8e1f08edb26373a37cf9d42c23e7d092c1334566b953fbb51cb1b936737b4
+%global source0_hash 32ba7a637f05ae2e198b215a814a3945b6b9ddd3b5fafff2406436994ccc0843
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -19,7 +19,7 @@
 
 Summary: Qt6 - Quick3D Libraries and utilities
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: 1%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
