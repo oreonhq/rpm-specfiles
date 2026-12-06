@@ -7520,15 +7520,17 @@ yes | %{_bindir}/updmap-sys --quiet --syncwithtrees >/dev/null 2>&1 || :
 
 %check
 export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
-export TEXMFCNF=%{buildroot}%{_texmf_main}/web2c
+export TEXMFCNF=%{buildroot}%{_sysconfdir}/texlive/web2c
 for b in tex pdftex xetex luatex bibtex dvips dvipdfmx kpsewhich mf mpost; do
 %{buildroot}%{_bindir}/$b --version > /dev/null
 done
 printf '\\indexentry{a}{1}\n' > smoke.idx
 %{buildroot}%{_bindir}/makeindex -q -o smoke.ind smoke.idx
 test -s smoke.ind
-test -e %{buildroot}%{_texmf_main}/web2c/texmf.cnf
-test -e %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
+test -f %{buildroot}%{_sysconfdir}/texlive/web2c/texmf.cnf
+test -L %{buildroot}%{_texmf_main}/web2c/texmf.cnf
+%{buildroot}%{_bindir}/kpsewhich --var-value=TEXMFROOT > /dev/null
+test -f %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
 
 %files
 %{_texdir}/licenses/
