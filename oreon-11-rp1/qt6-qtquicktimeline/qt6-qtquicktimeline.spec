@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 250af10500a0c4045dde74e107448a69a44d58af8b7e9a91704a808d5f881d17
+%global source0_hash 2dea872fa020f7f0b12a340127c88108cff00439e54f6bfe61853507e8f01617
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -14,7 +14,7 @@
 
 Summary: Qt6 - QuickTimeline plugin
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: %{autorelease}
 
 License: GPL-3.0-only WITH Qt-GPL-exception-1.0
