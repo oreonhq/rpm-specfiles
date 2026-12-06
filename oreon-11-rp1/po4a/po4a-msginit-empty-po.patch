@@ -1,0 +1,10 @@
+--- a/po4a
++++ b/po4a
+@@ -1875,6 +1875,7 @@
+                 }
+ 
+                 my $read_pot_filename = find_input_file($pot_filename);
++                unlink $outfile if ( -e $outfile && -z $outfile );
+                 my $cmd =
+                   "msginit$Config{_exe} -i \"$read_pot_filename\" --locale $lang -o \"$outfile\" --no-translator >$devnull";
+                 run_cmd($cmd);

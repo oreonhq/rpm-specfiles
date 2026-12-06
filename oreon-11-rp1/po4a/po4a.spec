@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 6e390eb7707501a86f2e648d78fddb0d211d1e8699aa1ee201176e9f966a798b
+%global source1_hash 1ae770eab0866a96186fe4156b7f5d61c17c784be40efd8d971508f5afc08d15
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -14,6 +15,8 @@ Summary: Tools for translating documentation with gettext
 License: GPL-2.0-or-later
 URL: https://po4a.org/
 Source0: https://github.com/mquinson/po4a/archive/v%{version}/po4a-%{version}.tar.gz
+Source1: https://ctan.math.illinois.edu/systems/texlive/tlnet/archive/latex.tar.xz
+Patch0: po4a-msginit-empty-po.patch
 BuildArch: noarch
 
 BuildRequires: oreon-rpm-macros
@@ -37,6 +40,8 @@ BuildRequires: perl(Module::Build)
 BuildRequires: perl(Pod::Man)
 BuildRequires: gettext
 BuildRequires: opensp
+BuildRequires: docbook-dtds
+BuildRequires: texlive-kpathsea
 BuildRequires: perl(Carp)
 BuildRequires: perl(Config)
 BuildRequires: perl(Cwd)
@@ -83,6 +88,7 @@ po4a eases translations using gettext tools on documentation.
 
 %prep
 %oreon_sha256
+echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1
 chmod +x scripts/*
 
@@ -98,7 +104,11 @@ find %{buildroot} -type d -depth -exec rmdir {} 2>/dev/null ';'
 %find_lang %{name}
 
 %check
-./Build test
+mkdir -p t/fmt/tex
+tar -xJf %{SOURCE1} -C t/fmt/tex tex/latex/base/article.cls
+mv t/fmt/tex/tex/latex/base/article.cls t/fmt/tex/article.cls
+rm -rf t/fmt/tex/tex
+TEXINPUTS=$PWD/t/fmt/tex ./Build test
 
 %files -f %{name}.lang
 %license COPYING
