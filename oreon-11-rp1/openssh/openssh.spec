@@ -170,8 +170,6 @@ Requires: audit-libs >= 1.0.8
 BuildRequires: audit-libs >= 1.0.8
 %endif
 
-# for tarball signature verification
-BuildRequires: openpgpverify
 BuildRequires:  oreon-rpm-macros
 %bcond_with regress_extra
 %if %{with regress_extra}
@@ -259,7 +257,7 @@ This package contains a test SK driver used for OpenSSH test purposes
 %prep
 %oreon_sha256
 
-%{openpgpverify} --keyring='%{SOURCE3}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%oreon_gpgverify --keyring='%{SOURCE3}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -T -b 0 -p1
 
 autoreconf
