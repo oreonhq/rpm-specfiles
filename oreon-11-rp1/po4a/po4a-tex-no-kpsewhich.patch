@@ -1,6 +1,6 @@
 --- a/lib/Locale/Po4a/TeX.pm	2026-12-06 00:13:50.301900329 -0800
-+++ b/lib/Locale/Po4a/TeX.pm	2026-12-06 00:13:50.313381937 -0800
-@@ -927,14 +927,36 @@
++++ b/lib/Locale/Po4a/TeX.pm	2026-12-06 00:38:12.801548349 -0800
+@@ -927,14 +927,44 @@
  =item B<read_file>
  
  Recursively read a file, appending included files which are not listed in the
@@ -17,7 +17,15 @@
 +sub locate_tex {
 +    my ($name) = @_;
 +    return if not defined $name or $name eq "";
-+    if (open my $fh, "-|", "kpsewhich", $name) {
++    my $have_kpse = 0;
++    foreach my $dir (split /:/, ($ENV{PATH} // "")) {
++        next if $dir eq "";
++        if (-x "$dir/kpsewhich") {
++            $have_kpse = 1;
++            last;
++        }
++    }
++    if ($have_kpse && open my $fh, "-|", "kpsewhich", $name) {
 +        my $found = <$fh>;
 +        close $fh;
 +        if (defined $found) {
@@ -39,7 +47,7 @@
  # TODO: fix DOS end of lines
  sub read_file {
      my $self     = shift;
-@@ -980,9 +1002,7 @@
+@@ -980,9 +1010,7 @@
              if ($include) {
  
                  # search the file
@@ -50,7 +58,7 @@
  
                  if ( $newfilename ne "" and ( $newfilepath // '' ) eq '' ) {
                      die wrap_mod(
-@@ -1031,8 +1051,7 @@
+@@ -1031,8 +1059,7 @@
      my ( $self, $filename, $only_try ) = @_;
      my $filename_org = $filename;
  
