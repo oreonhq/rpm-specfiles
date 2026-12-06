@@ -582,6 +582,8 @@ BuildRequires: mpfr-devel
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: chrpath
+BuildRequires: libX11-devel
+BuildRequires: xorgproto
 %if %{without bootstrap}
 BuildRequires: cairo-devel
 %endif
@@ -7026,7 +7028,7 @@ cd work
 %else
 --with-system-freetype2 --with-system-cairo --with-system-icu --with-system-pixman \
 %endif
---with-system-mpfr --with-system-gmp --with-pic --without-x \
+--with-system-mpfr --with-system-gmp --with-pic --with-x --disable-xdvik \
 --without-system-harfbuzz --without-system-graphite2 --without-system-teckit \
 --without-system-zziplib --without-system-xpdf --without-system-mpfi \
 --without-system-gd --without-system-potrace --without-system-libpaper \
@@ -7406,7 +7408,7 @@ ln -s %{_sysconfdir}/texlive/psutils/paper.cfg %{buildroot}%{_texmf_main}/psutil
 for i in afm2pl afm2tfm aleph bibtex bibtex8 bibtexu chkdvifont chktex ctie ctangle ctwill ctwill-refsort ctwill-twinx cweave detex disdvi dt2dv dv2dt dvi2tty dvibook dviconcat dvicopy dvilj dvilj2p dvilj4 dvilj4l dvipng \
          dvipos dvips dviselect dvispc dvisvgm dvitodvi dvitype eptex euptex gftodvi gftopk gftype gregorio gsftopk hbf2gf hitex kpsewhich luahbtex luatex mag makeindex makejvf mendex mf mflua mft mf-nowin mpost otftotfm msxlint \
          odvicopy odvitype omfonts otangle otp2ocp outocp patgen pbibtex pdftex pdftosrc pktogf pdvitype pfb2pfa pk2bm pktype pltotf pmpost pooltype ppltotf ps2pk ptekf ptex ptftopl synctex t4ht tangle tex tex4ht texprof tftopl tie tl-epsffit tl-psbook tl-psnup tl-psresize tl-psselect tl-pstops \
-         ttf2afm ttf2pk ttf2tfm ttfdump twill upbibtex updvitype upmendex upmpost uppltotf uptex uptftopl vftovp vptovf weave wofm2opl wopl2ofm wovf2ovp wovp2ovf xdvipdfmx xdvipsk xetex; do
+         ttf2afm ttf2pk ttf2tfm ttfdump twill upbibtex updvitype upmendex upmpost uppltotf uptex uptftopl vftovp vptovf weave wofm2opl wopl2ofm wovf2ovp wovp2ovf xdvipdfmx xdvipsk xetex pdfopen pdfclose; do
 chrpath --delete %{buildroot}%{_bindir}/$i
 done
 
