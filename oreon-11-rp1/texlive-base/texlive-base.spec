@@ -6178,6 +6178,8 @@ License: LPPL-1.3c
 BuildArch: noarch
 Requires: texlive-base
 Requires: texlive-kpathsea
+Requires: perl(XML::XPath)
+Requires: perl(XML::XPath::XMLParser)
 
 %description -n %{shortname}-texlive.infra
 This package contains the files needed to get tlmgr running: perl modules, xz
