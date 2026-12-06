@@ -15,7 +15,7 @@
 
 Name: docbook-dtds
 Version: 1.0
-Release: 9%{?dist}
+Release: 10%{?dist}
 Summary: DocBook document type definitions
 License: OASIS
 URL: https://www.oasis-open.org/docbook/
@@ -81,9 +81,7 @@ for cat in root.glob("sgml-dtd-*/docbook.cat"):
         lines.append("CATALOG \"%%s\"" % path)
     cat.write_text("\n".join(lines)+"\n", encoding="latin1")
 ' %{buildroot}%{_datadir}/sgml/docbook \
-  %{_datadir}/sgml/sgml-iso-entities-8879.1986/catalog \
-  %{_datadir}/sgml/docbook/dsssl-stylesheets/catalog \
-  %{_sysconfdir}/sgml/openjade.soc
+  %{_datadir}/sgml/sgml-iso-entities-8879.1986/catalog
 
 mkdir -p %{buildroot}%{_sysconfdir}/sgml/docbook
 CAT=%{buildroot}%{_sysconfdir}/sgml/docbook/docbook-dtds.xml
@@ -109,6 +107,9 @@ test -f %{buildroot}%{_datadir}/sgml/docbook/sgml-dtd-3.1/docbook.dtd
 test -f %{buildroot}%{_datadir}/sgml/docbook/sgml-dtd-4.1/docbook.dtd
 grep -q 'Davenport//DTD DocBook V3.0' %{buildroot}%{_datadir}/sgml/docbook/sgml-dtd-3.0/docbook.cat
 grep -q 'OASIS//DTD DocBook V4.1' %{buildroot}%{_datadir}/sgml/docbook/sgml-dtd-4.1/docbook.cat
+grep -q sgml-iso-entities-8879.1986 %{buildroot}%{_datadir}/sgml/docbook/sgml-dtd-4.1/docbook.cat
+! grep -q openjade.soc %{buildroot}%{_datadir}/sgml/docbook/sgml-dtd-4.1/docbook.cat
+! grep -q dsssl-stylesheets %{buildroot}%{_datadir}/sgml/docbook/sgml-dtd-4.1/docbook.cat
 
 %post
 %{_bindir}/install-catalog --add %{_sysconfdir}/sgml/sgml-docbook-3.1.cat \
