@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 021684c1a7937a9fabc3b056a6698ad5978794caf9ac190fd6cc11399e67c014
+%global source0_hash 5d537a0b849df9a0586fb20435ce232bc3e21e95025134f6ea8f5cc19622158a
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,7 +11,7 @@
 
 Summary: Qt6 translation catalogs
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: 1%{?dist}
 
 License: GPL-3.0-only WITH Qt-GPL-exception-1.0 AND GFDL-1.3-only
