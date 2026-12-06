@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash cba47efbaad1bedd529725cbc14e21f156c7a19366f07b3edfbb076ffd7afdf8
+%global source0_hash 0aa1cc6fccad1a3d326c01a793597d2c7cc9c81a9da2c2dd37e5d0bab04f2300
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -14,7 +14,7 @@
 %endif
 
 Name:           shiboken6
-Version:        6.11.2
+Version:        6.12.1
 Release:        1%{?dist}
 Summary:        Python binding generator for C++ libraries
 License:        LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only AND GPL-3.0-only WITH Qt-GPL-exception-1.0 AND BSD-3-Clause
