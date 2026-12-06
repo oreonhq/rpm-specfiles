@@ -1,0 +1,62 @@
+--- a/lib/Locale/Po4a/TeX.pm	2026-12-06 00:13:50.301900329 -0800
++++ b/lib/Locale/Po4a/TeX.pm	2026-12-06 00:13:50.313381937 -0800
+@@ -927,14 +927,36 @@
+ =item B<read_file>
+ 
+ Recursively read a file, appending included files which are not listed in the
+-@exclude_include array.  Included files are searched using the B<kpsewhich>
+-command from the Kpathsea library.
++@exclude_include array.  Included files are searched with B<kpsewhich> when it is installed,
++otherwise in the current directory and B<TEXINPUTS>.
+ 
+ Except from the file inclusion part, it is a cut and paste from
+ Transtractor's read.
+ 
+ =cut
+ 
++sub locate_tex {
++    my ($name) = @_;
++    return if not defined $name or $name eq "";
++    if (open my $fh, "-|", "kpsewhich", $name) {
++        my $found = <$fh>;
++        close $fh;
++        if (defined $found) {
++            chomp $found;
++            return $found if $found ne "" && -e $found;
++        }
++    }
++    return $name if -e $name;
++    if (defined $ENV{TEXINPUTS}) {
++        foreach my $dir (split /:/, $ENV{TEXINPUTS}) {
++            next if $dir eq "";
++            my $cand = $dir . "/" . $name;
++            return $cand if -e $cand;
++        }
++    }
++    return;
++}
++
+ # TODO: fix DOS end of lines
+ sub read_file {
+     my $self     = shift;
+@@ -980,9 +1002,7 @@
+             if ($include) {
+ 
+                 # search the file
+-                open( KPSEA, "kpsewhich " . $newfilename . " |" );
+-                my $newfilepath = <KPSEA> // '';
+-                chomp($newfilepath);
++                my $newfilepath = locate_tex($newfilename) // '';
+ 
+                 if ( $newfilename ne "" and ( $newfilepath // '' ) eq '' ) {
+                     die wrap_mod(
+@@ -1031,8 +1051,7 @@
+     my ( $self, $filename, $only_try ) = @_;
+     my $filename_org = $filename;
+ 
+-    open( KPSEA, "kpsewhich " . $filename . " |" );
+-    $filename = <KPSEA>;
++    $filename = locate_tex($filename);
+ 
+     if ( not defined $filename ) {
+         warn wrap_mod( "po4a::tex", dgettext( "po4a", "kpsewhich cannot find %s" ), $filename_org );

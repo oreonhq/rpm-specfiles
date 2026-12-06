@@ -17,6 +17,7 @@ URL: https://po4a.org/
 Source0: https://github.com/mquinson/po4a/archive/v%{version}/po4a-%{version}.tar.gz
 Source1: https://ctan.math.illinois.edu/systems/texlive/tlnet/archive/latex.tar.xz
 Patch0: po4a-msginit-empty-po.patch
+Patch1: po4a-tex-no-kpsewhich.patch
 BuildArch: noarch
 
 BuildRequires: oreon-rpm-macros
@@ -41,9 +42,6 @@ BuildRequires: perl(Pod::Man)
 BuildRequires: gettext
 BuildRequires: opensp
 BuildRequires: docbook-dtds >= 1.0-9
-BuildRequires: texlive-kpathsea
-BuildRequires: perl(XML::XPath)
-BuildRequires: perl(XML::XPath::XMLParser)
 BuildRequires: perl(Carp)
 BuildRequires: perl(Config)
 BuildRequires: perl(Cwd)
