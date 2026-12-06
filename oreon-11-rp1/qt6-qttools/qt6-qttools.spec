@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9ea75af35c512f7e09e61c8c3af3997f13b4d43bb099cf43fcec470126b4041e
+%global source0_hash 0d3d1a7eba32d1477f36211fb527c2c75f60cb10f3ddc41fdb804fd94147b640
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -17,7 +17,7 @@
 
 Summary: Qt6 - QtTool components
 Name:    qt6-qttools
-Version: 6.11.2
+Version: 6.12.1
 Release: 1%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -26,10 +26,6 @@ Url:     http://www.qt.io
 %global  qt_version %(echo %{version} | cut -d~ -f1)
 
 Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
-
-Patch1: qdoc-support-newer-clang.patch
-
-Patch10: qttools-llvm22-qdoc-fixes.patch
 
 Source20: assistant.desktop
 Source21: designer.desktop
@@ -144,9 +140,6 @@ Requires: %{name}-common = %{version}-%{release}
 %prep
 %oreon_sha256
 %setup -q -n %{qt_module}-everywhere-src-%{qt_version}
-
-%patch -P1 -p1 -b .llvm22
-%patch -P10 -p1 -b .llvm22-qdoc-fixes
 
 %build
 %cmake_qt6 \
