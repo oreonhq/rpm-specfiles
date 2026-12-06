@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5b2e00eccaf5a4d8c14134ffa0ea8dfd0a35ae1ffc7f8d87fa4305a1ed23cf22
+%global source0_hash cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53
 %global qt_major 6
-%global majmin 6.11
+%global majmin 6.12
 
 %global build_ldflags %{build_ldflags} -Wl,-z,stack-size=0x200000
 
 Name: qt6-qtbase
-Version: 6.11.2
-Release: 4%{?dist}
+Version: 6.12.1
+Release: 1%{?dist}
 Summary: Qt6 - QtBase components
 License: LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 URL: https://www.qt.io/
