@@ -844,10 +844,10 @@ env -u CFLAGS %__cmake \
 
 # Find the compiler-rt library for the Rust profiler_builtins and optimized-builtins crates.
 %define clang_lib %{expand:%%clang%{?llvm_compat_version}_resource_dir}/lib
-%define profiler %{clang_lib}/%{_arch}-redhat-linux-gnu/libclang_rt.profile.a
+%define profiler %{clang_lib}/%{_target_platform}/libclang_rt.profile.a
 test -r "%{profiler}"
 
-%define optimized_builtins %{clang_lib}/%{_arch}-redhat-linux-gnu/libclang_rt.builtins.a
+%define optimized_builtins %{clang_lib}/%{_target_platform}/libclang_rt.builtins.a
 test -r "%{optimized_builtins}"
 
 %configure --disable-option-checking \
