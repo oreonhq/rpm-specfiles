@@ -7159,6 +7159,7 @@ patch -p1 < %{_sourcedir}/texlive-2026-oreon-texmfcnf.lua.patch
 
 # Fix interpreter on perl scripts
 patch -p1 < %{_sourcedir}/texlive-base-20230311-fix-scripts.patch
+find . -name '*.orig' -delete
 
 popd
 
@@ -7538,6 +7539,7 @@ test -f %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
 %{_texdir}/licenses/
 %{_texdir}/texlive.tlpdb
 %{_texdir}/tlpkg/texlive.tlpdb
+%{_texdir}/tlpkg/texlive-catalogue-only.tlpdb
 %{_fileattrsdir}/texlive.attr
 %{_rpmmacrodir}/macros.texlive
 # Mostly we own directories.
@@ -7992,6 +7994,7 @@ test -f %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
 %{_bindir}/biburl2doi
 %{_bindir}/bibzbladd
 %{_bindir}/ltx2crossrefxml
+%{_mandir}/man1/addbibinfo.1*
 %{_mandir}/man1/bbl2bib.1*
 %{_mandir}/man1/bibdoiadd.1*
 %{_mandir}/man1/bibmradd.1*
@@ -8119,6 +8122,7 @@ test -f %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
 %license gpl2.txt
 %doc %{_texmf_main}/doc/support/dtxgen/
 %{_bindir}/dtxgen
+%{_mandir}/man1/dtxgen.1*
 %{_texmf_main}/scripts/dtxgen/
 
 %files -n %{shortname}-dvi2tty
@@ -8927,6 +8931,7 @@ test -f %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
 %license gpl2.txt
 %doc %{_texmf_main}/doc/support/mkpic/
 %{_bindir}/mkpic
+%{_mandir}/man1/mkpic.1*
 %{_texmf_main}/scripts/mkpic/
 
 %files -n %{shortname}-mltex
@@ -9841,6 +9846,7 @@ test -f %{buildroot}%{_texmf_main}/tex/latex/base/latex.ltx
 %{_bindir}/xelatex
 %{_bindir}/xelatex-dev
 %{_bindir}/xelatex-unsafe
+%{_bindir}/teckit_compile
 %{_bindir}/xetex
 %{_bindir}/xetex-unsafe
 %{_mandir}/man1/xelatex-dev.1*
