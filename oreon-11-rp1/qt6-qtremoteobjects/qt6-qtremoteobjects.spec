@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5e0c9681799ec2b1179a712506266fb01fb2491e94bd2dba942b72fdef797cfd
+%global source0_hash be13ec1de1b9362a1112913871f390abb0bc85a61ff239eea3929264ace10ad8
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@
 
 Summary: Qt6 - Qt Remote Objects
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: %{autorelease}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
