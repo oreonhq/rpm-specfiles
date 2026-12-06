@@ -199,106 +199,61 @@ for f in %{buildroot}%{_qt6_bindir}/*6; do
   fi
 done
 
+%oreon_autosplit \
+  gui:%{_libdir}/libQt6Gui.so.* \
+  gui:%{_libdir}/libQt6OpenGL.so.* \
+  gui:%{_libdir}/libQt6XcbQpa.so.* \
+  gui:%{_libdir}/libQt6EglFSDeviceIntegration.so.* \
+  gui:%{_libdir}/libQt6EglFsKmsGbmSupport.so.* \
+  gui:%{_libdir}/libQt6EglFsKmsSupport.so.* \
+  gui:%{_libdir}/libQt6WaylandClient.so.* \
+  gui:%{_libdir}/libQt6WlShellIntegration.so.* \
+  gui:%{_libdir}/qt6/plugins/generic \
+  gui:%{_libdir}/qt6/plugins/platforms \
+  gui:%{_libdir}/qt6/plugins/xcbglintegrations \
+  gui:%{_libdir}/qt6/plugins/imageformats \
+  gui:%{_libdir}/qt6/plugins/egldeviceintegrations \
+  gui:%{_libdir}/qt6/plugins/platforminputcontexts \
+  gui:%{_libdir}/qt6/plugins/platformthemes \
+  gui:%{_libdir}/qt6/plugins/wayland-* \
+  static:%{_libdir}/cmake/Qt6DeviceDiscoverySupportPrivate \
+  static:%{_includedir}/qt6/QtDeviceDiscoverySupport \
+  static:%{_libdir}/libQt6DeviceDiscoverySupport.* \
+  static:%{_libdir}/cmake/Qt6FbSupportPrivate \
+  static:%{_includedir}/qt6/QtFbSupport \
+  static:%{_libdir}/libQt6FbSupport.* \
+  static:%{_libdir}/cmake/Qt6InputSupportPrivate \
+  static:%{_includedir}/qt6/QtInputSupport \
+  static:%{_libdir}/libQt6InputSupport.* \
+  static:%{_libdir}/cmake/Qt6KmsSupportPrivate \
+  static:%{_includedir}/qt6/QtKmsSupport \
+  static:%{_libdir}/libQt6KmsSupport.* \
+  private-devel:%{_includedir}/qt6/*/private \
+  private-devel:%{_libdir}/qt6/metatypes/*private_metatypes.json \
+  private-devel:%{_libdir}/qt6/modules/*Private.json
+
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/objects-|\.prl$' "$main" >> "$devel" || true
+grep -Ev '/objects-|\.prl$' "$main" > "$main.new"
+mv "$main.new" "$main"
+
 %check
 export QT_QPA_PLATFORM=offscreen
 export QMAKESPEC=$PWD/mkspecs/linux-clang
 exclude='(RunCMake.Sbom|tst_selftests|tst_qmake|tst_moc|tst_rcc|tst_qstandardpaths|tst_qresourceengine|tst_qfilesystemwatcher|tst_qpluginloader|tst_qlibrary|tst_qtextstream|test_build_simple_widget_app_qmake|test_interface|test_add_big_resource|mockplugins|test_plugin_flavor_static|test_plugin_flavor_shared|test_plugin_class_name_testpluginnamelower|test_plugin_class_name_Test0PluginName|test_plugin_class_name_TestPluginNameUpper|test_plugin_class_name_Test_Plugin_Name|test_plugin_class_name__Test_plugin_name|test_import_plugins|test_add_resources_big_resources|tst_qaddpreroutine|test_static_resources|test_generating_cpp_exports|test_widgets_app_deployment|tst_qcolorspace|tst_qdebug|tst_qdialogbuttonbox|tst_qopenglwindow|tst_qimagereader|tst_qicoimageformat|tst_qimage|tst_qpainter|tst_qfont|tst_qfontdatabase|tst_qfontmetrics|tst_qglyphrun|tst_qrawfont|tst_qtextcursor|tst_qtextdocumentlayout|tst_qtextmarkdownimporter|tst_qopenglconfig|tst_qopengl|tst_qx11info|tst_qdnslookup|tst_qfiledialog|tst_qgraphicsproxywidget|tst_qgraphicsview|tst_qapplication|tst_qfontcombobox|tst_qlineedit|tst_qmenubar|tst_qmetaobject|tst_qmetaobject_compat|tst_qopenglwidget|tst_qcomplextext|tst_qsharedmemory|tst_qaccessibility|test_qt_extract_metatypes|test_qt_add_resources_rebuild|test_collecting_plugins|test_standalone_test|tst_qstorageinfo|tst_qfloat16|tst_qnumeric|tst_qdir|tst_qsqltablemodel|tst_qtimer_no_glib|tst_qtimer|tst_qmetatype|tst_qfilesystemmodel|tst_qthread|tst_qthreadstorage|tst_seatv4|tst_wl_reconnect|test_qt_add_ui_.*)'
 %ctest --exclude-regex "$exclude"
 
-%files
+%oreon_files
 %license LICENSES/*
-%{_bindir}/qmake6
-%{_bindir}/androiddeployqt6
-%{_bindir}/wasmdeployqt6
-%{_qt6_datadir}
-%{_qt6_docdir}
-%{_libdir}/libQt6Core.so.*
-%{_libdir}/libQt6Concurrent.so.*
-%{_libdir}/libQt6DBus.so.*
-%{_libdir}/libQt6Network.so.*
-%{_libdir}/libQt6Sql.so.*
-%{_libdir}/libQt6Test.so.*
-%{_libdir}/libQt6Xml.so.*
-%{_libdir}/libQt6Widgets.so.*
-%{_libdir}/libQt6OpenGLWidgets.so.*
-%{_libdir}/libQt6PrintSupport.so.*
-%{_libdir}/qt6/
-%exclude %{_libdir}/qt6/plugins/generic
-%exclude %{_libdir}/qt6/plugins/platforms
-%exclude %{_libdir}/qt6/plugins/xcbglintegrations
-%exclude %{_libdir}/qt6/plugins/imageformats
-%exclude %{_libdir}/qt6/plugins/egldeviceintegrations
-%exclude %{_libdir}/qt6/plugins/platforminputcontexts
-%exclude %{_libdir}/qt6/plugins/platformthemes
-%exclude %{_libdir}/qt6/plugins/wayland-*
-%exclude %{_libdir}/qt6/metatypes/*private_metatypes.json
-%exclude %{_libdir}/qt6/modules/*Private.json
 
-%files gui
-%{_libdir}/libQt6Gui.so.*
-%{_libdir}/libQt6OpenGL.so.*
-%{_libdir}/libQt6XcbQpa.so.*
-%{_libdir}/libQt6EglFSDeviceIntegration.so.*
-%{_libdir}/libQt6EglFsKmsGbmSupport.so.*
-%{_libdir}/libQt6EglFsKmsSupport.so.*
-%{_libdir}/libQt6WaylandClient.so.*
-%{_libdir}/libQt6WlShellIntegration.so.*
-%{_libdir}/qt6/plugins/generic
-%{_libdir}/qt6/plugins/platforms
-%{_libdir}/qt6/plugins/xcbglintegrations
-%{_libdir}/qt6/plugins/imageformats
-%{_libdir}/qt6/plugins/egldeviceintegrations
-%{_libdir}/qt6/plugins/platforminputcontexts
-%{_libdir}/qt6/plugins/platformthemes
-%{_libdir}/qt6/plugins/wayland-*
+%oreon_files gui
 
-%files devel
-%{_includedir}/qt6/
-%exclude %{_includedir}/qt6/*/*/*/private
-%exclude %{_includedir}/qt6/QtDeviceDiscoverySupport
-%exclude %{_includedir}/qt6/QtFbSupport
-%exclude %{_includedir}/qt6/QtInputSupport
-%exclude %{_includedir}/qt6/QtKmsSupport
-%{_libdir}/libQt6*.so
-%{_libdir}/libQt6*.prl
-%exclude %{_libdir}/libQt6DeviceDiscoverySupport.prl
-%exclude %{_libdir}/libQt6FbSupport.prl
-%exclude %{_libdir}/libQt6InputSupport.prl
-%exclude %{_libdir}/libQt6KmsSupport.prl
-%{_libdir}/objects-*/
-%{_libdir}/cmake/Qt6*/
-%exclude %{_libdir}/cmake/Qt6DeviceDiscoverySupportPrivate
-%exclude %{_libdir}/cmake/Qt6FbSupportPrivate
-%exclude %{_libdir}/cmake/Qt6InputSupportPrivate
-%exclude %{_libdir}/cmake/Qt6KmsSupportPrivate
-%{_libdir}/pkgconfig/Qt6*.pc
+%oreon_files devel
 
-%files private-devel
-%{_includedir}/qt6/*/*/*/private
-%{_libdir}/qt6/metatypes/*private_metatypes.json
-%{_libdir}/qt6/modules/*Private.json
+%oreon_files private-devel
 
-%files static
-%dir %{_libdir}/cmake/Qt6DeviceDiscoverySupportPrivate
-%{_libdir}/cmake/Qt6DeviceDiscoverySupportPrivate/*.cmake
-%{_includedir}/qt6/QtDeviceDiscoverySupport
-%{_libdir}/libQt6DeviceDiscoverySupport.*a
-%{_libdir}/libQt6DeviceDiscoverySupport.prl
-%dir %{_libdir}/cmake/Qt6FbSupportPrivate
-%{_libdir}/cmake/Qt6FbSupportPrivate/*.cmake
-%{_includedir}/qt6/QtFbSupport
-%{_libdir}/libQt6FbSupport.*a
-%{_libdir}/libQt6FbSupport.prl
-%dir %{_libdir}/cmake/Qt6InputSupportPrivate
-%{_libdir}/cmake/Qt6InputSupportPrivate/*.cmake
-%{_includedir}/qt6/QtInputSupport
-%{_libdir}/libQt6InputSupport.*a
-%{_libdir}/libQt6InputSupport.prl
-%dir %{_libdir}/cmake/Qt6KmsSupportPrivate
-%{_libdir}/cmake/Qt6KmsSupportPrivate/*.cmake
-%{_includedir}/qt6/QtKmsSupport
-%{_libdir}/libQt6KmsSupport.*a
-%{_libdir}/libQt6KmsSupport.prl
+%oreon_files static
 
 %changelog
 %autochangelog
