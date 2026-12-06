@@ -5,7 +5,7 @@
 
 Name: qt6
 # This version MUST remain in sync with Qt6 versions!
-Version: 6.11.2
+Version: 6.12.1
 Release: 1%{?dist}
 Summary: Qt6 meta package
 License: GPL-3.0-only
