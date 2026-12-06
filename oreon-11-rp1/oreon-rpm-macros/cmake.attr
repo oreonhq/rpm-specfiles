@@ -1,0 +1,2 @@
+%__cmake_provides %{_rpmconfigdir}/oreon/oreon-cmakedeps
+%__cmake_path ^(%{_libdir}|%{_datadir})/cmake/.+/[^/]*Config\\.cmake$
