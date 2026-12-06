@@ -102,6 +102,8 @@ export PO4AFLAGS="-v -v -v"
 find %{buildroot} -type d -depth -exec rmdir {} 2>/dev/null ';'
 %{_fixperms} %{buildroot}/*
 %find_lang %{name}
+%oreon_autosplit skip:%{_datadir}/locale
+cat %{name}.lang >> %{_builddir}/%{name}.files
 
 %check
 mkdir -p t/fmt/tex
@@ -110,14 +112,9 @@ mv t/fmt/tex/tex/latex/base/article.cls t/fmt/tex/article.cls
 rm -rf t/fmt/tex/tex
 TEXINPUTS=$PWD/t/fmt/tex ./Build test
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
 %doc README* TODO
-%{_bindir}/*
-%{perl_vendorlib}/Locale/
-%{perl_vendorlib}/Po4a/
-%{_mandir}/man*/*
-%{_datadir}/po4a/
 
 %changelog
 %autochangelog
