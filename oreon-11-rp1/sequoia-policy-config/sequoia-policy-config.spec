@@ -22,7 +22,6 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
 BuildRequires: rustc
 BuildRequires: cargo
-BuildRequires: openssl-devel
 BuildRequires: clang-devel
 BuildRequires: pkgconfig(nettle)
 Provides: sequoia-policy-config-check = %{version}-%{release}
@@ -39,7 +38,7 @@ tar -xf %{SOURCE1}
 
 %build
 %oreon_cargo_prep vendor
-%oreon_cargo_build
+%oreon_cargo_build --features sequoia-openpgp/crypto-nettle
 
 %install
 install -Dpm0755 target/release/sequoia-policy-config-check %{buildroot}%{_bindir}/sequoia-policy-config-check
