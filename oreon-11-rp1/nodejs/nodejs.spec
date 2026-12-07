@@ -27,7 +27,7 @@ BuildRequires:  c-ares-devel
 BuildRequires:  libicu-devel
 BuildRequires:  libuv-devel
 BuildRequires:  kernel-headers
-BuildRequires:  nghttp2-devel
+BuildRequires:  libnghttp2-devel
 BuildRequires:  openssl-devel
 BuildRequires:  zlib-devel
 BuildRequires:  procps
