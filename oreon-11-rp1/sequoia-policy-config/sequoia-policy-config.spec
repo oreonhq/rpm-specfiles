@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Oreon HQ
-# SPDX-License-Identifier: LGPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 54ecc2eeefc0ccbba225e6e57ef1cde9df78e55b315e71fd95ebebc5bd1dbbb6
 %global source1_hash a8375cee500459f2664a9a138d239bd519222413f33cc3148df13f6c434c2a23
@@ -39,13 +39,13 @@ tar -xf %{SOURCE1}
 
 %build
 %oreon_cargo_prep vendor
-%oreon_cargo_build --no-default-features --features sequoia-openpgp/crypto-openssl
+%oreon_cargo_build
 
 %install
 install -Dpm0755 target/release/sequoia-policy-config-check %{buildroot}%{_bindir}/sequoia-policy-config-check
 
 %check
-%oreon_cargo_test --no-default-features --features sequoia-openpgp/crypto-openssl
+%oreon_cargo_test
 
 %files
 %license LICENSE.txt
