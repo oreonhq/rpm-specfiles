@@ -69,7 +69,11 @@ end
 %oreon_bootstrap %{lua:\
 local probe = rpm.expand("%{?oreon_bootstrap_probe}")\
 local have = rpm.expand("%{?with_bootstrap}")\
-if probe == "" and have ~= "1" then\
+local marked = rpm.expand("%{?bootstrap}")\
+if probe == "" and have ~= "1" and marked == "1" then\
+  rpm.define("with_bootstrap 1")\
+  rpm.define("without_bootstrap 0")\
+elseif probe == "" and have ~= "1" then\
   local bin = rpm.expand("%{_oreon_bootstrap_bin}")\
   local h = io.open(bin, "r")\
   if h then\
