@@ -28,7 +28,7 @@ BuildRequires: json-c-devel
 BuildRequires: zlib-devel
 BuildRequires: readline-devel
 BuildRequires: libidn2-devel
-BuildRequires: nghttp2-devel
+BuildRequires: libnghttp2-devel
 BuildRequires: krb5-devel
 BuildRequires: cmocka-devel
 BuildRequires: python3-sphinx
