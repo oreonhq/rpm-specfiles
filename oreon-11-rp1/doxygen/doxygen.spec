@@ -128,6 +128,7 @@ cp %{SOURCE3} .
 %build
 %cmake \
 	-Dbuild_wizard=%{build_wizard} \
+	-Duse_libc++=OFF \
 	-DBUILD_SHARED_LIBS=OFF \
 	-DCMAKE_INSTALL_PREFIX:PATH=%{_prefix} \
 	-Dbuild_search=%{build_search} \
