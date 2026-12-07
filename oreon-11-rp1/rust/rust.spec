@@ -324,8 +324,10 @@ Requires:       %{name}-std-static%{?_isa} = %{version}-%{release}
 # invoke the linker directly, and then we'll only need binutils.
 # https://github.com/rust-lang/rust/issues/11937
 Requires:       /usr/bin/cc
+Requires:       lld%{?llvm_compat_version}
 
-%global __ranlib %{_bindir}/ranlib
+%global __ar %{_bindir}/llvm-ar
+%global __ranlib %{_bindir}/llvm-ranlib
 
 # ALL Rust libraries are private, because they don't keep an ABI.
 %global _privatelibs lib(.*-[[:xdigit:]]{16}*|rustc.*)[.]so.*
@@ -874,6 +876,7 @@ test -r "%{optimized_builtins}"
   --disable-llvm-static-stdcpp \
   --disable-llvm-bitcode-linker \
   --disable-lld \
+  --set rust.bootstrap-override-lld=external \
   --disable-rpath \
   %{enable_debuginfo} \
   %{enable_rust_opts} \
