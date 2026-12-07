@@ -891,7 +891,7 @@ test -r "%{optimized_builtins}"
   --set rust.verify-llvm-ir=true \
   --set rust.remap-debuginfo=false \
   --enable-extended \
-  --tools=cargo,clippy,rust-analyzer,rustdoc,rustfmt,src \
+  --tools=cargo,clippy,rust-analyzer,rustdoc,rustfmt,rust-src \
   --enable-vendor \
   --enable-verbose-tests \
   --release-channel=%{channel} \
