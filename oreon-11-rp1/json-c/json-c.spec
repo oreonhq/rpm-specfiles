@@ -127,7 +127,7 @@ cmake_opts="-DBUILD_STATIC_LIBS:BOOL=OFF       \
   -DDISABLE_WERROR:BOOL=ON           \
   -DENABLE_RDRAND:BOOL=ON            \
   -DENABLE_THREADING:BOOL=ON         \
-  -DBUILD_APPS=OFF                   \
+  -DBUILD_APPS=ON                    \
   -G Ninja"
 %cmake $cmake_opts
 %cmake_build --target all doc
