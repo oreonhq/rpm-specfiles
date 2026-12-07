@@ -19,7 +19,7 @@
 Name:           java-25-openjdk
 Epoch:          1
 Version:        %{filever}.%{buildver}
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        OpenJDK %{javaver} runtime
 License:        GPL-2.0-only WITH Classpath-exception-2.0
 URL:            https://openjdk.org/
@@ -247,10 +247,8 @@ done
 %files headless
 %license LICENSE ASSEMBLY_EXCEPTION
 %dir %{jvmhome}
-%{jvmhome}/*
-%exclude %{jvmhome}/bin
-%exclude %{jvmhome}/include
-%exclude %{jvmhome}/jmods
+%{jvmhome}/[!bij]*
+%dir %{jvmhome}/bin
 %{jvmhome}/bin/java
 %{jvmhome}/bin/jfr
 %{jvmhome}/bin/jrunscript
