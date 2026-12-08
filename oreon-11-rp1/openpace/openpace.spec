@@ -15,6 +15,7 @@ License:        GPL-3.0-only
 URL:            https://frankmorgner.github.io/openpace/
 Source0:        https://github.com/frankmorgner/openpace/releases/download/%{version}/openpace-%{version}.tar.gz
 Patch1:         openpace-1.1.3-unsupported-tests.patch
+Patch2:         openpace-1.1.4-openssl-4.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  autoconf
@@ -54,6 +55,7 @@ HTML documentation for OpenPACE.
 %oreon_sha256
 %setup -q
 %patch 1 -p1 -b .unsupported-tests
+%patch 2 -p1 -b .openssl-4
 
 %build	
 autoreconf -fvi
