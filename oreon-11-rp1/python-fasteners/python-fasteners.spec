@@ -17,14 +17,12 @@ License:        Apache-2.0
 URL:            https://github.com/harlowja/fasteners
 Source0:        %{url}/archive/%{version}/fasteners-%{version}.tar.gz
 
-BuildSystem:    pyproject
-%if %{with tests}
-BuildOption(generate_buildrequires): --dependency-groups test
-%endif
-BuildOption(install): --assert-license fasteners
-BuildOption(check): --exclude 'fasteners.pywin32*'
-
 BuildArch:      noarch
+
+BuildRequires:  oreon-rpm-macros
+BuildRequires:  clang
+BuildRequires:  gcc
+BuildRequires:  python3-devel
 
 %global common_description %{expand:
 Cross platform locks for threads and processes}
@@ -36,16 +34,27 @@ Summary:        A python package that provides useful locks
 
 %description -n python3-fasteners %{common_description}
 
-%prep -a
+%prep
+%oreon_sha256
+%autosetup -p1 -n fasteners-%{version}
 %pyproject_patch_dependency eventlet:ignore
 
-%check -a
+%generate_buildrequires
+%pyproject_buildrequires %{?with_tests:-g test}
+
+%build
+%pyproject_wheel
+
+%install
+%pyproject_install
+%pyproject_save_files -l fasteners
+
+%check
+%pyproject_check_import -e 'fasteners.pywin32*'
 %pyproject_verify_license
 
 %if %{with tests}
-ignore="${ignore-} --ignore=tests/test_eventlet.py"
-
-%pytest ${ignore-} -rs --verbose
+%pytest --ignore=tests/test_eventlet.py -rs --verbose
 %endif
 
 %files -n python3-fasteners -f %{pyproject_files}
