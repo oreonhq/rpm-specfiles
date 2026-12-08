@@ -19,6 +19,7 @@ Source0:        %{pypi_source googleapis_common_protos}
 BuildArch:      noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
+BuildRequires:  python3-protobuf
 
 %if 0%{with tests}
 BuildRequires:  python3dist(pytest)
