@@ -18,6 +18,7 @@ BuildRequires:  flex
 BuildRequires:  gcc
 BuildRequires:  libbpf-devel
 BuildRequires:  libcap-devel
+BuildRequires:  sudo
 BuildRequires:  libmnl-devel
 BuildRequires:  libselinux-devel
 BuildRequires:  make
