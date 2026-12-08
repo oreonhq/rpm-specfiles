@@ -4,8 +4,9 @@
 %global source0_hash b7a1e685f90f6a63ead0dd85d053694b222975da8d09c1a966041cff6f0055ff
 
 Name:           libbpf
+Epoch:          2
 Version:        1.8.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Library for loading and managing eBPF programs
 License:        LGPL-2.1-only OR BSD-2-Clause
 URL:            https://github.com/libbpf/libbpf
@@ -23,7 +24,7 @@ eBPF programs and maps.
 
 %package devel
 Summary:        Development files for libbpf
-Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:       kernel-headers
 Requires:       pkgconfig(libelf)
 Requires:       pkgconfig(zlib)
@@ -33,7 +34,7 @@ Headers and libraries for developing applications that use libbpf.
 
 %package static
 Summary:        Static library for libbpf
-Requires:       %{name}-devel%{?_isa} = %{version}-%{release}
+Requires:       %{name}-devel%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description static
 Static library for developing applications that use libbpf.
