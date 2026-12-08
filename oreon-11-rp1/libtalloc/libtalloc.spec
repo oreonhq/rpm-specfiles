@@ -20,6 +20,7 @@ URL:             https://talloc.samba.org/
 Source0:        https://www.samba.org/ftp/talloc/talloc-%{version}.tar.gz
 Source1:        https://www.samba.org/ftp/talloc/talloc-%{version}.tar.asc
 Source2:        talloc.keyring
+Patch0:         talloc-2.5.0-lld-version-script.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: make
