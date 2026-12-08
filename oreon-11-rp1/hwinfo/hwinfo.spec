@@ -63,6 +63,7 @@ make %{make_flags}
 %make_install %{make_flags}
 
 %if "%{_sbindir}" == "%{_bindir}"
+mkdir -p %{buildroot}%{_bindir}
 mv %{buildroot}%{_prefix}/sbin/* %{buildroot}%{_sbindir}/
 rmdir %{buildroot}%{_prefix}/sbin
 %endif
