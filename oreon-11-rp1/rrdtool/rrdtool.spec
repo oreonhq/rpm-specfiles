@@ -91,6 +91,7 @@ The Perl RRDtool bindings
 Summary: Python RRDtool bindings
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
+BuildRequires: python3-wheel
 BuildRequires: python3-pip
 Requires: %{name} = %{version}-%{release}
 
@@ -153,12 +154,6 @@ perl -pi.orig -e 's|/lib\b|/%{_lib}|g' \
 perl -pi.orig -e 's|1.299907080300|1.29990708|' \
     bindings/perl-shared/RRDs.pm bindings/perl-piped/RRDp.pm
 
-%if %{with_python3}
-cd bindings/python
-%generate_buildrequires
-%pyproject_buildrequires -N
-%endif
-
 %build
 ./bootstrap
 %configure \
@@ -182,7 +177,11 @@ cd bindings/python
 %endif
     --disable-static \
     --with-pic \
+%if %{with_python3}
+    --enable-python
+%else
     --disable-python
+%endif
 
 perl -pi.orig -e 's|-Wl,--rpath -Wl,\$rp||g' \
     bindings/perl-shared/Makefile.PL
@@ -204,11 +203,6 @@ find examples/ -type f \
     -exec perl -pi -e 's|^#! \@perl\@|#!%{__perl}|gi' {} \;
 find examples/ -name "*.pl" \
     -exec perl -pi -e 's|\015||gi' {} \;
-
-%if %{with_python3}
-cd bindings/python
-%pyproject_wheel
-%endif
 
 %install
 export
@@ -238,9 +232,9 @@ rm -rf $RPM_BUILD_ROOT%{_docdir}/%{name}-* \
 %find_lang %{name}
 
 %if %{with_python3}
-cd bindings/python
-%pyproject_install
-%pyproject_save_files %{name} '%{name}*'
+mkdir -p %{buildroot}%{python3_sitearch}
+mv %{buildroot}%{_libdir}/python3/site-packages/* %{buildroot}%{python3_sitearch}/
+rmdir %{buildroot}%{_libdir}/python3/site-packages %{buildroot}%{_libdir}/python3
 %endif
 
 %check
@@ -281,7 +275,8 @@ cd bindings/python
 %attr(0755,root,root) %{perl_vendorarch}/auto/RRDs/
 
 %if %{with_python3}
-%files -n python3-rrdtool -f %{pyproject_files}
+%files -n python3-rrdtool
+%{python3_sitearch}/rrdtool*
 %doc bindings/python/COPYING bindings/python/README.md
 %endif
 
