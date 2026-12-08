@@ -33,6 +33,13 @@ Provides:       libcryptopp-devel%{?_isa} = %{version}-%{release}
 %description devel
 Headers and the pkg-config file for cryptopp.
 
+%package tests
+Summary:        Test program and data for %{name}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+
+%description tests
+The cryptest program and its test vectors.
+
 %prep
 %oreon_sha256
 %autosetup -c -n cryptopp-%{version} -p1
@@ -48,17 +55,19 @@ rm -f %{buildroot}%{_libdir}/libcryptopp.a
 %check
 %make_build -f GNUmakefile test PREFIX=%{_prefix} LIBDIR=%{_libdir} LDCONF=true
 
+%oreon_autosplit \
+  tests:%{_bindir}/cryptest.exe \
+  tests:%{_datadir}/cryptopp
+
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license License.txt
 %doc Readme.txt
-%{_libdir}/libcryptopp.so.*
 
-%files devel
-%{_includedir}/cryptopp/
-%{_libdir}/libcryptopp.so
-%{_libdir}/pkgconfig/libcryptopp.pc
+%oreon_files devel
+
+%oreon_files tests
 
 %changelog
 %autochangelog
