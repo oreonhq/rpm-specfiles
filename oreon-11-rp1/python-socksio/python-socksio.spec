@@ -13,6 +13,7 @@ Summary:        Sans-I/O implementation of SOCKS4, SOCKS4A, and SOCKS5
 License:        MIT
 URL:            https://github.com/sethmlarson/socksio
 Source0:        %{pypi_source socksio}
+Patch0:         socksio-flit-project-metadata.patch
 BuildArch:      noarch
 
 %global common_description %{expand:
@@ -31,7 +32,6 @@ BuildRequires:  python3-devel
 %prep
 %oreon_sha256
 %autosetup -n socksio-%{version}
-%pyproject_patch_dependency flit_core:drop_upper
 
 %generate_buildrequires
 %pyproject_buildrequires
