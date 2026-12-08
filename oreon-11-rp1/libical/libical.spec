@@ -79,7 +79,8 @@ Development files needed for building things which link against %{name}-glib.
 %{cmake} \
   -DLIBICAL_GOBJECT_INTROSPECTION:BOOL=true \
   -DLIBICAL_GLIB:BOOL=true \
-  -DLIBICAL_GLIB_VAPI:BOOL=true
+  -DLIBICAL_GLIB_VAPI:BOOL=true \
+  -DLIBICAL_JAVA_BINDINGS:BOOL=false
 
 %cmake_build -j1
 
