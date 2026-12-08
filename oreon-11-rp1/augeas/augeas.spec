@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash f5dbd355cf35b65e54d7b6c1495b4ba4248381ce8ebe0b9a2fc71df31b2eda8c
-%global source1_hash 61da4d20e2a8c7cc6ec98078cc376b62ee8a4437018f04253dfec85521c0a843
+%global source1_hash 528538b14c4cc39741a533dee17ef0937fca611f917a9b4866dd0c33c6680f9c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -18,9 +18,8 @@ License:        LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND (G
 
 Release:        1%{?dist}
 URL:            %{forgeurl}
-Source0:        augeas-%{commit}.tar.gz
-
-Source1:        gnulib-8e7cb3a9.tar.gz
+Source0:        %{forgeurl}/archive/%{commit}/augeas-%{commit}.tar.gz
+Source1:        https://github.com/coreutils/gnulib/archive/2f7479a16a3395f1429c7795f10c5d19b9b4453e/gnulib-2f7479a16a3395f1429c7795f10c5d19b9b4453e.tar.gz
 
 Provides:       bundled(gnulib)
 
@@ -92,7 +91,7 @@ for %{name}.
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %forgeautosetup -p1
-zcat %{SOURCE1} | tar xf -
+tar -xzf %{SOURCE1} -C .gnulib --strip-components=1
 
 modules='argz fnmatch getline getopt-gnu gitlog-to-changelog
 canonicalize-lgpl isblank locale mkstemp regex safe-alloc selinux-h
