@@ -46,7 +46,7 @@ Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires(post): systemd-units
 BuildRequires: kernel-headers >= 2.2.16, bison, flex, gawk
 BuildRequires: perl-generators
-%bcond_with rrdtool
+%bcond_without rrdtool
 %if %{with rrdtool}
 BuildRequires: rrdtool-devel
 %endif
