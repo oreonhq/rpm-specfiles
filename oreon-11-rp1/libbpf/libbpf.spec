@@ -5,7 +5,7 @@
 
 Name:           libbpf
 Version:        1.8.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Library for loading and managing eBPF programs
 License:        LGPL-2.1-only OR BSD-2-Clause
 URL:            https://github.com/libbpf/libbpf
