@@ -39,18 +39,17 @@ export CXXFLAGS="%{optflags} -std=gnu++98"
 
 %install
 %make_install
+install -D -p -m 644 ragel.vim %{buildroot}%{_datadir}/vim/vimfiles/syntax/ragel.vim
 
 %check
-%if %{with check}
-%{_builddir}/%{name}-%{version}/ragel -v
-%endif
+ragel/ragel -v
 
 %files
 %license COPYING
-%doc README ChangeLog
+%doc README ChangeLog CREDITS
 %{_bindir}/ragel
 %{_mandir}/man1/ragel.1*
-%{_datadir}/vim/
+%{_datadir}/vim/vimfiles/syntax/ragel.vim
 
 %changelog
 %autochangelog
