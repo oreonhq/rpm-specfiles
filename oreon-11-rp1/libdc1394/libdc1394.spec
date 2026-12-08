@@ -18,6 +18,7 @@ ExcludeArch:    s390 s390x
 
 Source0:        http://downloads.sourceforge.net/project/%{name}/%{name}-2/%{version}/%{name}-%{version}.tar.gz
 Patch0:     %{name}-sdl.patch
+Patch1:     %{name}-juju-event-buffer.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
