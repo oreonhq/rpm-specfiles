@@ -12,7 +12,7 @@ Release:        1%{?dist}
 Summary:        Modified Timidity which supportes enhanced gus format patches
 License:        GPL-2.0-or-later
 URL:            http://alsa.opensrc.org/GusSoundfont
-Source0:        %{name}-%{version}-clean.tar.gz
+Source0:        https://file-store.openmandriva.org/api/v1/file_stores/7e77a6d42aa309c4d3bee0c5709b91773a5af93c#/%{name}-%{version}-clean.tar.gz
 Patch0:         gt-0.4-noac3.patch
 Patch1:         gt-0.4-compile-fix.patch
 Patch2:         gt-0.4-optflags.patch
