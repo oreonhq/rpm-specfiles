@@ -1,8 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 044404d4fdb52485bf143e2661eb4b59de955d4805231befad1bb41bfb715a6f
-%global source1_hash d360e039412451e0596d4cf0ae9a072d15f94ba0beb4c0740c3ca5340de6f5b2
+%global source0_hash 4506c387043aa6a77b455f00f57409f3720aa7e553495ab2535263b4ed1ea12a
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -14,8 +13,7 @@ Release:        1%{?dist}
 
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/XML-SAX
-Source0:        XML-SAX-%{version}-nopatents.tar.gz
-Source1: generate-tarball.sh
+Source0:        https://cpan.metacpan.org/authors/id/G/GR/GRANTM/XML-SAX-%{version}.tar.gz
 
 Patch0:         perl-XML-SAX-0.99-rt20126.patch
 
@@ -76,8 +74,9 @@ with "%{_libexecdir}/%{name}/test".
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %setup -q -n XML-SAX-%{version}
+rm -f testfiles/xmltest.xml t/16large.t
+sed -i -e '/testfiles\/xmltest.xml/d' -e '/t\/16large.t/d' MANIFEST
 %patch -P0 -p1
 for F in t/*.t; do
     perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
