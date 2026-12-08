@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Oreon HQ
-# SPDX-License-Identifier: (Ruby OR BSDL) AND PSFL AND Public Domain
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 00e401e1c66fd3f968dae3a9c2aa76e009826c4a84299e73b81d8912c3032e09
 %global gem_name test-unit
