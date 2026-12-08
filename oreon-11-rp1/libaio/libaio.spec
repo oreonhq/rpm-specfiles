@@ -16,6 +16,7 @@ URL:            https://codeberg.org/jmoyer/libaio
 Source0:        https://codeberg.org/jmoyer/libaio/releases/download/libaio-%{version}/libaio-%{version}.tar.gz
 
 BuildRequires:  oreon-rpm-macros
+BuildRequires:  clang
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  glibc-devel
@@ -37,7 +38,7 @@ Headers and libraries for building against %{name}.
 %autosetup -n libaio-%{version} -p1
 
 %build
-%make_build -C src CFLAGS="%{optflags} -fPIC"
+%make_build -C src
 
 %install
 %make_install -C src prefix=%{_prefix} includedir=%{_includedir} libdir=%{_libdir}
