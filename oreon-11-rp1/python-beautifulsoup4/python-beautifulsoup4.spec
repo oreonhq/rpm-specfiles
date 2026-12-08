@@ -27,6 +27,7 @@ BuildRequires:  python3-lxml
 %endif
 %endif
 BuildRequires:  python3-devel
+BuildRequires:  python3-typing-extensions
 BuildRequires:  python3-setuptools
 %if %{with soupsieve}
 BuildRequires:  python3-packaging
