@@ -25,7 +25,10 @@ Patch5: time-1.9-Improve-info-directory-index-entry-description.patch
 Patch6: time-1.9-Use-kibibytes-instead-of-kilobytes-in-a-documentatio.patch
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: clang
 BuildRequires: gcc
+BuildRequires: autoconf
+BuildRequires: automake
 BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: texinfo
@@ -39,6 +42,7 @@ GNU time measures how long a command takes.
 %autosetup -p1
 
 %build
+autoreconf -fiv
 %configure
 %make_build
 
