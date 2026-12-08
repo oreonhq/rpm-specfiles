@@ -2,10 +2,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash b77c632842ab7f5147940212f0345808cccfbce864fd5b631d7d12a35ac85452
-%global source1_hash e2472b6f55bdf2f5c80db682ac5c582400a78a6e414a5325d02fea1fc82bd321
+%global source1_hash 41e05c2ca61d0a523edfd9b556553de7011c172715e498e4985316bfbcafe395
 %global source10_hash 4a510a7d0ba8cd0df97b19854a8fcba3659ea8b5f3de7c8abd5879b7e5bc137c
 %global source11_hash 5568b03c72652879f7d07b9bdd27a41fc8d3fc3e2f60ae8b40ff71a2b0f2023f
-%global source2_hash 13bf81dccdf5a36c7d1159004e3aeecbae54520faf24a151667e8871e2a21c3c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -20,8 +19,7 @@ License:        MIT AND BSD-2-Clause
 
 URL:            http://rouge.jneen.net/
 Source0:        https://rubygems.org/gems/%{gem_name}-%{version}.gem
-Source1:        %{gem_name}-%{version}-test-missing-files.tar.gz
-Source2:        rouge-create-missing-test-files.sh
+Source1:        https://github.com/rouge-ruby/rouge/archive/v%{version}/rouge-%{version}.tar.gz
 Source10:       spec_helper_assert.rb
 Source11:       bundler.rb
 BuildRequires: oreon-rpm-macros
@@ -49,7 +47,6 @@ Documentation for %{name}.
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 echo '%{source10_hash}  %{SOURCE10}' | sha256sum -c -
 echo '%{source11_hash}  %{SOURCE11}' | sha256sum -c -
-echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %setup -q -n %{gem_name}-%{version} -a 1
 mv ../%{gem_name}-%{version}.gemspec .
 
