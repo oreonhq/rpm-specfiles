@@ -32,10 +32,7 @@ BuildRequires:	python3-devel
 BuildRequires:	libpq-devel
 BuildRequires:	python3-sphinx
 
-%if %{with tests}
-BuildRequires:	postgresql-test-rpm-macros
 BuildRequires:	make
-%endif
 
 Patch: test_types_extras-2.9.3-test_from_tables.patch
 
