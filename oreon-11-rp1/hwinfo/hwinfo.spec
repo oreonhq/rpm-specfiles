@@ -62,11 +62,12 @@ make %{make_flags}
 %install
 %make_install %{make_flags}
 
-%ldconfig_scriptlets libs
-
 %if "%{_sbindir}" == "%{_bindir}"
-mv %{buildroot}/usr/sbin  %{buildroot}%{_sbindir}
+mv %{buildroot}%{_prefix}/sbin/* %{buildroot}%{_sbindir}/
+rmdir %{buildroot}%{_prefix}/sbin
 %endif
+
+%ldconfig_scriptlets libs
 
 %files
 %{_sbindir}/check_hd
