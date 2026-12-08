@@ -20,6 +20,8 @@ BuildArch: noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires: ruby
 BuildRequires: rubygems-devel
+BuildRequires: rubygem(bigdecimal)
+BuildRequires: rubygem(rdoc)
 Requires: ruby(release)
 Requires: ruby(rubygems)
 Provides: rubygem(%{gem_name}) = %{version}
@@ -40,7 +42,7 @@ mkdir -p %{buildroot}%{gem_dir}
 cp -a .%{gem_dir}/* %{buildroot}%{gem_dir}/
 
 %check
-ruby -Ilib -e 'require "test/unit"; puts Test::Unit::VERSION'
+ruby -Ilib test/run.rb
 
 %files
 %license LICENSE.txt BSDL COPYING PSFL
