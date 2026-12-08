@@ -15,8 +15,8 @@ Version:        0.6.5
 Release:        1%{?dist}
 Summary:        ASN.1 tools for Python
 License:        BSD-2-Clause
-Source0:        https://github.com/pyasn1/pyasn1/archive/v%{version}.tar.gz
-Source1:        https://github.com/pyasn1/pyasn1-modules/archive/v%{modules_version}.tar.gz
+Source0:        %{pypi_source pyasn1}
+Source1:        %{pypi_source pyasn1_modules %{modules_version}}
 URL:            https://github.com/pyasn1/pyasn1
 BuildArch:      noarch
 
