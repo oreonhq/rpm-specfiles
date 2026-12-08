@@ -25,6 +25,8 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: gcc-c++
+BuildRequires: cmake
+BuildRequires: cmake-rpm-macros
 %if %{with libpfm}
 BuildRequires:  libpfm-devel
 %endif
