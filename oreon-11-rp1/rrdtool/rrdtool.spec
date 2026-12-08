@@ -113,8 +113,6 @@ The %{name}-tcl package includes RRDtool bindings for Tcl.
 %endif
 
 %if %{with_ruby}
-%{!?ruby_vendorarchdir: %global ruby_vendorarchdir %(ruby -rrbconfig -e 'puts RbConfig::CONFIG["vendorarchdir"]')}
-
 %package ruby
 Summary: Ruby RRDtool bindings
 BuildRequires: ruby
@@ -126,7 +124,7 @@ The %{name}-ruby package includes RRDtool bindings for Ruby.
 %endif
 
 %if %{with_lua}
-%{!?luaver: %global luaver %(lua -e "print(string.sub(_VERSION, 5))")}
+%global luaver 5.5
 %global lualibdir %{_libdir}/lua/%{luaver}
 %global luapkgdir %{_datadir}/lua/%{luaver}
 
@@ -134,9 +132,7 @@ The %{name}-ruby package includes RRDtool bindings for Ruby.
 Summary: Lua RRDtool bindings
 BuildRequires: lua
 BuildRequires: lua-devel
-%if "%{luaver}" != ""
 Requires: lua(abi) = %{luaver}
-%endif
 Requires: %{name} = %{version}-%{release}
 
 %description lua
