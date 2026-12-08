@@ -259,6 +259,7 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/qvidcap.desktop
 %{_udevrulesdir}/../rc_keymaps/*
 %{_bindir}/ir-ctl
 %{_bindir}/ir-keytable
+%{_unitdir}/systemd-udevd.service.d/50-rc_keymap.conf
 %{_mandir}/man1/ir*.1*
 %{_mandir}/man5/rc_keymap*.5*
 
