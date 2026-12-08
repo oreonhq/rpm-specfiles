@@ -30,6 +30,7 @@ Source0:        gstreamer-%{version}.tar.xz
 Source0:        https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-%{version}.tar.xz
 %endif
 Patch0:         0001-gst-inspect-add-mode-to-output-RPM-requires-format.patch
+Patch1:         0002-gst-inspect-declare-print-aii-rpm.patch
 Source1:        gstreamer1.prov
 Source2:        gstreamer1.attr
 
@@ -91,6 +92,7 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %setup -q -n gstreamer-%{version}
 %patch -P 0 -p1 -b .rpm-provides
+%patch -P 1 -p1
 
 %build
 %meson	\

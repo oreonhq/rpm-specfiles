@@ -1,0 +1,10 @@
+--- a/tools/gst-inspect.c
++++ b/tools/gst-inspect.c
+@@ -2502,6 +2502,7 @@
+   gboolean do_print_blacklist = FALSE;
+   gboolean plugin_name = FALSE;
+   gboolean print_aii = FALSE;
++  gboolean print_aii_rpm = FALSE;
+   gboolean uri_handlers = FALSE;
+   gboolean check_exists = FALSE;
+   gboolean check_version = FALSE;
