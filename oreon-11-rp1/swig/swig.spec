@@ -73,6 +73,7 @@ BuildRequires: gawk
 BuildRequires: dos2unix
 %endif
 BuildRequires: gcc-c++
+BuildRequires: clang
 BuildRequires: gdb
 BuildRequires: help2man
 BuildRequires: sed
@@ -240,7 +241,7 @@ for a in sys.argv[1:]:
     args.append(a)
 os.execv(os.environ["OREON_REAL_CC"], [os.environ["OREON_REAL_CC"], *args])
 PY
-for pair in "gcc:/usr/bin/gcc" "cc:/usr/bin/gcc" "g++:/usr/bin/g++" "c++:/usr/bin/c++"; do
+for pair in "gcc:/usr/bin/clang" "cc:/usr/bin/clang" "g++:/usr/bin/clang++" "c++:/usr/bin/clang++"; do
   name=${pair%%:*}
   real=${pair#*:}
   cat > "$wrapdir/$name" << EOF
