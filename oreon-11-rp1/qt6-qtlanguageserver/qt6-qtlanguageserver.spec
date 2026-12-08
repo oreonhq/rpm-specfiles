@@ -54,6 +54,8 @@ Requires: qt6-qtbase-devel%{?_isa}
 %install
 %cmake_install
 
+rm -rf %{buildroot}%{_prefix}/tests
+
 %files
 %license LICENSES/*
 %{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
