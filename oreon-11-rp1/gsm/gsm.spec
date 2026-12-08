@@ -75,13 +75,14 @@ full-rate speech transcoding, prI-ETS 300 036, which uses RPE/LTP
 
 %build
 export LDFLAGS="%{?__global_ldflags}"
-%make_build all SO_MAJOR=%{ver_major} SO_MINOR=%{ver_minor} SO_PATCH=%{ver_patch}
+%make_build all CC="%{__cc} -ansi -pedantic" SO_MAJOR=%{ver_major} SO_MINOR=%{ver_minor} SO_PATCH=%{ver_patch}
 
 %install
 export LDFLAGS="%{?__global_ldflags}"
 mkdir -p %{buildroot}{%{_bindir},%{_includedir}/gsm,%{_libdir},%{_mandir}/{man1,man3}}
 
 %make_install \
+	CC="%{__cc} -ansi -pedantic" \
 	INSTALL_ROOT=%{buildroot}%{_prefix} \
 	GSM_INSTALL_INC=%{buildroot}%{_includedir}/gsm \
 	GSM_INSTALL_LIB=%{buildroot}%{_libdir} \
@@ -95,7 +96,7 @@ echo ".so toast.1" > %{buildroot}%{_mandir}/man1/untoast.1
 %check
 [ -f %{buildroot}%{_libdir}/libgsm.so.%{version} ]
 export LDFLAGS="%{?__global_ldflags}"
-%{__make} addtst
+%{__make} addtst CC="%{__cc} -ansi -pedantic"
 
 %files
 %license COPYRIGHT
