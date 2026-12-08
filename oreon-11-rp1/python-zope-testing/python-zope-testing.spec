@@ -41,7 +41,7 @@ BuildRequires:  python3-devel
 
 %install
 %pyproject_install
-%pyproject_save_files -l zope.testing
+%pyproject_save_files -l zope
 
 %check
 %pyproject_check_import -t
