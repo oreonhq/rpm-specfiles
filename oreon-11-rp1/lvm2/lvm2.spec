@@ -80,10 +80,7 @@ BuildRequires: systemd-units
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: python3-dbus
-%bcond_with pyudev
-%if %{with pyudev}
 BuildRequires: python3-pyudev
-%endif
 %endif
 %if %{enable_thin} || %{enable_cache}
 %bcond_with persistent_data
