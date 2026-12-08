@@ -87,24 +87,7 @@ sed -r -i 's/^([[:blank:]]*"cryptography) >= [^"]+(",)$/\1\2/' setup.py
 %endif
 
 %generate_buildrequires
-%{pyproject_buildrequires \
-  -x aiohttp \
-  -x enterprise_cert \
-  -x pyopenssl \
-%if %{with grpcio}
-  -x grpc \
-%endif
-%if %{with pyjwt}
-  -x pyjwt \
-%endif
-%if %{with reauth}
-  -x reauth \
-%endif
-  -x requests \
-%if %{with tests}
-  -x testing \
-%endif
-  -x urllib3}
+%pyproject_buildrequires -x aiohttp -x enterprise_cert -x pyopenssl %{?with_grpcio:-x grpc} %{?with_pyjwt:-x pyjwt} %{?with_reauth:-x reauth} -x requests %{?with_tests:-x testing} -x urllib3
 
 %build
 %pyproject_wheel
