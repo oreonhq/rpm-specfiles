@@ -1,10 +1,10 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b43e9898e74a44c602fa27307550575638171530050aae5a69eb068422422da1
-%global source1_hash e5028403e98e52a173f1d6500ad99023647a177e370638959569d5b5577a2624
-%global source2_hash 13d3488ed1f083b106fddaf97e83e8d02cd7ca58bea8093a84ca1939bf1bf313
-%global source3_hash c7705ea0c881790865fbf975c3f382d9ef6a7f1f96332214a390c61f10781436
+%global source0_hash 1d40ca017ea51c533cf9fd5cbde5b5fe7ae248291ddf2af99d4c17cf8e13017d
+%global source1_hash 1e0077a4fd2960a7d2f4c9e49d6ba7bb891cac2d1be36d7e8e47aa97a9d1039b
+%global source2_hash 73eda44b867b898c3266db6b0c31c1641a7b6ca6e46914c43508e780a7d56d66
+%global source3_hash eeab592db2861a6c94d592a48456cf59945d31483ce94a6bc4d3a4e318049ba3
 %global source4_hash 3be62c864dcdd8b925e92f6a5b15a7a039819e04a6b3cf088827f08cf2cc07bf
 %global source5_hash 9c37d1629d0befdc713cb2afae0c60f05931d0335a144d4227d91d8385a6dfb1
 %global source6_hash 77d07e37b4e34caeb9ce934fa78d532c16847538fe2db65ff401cd62416a840f
@@ -61,13 +61,14 @@ Release:        1%{?dist}
 Summary:        Collection of algorithms for computer vision
 License:        BSD-3-Clause AND Apache-2.0 AND ISC
 URL:            https://opencv.org
-Source0:        %{name}-clean-%{version}.tar.gz
-Source1:        %{name}_contrib-clean-%{version}.tar.gz
+Source0:        https://github.com/opencv/opencv/archive/%{version}/opencv-%{version}.tar.gz
+Source1:        https://github.com/opencv/opencv_contrib/archive/%{version}/opencv_contrib-%{version}.tar.gz
 %{?with_extras_tests:
-Source2:        %{name}_extra-clean-%{version}.tar.gz
+Source2:        https://github.com/opencv/opencv_extra/archive/%{version}/opencv_extra-%{version}.tar.gz
 }
-Source3:        face_landmark_model.dat.xz
-Source4:        962ce79e0b95591f226431f7b5f152cd-v0.1.2e.zip
+%global face_commit 8afa57abc8229d611c4937165d20e2a2d9fc5a12
+Source3:        https://raw.githubusercontent.com/opencv/opencv_3rdparty/%{face_commit}/face_landmark_model.dat
+Source4:        https://github.com/opencv/ade/archive/v0.1.2e.zip
 Source5:        xorg.conf
 %global wechat_commit 3487ef7cde71d93c6a01bb0b84aa0f22c6128f6b
 %global wechat_shortcommit %(c=%{wechat_commit}; echo ${c:0:7})
@@ -334,12 +335,16 @@ This package contains Java bindings for the OpenCV library.
 %prep
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
+%{?with_extras_tests:echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -}
 echo '%{source3_hash}  %{SOURCE3}' | sha256sum -c -
 echo '%{source4_hash}  %{SOURCE4}' | sha256sum -c -
 echo '%{source5_hash}  %{SOURCE5}' | sha256sum -c -
 echo '%{source6_hash}  %{SOURCE6}' | sha256sum -c -
 %setup -q -a1 %{?with_extras_tests:-a2} -a6
+
+find . \( -iname "*lena*" -o -iname "*lenna*" \) -delete
+rm -r opencv_contrib-%{version}/modules/xfeatures2d
+%{?with_extras_tests:find opencv_extra-%{version} \( -iname "len*.*" -o -iname "*lena*.png" -o -iname "*lena*.jpg" \) -delete}
 
 pushd 3rdparty
 shopt -s extglob
@@ -357,11 +362,7 @@ pushd %{name}_contrib-%{version}
 popd
 
 mkdir -p .cache/data
-install -pm 0644 %{S:3} .cache/data
-pushd .cache/data
-  xz -d face_landmark_model.dat.xz
-  mv face_landmark_model.dat 7505c44ca4eb54b4ab1e4777cb96ac05-face_landmark_model.dat
-popd
+install -pm 0644 %{S:3} .cache/data/7505c44ca4eb54b4ab1e4777cb96ac05-face_landmark_model.dat
 mkdir -p .cache/wechat_qrcode
 mv opencv_3rdparty-%{wechat_commit}/detect.caffemodel .cache/wechat_qrcode/238e2b2d6f3c18d6c3a30de0c31e23cf-detect.caffemodel
 mv opencv_3rdparty-%{wechat_commit}/detect.prototxt .cache/wechat_qrcode/6fb4976b32695f9f5c6305c19f12537d-detect.prototxt
@@ -369,7 +370,7 @@ mv opencv_3rdparty-%{wechat_commit}/sr.caffemodel .cache/wechat_qrcode/cbfcd6036
 mv opencv_3rdparty-%{wechat_commit}/sr.prototxt .cache/wechat_qrcode/69db99927a70df953b471daaba03fbef-sr.prototxt
 
 mkdir -p .cache/ade
-install -pm 0644 %{S:4} .cache/ade/
+install -pm 0644 %{S:4} .cache/ade/962ce79e0b95591f226431f7b5f152cd-v0.1.2e.zip
 
 %generate_buildrequires
 cd modules/python/package
