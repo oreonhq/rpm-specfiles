@@ -31,7 +31,7 @@ service and targetctl tool for restoring configuration.}
 
 %package -n python3-rtslib
 Summary:        %{summary}
-Requires:       python3-kmod
+Requires:       kmod
 
 %description -n python3-rtslib %_description
 
