@@ -17,6 +17,7 @@ URL:			http://ebtables.sourceforge.net/
 
 Source0:		ebtables-%{version}.tar.bz2
 Source1:		ebtables-legacy-save
+Patch0:		ebtables-drop-bundled-types.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:		autoconf
