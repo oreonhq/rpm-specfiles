@@ -69,11 +69,11 @@ def main():
             if not matches(distinfo, wanted):
                 continue
             for rel in record_files(distinfo):
-                full = sp / rel
+                full = (sp / rel).resolve()
                 if not full.is_file():
                     continue
                 try:
-                    item = "/" + str(full.relative_to(buildroot))
+                    item = "/" + str(full.relative_to(buildroot.resolve()))
                 except ValueError:
                     continue
                 if item not in seen:
