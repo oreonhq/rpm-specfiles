@@ -29,6 +29,8 @@ Source0:        %url/archive/%{version}/%{srcname}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
+BuildRequires:  python3-versioneer
+BuildRequires:  python3-versioneer+toml
 
 %if %{without bootstrap}
 BuildRequires:  python3dist(twisted)
