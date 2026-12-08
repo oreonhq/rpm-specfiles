@@ -30,7 +30,7 @@ Obsoletes: festival-speechtools-libs
 Obsoletes: festival-speechtools-libs-devel
 Obsoletes: festival-speechtools-utils
 
-%global baseURL  http://festvox.org/packed/festival/2.5
+%global baseURL  http://www.festvox.org/packed/festival/2.5
 Source0: %{baseURL}/festival-%{version}-release.tar.gz
 
 Source100: %{baseURL}/festlex_POSLEX.tar.gz
