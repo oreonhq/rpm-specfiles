@@ -16,6 +16,7 @@ URL:            https://codeberg.org/jmoyer/libaio
 Source0:        https://codeberg.org/jmoyer/libaio/releases/download/libaio-%{version}/libaio-%{version}.tar.gz
 
 Patch0:         libaio-clang-harness.patch
+Patch1:         libaio-c99-designator.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  clang
