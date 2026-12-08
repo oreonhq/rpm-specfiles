@@ -79,8 +79,6 @@ with theora bitstreams.
 %patch -P1 -p0 -b .libpng16
 %patch -P2 -p1
 
-cp /usr/lib/rpm/redhat/config.* .
-
 %build
 ./autogen.sh
 sed -i 's/CFLAGS="$CFLAGS $cflags_save"/CFLAGS="$cflags_save"/g' configure
