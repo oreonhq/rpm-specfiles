@@ -78,8 +78,6 @@ for developing applications to read CD Digital Audio disks.
 %patch -P5 -p1 -b .ldflags
 %patch -P6 -p1 -b .pkgconfig
 
-cp /usr/lib/rpm/redhat/config.* .
-
 %build
 autoreconf -ifv
 %configure --includedir=%{_includedir}/cdda
