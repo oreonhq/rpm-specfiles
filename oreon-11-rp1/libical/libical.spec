@@ -77,12 +77,9 @@ Development files needed for building things which link against %{name}-glib.
 
 %build
 %{cmake} \
-  -DUSE_INTEROPERABLE_VTIMEZONES:BOOL=true \
-  -DICAL_ALLOW_EMPTY_PROPERTIES:BOOL=true \
-  -DGOBJECT_INTROSPECTION:BOOL=true \
-  -DICAL_GLIB:BOOL=true \
-  -DICAL_GLIB_VAPI:BOOL=true \
-  -DSHARED_ONLY:BOOL=true
+  -DLIBICAL_GOBJECT_INTROSPECTION:BOOL=true \
+  -DLIBICAL_GLIB:BOOL=true \
+  -DLIBICAL_GLIB_VAPI:BOOL=true
 
 %cmake_build -j1
 
