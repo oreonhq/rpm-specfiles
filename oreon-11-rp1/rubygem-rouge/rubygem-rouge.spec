@@ -75,6 +75,8 @@ help2man -N -s1 -o %{buildroot}%{_mandir}/man1/rougify.1 \
     %{buildroot}%{_bindir}/rougify
 
 rm -f %{buildroot}%{gem_cache}
+mkdir -p %{buildroot}%{gem_docdir}
+cp -p README.md %{buildroot}%{gem_docdir}/README.md
 pushd %{buildroot}%{gem_instdir}
 rm -rf \
     Gemfile \
