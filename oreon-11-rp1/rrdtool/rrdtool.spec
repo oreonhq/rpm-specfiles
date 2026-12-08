@@ -2,26 +2,15 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 24c345b5c077c1b2b2fcbc1a364f1da051650fb6743ad5213096adc04c862ed4
-%global source1_hash d17123e101ada18cce7022d9794fb97344d3151028c4f51f652fcf992e8d0da2
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 %global with_python3 %{?_without_python3: 0} %{?!_without_python3: 1}
-%global with_php %{?_without_php: 0} %{?!_without_php: 0}
 %global with_tcl %{?_without_tcl: 0} %{?!_without_tcl: 1}
 %global with_ruby %{?_without_ruby: 0} %{?!_without_ruby: 1}
 %global with_lua %{?_without_lua: 0} %{?!_without_lua: 1}
 %global with_dbi 0
-%global php_extdir %(php-config --extension-dir 2>/dev/null || echo %{_libdir}/php4)
-%global svnrev r1190
-
-%if "%{php_version}" < "5.6"
-%global ini_name     %{name}.ini
-%else
-%global ini_name     40-%{name}.ini
-%endif
-
 Summary: Round Robin Database Tool to store and display time-series data
 Name: rrdtool
 Version: 1.11.0
@@ -29,11 +18,7 @@ Release: 1%{?dist}
 License: gpl-1.0-or-later AND gpl-2.0-or-later AND gpl-2.0-or-later WITH rrdtool-floss-exception-2.0 AND mit AND lgpl-2.0-or-later AND lgpl-2.1-or-later AND bsd-source-code AND snprintf AND bsd-3-clause AND gpl-2.0-only AND licenseref-fedora-public-domain AND gtkbook
 URL: https://oss.oetiker.ch/rrdtool/
 Source0: https://github.com/oetiker/rrdtool-1.x/releases/download/v%{version}/%{name}-%{version}.tar.gz
-Source1: php4-%{svnrev}.tar.gz
-Patch1: rrdtool-1.4.4-php54.patch
-Patch2: rrdtool-1.4.7-php55.patch
 Patch3: rrdtool-1.10.3-ruby-2-fix.patch
-Patch4: rrdtool-1.4.8-php-ppc-fix.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -112,22 +97,6 @@ Requires: %{name} = %{version}-%{release}
 %description -n python3-rrdtool
 Python RRDtool bindings.
 
-%if %{with_php}
-%package php
-Summary: PHP RRDtool bindings
-BuildRequires: php-devel >= 4.0
-Requires: php >= 4.0
-Requires: %{name} = %{version}-%{release}
-Requires: php(zend-abi) = %{php_zend_api}
-Requires: php(api) = %{php_core_api}
-Obsoletes: php-%{name} < %{version}-%{release}
-Provides: php-%{name} = %{version}-%{release}
-Provides: php-pecl(rrdtool)
-
-%description php
-The %{name}-php package includes a dynamic shared object (DSO) that adds
-RRDtool bindings to the PHP HTML-embedded scripting language.
-%endif
 
 %if %{with_tcl}
 %package tcl
@@ -175,22 +144,14 @@ The %{name}-lua package includes RRDtool bindings for Lua.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-%setup -q -n %{name}-%{version} %{?with_php: -a 1}
-%if %{with_php}
-%patch -P1 -p1 -b .php54
-%patch -P2 -p1 -b .php55
-%endif
+%setup -q -n %{name}-%{version}
 %patch -P3 -p1 -b .ruby-2-fix
-%patch -P4 -p1 -b .php-ppc-fix
 
 perl -pi.orig -e 's|/lib\b|/%{_lib}|g' \
-    configure Makefile.in php4/configure php4/ltconfig*
+    configure Makefile.in
 
 perl -pi.orig -e 's|1.299907080300|1.29990708|' \
     bindings/perl-shared/RRDs.pm bindings/perl-piped/RRDp.pm
-
-cp -p /usr/lib/rpm/redhat/config.{guess,sub} php4/
 
 %if %{with_python3}
 cd bindings/python
@@ -239,19 +200,6 @@ popd
 
 %{make_build}
 
-%if %{with_php}
-%global rrdtmp %{_tmppath}/%{name}-%{version}-tmpinstall
-%{__make} install DESTDIR="%{rrdtmp}"
-pushd php4/
-
-%configure \
-    --with-rrdtool="%{rrdtmp}%{_prefix}" \
-    --disable-static
-%{make_build}
-popd
-rm -rf %{rrdtmp}
-%endif
-
 find examples/ -type f \
     -exec perl -pi -e 's|^#! \@perl\@|#!%{__perl}|gi' {} \;
 find examples/ -name "*.pl" \
@@ -265,17 +213,6 @@ cd bindings/python
 %install
 export
 %{make_install}
-
-%if %{with_php}
-install -D -m0755 php4/modules/rrdtool.so \
-    %{buildroot}%{php_extdir}/rrdtool.so
-rm -rf php4/examples/.svn
-mkdir -p %{buildroot}%{_sysconfdir}/php.d
-cat << __EOF__ > %{buildroot}%{_sysconfdir}/php.d/%{ini_name}
-; Enable rrdtool extension module
-extension=rrdtool.so
-__EOF__
-%endif
 
 mv $RPM_BUILD_ROOT%{perl_vendorlib}/RRDp.pm $RPM_BUILD_ROOT%{perl_vendorarch}/
 
@@ -307,12 +244,7 @@ cd bindings/python
 %endif
 
 %check
-%if %{with_php}
-LD_LIBRARY_PATH=%{buildroot}%{_libdir} php -n \
-    -d extension_dir=%{buildroot}%{php_extdir} \
-    -d extension=rrdtool.so -m \
-    | grep rrdtool
-%endif
+%make_build check
 
 %post
 %systemd_post rrdcached.service rrdcached.socket
@@ -351,13 +283,6 @@ LD_LIBRARY_PATH=%{buildroot}%{_libdir} php -n \
 %if %{with_python3}
 %files -n python3-rrdtool -f %{pyproject_files}
 %doc bindings/python/COPYING bindings/python/README.md
-%endif
-
-%if %{with_php}
-%files php
-%doc php4/examples php4/README
-%config(noreplace) %{_sysconfdir}/php.d/%{ini_name}
-%{php_extdir}/rrdtool.so
 %endif
 
 %if %{with_tcl}
