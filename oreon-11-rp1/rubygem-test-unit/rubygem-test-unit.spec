@@ -22,6 +22,7 @@ BuildRequires: ruby
 BuildRequires: rubygems-devel
 BuildRequires: rubygem(bigdecimal)
 BuildRequires: rubygem(rdoc)
+BuildRequires: rubygem(csv)
 Requires: ruby(release)
 Requires: ruby(rubygems)
 Provides: rubygem(%{gem_name}) = %{version}
