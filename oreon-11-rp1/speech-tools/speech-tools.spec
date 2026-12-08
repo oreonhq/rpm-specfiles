@@ -14,7 +14,7 @@ Summary:        Edinburgh speech tools library
 
 License:        MIT-Festival
 URL:            http://festvox.org
-Source0: http://festvox.org/packed/festival/%{version}/speech_tools-%{version}.0-release.tar.gz
+Source0: http://www.festvox.org/packed/festival/%{version}/speech_tools-%{version}.0-release.tar.gz
 Source1: LICENSE
 Patch0: enable_shared.patch
 Patch1: fix_editline_types.patch
