@@ -1,0 +1,70 @@
+--- a/src/time.c
++++ b/src/time.c
+@@ -315,10 +315,7 @@
+ /* Print ARGV to FP, with each entry in ARGV separated by FILLER.  */
+ 
+ static void
+-fprintargv (fp, argv, filler)
+-     FILE *fp;
+-     const char *const *argv;
+-     const char *filler;
++fprintargv (FILE *fp, const char *const *argv, const char *filler)
+ {
+   const char *const *av;
+ 
+@@ -341,8 +338,7 @@
+    Print a message and return NULL if memory allocation failed.  */
+ 
+ static char *
+-linear_argv (argv)
+-     const char *const *argv;
++linear_argv (const char *const *argv)
+ {
+   const char *const *s;		/* Each string in ARGV.  */
+   char *new;			/* Allocated space.  */
+@@ -421,11 +417,7 @@
+    RESP is resource information on the command.  */
+ 
+ static void
+-summarize (fp, fmt, command, resp)
+-     FILE *fp;
+-     const char *fmt;
+-     const char **command;
+-     RESUSE *resp;
++summarize (FILE *fp, const char *fmt, const char **command, RESUSE *resp)
+ {
+   unsigned long r;		/* Elapsed real milliseconds.  */
+   unsigned long v;		/* Elapsed virtual (CPU) milliseconds.  */
+@@ -643,9 +635,7 @@
+    Return the command line to run and gather statistics on.  */
+ 
+ static const char **
+-getargs (argc, argv)
+-     int argc;
+-     char **argv;
++getargs (int argc, char **argv)
+ {
+   int optc;
+   char *format;			/* Format found in environment.  */
+@@ -729,9 +719,7 @@
+    Put the statistics in *RESP.  */
+ 
+ static void
+-run_command (cmd, resp)
+-     char *const *cmd;
+-     RESUSE *resp;
++run_command (char *const *cmd, RESUSE *resp)
+ {
+   pid_t pid;			/* Pid of child.  */
+   __sighandler_t interrupt_signal, quit_signal;
+@@ -767,9 +755,7 @@
+ }
+ 
+ int
+-main (argc, argv)
+-     int argc;
+-     char **argv;
++main (int argc, char **argv)
+ {
+   const char **command_line;
+   RESUSE res;

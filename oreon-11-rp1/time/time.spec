@@ -23,6 +23,7 @@ Patch3: time-1.9-Fix-compiling-with-GCC15.patch
 Patch4: time-1.9-Fix-formatting-a-trailing-backslash-and-a-percent-si.patch
 Patch5: time-1.9-Improve-info-directory-index-entry-description.patch
 Patch6: time-1.9-Use-kibibytes-instead-of-kilobytes-in-a-documentatio.patch
+Patch7: time-1.9-ansi-prototypes.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
