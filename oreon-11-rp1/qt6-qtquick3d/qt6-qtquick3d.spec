@@ -100,7 +100,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %install
 %cmake_install
 
-mkdir %{buildroot}%{_bindir}
+mkdir -p %{buildroot}%{_bindir}
 pushd %{buildroot}%{_qt6_bindir}
 for i in * ; do
   case "${i}" in
