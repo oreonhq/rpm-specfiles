@@ -11,7 +11,7 @@
 
 Name:           python-rtslib
 Version:        2.2.4
-Release:        %{autorelease}
+Release:        2%{?dist}
 Summary:        API for Linux kernel LIO SCSI target
 License:        Apache-2.0
 URL:            https://github.com/open-iscsi/%{upstream_name}
