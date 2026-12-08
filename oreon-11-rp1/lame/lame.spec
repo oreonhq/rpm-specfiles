@@ -22,9 +22,7 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  make
 BuildRequires:  ncurses-devel
-%if !%{with bootstrap}
 BuildRequires:  pkgconfig(libmpg123)
-%endif
 %ifarch %{ix86}
 BuildRequires:  nasm
 %endif
