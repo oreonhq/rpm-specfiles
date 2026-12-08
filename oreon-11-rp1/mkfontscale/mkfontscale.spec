@@ -3,7 +3,7 @@
 
 %global source0_hash a01492a17a9b6c0ee3f92ee578850e305315b9f298da5f006a1cd4b51db01a5e
 %global source1_hash d9982e3988128eba31f4384504618bddf4e1fd4228e8268c8ccdc7af643b2858
-%global source2_hash 0b2174ac1add86ca6ebe076e2dab00446aa5f2816d2d71389d570fdd0bf68cc8
+%global source2_hash 273f1a64bd6e5e7bf49715f1500bf17ae50a0c82f32ccfbfdce3e4f0f2438032
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
