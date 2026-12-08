@@ -77,31 +77,21 @@ rm -rf %{buildroot}%{_pkgdocdir}/nvme
 mv %{buildroot}/usr/*.rst %{buildroot}%{_pkgdocdir}/
 rm -r %{buildroot}%{_pkgdocdir}/html/{.buildinfo,.doctrees/}
 
+%oreon_autosplit \
+  doc:%{_pkgdocdir} \
+  doc:%{_mandir}/man2 \
+  python3-libnvme:%{python3_sitearch}/libnvme
+
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING ccan/licenses/*
-%{_libdir}/libnvme.so.1
-%{_libdir}/libnvme.so.1.16.1
-%{_libdir}/libnvme-mi.so.1
-%{_libdir}/libnvme-mi.so.1.16.1
 
-%files devel
-%{_libdir}/libnvme.so
-%{_libdir}/libnvme-mi.so
-%{_includedir}/libnvme.h
-%{_includedir}/libnvme-mi.h
-%dir %{_includedir}/nvme
-%{_includedir}/nvme/*.h
-%{_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
-%files doc
-%doc %{_pkgdocdir}
-%{_mandir}/man2/*.2*
+%oreon_files doc
 
-%files -n python3-libnvme
-%dir %{python3_sitearch}/libnvme
-%{python3_sitearch}/libnvme/*
+%oreon_files -n python3-libnvme
 
 %changelog
 %autochangelog
