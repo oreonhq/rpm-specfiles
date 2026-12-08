@@ -24,7 +24,7 @@ A build backend for CMake-based Python projects.
 
 %package -n python3-scikit-build-core
 Summary:        %{summary}
-BuildRequires:  oreon-rpm-macros
+BuildRequires:  oreon-rpm-macros >= 1-29
 BuildRequires:  python3-devel
 
 %description -n python3-scikit-build-core
@@ -42,14 +42,14 @@ A build backend for CMake-based Python projects.
 
 %install
 %pyproject_install
-%pyproject_save_files scikit_build_core
+%oreon_py_save_files scikit_build_core
 
 %if %{with check}
 %check
 %pytest
 %endif
 
-%files -n python3-scikit-build-core -f %{pyproject_files}
+%files -n python3-scikit-build-core -f %oreon_py_files
 %doc README.md
 
 %changelog
