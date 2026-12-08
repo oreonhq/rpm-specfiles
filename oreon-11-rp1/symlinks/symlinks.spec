@@ -35,7 +35,7 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 cp %{SOURCE1} .
 
 %build
-make CFLAGS="$RPM_OPT_FLAGS $(getconf LFS_CFLAGS) %{build_ldflags}" %{?_smp_mflags}
+make CC="%{__cc}" CFLAGS="$RPM_OPT_FLAGS $(getconf LFS_CFLAGS) %{build_ldflags}" %{?_smp_mflags}
 
 %install
 rm -rf $RPM_BUILD_ROOT
