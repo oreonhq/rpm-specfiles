@@ -1,0 +1,11 @@
+--- a/src/nsresourced/test-userns-restrict.c
++++ b/src/nsresourced/test-userns-restrict.c
+@@ -668,7 +668,7 @@ TEST_RET(userns_mqueue_lifetime) {
+         _cleanup_close_ int userns_fd = -EBADF;
+         _cleanup_free_ char *idmap = NULL;
+         struct stat userns_st, queue_st;
+-        const struct mq_attr attr = { .mq_maxmsg = 1, .mq_msgsize = 1 };
++        struct mq_attr attr = { .mq_maxmsg = 1, .mq_msgsize = 1 };
+         mqd_t queue;
+         unsigned inode;
+         int r;

@@ -156,6 +156,8 @@ Patch:        0001-core-create-userdb-root-directory-with-correct-label.patch
 # temp workaround
 Patch:        0002-machined-continue-without-resolve.hook-socket.patch
 
+Patch:        0003-nsresourced-mq_open-wants-a-writable-attr.patch
+
 %endif
 
 %ifarch %{ix86} x86_64 aarch64 riscv64 loongarch64
