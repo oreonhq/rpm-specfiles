@@ -65,7 +65,7 @@ pushd ../pyasn1_modules-%{modules_version}
 popd
 
 pushd docs
-PYTHONPATH=%{buildroot}%{python3_sitelib} make SPHINXBUILD=sphinx-build-3 html
+PYTHONPATH=%{buildroot}%{python3_sitelib} make SPHINXBUILD=sphinx-build html
 popd
 
 %install
