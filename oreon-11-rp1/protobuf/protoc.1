@@ -1,0 +1,55 @@
+.TH PROTOC 1
+.SH NAME
+protoc \- compile protocol buffer description files
+.SH SYNOPSIS
+.B protoc
+.RI [ OPTION "]... [" PROTO_FILES ]
+.SH DESCRIPTION
+.B protoc
+reads
+.I .proto
+files and writes source for the languages selected on the command line.
+.SH OPTIONS
+.TP
+.BI \-\-proto_path= PATH
+.TQ
+.BI \-I PATH
+Directory in which to search for imports. May be given more than once.
+.TP
+.BI \-\-cpp_out= OUT
+.TQ
+.BI \-\-python_out= OUT
+.TQ
+.BI \-\-java_out= OUT
+Write generated sources for that language under
+.IR OUT .
+.TP
+.BI \-\-descriptor_set_out= FILE
+Write a FileDescriptorSet for the input files to
+.IR FILE .
+.TP
+.B \-\-include_imports
+Also include all dependencies in the descriptor set.
+.TP
+.BI \-\-decode= TYPE
+Read a binary message of
+.I TYPE
+from stdin and print it as text.
+.TP
+.BI \-\-encode= TYPE
+Read a text message of
+.I TYPE
+from stdin and write it as binary.
+.TP
+.B \-\-decode_raw
+Read a binary message from stdin without a type and print the field numbers.
+.TP
+.B \-h
+.TQ
+.B \-\-help
+Print the help and exit.
+.TP
+.B \-\-version
+Print the compiler version and exit.
+.SH SEE ALSO
+https://protobuf.dev
