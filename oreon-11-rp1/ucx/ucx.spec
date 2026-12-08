@@ -49,6 +49,7 @@ Requires: %{?extra_deps}
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
+BuildRequires: make
 BuildRequires: automake
 BuildRequires: autoconf
 BuildRequires: libtool
