@@ -41,7 +41,7 @@ Headers and libraries for building against %{name}.
 %make_build -C src
 
 %install
-%make_install -C src prefix=%{_prefix} includedir=%{_includedir} libdir=%{_libdir}
+%make_install -C src prefix=%{buildroot}%{_prefix} includedir=%{buildroot}%{_includedir} libdir=%{buildroot}%{_libdir}
 
 %check
 %make_build -C harness partcheck
