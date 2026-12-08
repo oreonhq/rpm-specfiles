@@ -22,6 +22,7 @@ Patch5:         gt-0.4-unsf-bigendian-fix.patch
 Patch6:         gt-0.4-unsf-tremolo.patch
 Patch7:         gt-0.4-gcc10.patch
 Patch8:         gt-0.4-std23.patch
+Patch9:         gt-0.4-unsf-ctype.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
