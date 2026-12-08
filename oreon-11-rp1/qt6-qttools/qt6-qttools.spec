@@ -185,6 +185,9 @@ for i in * ; do
       ln -sv ${i} ${i}-qt6
       ;;
     *)
+      if [ "%{_qt6_bindir}" = "%{_bindir}" ]; then
+        continue
+      fi
       ln -v  ${i} %{buildroot}%{_bindir}/${i}
       ;;
   esac
