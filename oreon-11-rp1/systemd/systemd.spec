@@ -90,7 +90,7 @@ Version:        262.2
 %else
 Version:        %{?version_override}%{!?version_override:%(cat meson.version)}
 %endif
-Release:        1%{?dist}
+Release:        2%{?dist}
 
 %global stable %(c="%version"; [ "$c" = "${c#*.*}" ]; echo $?)
 
@@ -285,7 +285,7 @@ Recommends:     systemd-sysusers%{_isa} = %{version}-%{release}
 
 Recommends:     diffutils
 Requires:       (util-linux-core or util-linux)
-Requires:       (libbpf >= 2:1.4.7 if libbpf)
+Requires:       (libbpf >= 1.4.7 if libbpf)
 Provides:       /bin/systemctl
 Provides:       /sbin/shutdown
 Provides:       syslog
