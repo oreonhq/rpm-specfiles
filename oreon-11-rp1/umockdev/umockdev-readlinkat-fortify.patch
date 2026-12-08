@@ -1,0 +1,25 @@
+--- a/src/libumockdev-preload.c
++++ b/src/libumockdev-preload.c
+@@ -1982,7 +1982,21 @@
+ ssize_t __readlinkat_chk(int dirfd, const char *pathname, char *buf, size_t bufsiz, size_t buflen);
+ ssize_t __readlinkat_chk(int dirfd, const char *pathname, char *buf, size_t bufsiz, size_t buflen)
+ {
+-    return readlinkat(dirfd, pathname, buf, bufsiz);
++    const char *p;
++    libc_func(readlinkat, ssize_t, int, const char *, char *, size_t);
++    ssize_t r;
++
++    if (bufsiz > buflen)
++        bufsiz = buflen;
++
++    TRAP_PATH_LOCK;
++    p = trap_path(pathname);
++    if (p == NULL)
++        r = -1;
++    else
++        r = _readlinkat(dirfd, p, buf, bufsiz);
++    TRAP_PATH_UNLOCK;
++    return r;
+ }
+ 
+ WRAP_2ARGS_PATHRET(char *, NULL, realpath, char *);
