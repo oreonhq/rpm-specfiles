@@ -22,6 +22,7 @@ BuildRequires: rubygems-devel
 BuildRequires: ruby
 BuildRequires: rubygem(minitest)
 BuildRequires: rubygem(ostruct)
+BuildRequires: rubygem(rdoc)
 BuildArch: noarch
 
 %description
