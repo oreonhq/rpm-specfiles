@@ -15,6 +15,8 @@ License:        LGPL-2.1-or-later
 URL:            https://codeberg.org/jmoyer/libaio
 Source0:        https://codeberg.org/jmoyer/libaio/releases/download/libaio-%{version}/libaio-%{version}.tar.gz
 
+Patch0:         libaio-clang-harness.patch
+
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  clang
 BuildRequires:  gcc
