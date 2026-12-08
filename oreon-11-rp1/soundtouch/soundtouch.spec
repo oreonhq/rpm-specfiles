@@ -13,7 +13,7 @@ Summary:        Audio Processing library for changing Tempo, Pitch and Playback 
 License:        LGPL-2.1-or-later
 URL:            http://www.surina.net/soundtouch/
 
-Source0:        https://codeberg.org/soundtouch/soundtouch/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source0:        https://www.surina.net/soundtouch/soundtouch-%{version}.tar.gz
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
