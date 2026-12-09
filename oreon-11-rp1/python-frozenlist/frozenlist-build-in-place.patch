@@ -1,0 +1,12 @@
+diff -ruN fl-orig/packaging/pep517_backend/_backend.py fl-new/packaging/pep517_backend/_backend.py
+--- fl-orig/packaging/pep517_backend/_backend.py	2025-10-05 15:20:05.000000000 -0700
++++ fl-new/packaging/pep517_backend/_backend.py	2026-12-09 15:11:56.929213446 -0800
+@@ -316,7 +316,7 @@
+     """
+     with maybe_prebuild_c_extensions(
+             line_trace_cython_when_unset=False,
+-            build_inplace=False,
++            build_inplace=True,
+             config_settings=config_settings,
+     ):
+         return _setuptools_build_wheel(

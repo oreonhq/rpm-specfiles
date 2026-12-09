@@ -13,6 +13,7 @@ Summary:        A list-like structure which implements collections.abc.MutableSe
 License:        MIT
 URL:            https://github.com/aio-libs/frozenlist
 Source0:        %{pypi_source frozenlist}
+Patch0:         frozenlist-build-in-place.patch
 
 %global common_description %{expand:
 A list-like structure which implements collections.abc.MutableSequence.
