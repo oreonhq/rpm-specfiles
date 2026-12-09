@@ -216,8 +216,6 @@ cp -a doc/*.html doc2/html/
 mkdir -p doc3/html
 mv doc2/html/RRD*.html doc3/html/
 
-rm -f examples/Makefile* examples/*.in examples/rrdcached/Makefile*
-
 find examples/ -type f -exec chmod 0644 {} \;
 
 rm -rf $RPM_BUILD_ROOT%{_docdir}/%{name}-* \
@@ -236,6 +234,7 @@ rmdir %{buildroot}%{_libdir}/python3/site-packages %{buildroot}%{_libdir}/python
 
 %check
 %make_build check
+rm -f examples/Makefile* examples/*.in examples/rrdcached/Makefile*
 
 %post
 %systemd_post rrdcached.service rrdcached.socket
