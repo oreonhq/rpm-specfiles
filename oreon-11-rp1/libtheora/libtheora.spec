@@ -81,6 +81,8 @@ with theora bitstreams.
 
 %build
 ./autogen.sh
+cp -f "$(ls -1 /usr/share/automake-*/config.guess | sort | tail -1)" config.guess
+cp -f "$(ls -1 /usr/share/automake-*/config.sub | sort | tail -1)" config.sub
 sed -i 's/CFLAGS="$CFLAGS $cflags_save"/CFLAGS="$cflags_save"/g' configure
 %configure --enable-shared --disable-static
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
