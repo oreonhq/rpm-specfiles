@@ -9,7 +9,7 @@
 
 Name: python3-setuptools
 Version: 84.2.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Easily build and distribute Python packages
 License: MIT
 URL: https://pypi.org/project/setuptools/
@@ -17,6 +17,7 @@ Source0: https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-
 BuildArch: noarch
 Requires: python3
 Provides: python3dist(setuptools) = %{version}
+Provides: python3.15dist(setuptools) = %{version}
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: python3
