@@ -261,10 +261,12 @@ popd
 %{_datadir}/icons/hicolor/*/apps/assistant*.*
 
 %files -n qt6-doctools
+%if %{with qml}
 %{_bindir}/qdoc*
 %{_qt6_bindir}/qdoc*
 %{_bindir}/qdistancefieldgenerator*
 %{_qt6_bindir}/qdistancefieldgenerator*
+%endif
 %{_qt6_libexecdir}/qhelpgenerator*
 %{_qt6_libexecdir}/qtattributionsscanner*
 
