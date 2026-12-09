@@ -115,7 +115,6 @@ rm -f %{buildroot}/%{_libdir}/cmake/LibIcal/IcalGlibSrcGenerator-noconfig.cmake
 %license LICENSE.txt
 
 %oreon_files devel
-%doc doc/UsingLibical.md
 
 %ldconfig_scriptlets glib
 
