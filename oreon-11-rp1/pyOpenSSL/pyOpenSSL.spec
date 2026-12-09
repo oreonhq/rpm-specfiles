@@ -23,7 +23,8 @@ BuildArch:      noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  openssl
 BuildRequires:  python3-devel
-BuildRequires:  python3-pytest
+BuildRequires:  python3-pytest >= 9.2.0-4
+BuildRequires:  python3-packaging >= 26.3-4
 BuildRequires:  python3-pytest-rerunfailures
 BuildRequires:  python3-pretend
 
