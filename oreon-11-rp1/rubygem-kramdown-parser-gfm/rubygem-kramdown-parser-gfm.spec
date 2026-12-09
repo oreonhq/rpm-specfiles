@@ -25,6 +25,7 @@ BuildArch:      noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  ruby(release)
 BuildRequires:  rubygems-devel
+BuildRequires:  rubygem(rdoc)
 BuildRequires:  ruby >= 2.3
 
 BuildRequires:  rubygem(kramdown) >= 2.0.0
