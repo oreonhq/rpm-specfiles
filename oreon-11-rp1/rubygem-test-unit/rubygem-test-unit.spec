@@ -46,7 +46,7 @@ cp -a .%{gem_dir}/* %{buildroot}%{gem_dir}/
 ruby -Ilib test/run.rb
 
 %files
-%license LICENSE.txt BSDL COPYING PSFL
+%license BSDL COPYING PSFL
 %doc README.md
 %{gem_instdir}
 %{gem_cache}
