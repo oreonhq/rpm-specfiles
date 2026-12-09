@@ -14,6 +14,7 @@ License:    LGPL-2.1-or-later
 URL:        http://www.twolame.org/
 
 Source0:        http://downloads.sourceforge.net/twolame/%{name}-%{version}.tar.gz
+Patch0:         twolame-0.4.0-psycho2-prototype.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
