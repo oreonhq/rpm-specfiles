@@ -8,7 +8,7 @@
 
 %global qt_module qtdeclarative
 
-%define _lto_cflags %{nil}
+%global _vpath_builddir %{_builddir}/%{name}-cmake
 
 %global multilib_archs x86_64 %{ix86} %{?mips} ppc64 ppc s390x s390 sparc64 sparcv9
 
@@ -17,7 +17,7 @@
 Summary: Qt6 - QtDeclarative component
 Name:    qt6-%{qt_module}
 Version: 6.12.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://www.qt.io
@@ -92,11 +92,14 @@ Provides:  qt6-qtquickcontrols2-examples = %{version}-%{release}
 ln -s %{__python3} python
 export PATH=`pwd`:$PATH
 
+find src -type d -exec chmod a-w {} +
+find src -name '*.h' -exec chmod a-w {} +
+
 %cmake_qt6 \
   -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
   -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
 
-%cmake_build -j1
+%cmake_build
 
 %install
 %cmake_install
