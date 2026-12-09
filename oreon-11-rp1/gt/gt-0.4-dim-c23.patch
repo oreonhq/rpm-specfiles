@@ -1,20 +1,18 @@
---- a/utils/dim.c	2004-10-02 07:05:07.000000000 -0700
-+++ b/utils/dim.c	2026-12-08 23:15:51.203409208 -0800
-@@ -309,7 +309,8 @@
- };
+--- a/utils/dim.c	2026-12-09 09:33:27.187571354 -0800
++++ b/utils/dim.c	2026-12-09 09:33:39.503388390 -0800
+@@ -311,6 +311,7 @@
  
  
--void prtime();
-+void prtime(void);
+ void prtime();
 +void initfuncs(void);
  extern int Mf_nomerge;
  static FILE *F;
  int SECONDS;      /* global that tells whether to display seconds or ticks */
-@@ -320,14 +321,13 @@
+@@ -321,14 +322,13 @@
  static long last_realtime = 0;
  static int delta_flag = 0;
  
--filegetc()
+-int filegetc()
 +int filegetc(void)
  {
  	return(getc(F));
@@ -27,7 +25,7 @@
  {
  	extern int optind;
  	extern char * optarg;
-@@ -1100,7 +1100,7 @@
+@@ -1091,7 +1091,7 @@
  	printf("%6ld ",the_time);
  }
  
