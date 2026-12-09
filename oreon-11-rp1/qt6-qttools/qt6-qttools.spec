@@ -156,7 +156,7 @@ rm -rf %{buildroot}%{_qt6_archdatadir}/objects-RelWithDebInfo
 desktop-file-install \
   --dir=%{buildroot}%{_datadir}/applications \
   --vendor="qt6" \
-  %{SOURCE20} %{SOURCE21} %{SOURCE22} %{SOURCE23}
+  %{SOURCE20} %{SOURCE21} %{SOURCE23}
 
 %if 0%{?metainfo}
 install -Dm0644 -t %{buildroot}%{_metainfodir} \
@@ -169,10 +169,18 @@ install -m644 -p -D src/assistant/assistant/images/assistant-128.png %{buildroot
 install -m644 -p -D src/designer/src/designer/images/designer.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/designer-qt6.png
 install -m644 -p -D src/qdbus/qdbusviewer/images/qdbusviewer.png %{buildroot}%{_datadir}/icons/hicolor/32x32/apps/qdbusviewer-qt6.png
 install -m644 -p -D src/qdbus/qdbusviewer/images/qdbusviewer-128.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/qdbusviewer-qt6.png
-for icon in src/linguist/linguist/images/icons/linguist-*-32.png ; do
-  size=$(echo $(basename ${icon}) | cut -d- -f2)
-  install -p -m644 -D ${icon} %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/linguist-qt6.png
-done
+mkdir -p %{buildroot}%{_datadir}/qt6/phrasebooks
+cp -a src/linguist/phrasebooks/*.qph %{buildroot}%{_datadir}/qt6/phrasebooks/
+if [ -e %{buildroot}%{_qt6_bindir}/linguist ] || [ -e %{buildroot}%{_bindir}/linguist ]; then
+  desktop-file-install \
+    --dir=%{buildroot}%{_datadir}/applications \
+    --vendor="qt6" \
+    %{SOURCE22}
+  for icon in src/linguist/linguist/images/icons/linguist-*-32.png ; do
+    size=$(echo $(basename ${icon}) | cut -d- -f2)
+    install -p -m644 -D ${icon} %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/linguist-qt6.png
+  done
+fi
 
 mkdir -p %{buildroot}%{_bindir}
 pushd %{buildroot}%{_qt6_bindir}
@@ -270,11 +278,7 @@ popd
 %endif
 
 %files -n qt6-linguist
-%{_bindir}/linguist*
-%{_qt6_bindir}/linguist*
 %{_datadir}/qt6/phrasebooks/*.qph
-%{_datadir}/applications/*linguist.desktop
-%{_datadir}/icons/hicolor/*/apps/linguist*.*
 %{_bindir}/lcheck*
 %{_bindir}/lconvert*
 %{_bindir}/lrelease*
