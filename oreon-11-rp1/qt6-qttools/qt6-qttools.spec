@@ -177,18 +177,26 @@ done
 mkdir -p %{buildroot}%{_bindir}
 pushd %{buildroot}%{_qt6_bindir}
 for i in * ; do
+  [ -e "$i" ] || continue
   case "${i}" in
-   assistant|designer|lcheck|lconvert|linguist|lrelease|lrelease-pro|ltext2id|lupdate|lupdate-pro|pixeltool| \
-   qdbus|qdbusviewer| \
-   qtplugininfo|qdistancefieldgenerator|qdoc|qtdiag)
-      ln -v  ${i} %{buildroot}%{_bindir}/${i}-qt6
-      ln -sv ${i} ${i}-qt6
+   assistant|assistant6|designer|designer6|lcheck|lconvert|linguist|linguist6|lrelease|lrelease-pro|ltext2id|lupdate|lupdate-pro|pixeltool| \
+   qdbus|qdbus6|qdbusviewer|qdbusviewer6| \
+   qtplugininfo|qtplugininfo6|qdistancefieldgenerator|qdistancefieldgenerator6|qdoc|qdoc6|qtdiag|qtdiag6)
+      if [ ! -e "%{buildroot}%{_bindir}/${i}-qt6" ]; then
+        ln -v "$i" "%{buildroot}%{_bindir}/${i}-qt6"
+      fi
+      if [ ! -e "${i}-qt6" ]; then
+        ln -sv "$i" "${i}-qt6"
+      fi
       ;;
     *)
-      if [ "%{_qt6_bindir}" = "%{_bindir}" ]; then
+      if [ "%{buildroot}%{_qt6_bindir}/$i" -ef "%{buildroot}%{_bindir}/$i" ]; then
         continue
       fi
-      ln -v  ${i} %{buildroot}%{_bindir}/${i}
+      if [ -e "%{buildroot}%{_bindir}/$i" ]; then
+        continue
+      fi
+      ln -v "$i" "%{buildroot}%{_bindir}/$i"
       ;;
   esac
 done
