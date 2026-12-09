@@ -21,6 +21,8 @@ Patch10:        %{name}-0.27.1-deepbind-workaround.patch
 Patch11:        0001-Use-OpenSSL-accessors-for-opaque-structures.patch
 Patch12:        opensc-0.27.1-belpic-unused.patch
 Patch13:        opensc-asn1-unused-package-name.patch
+Patch14:        opensc-cryptoflex-unused-pubkey.patch
+Patch15:        opensc-pkcs15-output-pubkey.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  make
