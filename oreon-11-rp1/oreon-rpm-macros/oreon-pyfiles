@@ -1,4 +1,5 @@
 #!/usr/bin/python3
+import json
 import sys
 from pathlib import Path
 from urllib.parse import unquote
@@ -44,17 +45,40 @@ def record_files(distinfo):
     return files
 
 
-def matches(distinfo, wanted):
-    dist_name = distinfo.name.split("-", 1)[0]
-    if norm(dist_name) in wanted:
-        return True
-    for path in record_files(distinfo):
-        top = path.split("/", 1)[0]
-        if top.endswith(".py"):
-            top = top[:-3]
-        if norm(top) in wanted:
-            return True
-    return False
+def dist_norm(name):
+    if name.endswith(".dist-info"):
+        name = name[: -len(".dist-info")]
+    return norm(name.split("-", 1)[0])
+
+
+def add_item(buildroot, full, seen, emitted):
+    if not full.is_file():
+        return
+    try:
+        item = "/" + str(full.resolve().relative_to(buildroot))
+    except ValueError:
+        return
+    if item not in seen:
+        seen.add(item)
+        emitted.append(item)
+
+
+def saved_record_paths(buildroot):
+    found = []
+    parent = buildroot.parent
+    if not parent.is_dir():
+        return found
+    for rec in sorted(parent.glob("*-pyproject-record")):
+        try:
+            data = json.loads(rec.read_text())
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        for key, paths in data.items():
+            if isinstance(paths, list):
+                found.append((str(key), paths))
+    return found
 
 
 def main():
@@ -64,21 +88,20 @@ def main():
     wanted = {norm(n) for n in sys.argv[2:]}
     emitted = []
     seen = set()
-    for sp in site_packages(buildroot):
-        for distinfo in sorted(sp.glob("*.dist-info")):
-            if not matches(distinfo, wanted):
+    for key, paths in saved_record_paths(buildroot):
+        if dist_norm(Path(key).parent.name) not in wanted:
+            continue
+        for rel in paths:
+            if not isinstance(rel, str) or not rel.startswith("/"):
                 continue
-            for rel in record_files(distinfo):
-                full = (sp / rel).resolve()
-                if not full.is_file():
+            add_item(buildroot, buildroot / rel.lstrip("/"), seen, emitted)
+    if not emitted:
+        for sp in site_packages(buildroot):
+            for distinfo in sorted(sp.glob("*.dist-info")):
+                if dist_norm(distinfo.name) not in wanted:
                     continue
-                try:
-                    item = "/" + str(full.relative_to(buildroot.resolve()))
-                except ValueError:
-                    continue
-                if item not in seen:
-                    seen.add(item)
-                    emitted.append(item)
+                for rel in record_files(distinfo):
+                    add_item(buildroot, (sp / rel).resolve(), seen, emitted)
     if not emitted:
         sys.exit("oreon-pyfiles: no files matched " + " ".join(sys.argv[2:]))
     print("\n".join(emitted))
