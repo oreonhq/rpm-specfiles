@@ -1,0 +1,46 @@
+--- a/src/libumockdev-preload.c	2026-12-09 10:03:13.314931949 -0800
++++ b/src/libumockdev-preload.c	2026-12-09 10:03:13.314987956 -0800
+@@ -2046,6 +2046,25 @@
+ }
+ 
+ ssize_t
++__read_chk(int fd, void *buf, size_t count, size_t buflen)
++{
++    libc_func(__read_chk, ssize_t, int, void *, size_t, size_t);
++    ssize_t res;
++
++    if (count > buflen)
++        return ___read_chk(fd, buf, count, buflen);
++
++    res = remote_emulate(fd, IOCTL_REQ_READ, (long) buf, (long) count);
++    if (res != UNHANDLED) {
++        DBG(DBG_IOCTL, "ioctl fd %i read of %d bytes: emulated, result %i\n", fd, (int) count, (int) res);
++        return res;
++    }
++    res = ___read_chk(fd, buf, count, buflen);
++    script_record_op('r', fd, buf, res);
++    return res;
++}
++
++ssize_t
+ write(int fd, const void *buf, size_t count)
+ {
+     libc_func(write, ssize_t, int, const void *, size_t);
+@@ -2071,6 +2090,17 @@
+     script_record_op('r', fileno(stream), ptr, (res == 0 && ferror(stream)) ? -1 : (ssize_t) (res * size));
+     return res;
+ }
++
++size_t
++__fread_chk(void *ptr, size_t ptrlen, size_t size, size_t nmemb, FILE *stream)
++{
++    libc_func(__fread_chk, size_t, void *, size_t, size_t, size_t, FILE *);
++    size_t res;
++
++    res = ___fread_chk(ptr, ptrlen, size, nmemb, stream);
++    script_record_op('r', fileno(stream), ptr, (res == 0 && ferror(stream)) ? -1 : (ssize_t) (res * size));
++    return res;
++}
+ 
+ size_t
+ fwrite(const void *ptr, size_t size, size_t nmemb, FILE * stream)
