@@ -47,12 +47,12 @@ popd
 
 %build
 cd amd/device-libs
-%cmake \\
-  -DCMAKE_C_COMPILER=%{_bindir}/clang \\
-  -DCMAKE_CXX_COMPILER=%{_bindir}/clang++ \\
-  -DCMAKE_PREFIX_PATH="%{_libdir}/llvm23;%{_prefix}" \\
-  -DLLVM_DIR=%{llvm_cmake} \\
-  -DClang_DIR=%{clang_cmake} \\
+%cmake \
+  -DCMAKE_C_COMPILER=%{_bindir}/clang \
+  -DCMAKE_CXX_COMPILER=%{_bindir}/clang++ \
+  -DCMAKE_PREFIX_PATH="%{_libdir}/llvm23;%{_prefix}" \
+  -DLLVM_DIR=%{llvm_cmake} \
+  -DClang_DIR=%{clang_cmake} \
   -DROCM_DEVICE_LIBS_BITCODE_INSTALL_LOC_NEW=lib/amdgcn
 %cmake_build
 
