@@ -71,6 +71,8 @@ install -Dpm0644 lib/libnetlink.a %{buildroot}%{_libdir}/libnetlink.a
 rm -rf %{buildroot}%{_docdir}
 
 %check
+echo "$(id -un) ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/iproute-build
+chmod 440 /etc/sudoers.d/iproute-build
 make check
 
 %files
