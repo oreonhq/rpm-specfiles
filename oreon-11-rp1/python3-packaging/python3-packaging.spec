@@ -8,7 +8,7 @@
 
 Name: python3-packaging
 Version: 26.3
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: Core utilities for Python packages
 License: Apache-2.0 OR BSD-2-Clause
 URL: https://github.com/pypa/packaging
@@ -23,6 +23,7 @@ BuildRequires: python3-installer
 BuildRequires: python3-flit-core
 Requires: python3
 Provides: python3dist(packaging) = %{version}
+Provides: python3.15dist(packaging) = %{version}
 
 %description
 Core utilities for Python packages.
