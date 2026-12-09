@@ -34,6 +34,7 @@ BuildRequires: automake
 BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: texinfo
+BuildRequires: help2man
 
 %description
 GNU time measures how long a command takes.
@@ -51,6 +52,8 @@ autoreconf -fiv
 %install
 %make_install
 rm -f %{buildroot}%{_infodir}/dir
+help2man --no-info --name 'run a command and summarize its system resource usage' -o time.1 %{buildroot}%{_bindir}/time
+install -p -m 644 time.1 %{buildroot}%{_mandir}/man1/time.1
 
 %check
 %make_build check
