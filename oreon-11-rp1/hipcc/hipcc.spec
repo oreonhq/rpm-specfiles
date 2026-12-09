@@ -46,7 +46,8 @@ cd amd/hipcc
 %install
 cd amd/hipcc
 %cmake_install
-rm -f %{buildroot}%{_bindir}/*.bat
+rm -rf %{buildroot}/usr/hip
+rm -f %{buildroot}%{_docdir}/hipcc/LICENSE.txt
 
 %check
 amd/hipcc/%{_vpath_builddir}/hipcc --version
