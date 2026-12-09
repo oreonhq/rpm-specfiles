@@ -23,6 +23,7 @@ A list-like structure which implements collections.abc.MutableSequence.
 %package -n python3-frozenlist
 Summary:        %{summary}
 BuildRequires: oreon-rpm-macros
+BuildRequires:  pyproject-rpm-macros >= 13
 BuildRequires:  python3-devel
 BuildRequires:  clang
 BuildRequires:  gcc
