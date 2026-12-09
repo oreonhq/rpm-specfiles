@@ -27,6 +27,7 @@ BuildArch:      noarch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
+BuildRequires:  python3-u-msgpack-python
 
 %description
 A py.test plugin that stores test expectations by saving the set of failing
