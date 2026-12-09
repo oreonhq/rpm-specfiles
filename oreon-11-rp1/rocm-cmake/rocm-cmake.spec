@@ -37,7 +37,7 @@ sed -i '/rocm_setup_license()/d' CMakeLists.txt
 
 %install
 %cmake_install
-%oreon_autosplit
+%oreon_filelist
 
 %oreon_files
 
