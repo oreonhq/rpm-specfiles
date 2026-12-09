@@ -23,6 +23,7 @@ Yet another URL library.
 %package -n python3-yarl
 Summary:        %{summary}
 BuildRequires: oreon-rpm-macros
+BuildRequires:  pyproject-rpm-macros >= 13
 BuildRequires:  python3-devel
 BuildRequires:  clang
 BuildRequires:  gcc
