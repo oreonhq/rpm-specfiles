@@ -8,12 +8,13 @@
 
 Name: python3-requests
 Version: 2.34.2
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: Python HTTP for Humans.
 License: Apache-2.0
 URL: https://pypi.org/project/requests/
 Source0: https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz
 BuildArch: noarch
+Provides: python3.15dist(requests) = %{version}
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: python3-devel
