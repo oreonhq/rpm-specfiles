@@ -69,10 +69,7 @@ BuildRequires: python%{python3_pkgversion}-devel
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: gawk
-%bcond_with dos2unix
-%if %{with dos2unix}
 BuildRequires: dos2unix
-%endif
 BuildRequires: gcc-c++
 BuildRequires: clang
 BuildRequires: gdb
