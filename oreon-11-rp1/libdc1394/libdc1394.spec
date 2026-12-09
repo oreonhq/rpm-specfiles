@@ -26,6 +26,7 @@ BuildRequires: gcc
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  doxygen
+BuildRequires:  graphviz
 BuildRequires:  kernel-headers
 BuildRequires:  make
 BuildRequires:  libraw1394-devel
