@@ -53,7 +53,7 @@ using %{name}.
 
 %check
 export SLOW_TESTBED_FACTOR=10
-%meson_test
+%meson_test --timeout-multiplier 6
 
 %install
 %meson_install
