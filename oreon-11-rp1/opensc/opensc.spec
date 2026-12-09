@@ -35,7 +35,7 @@ BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  clang
-BuildRequires:  bash-completion
+BuildRequires:  pkgconfig(bash-completion)
 BuildRequires:  zlib-devel
 BuildRequires:  cmocka-devel
 BuildRequires:  vim-common
