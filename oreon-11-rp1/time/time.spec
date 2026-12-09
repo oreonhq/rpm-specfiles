@@ -53,6 +53,7 @@ autoreconf -fiv
 %make_install
 rm -f %{buildroot}%{_infodir}/dir
 help2man --no-info --name 'run a command and summarize its system resource usage' -o time.1 %{buildroot}%{_bindir}/time
+mkdir -p %{buildroot}%{_mandir}/man1
 install -p -m 644 time.1 %{buildroot}%{_mandir}/man1/time.1
 
 %check
