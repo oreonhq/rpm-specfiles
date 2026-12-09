@@ -26,6 +26,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  clang
 BuildRequires:  gcc
+%global _find_debuginfo_dwz_opts %{nil}
 
 %description -n python3-frozenlist %{common_description}
 
