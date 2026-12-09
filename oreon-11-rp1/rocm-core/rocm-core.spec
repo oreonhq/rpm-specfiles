@@ -45,21 +45,12 @@ Headers and CMake config files for rocm-core.
 %install
 %cmake_install
 rm -rf %{buildroot}%{_prefix}/.info
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
-%license LICENSE.md
-%{_libdir}/librocm-core.so.*
-%{_libdir}/rocmmod
-%{_libexecdir}/rocm-core/
-%{_bindir}/rdhc
-%{_datadir}/rdhc/
-
-%files devel
-%{_includedir}/rocm-core/
-%{_libdir}/librocm-core.so
-%{_libdir}/cmake/rocm-core/
+%oreon_files
+%oreon_files devel
 
 %changelog
 %autochangelog
