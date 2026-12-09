@@ -4,6 +4,7 @@
 %global source0_hash db317aadb90366b61af0fd93b0ccf3cefe70a18e4e37c23744d968ea6f900654
 %global llvm_cmake %{_libdir}/llvm23/%{_lib}/cmake/llvm
 %global clang_cmake %{_libdir}/llvm23/%{_lib}/cmake/clang
+%global debug_package %{nil}
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
