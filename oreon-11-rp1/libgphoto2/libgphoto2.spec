@@ -23,6 +23,7 @@ Patch1:         gphoto2-pkgcfg.patch
 Patch2:         gphoto2-device-return.patch
 Patch3:         0001-merge-music-players.h-from-libmtp.patch
 Patch4:         gphoto2-const-strings.patch
+Patch5:         gphoto2-directory-const.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
