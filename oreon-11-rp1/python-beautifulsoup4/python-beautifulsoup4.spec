@@ -33,6 +33,10 @@ BuildRequires:  python3-setuptools
 BuildRequires:  python3-packaging
 BuildRequires:  python3-soupsieve
 %endif
+%if %{with tests}
+BuildRequires:  python3-tox
+BuildRequires:  python3-tox-current-env
+%endif
 
 %global _description %{expand:
 Beautiful Soup is a Python HTML/XML parser designed for quick
