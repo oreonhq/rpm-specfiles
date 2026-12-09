@@ -1,0 +1,11 @@
+--- a/tests/test-static-code
++++ b/tests/test-static-code
+@@ -38,7 +38,7 @@
+ check_empty "$R" "preload libc wrapped code part has non-exported function(s)"
+ 
+ # wrappers must not have a '_' in the name, libc doesn't use that style
+-R=$(echo "$LIBC_OVERRIDES" | grep _ | grep -Ev 'inotify_add_watch|__getcwd_chk|open_tree' || true)
++R=$(echo "$LIBC_OVERRIDES" | grep _ | grep -Ev 'inotify_add_watch|__getcwd_chk|__read_chk|__fread_chk|open_tree' || true)
+ check_empty "$R" "preload libc wrapped code part exports function with '_'"
+ 
+ # must not use wrapped functions in internal logic

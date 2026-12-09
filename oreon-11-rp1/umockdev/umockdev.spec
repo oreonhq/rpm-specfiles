@@ -16,6 +16,7 @@ URL:              https://github.com/martinpitt/%{name}
 Source0:        https://github.com/martinpitt/%{name}/releases/download/%{version}/%{name}-%{version}.tar.xz
 Patch0:         umockdev-readlinkat-fortify.patch
 Patch1:         umockdev-fortify-read.patch
+Patch2:         umockdev-static-code-fortify.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
