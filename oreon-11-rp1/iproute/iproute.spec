@@ -11,6 +11,7 @@ License:        GPL-2.0-or-later AND NIST-PD
 URL:            https://kernel.org/pub/linux/utils/net/iproute2/
 Source0:        https://kernel.org/pub/linux/utils/net/iproute2/iproute2-%{version}.tar.xz
 Patch0:         iproute-keep-lexer-source.patch
+Patch1:         iproute-testsuite-dmesg.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  bison

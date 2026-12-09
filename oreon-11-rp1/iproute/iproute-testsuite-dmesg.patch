@@ -1,0 +1,9 @@
+--- a/testsuite/Makefile	2026-12-09 10:02:51.955328702 -0800
++++ b/testsuite/Makefile	2026-12-09 10:02:51.955364523 -0800
+@@ -93,5 +93,5 @@
+ 			printf "\033[0;32mPASS\033[0m\n"; \
+ 		fi; \
+ 		rm "$$TMP_ERR" "$$TMP_OUT"; \
+-		sudo dmesg > $(RESULTS_DIR)/$@.$$o.dmesg; \
++		dmesg > $(RESULTS_DIR)/$@.$$o.dmesg || true; \
+ 	done
