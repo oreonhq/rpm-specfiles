@@ -133,14 +133,14 @@ rm -rf .%{gem_instdir}/ext/java
 
 %install
 mkdir -p %{buildroot}%{gem_dir}
+mkdir -p %{buildroot}%{gem_extdir_mri}
+cp -a .%{gem_dir}/extensions/*/*/* %{buildroot}%{gem_extdir_mri}/
+rm -rf .%{gem_dir}/extensions
 cp -a ./%{gem_dir}/* %{buildroot}%{gem_dir}
 
 cp -a ./gumbo-parser  %{buildroot}%{gem_instdir}/
 
 find %{buildroot} -name \*.orig_\* | xargs rm -vf
-
-mkdir -p %{buildroot}%{gem_extdir_mri}
-cp -a ./%{gem_extdir_mri}/* %{buildroot}%{gem_extdir_mri}/
 
 pushd %{buildroot}
 rm -f .%{gem_extdir_mri}/{gem_make.out,mkmf.log}
