@@ -9,7 +9,7 @@
 
 Name:           libsigc++2
 Version:        2.12.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Type-safe callback system for C++, version 2.x
 License:        LGPL-2.1-or-later
 URL:            https://libsigcplusplus.github.io/libsigcplusplus
@@ -20,6 +20,9 @@ BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconf
+
+Provides:       libsigc++20 = %{version}-%{release}
+Provides:       libsigc++20%{?_isa} = %{version}-%{release}
 
 %description
 libsigc++ implements a typesafe callback system for standard C++. It allows
