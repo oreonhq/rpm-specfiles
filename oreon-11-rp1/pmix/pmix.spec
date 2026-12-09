@@ -29,6 +29,10 @@ BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  perl-interpreter
 BuildRequires:  zlib-devel
+BuildRequires:  python3-sphinx
+BuildRequires:  python3-sphinx_rtd_theme
+BuildRequires:  python3-docutils
+BuildRequires:  python3-recommonmark
 
 ExcludeArch:    %{ix86}
 
