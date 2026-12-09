@@ -1,6 +1,20 @@
 --- a/src/libumockdev-preload.c
 +++ b/src/libumockdev-preload.c
-@@ -1978,11 +1978,45 @@
+@@ -1914,11 +1914,13 @@
+ }
+
+ WRAP_OPENAT(,);
++WRAP_OPENAT(__, _2);
+
+ #ifdef __GLIBC__
+ WRAP_OPEN(, 64);
+ WRAP_OPEN2(__,64_2);
+ WRAP_OPENAT(, 64);
++WRAP_OPENAT(__, 64_2);
+ #endif
+
+ #if defined(__GLIBC__) && defined(HAVE_OPEN_TREE)
+@@ -1978,11 +1980,45 @@
      return r;
  }
  
