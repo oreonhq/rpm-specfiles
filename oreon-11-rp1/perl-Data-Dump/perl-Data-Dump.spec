@@ -26,6 +26,8 @@ BuildRequires:  perl(Exporter)
 BuildRequires:  perl(MIME::Base64)
 BuildRequires:  perl(Symbol)
 BuildRequires:  perl(Test)
+BuildRequires:  perl(Test::More)
+BuildRequires:  perl(subs)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
@@ -58,8 +60,7 @@ find %{buildroot} -type f -name .packlist -delete
 make test
 
 %files
-%license README.md
-%doc Changes
+%doc README.md Changes
 %{perl_vendorlib}/Data/
 %{_mandir}/man3/Data::Dump*
 
