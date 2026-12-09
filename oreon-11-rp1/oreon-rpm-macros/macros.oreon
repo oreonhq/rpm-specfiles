@@ -28,7 +28,7 @@
 
 %oreon_py_build %{_oreon_flags} %{_oreon_helper} py-build %{_oreon_paths} --
 %oreon_py_install %{_oreon_helper} py-install %{_oreon_paths} --destdir %{buildroot} --
-%oreon_py_save_files %{_oreon_helper} py-save %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}-py.files --
+%oreon_py_save_files %{_oreon_helper} py-save %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}-py.files --python-brp %{_rpmconfigdir}/oreon/brp-python-bytecompile --
 %oreon_py_files %{_builddir}/%{name}-py.files
 
 %oreon_cargo_prep %{_oreon_flags} %{_oreon_helper} cargo-prep %{_oreon_paths} --
@@ -39,8 +39,8 @@
 
 %oreon_gpgverify %{_oreon_gpgverify}
 
-%oreon_filelist %{_oreon_helper} files %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --
-%oreon_filelist_devel %{_oreon_helper} files %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --
+%oreon_filelist %{_oreon_helper} files %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --python-brp %{_rpmconfigdir}/oreon/brp-python-bytecompile --
+%oreon_filelist_devel %{_oreon_helper} files %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --python-brp %{_rpmconfigdir}/oreon/brp-python-bytecompile --
 
 %oreon_autosplit %{_oreon_helper} autosplit %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --python-brp %{_rpmconfigdir}/oreon/brp-python-bytecompile --
 

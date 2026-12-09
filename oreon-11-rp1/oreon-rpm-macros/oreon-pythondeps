@@ -167,12 +167,16 @@ def main():
             elif key == "requires-dist":
                 reqs.append(val)
         if mode == "--provides" and name:
-            line = f"python3dist({name})"
-            if version:
-                line += f" = {version}"
-            if line not in seen:
-                seen.add(line)
-                print(line)
+            lines = [f"python3dist({name})"]
+            abi = re.search(r"/python(3\.\d+)/", str(path))
+            if abi:
+                lines.append(f"python{abi.group(1)}dist({name})")
+            for line in lines:
+                if version:
+                    line += f" = {version}"
+                if line not in seen:
+                    seen.add(line)
+                    print(line)
         elif mode == "--requires":
             for raw in reqs:
                 for line in require_lines(raw):

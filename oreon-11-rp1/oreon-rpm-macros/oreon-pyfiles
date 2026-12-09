@@ -61,6 +61,11 @@ def add_item(buildroot, full, seen, emitted):
     if item not in seen:
         seen.add(item)
         emitted.append(item)
+    if full.suffix == ".py":
+        cache = full.parent / "__pycache__"
+        if cache.is_dir():
+            for pyc in sorted(cache.glob(full.stem + ".*.pyc")):
+                add_item(buildroot, pyc, seen, emitted)
 
 
 def saved_record_paths(buildroot):

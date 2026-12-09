@@ -215,8 +215,15 @@ py_install() {
   fi
 }
 
+python_bytecompile() {
+  if [ -n "$python_brp" ] && [ -x "$python_brp" ]; then
+    RPM_BUILD_ROOT="$destdir" "$python_brp" "" 1 0
+  fi
+}
+
 py_save() {
   need_destdir
+  python_bytecompile
   if [ -z "$out" ]; then
     echo "oreon-build: py-save needs --out" >&2
     exit 2
@@ -543,6 +550,7 @@ autosplit_run() {
 
 files_run() {
   need_destdir
+  python_bytecompile
   if [ -z "$out" ]; then
     echo "oreon-build: files needs --out" >&2
     exit 2
