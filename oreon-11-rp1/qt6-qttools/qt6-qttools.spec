@@ -152,6 +152,7 @@ Requires: %{name}-common = %{version}-%{release}
 %cmake_install
 
 rm -rf %{buildroot}%{_qt6_archdatadir}/objects-RelWithDebInfo
+rm -rf %{buildroot}%{_libdir}/objects-RelWithDebInfo
 
 desktop-file-install \
   --dir=%{buildroot}%{_datadir}/applications \
@@ -236,6 +237,7 @@ popd
 %files
 %{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
 %{_bindir}/qdbus-qt6
+%{_bindir}/qdbus6
 %{_qt6_bindir}/qdbus
 %{_qt6_bindir}/qdbus-qt6
 %{_qt6_libdir}/libQt6UiTools.so.6*
@@ -256,6 +258,7 @@ popd
 
 %files -n qt6-assistant
 %{_bindir}/assistant-qt6
+%{_bindir}/assistant6
 %{_qt6_bindir}/assistant*
 %{_datadir}/applications/*assistant.desktop
 %{_datadir}/icons/hicolor/*/apps/assistant*.*
