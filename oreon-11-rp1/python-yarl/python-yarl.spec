@@ -37,6 +37,8 @@ BuildRequires:  gcc
 %pyproject_buildrequires
 
 %build
+export CFLAGS="%{build_cflags} -gdwarf-4"
+export CXXFLAGS="%{build_cxxflags} -gdwarf-4"
 %pyproject_wheel
 
 %install
