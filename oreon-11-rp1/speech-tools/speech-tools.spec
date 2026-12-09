@@ -14,7 +14,7 @@ Summary:        Edinburgh speech tools library
 
 License:        MIT-Festival
 URL:            http://festvox.org
-Source0: http://festvox.org/packed/festival/%{version}/speech_tools-%{version}.0-release.tar.gz
+Source0: https://deb.debian.org/debian/pool/main/s/speech-tools/speech-tools_2.5.0.orig.tar.gz
 Source1: LICENSE
 Patch0: enable_shared.patch
 Patch1: fix_editline_types.patch
@@ -44,7 +44,7 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 
 %build
 %configure
-%__make CFLAGS="%{optflags} -fPIC -flto -fno-lto" CXXFLAGS="%{optflags} -fPIC -flto -fno-lto -std=c++17" LDFLAGS="$LDFLAGS -flto -fno-lto"
+%make_build CFLAGS="%{build_cflags} -fPIC" CXXFLAGS="%{build_cxxflags} -fPIC -std=c++17" LDFLAGS="%{build_ldflags}"
 
 %install
 mkdir -p %{buildroot}%{_bindir}
