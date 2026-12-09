@@ -33,6 +33,7 @@ BuildRequires: pango-devel >= 1.17
 BuildRequires: libtool
 BuildRequires: groff
 BuildRequires: gettext
+BuildRequires: bc
 BuildRequires: libxml2-devel
 BuildRequires: systemd
 BuildRequires: sed
