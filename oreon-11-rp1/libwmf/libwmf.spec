@@ -12,6 +12,7 @@ Version: 0.2.17
 Release: 1%{?dist}
 License: LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-1.0-or-later
 Source0:        https://github.com/caolanm/libwmf/archive/v%{version}.tar.gz
+Patch0:         libwmf-stdint.patch
 URL: https://github.com/caolanm/libwmf
 
 Provides: bundled(gd) = 2.0.0
@@ -57,6 +58,7 @@ using libwmf.
 %prep
 %oreon_sha256
 %setup -q
+%patch -P0 -p1
 f=README ; iconv -f iso-8859-2 -t utf-8 $f > $f.utf8 ; mv $f.utf8 $f
 
 %build
