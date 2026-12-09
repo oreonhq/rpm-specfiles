@@ -1,0 +1,19 @@
+--- a/utils/patcat.c
++++ b/utils/patcat.c
+@@ -5,6 +5,7 @@
+ /*#include <sys/ioctl.h>*/
+ #include <stdlib.h>
+ #include <strings.h>
++#include <string.h>
+ #include <unistd.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
+@@ -300,7 +301,7 @@
+ 	sample->true_panning = 0;
+ }
+ 
+-main(int argc, char **argv)
++int main(int argc, char **argv)
+ {
+ 	int             i, j, k, l, n, leftfd, rightfd, stereofd;
+ 	struct pat_header header;
