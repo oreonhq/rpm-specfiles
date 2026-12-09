@@ -1,0 +1,21 @@
+--- config/rules/defaults.mak
++++ config/rules/defaults.mak
+@@ -196,6 +196,6 @@
+ ## Link a program (not including libraries)
+ 
+ ifndef LINK_COMMAND
+-    LINK_COMMAND = $(CXX) $(LINKFLAGS) $(TEMPLATES) 
++    LINK_COMMAND = $(CXX) $(LINKFLAGS) $(LDFLAGS) $(TEMPLATES) 
+ endif
+ 
+--- config/compilers/gcc_defaults.mak
++++ config/compilers/gcc_defaults.mak
+@@ -83,7 +83,7 @@
+ ifndef GCC_MAKE_SHARED_LIB
+ # Older versions of gcc might have required -fno-shared-data
+ #    MAKE_SHARED_LIB = $(CXX) -shared -fno-shared-data -o XXX
+-    MAKE_SHARED_LIB = $(CXX) -shared -o XXX
++    MAKE_SHARED_LIB = $(CXX) -shared $(LDFLAGS) -o XXX
+ else
+     MAKE_SHARED_LIB = $(GCC_MAKE_SHARED_LIB)
+ endif

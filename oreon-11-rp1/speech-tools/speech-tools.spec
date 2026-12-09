@@ -18,6 +18,7 @@ Source0: https://deb.debian.org/debian/pool/main/s/speech-tools/speech-tools_2.5
 Source1: LICENSE
 Patch0: enable_shared.patch
 Patch1: fix_editline_types.patch
+Patch2: speech-tools-link-ldflags.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
