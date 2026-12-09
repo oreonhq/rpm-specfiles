@@ -1,0 +1,19 @@
+--- a/utils/patinfo.c
++++ b/utils/patinfo.c
+@@ -6,6 +6,7 @@
+ #include <stdlib.h>
+ #include <strings.h>
+ #include <unistd.h>
++#include <string.h>
+ #include <fcntl.h>
+ #include <math.h>
+ 
+@@ -262,7 +263,7 @@
+ extern char *optarg;
+ extern int optind, opterr, optopt;
+ 
+-main(int argc, char **argv)
++int main(int argc, char **argv)
+ {
+ 	int             c, i, j, k, l, n, patfd;
+ 	struct pat_header header;
