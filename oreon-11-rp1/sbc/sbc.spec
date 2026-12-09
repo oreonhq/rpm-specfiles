@@ -19,7 +19,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: make
-BuildRequires: libsndfile-devel
+BuildRequires: libsndfile-devel >= 1.2.2-2
 Requires: lib%{name}%{?_isa} = %{version}-%{release}
 
 %description
