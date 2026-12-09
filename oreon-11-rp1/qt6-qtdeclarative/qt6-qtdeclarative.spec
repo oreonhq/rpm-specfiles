@@ -96,7 +96,7 @@ export PATH=`pwd`:$PATH
   -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
   -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
 
-%cmake_build
+%cmake_build -j1
 
 %install
 %cmake_install
