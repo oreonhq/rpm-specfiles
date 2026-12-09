@@ -80,6 +80,7 @@ with theora bitstreams.
 %patch -P2 -p1
 
 %build
+cp -f "$(automake --print-libdir)/config.guess" "$(automake --print-libdir)/config.sub" .
 ./autogen.sh
 sed -i 's/CFLAGS="$CFLAGS $cflags_save"/CFLAGS="$cflags_save"/g' configure
 %configure --enable-shared --disable-static
