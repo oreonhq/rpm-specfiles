@@ -78,10 +78,8 @@ make check PREFIX="unshare -r -n"
 %files
 %license COPYING
 %doc README README.devel
-%dir %{_sysconfdir}/iproute2
 %dir %{_datadir}/iproute2
 %config(noreplace) %{_datadir}/iproute2/*
-%{_sysconfdir}/iproute2/*
 %{_sbindir}/*
 %exclude %{_sbindir}/tc
 %{_mandir}/man7/*
