@@ -55,7 +55,7 @@ applications with TwoLAME.
 
 %prep
 %oreon_sha256
-%autosetup
+%autosetup -p1
 
 %build
 autoreconf -vif
