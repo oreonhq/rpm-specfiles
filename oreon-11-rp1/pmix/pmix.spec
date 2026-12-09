@@ -22,6 +22,9 @@ BuildRequires:  hwloc-devel
 BuildRequires:  libevent-devel
 BuildRequires:  make
 BuildRequires:  munge-devel
+BuildRequires:  autoconf
+BuildRequires:  automake
+BuildRequires:  libtool
 BuildRequires:  perl-interpreter
 BuildRequires:  zlib-devel
 
@@ -70,6 +73,7 @@ based starters (e.g., mpirun).
 %autosetup -p1 -n openpmix-%{version}
 
 find src -name \*.l -print -exec touch --no-create {} \;
+./autogen.pl
 
 %build
 export CFLAGS="%{build_cflags} -Wno-unused-function -Wno-attributes"
