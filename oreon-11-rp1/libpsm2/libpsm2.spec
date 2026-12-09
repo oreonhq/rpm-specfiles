@@ -57,6 +57,7 @@ Support for MPIs linked with PSM versions < 2
 0003-Fix-missing-memset-zero-caused-by-unaligned-heap-all.patch
 0004-Update-copyright-URL-branding-in-libpsm2-specfile.patch
 9000-Apply-CFLAGS-to-assembly-file-compilation.patch
+0005-version-script-and-tarball-checksum.patch
 
 %prep
 %oreon_sha256
