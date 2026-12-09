@@ -19,3 +19,13 @@
  else
      MAKE_SHARED_LIB = $(GCC_MAKE_SHARED_LIB)
  endif
+--- config/rules/test_make_rules.mak
++++ config/rules/test_make_rules.mak
+@@ -128,6 +128,6 @@
+ 
+ 
+ % : %.o $(PROJECT_LIBDEPS)
+-	$(CXX) $(CXXFLAGS) $(TEMPLATES) -o $@ $@.o $($(@:=_LIBS)) $(LIBS)
++	$(CXX) $(CXXFLAGS) $(LDFLAGS) $(TEMPLATES) -o $@ $@.o $($(@:=_LIBS)) $(LIBS)
+ 
+ 

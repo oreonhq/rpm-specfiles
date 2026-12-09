@@ -19,6 +19,7 @@ Source1: LICENSE
 Patch0: enable_shared.patch
 Patch1: fix_editline_types.patch
 Patch2: speech-tools-link-ldflags.patch
+Patch3: speech-tools-cxx17-register.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -26,6 +27,8 @@ BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: ncurses-devel
 BuildRequires: alsa-lib-devel
+BuildRequires: /usr/bin/llvm-ar
+BuildRequires: /usr/bin/llvm-ranlib
 
 %define _legacy_common_support 1
 
@@ -45,7 +48,7 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 
 %build
 %configure
-%make_build CC="%{__cc}" CXX="%{__cxx}" CFLAGS="%{build_cflags} -fPIC" CXXFLAGS="%{build_cxxflags} -fPIC -std=c++17" LDFLAGS="%{build_ldflags}"
+%make_build -j1 CC="%{__cc}" CXX="%{__cxx}" CFLAGS="%{build_cflags} -fPIC" CXXFLAGS="%{build_cxxflags} -fPIC -std=c++17" LDFLAGS="%{build_ldflags}" AR="%{_bindir}/llvm-ar" RANLIB="%{_bindir}/llvm-ranlib"
 
 %install
 mkdir -p %{buildroot}%{_bindir}
