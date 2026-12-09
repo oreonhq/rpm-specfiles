@@ -95,7 +95,7 @@
 
 # Fortran compiler flags.  Makefiles use both FFLAGS and FCFLAGS as
 # the corresponding variable names.
-%build_fflags %{__build_flags_common} -I%{_fmoddir} %{?_distro_extra_fflags} %{?_pkg_extra_fflags}
+%build_fflags %(echo '%{__build_flags_common}' | sed -e 's!-flto=thin!!g' -e 's!--config=[^ ]*!!g') -I%{_fmoddir} %{?_distro_extra_fflags} %{?_pkg_extra_fflags}
 
 # Vala compiler flags. This is used to set VALAFLAGS.
 %build_valaflags -g
