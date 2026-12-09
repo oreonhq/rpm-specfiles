@@ -37,6 +37,8 @@ License:            %{shrink:
     (Unlicense OR MIT)
     }
 BuildRequires: oreon-rpm-macros
+BuildRequires: python3-setuptools >= 84.2.1-3
+BuildRequires: python3-setuptools-rust
 BuildRequires: clang
 BuildRequires:      cargo-rpm-macros
 
