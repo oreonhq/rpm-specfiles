@@ -60,6 +60,8 @@ BuildRequires:  perl(POSIX)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(XML::SAX)
 BuildRequires:  perl(XML::SAX::ParserFactory)
+BuildRequires:  perl(Data::Dump) >= 1.13
+BuildRequires:  perl(Data::Dump::Trace)
 %if %{with thread_test}
 BuildRequires:  perl(threads)
 BuildRequires:  perl(threads::shared)
