@@ -58,7 +58,7 @@ Examples and additional documentation for iproute tools.
 
 %prep
 %oreon_sha256
-%autosetup -n iproute2-%{version}
+%autosetup -n iproute2-%{version} -p1
 
 %build
 %configure --color auto
