@@ -1,4 +1,7 @@
-%global source0_hash none
+# Copyright (C) 2026 Oreon HQ
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+%global source0_hash 5e79a8738b4e4e552291253c69e32c695de38f24400b137b119d54385234526a
 
 %global pypi_name rich
 
@@ -17,6 +20,7 @@ BuildArch:      noarch
 
 %bcond_with check
 
+BuildRequires:  oreon-rpm-macros >= 1-30
 BuildRequires:  python3-devel
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-packaging
@@ -48,8 +52,7 @@ also render pretty tables, progress bars, markdown, syntax highlighted source
 code, tracebacks, and more — out of the box.
 
 %prep
-test "%{source0_hash}" = "none" || { f="%{SOURCE0}"; test -f "$f" || { echo "oreon: missing Source0 $f" >&2; exit 1; }; h=$(sha256sum "$f" | awk '{print $1}'); test "$h" = "%{source0_hash}" || { echo "oreon: Source0 hash mismatch" >&2; exit 1; }; }
-
+%oreon_sha256
 %autosetup -p1 -n %{pypi_name}-%{version}
 
 %generate_buildrequires
