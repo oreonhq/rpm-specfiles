@@ -34,6 +34,7 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires:	ruby(release)
 BuildRequires:	ruby(rubygems)
+BuildRequires:	rubygem(rdoc)
 BuildRequires:	rubygem(minitest)
 BuildRequires:	rubygem(minitest-mock)
 BuildRequires:	rubygems-devel
