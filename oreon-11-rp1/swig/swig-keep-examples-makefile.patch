@@ -1,6 +1,8 @@
 --- a/Examples/Makefile.in
 +++ b/Examples/Makefile.in
-@@ -25,6 +25,10 @@
+@@ -23,7 +23,11 @@
+ 
+ # Regenerate Makefile if Makefile.in or config.status have changed.
  Makefile: @srcdir@/Makefile.in ../config.status
 -	cd .. && $(SHELL) ./config.status Examples/Makefile
 +	@test -f $@ || ( cd .. && $(SHELL) ./config.status Examples/Makefile )
@@ -11,8 +13,8 @@
  
  # SRCDIR is the relative path to the current source directory
  # - For in-source-tree builds, SRCDIR with be either '' or './', but
- #   '../' for the test suites that build in a subdir (e.g. C#, Java)
-@@ -1188,4 +1192,6 @@
+@@ -1187,7 +1191,9 @@
+ 
  perl5_cpp: $(SRCDIR_SRCS)
  	$(SWIG) -perl5 -c++ $(SWIGOPT) -o $(ICXXSRCS) $(INTERFACEPATH)
 -	$(CXX) -c $(CCSHARED) $(CPPFLAGS) $(CXXFLAGS) $(SRCDIR_SRCS) $(SRCDIR_CXXSRCS) $(ICXXSRCS) $(INCLUDES) $(PERL5_CCFLAGS) $(PERL5_CCCDLFLAGS) -I$(PERL5_INCLUDE)
@@ -20,6 +22,11 @@
 +	  $(CXX) -c $(CCSHARED) $(CPPFLAGS) $(CXXFLAGS) "$$src" $(INCLUDES) $(PERL5_CCFLAGS) $(PERL5_CCCDLFLAGS) -I$(PERL5_INCLUDE) || exit 1; \
 +	done
  	$(CXXSHARED) $(CXXFLAGS) $(LDFLAGS) $(PERL5_CCDLFLAGS) $(OBJS) $(IOBJS) $(PERL5_LDFLAGS) $(PERL5_DLNK) $(LIBS) $(CPP_DLLIBS) -o $(LIBPREFIX)$(TARGET)$(SO)
+ 
+ # ----------------------------------------------------------------
+
+--- a/Examples/test-suite/common.mk
++++ b/Examples/test-suite/common.mk
 --- a/Examples/test-suite/common.mk
 +++ b/Examples/test-suite/common.mk
 @@ -1014,7 +1014,7 @@
