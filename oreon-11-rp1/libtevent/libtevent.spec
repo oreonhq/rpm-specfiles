@@ -19,6 +19,7 @@ URL:            http://tevent.samba.org/
 Source0:        https://www.samba.org/ftp/tevent/tevent-%{version}.tar.gz
 Source1:        https://www.samba.org/ftp/tevent/tevent-%{version}.tar.asc
 Source2:        tevent.keyring
+Patch0:         tevent-no-undefined-local-symbols.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: docbook-style-xsl

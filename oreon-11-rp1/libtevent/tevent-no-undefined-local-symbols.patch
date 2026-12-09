@@ -1,0 +1,10 @@
+--- a/buildtools/wafsamba/samba_abi.py	2026-12-09 10:02:51.988846580 -0800
++++ b/buildtools/wafsamba/samba_abi.py	2026-12-09 10:02:51.988891056 -0800
+@@ -238,7 +238,6 @@
+     else:
+         f.write("\t\t*;\n")
+     # Always hide symbols that must be local if exist
+-    local_abi.extend(["!_end", "!__bss_start", "!_edata"])
+     f.write("\tlocal:\n")
+     for x in local_abi:
+         f.write("\t\t%s;\n" % x[1:])
