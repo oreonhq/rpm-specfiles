@@ -114,6 +114,8 @@ def require_lines(raw):
         return []
     name = norm(m.group(1))
     rest = m.group(3).strip()
+    if rest.startswith("(") and rest.endswith(")"):
+        rest = rest[1:-1].strip()
     if not rest:
         return [f"python3dist({name})"]
     lines = []
