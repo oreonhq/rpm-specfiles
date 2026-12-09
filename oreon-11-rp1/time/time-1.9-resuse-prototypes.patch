@@ -1,6 +1,6 @@
 --- a/src/resuse.c
 +++ b/src/resuse.c
-@@ -47,8 +47,7 @@
+@@ -54,8 +54,7 @@
  /* Prepare to measure a child process.  */
  
  void
@@ -9,4 +9,4 @@
 +resuse_start (RESUSE *resp)
  {
  #if HAVE_WAIT3
-   gettimeofday (&resp->start, (struct timezone *) 0);
+ #if HAVE_CLOCK_GETTIME
