@@ -2,6 +2,7 @@ import argparse
 import os
 import sys
 import subprocess
+import tempfile
 
 
 def parse_config_settings_args(config_settings):
@@ -57,7 +58,18 @@ def build_wheel(*, wheeldir, stdout=None, config_settings=None):
         *get_config_settings_args(config_settings),
         '.',
     )
-    env = {'PIP_CONFIG_FILE': '/dev/null', **os.environ}
+    keep = tempfile.mkdtemp(prefix="pyproject-keep-")
+    with open(os.path.join(keep, "sitecustomize.py"), "w") as fh:
+        fh.write(
+            "import tempfile\n"
+            "def _noclean(self, *args, **kwargs):\n"
+            "    return\n"
+            "tempfile.TemporaryDirectory.cleanup = _noclean\n"
+        )
+    env = os.environ.copy()
+    env["PIP_CONFIG_FILE"] = "/dev/null"
+    prev = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = keep if not prev else keep + os.pathsep + prev
     cp = subprocess.run(command, env=env, stdout=stdout)
     return cp.returncode
 
