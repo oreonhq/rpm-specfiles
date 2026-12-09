@@ -42,6 +42,8 @@ BuildRequires: qt6-qtshadertools-devel >= %{version}
 BuildRequires: qt6-qtsvg-devel >= %{version}
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: python%{python3_pkgversion}
+BuildRequires: /usr/bin/llvm-ar
+BuildRequires: /usr/bin/llvm-ranlib
 BuildRequires: pkgconfig(xkbcommon) >= 0.4.1
 
 %if 0%{?tests}
@@ -92,14 +94,15 @@ Provides:  qt6-qtquickcontrols2-examples = %{version}-%{release}
 ln -s %{__python3} python
 export PATH=`pwd`:$PATH
 
-find src -type d -exec chmod a-w {} +
-find src -name '*.h' -exec chmod a-w {} +
-
 %cmake_qt6 \
+  -DCMAKE_AR=%{_bindir}/llvm-ar \
+  -DCMAKE_RANLIB=%{_bindir}/llvm-ranlib \
   -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
   -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
 
-%cmake_build
+test -s %{_vpath_builddir}/src/qml/qtqml-config.h
+test -s %{_vpath_builddir}/src/qml/qtqml-config_p.h
+%cmake_build -j1
 
 %install
 %cmake_install
