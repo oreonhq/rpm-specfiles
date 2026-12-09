@@ -19,6 +19,7 @@ Patch1:         opensc-0.19.0-pinpad.patch
 Patch9:         %{name}-0.27.1-fips-sha1.patch
 Patch10:        %{name}-0.27.1-deepbind-workaround.patch
 Patch11:        0001-Use-OpenSSL-accessors-for-opaque-structures.patch
+Patch12:        opensc-0.27.1-belpic-unused.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  make
