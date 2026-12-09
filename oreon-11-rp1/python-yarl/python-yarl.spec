@@ -13,6 +13,7 @@ Summary:        Yet another URL library
 License:        MIT
 URL:            https://github.com/aio-libs/yarl
 Source0:        %{pypi_source yarl}
+Patch0:         yarl-no-release-flags.patch
 
 %global common_description %{expand:
 Yet another URL library.
@@ -35,11 +36,14 @@ BuildRequires:  gcc
 %autosetup -n yarl-%{version}
 
 %generate_buildrequires
+export YARL_NO_BUILD_OPTIMIZATION_FLAGS=1
+export CFLAGS="%{build_cflags} -gdwarf-4 -DNDEBUG"
 %pyproject_buildrequires
 
 %build
-export CFLAGS="%{build_cflags} -gdwarf-4"
-export CXXFLAGS="%{build_cxxflags} -gdwarf-4"
+export YARL_NO_BUILD_OPTIMIZATION_FLAGS=1
+export CFLAGS="%{build_cflags} -gdwarf-4 -DNDEBUG"
+export CXXFLAGS="%{build_cxxflags} -gdwarf-4 -DNDEBUG"
 %pyproject_wheel
 
 %install

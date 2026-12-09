@@ -1,0 +1,148 @@
+diff -ruN yarl-orig/CHANGES/1592.packaging.rst yarl-new/CHANGES/1592.packaging.rst
+--- yarl-orig/CHANGES/1592.packaging.rst	1969-12-31 16:00:00.000000000 -0800
++++ yarl-new/CHANGES/1592.packaging.rst	2026-12-09 15:11:55.280504445 -0800
+@@ -0,0 +1,8 @@
++Added an opt-out toggle for the PEP 517 backend exposed as the
++``no-build-optimization-flags`` config setting and the
++:envvar:`YARL_NO_BUILD_OPTIMIZATION_FLAGS` environment variable. When set
++to a truthy value (``1``, ``true``, ``on``), the build no longer injects
++the hardcoded release-mode flags (``-g0 -Ofast -DNDEBUG`` and ``-s``), so
++downstream packagers (Linux distributions, Homebrew, MacPorts, ...) can
++build with their own :envvar:`CFLAGS` and :envvar:`LDFLAGS` and keep debug
++symbols -- by :user:`aiolibsbot`.
+diff -ruN yarl-orig/docs/conf.py yarl-new/docs/conf.py
+--- yarl-orig/docs/conf.py	2026-09-15 11:33:08.586303700 -0700
++++ yarl-new/docs/conf.py	2026-12-09 15:11:55.281132825 -0800
+@@ -445,6 +445,7 @@
+ nitpicky = True
+ nitpick_ignore = [
+     ("envvar", "TMPDIR"),
++    ("envvar", "YARL_NO_BUILD_OPTIMIZATION_FLAGS"),
+ ]
+ 
+ # -- Options for towncrier_draft extension -----------------------------------
+diff -ruN yarl-orig/docs/spelling_wordlist.txt yarl-new/docs/spelling_wordlist.txt
+--- yarl-orig/docs/spelling_wordlist.txt	2026-09-15 11:33:08.586668300 -0700
++++ yarl-new/docs/spelling_wordlist.txt	2026-12-09 15:11:55.281050945 -0800
+@@ -6,6 +6,7 @@
+ Cython
+ Deprecations
+ GPG
++Homebrew
+ IPv
+ PRs
+ PYX
+@@ -72,6 +73,7 @@
+ svetlov
+ toolchain
+ tox
++truthy
+ uncompiled
+ unencoded
+ unobvious
+diff -ruN yarl-orig/packaging/pep517_backend/_backend.py yarl-new/packaging/pep517_backend/_backend.py
+--- yarl-orig/packaging/pep517_backend/_backend.py	2026-09-15 11:33:08.587139100 -0700
++++ yarl-new/packaging/pep517_backend/_backend.py	2026-12-09 15:11:55.280603154 -0800
+@@ -97,6 +97,23 @@
+ PURE_PYTHON_ENV_VAR = 'YARL_NO_EXTENSIONS'
+ """Environment variable name toggle used to opt out of making C-exts."""
+ 
++NO_OPTIMIZATION_FLAGS_CONFIG_SETTING = 'no-build-optimization-flags'  # noqa: WPS462
++"""
++Config setting name toggle used to opt out of hardcoded release-build flags.
++"""  # noqa: WPS322
++
++NO_OPTIMIZATION_FLAGS_ENV_VAR = 'YARL_NO_BUILD_OPTIMIZATION_FLAGS'
++"""
++Environment variable name toggle used to opt out of hardcoded release-build flags.
++
++When truthy, the PEP 517 backend will not inject the default release-mode
++compiler/linker flags (``-g0 -Ofast -DNDEBUG`` and ``-s``). The user's
++:envvar:`CFLAGS` and :envvar:`LDFLAGS` (and any flags from
++:file:`pyproject.toml`) are still applied. Intended for downstream packagers
++(Linux distributions, Homebrew, MacPorts, etc.) that build with their own
++optimization and debug-symbol conventions.
++"""  # noqa: WPS322
++
+ IS_CPYTHON = _system_implementation.name == 'cpython'
+ """A flag meaning that the current interpreter implementation is CPython."""
+ 
+@@ -165,6 +182,17 @@
+     )
+ 
+ 
++def _no_build_optimization_flags(
++    config_settings: _ConfigDict | None = None,
++) -> bool:
++    return _get_setting_value(
++        config_settings,
++        NO_OPTIMIZATION_FLAGS_CONFIG_SETTING,
++        NO_OPTIMIZATION_FLAGS_ENV_VAR,
++        default=False,
++    )
++
++
+ @contextmanager
+ def patched_distutils_cmd_install() -> _c.Iterator[None]:
+     """Make `install_lib` of `install` cmd always use `platlib`.
+@@ -288,6 +316,9 @@
+         config_settings,
+         default=line_trace_cython_when_unset,
+     )
++    no_build_optimization_flags_requested = _no_build_optimization_flags(
++        config_settings,
++    )
+     is_pure_python_build = _make_pure_python(config_settings)
+ 
+     if is_pure_python_build:
+@@ -374,6 +405,9 @@
+         with _patched_cython_env(
+             config['env'],
+             cython_line_tracing_requested=cython_line_tracing_requested,
++            no_build_optimization_flags_requested=(
++                no_build_optimization_flags_requested
++            ),
+             original_source_directory=original_src_dir,
+             temporary_build_directory=tmp_build_dir,
+         ):
+diff -ruN yarl-orig/packaging/pep517_backend/_cython_configuration.py yarl-new/packaging/pep517_backend/_cython_configuration.py
+--- yarl-orig/packaging/pep517_backend/_cython_configuration.py	2026-09-15 11:33:08.587139100 -0700
++++ yarl-new/packaging/pep517_backend/_cython_configuration.py	2026-12-09 15:11:55.280999233 -0800
+@@ -184,6 +184,7 @@
+     env: dict[str, str],
+     *,
+     cython_line_tracing_requested: bool,
++    no_build_optimization_flags_requested: bool = False,
+     original_source_directory: Path | None = None,
+     temporary_build_directory: Path | None = None,
+ ) -> _c.Iterator[None]:
+@@ -221,9 +222,14 @@
+             if cython_line_tracing_requested
+             # Release mode:
+             else (
+-                '-g0',  # no debug symbols
+-                '-Ofast',  # maximum optimization
+-                '-DNDEBUG',  # disable assertions
++                ()
++                if no_build_optimization_flags_requested
++                # Downstream-packager mode: keep their own CFLAGS as-is.
++                else (
++                    '-g0',  # no debug symbols
++                    '-Ofast',  # maximum optimization
++                    '-DNDEBUG',  # disable assertions
++                )
+             )
+         ),
+         *(
+@@ -253,7 +259,10 @@
+             if cython_line_tracing_requested
+             # Release mode:
+             else (
+-                '-s',  # remove all symbol table and relocation information
++                ()
++                if no_build_optimization_flags_requested
++                # Downstream-packager mode: keep their own LDFLAGS as-is.
++                else ('-s',)  # remove all symbol table and relocation info
+             )
+         ),
+         # Finally, append the user-set env var, ensuring its top priority:
