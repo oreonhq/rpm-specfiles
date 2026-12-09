@@ -32,6 +32,14 @@ Summary:        %{summary}
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires:  python3-hatchling >= 1.33.0-2
+BuildRequires:  python3-hatch-fancy-pypi-readme
+BuildRequires:  python3-certifi >= 2026.10.23-2
+BuildRequires:  python3-h11
+BuildRequires:  python3-h2 >= 4.4.1-2
+BuildRequires:  python3-socksio
+BuildRequires:  python3-trio
+BuildRequires:  python3-anyio
 
 %if %{with tests}
 BuildRequires:  python3-pytest
