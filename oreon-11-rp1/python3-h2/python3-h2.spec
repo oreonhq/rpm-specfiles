@@ -5,7 +5,7 @@
 
 Name: python3-h2
 Version: 4.4.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: HTTP/2 protocol stack for Python
 License: MIT
 URL: https://github.com/python-hyper/h2
@@ -14,7 +14,7 @@ BuildArch: noarch
 
 %bcond_with check
 
-BuildRequires: oreon-rpm-macros
+BuildRequires: oreon-rpm-macros >= 1-32
 BuildRequires: python3-devel
 BuildRequires: python3-build
 BuildRequires: python3-installer
@@ -31,6 +31,7 @@ Requires: python3
 Requires: python3-hyperframe >= 6.1
 Requires: python3-hpack >= 4.2
 Provides: python3dist(h2) = %{version}
+Provides: python3.15dist(h2) = %{version}
 
 %description
 Pure-Python implementation of the HTTP/2 protocol.
