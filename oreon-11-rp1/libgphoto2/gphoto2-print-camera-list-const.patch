@@ -1,0 +1,11 @@
+--- a/packaging/generic/print-camera-list.c
++++ b/packaging/generic/print-camera-list.c
+@@ -1138,7 +1138,7 @@
+ 	newstr = malloc(strlen(str)+1+inc);
+ 	s = str; ns = newstr;
+ 	do {
+-		char *x;
++		const char *x;
+ 		x = strchr(s,'&');
+ 		if (x) {
+ 			memcpy (ns, s, x-s);
