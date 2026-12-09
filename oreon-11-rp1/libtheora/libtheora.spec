@@ -2,8 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash f36da409947aa2b3dcc6af0a8c2e3144bc19db2ed547d64e9171c59c66561c61
-%global source1_hash ac18bbd7dc3769e1646af49ebba331a391829f4a73579b735dc8d439bd1c7f07
-%global source2_hash f9a31e9a3f5b7cbeb8d8c3f2015895a51e7222130114c9c363fcbccd78e4bf6b
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -20,8 +18,6 @@ Summary:        Theora Video Compression Codec
 License:        BSD-3-Clause
 URL:            http://www.theora.org
 Source0:        http://downloads.xiph.org/releases/theora/%{name}-%{version}.tar.xz
-Source1:        https://git.savannah.gnu.org/cgit/config.git/plain/config.guess
-Source2:        https://git.savannah.gnu.org/cgit/config.git/plain/config.sub
 Patch0:         libtheora-1.1.1-fix-pp_sharp_mod-calc.patch
 Patch1:         libtheora-1.1.1-libpng16.patch
 Patch2:         libtheora-1.1.1-libm.patch
@@ -78,8 +74,6 @@ with theora bitstreams.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %setup -q
 %patch -P0 -p1
 %patch -P1 -p0 -b .libpng16
@@ -87,9 +81,6 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 
 %build
 ./autogen.sh
-find . -name config.guess -exec cp -f %{SOURCE1} {} \;
-find . -name config.sub -exec cp -f %{SOURCE2} {} \;
-find . \( -name config.guess -o -name config.sub \) -exec chmod a+x {} \;
 sed -i 's/CFLAGS="$CFLAGS $cflags_save"/CFLAGS="$cflags_save"/g' configure
 %configure --enable-shared --disable-static
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
