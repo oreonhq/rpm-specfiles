@@ -46,7 +46,7 @@ BuildRequires: appstream
 BuildRequires: qt6-rpm-macros >= %{version}
 BuildRequires: qt6-qtbase-private-devel%{?_isa}
 %if %{with qml}
-BuildRequires: qt6-qtdeclarative-devel >= %{version}
+BuildRequires: qt6-qtdeclarative-devel >= %{version}-2
 %endif
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: clang-devel
