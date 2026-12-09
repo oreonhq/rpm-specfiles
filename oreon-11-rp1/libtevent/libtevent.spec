@@ -3,7 +3,7 @@
 
 %global source0_hash e53b1ac288d017d66dde0471cd429a806168ecf07179d7f019572d7a7e05f0d6
 %global source1_hash 1b9dfa04b6cb111b4cbd477155be5a675981ed545cc75cf1832961917a83a8d4
-%global source2_hash 11197db7d14c377d77cc931c089246da99800ba4b2e87884449f60ceb5dfe4ea
+%global source2_hash ed9f4581a67da5504487610acc1ceae1c8a934f90d900d65bb94f6e54e6a60f0
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -64,7 +64,9 @@ Python 3 bindings for libtevent
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+gzip -dc %{SOURCE0} > tevent-%{version}.tar
+%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='tevent-%{version}.tar'
+rm -f tevent-%{version}.tar
 %autosetup -n tevent-%{version} -p1
 
 %build
