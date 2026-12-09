@@ -36,10 +36,7 @@ Compiler driver and hipconfig tool used to build HIP programs for AMD GPUs.
 %oreon_sha256
 %setup -q -n llvm-project-therock-10.1
 sed -i 's|/opt/rocm|/usr|g' amd/hipcc/src/hipBin_base.h amd/hipcc/src/hipBin_amd.h
-sed -i \\
-  -e '/hipClangPath \/= "lib";/,/hipClangPath \/= "bin";/c\\    hipClangPath = "/usr/bin";' \\
-  -e 's|"amdgcn/bitcode"|"lib/amdgcn/bitcode"|g' \\
-  amd/hipcc/src/hipBin_amd.h
+sed -i -e '/hipClangPath \/= "lib";/,/hipClangPath \/= "bin";/c\    hipClangPath = "/usr/bin";' -e 's|"amdgcn/bitcode"|"lib/amdgcn/bitcode"|g' amd/hipcc/src/hipBin_amd.h
 
 %build
 cd amd/hipcc
