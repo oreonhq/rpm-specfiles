@@ -9,7 +9,7 @@
 
 Name: graphviz
 Version: 15.1.1
-Release: 7%{?dist}
+Release: 8%{?dist}
 Summary: Graph Visualization Tools
 License: EPL-1.0
 URL: https://www.graphviz.org/
@@ -57,7 +57,7 @@ Headers and libraries for graphviz.
 %if %{with bootstrap}
 %configure --disable-static --without-gdk-pixbuf --without-gtk --without-pangocairo --without-gdk --disable-python3
 %else
-%configure --disable-static --enable-python3
+%configure --disable-static --enable-python3 --with-pangocairo=yes
 %endif
 %make_build
 
