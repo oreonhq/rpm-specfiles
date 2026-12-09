@@ -311,9 +311,7 @@ export LDFLAGS="$LDFLAGS -Wl,-z,notext"
 %{make_build}
 
 %if %{with testsuite}
-chmod a-w Examples/test-suite
 make check PY3=1 -j1
-chmod u+w Examples/test-suite
 %endif
 
 %install
