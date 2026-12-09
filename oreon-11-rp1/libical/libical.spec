@@ -88,9 +88,9 @@ Development files needed for building things which link against %{name}-glib.
 %install
 %cmake_install
 
-rm %{buildroot}/%{_libexecdir}/libical/ical-glib-src-generator
-rm %{buildroot}/%{_libdir}/cmake/LibIcal/IcalGlibSrcGenerator.cmake
-rm %{buildroot}/%{_libdir}/cmake/LibIcal/IcalGlibSrcGenerator-noconfig.cmake
+rm -f %{buildroot}/%{_libexecdir}/libical/ical-glib-src-generator
+rm -f %{buildroot}/%{_libdir}/cmake/LibIcal/IcalGlibSrcGenerator.cmake
+rm -f %{buildroot}/%{_libdir}/cmake/LibIcal/IcalGlibSrcGenerator-noconfig.cmake
 
 %check
 %ctest
