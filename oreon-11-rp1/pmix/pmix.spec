@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 3e60308e459ef4767f4ceebe711cf06b6ca5c20115e38a89d4289c4df482ed9c
+%global source1_hash 63ce85f2d5935ba70a94bd92d74cef10af874933a238063155c62a853982fa42
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -13,6 +14,7 @@ Summary:        Process Management Interface Exascale (PMIx)
 License:        BSD-3-Clause
 URL:            https://pmix.org/
 Source0:        https://github.com/openpmix/openpmix/archive/refs/tags/v%{version}.tar.gz
+Source1:        https://github.com/open-mpi/oac/archive/3064f7bd191b49a5a5554170ef7be4762246b5ee.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -70,7 +72,10 @@ based starters (e.g., mpirun).
 
 %prep
 %oreon_sha256
+echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1 -n openpmix-%{version}
+mkdir -p config/oac
+tar -xf %{SOURCE1} --strip-components=1 -C config/oac
 
 find src -name \*.l -print -exec touch --no-create {} \;
 ./autogen.pl
