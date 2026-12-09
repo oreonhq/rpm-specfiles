@@ -28,6 +28,7 @@ BuildRequires:	pkgconfig(gobject-introspection-1.0)
 BuildRequires:	pkgconfig(libxml-2.0)
 BuildRequires:	pkgconfig(icu-i18n)
 BuildRequires:	pkgconfig(icu-uc)
+BuildRequires:	icu
 BuildRequires:	perl(Getopt::Std)
 BuildRequires:	perl(lib)
 BuildRequires:	python3
