@@ -43,7 +43,7 @@ BuildRequires:  check-devel
 BuildRequires:  automake
 BuildRequires:  make
 BuildRequires:  perl-interpreter
-BuildRequires:  console-setup
+BuildRequires:  ckbcomp
 BuildRequires:  xkeyboard-config
 BuildRequires:  libxkbcommon-devel
 Requires:       %{name}-misc = %{version}-%{release}
