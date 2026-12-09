@@ -10,6 +10,7 @@ Summary:        Advanced IP routing and network configuration tools
 License:        GPL-2.0-or-later AND NIST-PD
 URL:            https://kernel.org/pub/linux/utils/net/iproute2/
 Source0:        https://kernel.org/pub/linux/utils/net/iproute2/iproute2-%{version}.tar.xz
+Patch0:         iproute-keep-lexer-source.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  bison
@@ -71,9 +72,7 @@ install -Dpm0644 lib/libnetlink.a %{buildroot}%{_libdir}/libnetlink.a
 rm -rf %{buildroot}%{_docdir}
 
 %check
-echo "$(id -un) ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/iproute-build
-chmod 440 /etc/sudoers.d/iproute-build
-make check
+make check PREFIX="unshare -r -n"
 
 %files
 %license COPYING
