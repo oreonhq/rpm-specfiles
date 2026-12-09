@@ -22,7 +22,7 @@ Code coverage measurement for Python.
 
 %package -n python3-coverage
 Summary:        %{summary}
-BuildRequires: oreon-rpm-macros >= 1-29
+BuildRequires: oreon-rpm-macros >= 1-30
 BuildRequires:  python3-devel
 BuildRequires:  clang
 BuildRequires:  gcc
