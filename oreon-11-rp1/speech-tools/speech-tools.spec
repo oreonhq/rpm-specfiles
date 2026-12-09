@@ -44,7 +44,7 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 
 %build
 %configure
-%make_build CFLAGS="%{build_cflags} -fPIC" CXXFLAGS="%{build_cxxflags} -fPIC -std=c++17" LDFLAGS="%{build_ldflags}"
+%make_build CC="%{__cc}" CXX="%{__cxx}" CFLAGS="%{build_cflags} -fPIC" CXXFLAGS="%{build_cxxflags} -fPIC -std=c++17" LDFLAGS="%{build_ldflags}"
 
 %install
 mkdir -p %{buildroot}%{_bindir}
