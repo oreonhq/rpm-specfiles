@@ -25,6 +25,7 @@ Patch8:         gt-0.4-std23.patch
 Patch9:         gt-0.4-unsf-ctype.patch
 Patch10:        gt-0.4-patinfo-c23.patch
 Patch11:        gt-0.4-patcat-c23.patch
+Patch12:        gt-0.4-dim-c23.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
