@@ -17,8 +17,8 @@ URL:        http://sourceforge.net/projects/%{name}/
 ExcludeArch:    s390 s390x
 
 Source0:        http://downloads.sourceforge.net/project/%{name}/%{name}-2/%{version}/%{name}-%{version}.tar.gz
-Patch0:     %{name}-sdl.patch
 Patch1:     %{name}-juju-event-buffer.patch
+Patch2:     %{name}-xv-check.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -35,6 +35,7 @@ BuildRequires:  libusb1-devel
 BuildRequires:  libX11-devel
 BuildRequires:  libXv-devel
 BuildRequires:  perl-interpreter
+BuildRequires:  sdl12-compat-devel
 
 %description
 Libdc1394 is a library that is intended to provide a high level programming
