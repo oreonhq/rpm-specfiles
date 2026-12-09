@@ -1,0 +1,10 @@
+--- a/src/tools/opensc-asn1-cmdline.c	2026-03-31 04:25:22.000000000 -0700
++++ b/src/tools/opensc-asn1-cmdline.c	2026-12-08 23:10:16.427479195 -0800
+@@ -320,6 +320,7 @@
+   int check_ambiguity;
+   
+   package_name = argv[0];
++  FIX_UNUSED(package_name);
+   
+   /* TODO: Why is this here? It is not used anywhere. */
+   override = params->override;
