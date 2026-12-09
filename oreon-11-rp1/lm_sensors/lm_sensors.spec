@@ -203,6 +203,8 @@ fi
 %{_libexecdir}/%{name}/lm_sensors-wrapper
 %exclude %{_sbindir}/sensord
 %exclude %{_mandir}/man8/sensord.8.gz
+%{_datadir}/zsh/site-functions/_sensors
+%{_datadir}/zsh/site-functions/_sensors-detect
 
 %files libs
 %{_libdir}/*.so.*
