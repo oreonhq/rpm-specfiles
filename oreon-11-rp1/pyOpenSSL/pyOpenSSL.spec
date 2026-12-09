@@ -23,6 +23,9 @@ BuildArch:      noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  openssl
 BuildRequires:  python3-devel
+BuildRequires:  python3-pytest
+BuildRequires:  python3-pytest-rerunfailures
+BuildRequires:  python3-pretend
 
 %global _description %{expand:
 High-level wrapper around a subset of the OpenSSL library, includes among others
