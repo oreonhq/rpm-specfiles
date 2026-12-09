@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash abe94507c54cb18f872777b16bdca4aad32b1abdc4c52fe843f1c80fbdf992b8
-%global source1_hash 5e97476b0a7692afb67e55f6f55792b818583ff1b5e6414adfed445d162e1759
-%global source2_hash 6ad263d421f7ac46f3ca7053e0ef7dc500fe58c5eac5f97179bcd6a3a03dafe9
+%global source1_hash cafbe02d5849a56a9502b470e95dcaaab2ce5fdb41c478e372f7d1bd5a8368a8
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -27,8 +26,7 @@ Provides:	bundled(gumbo-parser) = 0.10.1
 
 URL:		https://nokogiri.org
 Source0:	https://rubygems.org/gems/%{gem_name}-%{mainver}%{?prever}.gem
-Source1:	rubygem-%{gem_name}-%{version}%{?prever}-full.tar.gz
-Source2:	nokogiri-create-full-tarball.sh
+Source1:	https://github.com/sparklemotion/nokogiri/archive/refs/tags/v%{mainver}%{?prever}.tar.gz
 Patch0:	%{name}-1.11.0.rc4-shutdown-libxml2-warning.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -75,7 +73,6 @@ This package provides non-Gem support for %{gem_name}.
 %prep
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %setup -q -n %{gem_name}-%{version} -a 1
 cp -a %{gem_name}-%{version}/{.,*} .
 mv ../%{gem_name}-%{version}.gemspec .
