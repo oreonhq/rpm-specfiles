@@ -1,8 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 35b4d5882d675c9ab3063d534b3c5fd51542fcb5ce0396eb9a67dc5b5c1ec3f6
-%global source1_hash 458dc0fe80fde08ff4298b362b3bce8219f519e3c323657b4f3e3fbc8a25fb99
+%global source0_hash 458dc0fe80fde08ff4298b362b3bce8219f519e3c323657b4f3e3fbc8a25fb99
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -14,10 +13,14 @@ Summary:        BlackMagic Design SDK for DeckLink
 
 License:        BSL-1.0
 URL:            https://www.blackmagicdesign.com/desktopvideo_sdk
-Source0:        %{name}-%{version}.tar.gz
-Source1:        %{name}-tarball.sh
+Source0:        %{name}-tarball.sh
 
 BuildArch:      noarch
+
+BuildRequires:  oreon-rpm-macros
+BuildRequires:  bash
+BuildRequires:  curl
+BuildRequires:  unzip
 
 %description
 This is a bare version of the DeckLink SDK from BlackMagic Design. The
@@ -43,12 +46,14 @@ approved MIT-like and compatible with the GPLv2.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-%autosetup
+sh %{SOURCE0}
+tar -xzf %{name}-%{version}.tar.gz
+cd %{name}-%{version}
 
 %build
 
 %install
+cd %{name}-%{version}
 install -d %{buildroot}%{_includedir}/decklink
 install -pm644 Linux/include/*.{h,cpp} %{buildroot}%{_includedir}/decklink
 
