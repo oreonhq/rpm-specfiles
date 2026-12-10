@@ -1,6 +1,6 @@
-diff -ruN yarl-orig/CHANGES/1592.packaging.rst yarl-new/CHANGES/1592.packaging.rst
---- yarl-orig/CHANGES/1592.packaging.rst	1969-12-31 16:00:00.000000000 -0800
-+++ yarl-new/CHANGES/1592.packaging.rst	2026-12-09 15:11:55.280504445 -0800
+CHANGES/1592.packaging.rst b/CHANGES/1592.packaging.rst
+--- a/CHANGES/1592.packaging.rst	1969-12-31 16:00:00.000000000 -0800
++++ b/CHANGES/1592.packaging.rst	2026-12-09 15:11:55.280504445 -0800
 @@ -0,0 +1,8 @@
 +Added an opt-out toggle for the PEP 517 backend exposed as the
 +``no-build-optimization-flags`` config setting and the
@@ -10,9 +10,9 @@ diff -ruN yarl-orig/CHANGES/1592.packaging.rst yarl-new/CHANGES/1592.packaging.r
 +downstream packagers (Linux distributions, Homebrew, MacPorts, ...) can
 +build with their own :envvar:`CFLAGS` and :envvar:`LDFLAGS` and keep debug
 +symbols -- by :user:`aiolibsbot`.
-diff -ruN yarl-orig/docs/conf.py yarl-new/docs/conf.py
---- yarl-orig/docs/conf.py	2026-09-15 11:33:08.586303700 -0700
-+++ yarl-new/docs/conf.py	2026-12-09 15:11:55.281132825 -0800
+docs/conf.py b/docs/conf.py
+--- a/docs/conf.py	2026-09-15 11:33:08.586303700 -0700
++++ b/docs/conf.py	2026-12-09 15:11:55.281132825 -0800
 @@ -445,6 +445,7 @@
  nitpicky = True
  nitpick_ignore = [
@@ -21,9 +21,9 @@ diff -ruN yarl-orig/docs/conf.py yarl-new/docs/conf.py
  ]
  
  # -- Options for towncrier_draft extension -----------------------------------
-diff -ruN yarl-orig/docs/spelling_wordlist.txt yarl-new/docs/spelling_wordlist.txt
---- yarl-orig/docs/spelling_wordlist.txt	2026-09-15 11:33:08.586668300 -0700
-+++ yarl-new/docs/spelling_wordlist.txt	2026-12-09 15:11:55.281050945 -0800
+docs/spelling_wordlist.txt b/docs/spelling_wordlist.txt
+--- a/docs/spelling_wordlist.txt	2026-09-15 11:33:08.586668300 -0700
++++ b/docs/spelling_wordlist.txt	2026-12-09 15:11:55.281050945 -0800
 @@ -6,6 +6,7 @@
  Cython
  Deprecations
@@ -40,9 +40,9 @@ diff -ruN yarl-orig/docs/spelling_wordlist.txt yarl-new/docs/spelling_wordlist.t
  uncompiled
  unencoded
  unobvious
-diff -ruN yarl-orig/packaging/pep517_backend/_backend.py yarl-new/packaging/pep517_backend/_backend.py
---- yarl-orig/packaging/pep517_backend/_backend.py	2026-09-15 11:33:08.587139100 -0700
-+++ yarl-new/packaging/pep517_backend/_backend.py	2026-12-09 15:11:55.280603154 -0800
+packaging/pep517_backend/_backend.py b/packaging/pep517_backend/_backend.py
+--- a/packaging/pep517_backend/_backend.py	2026-09-15 11:33:08.587139100 -0700
++++ b/packaging/pep517_backend/_backend.py	2026-12-09 15:11:55.280603154 -0800
 @@ -97,6 +97,23 @@
  PURE_PYTHON_ENV_VAR = 'YARL_NO_EXTENSIONS'
  """Environment variable name toggle used to opt out of making C-exts."""
@@ -105,9 +105,9 @@ diff -ruN yarl-orig/packaging/pep517_backend/_backend.py yarl-new/packaging/pep5
              original_source_directory=original_src_dir,
              temporary_build_directory=tmp_build_dir,
          ):
-diff -ruN yarl-orig/packaging/pep517_backend/_cython_configuration.py yarl-new/packaging/pep517_backend/_cython_configuration.py
---- yarl-orig/packaging/pep517_backend/_cython_configuration.py	2026-09-15 11:33:08.587139100 -0700
-+++ yarl-new/packaging/pep517_backend/_cython_configuration.py	2026-12-09 15:11:55.280999233 -0800
+packaging/pep517_backend/_cython_configuration.py b/packaging/pep517_backend/_cython_configuration.py
+--- a/packaging/pep517_backend/_cython_configuration.py	2026-09-15 11:33:08.587139100 -0700
++++ b/packaging/pep517_backend/_cython_configuration.py	2026-12-09 15:11:55.280999233 -0800
 @@ -184,6 +184,7 @@
      env: dict[str, str],
      *,
