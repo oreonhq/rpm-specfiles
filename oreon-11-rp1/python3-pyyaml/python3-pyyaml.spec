@@ -8,7 +8,7 @@
 
 Name: python3-pyyaml
 Version: 6.0.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: YAML parser and emitter for Python
 License: MIT
 URL: https://pypi.org/project/pyyaml/
@@ -25,6 +25,8 @@ BuildRequires: gcc
 BuildRequires: libyaml-devel
 BuildRequires: pyproject-rpm-macros >= 1.24.0-2
 Requires: python3
+Provides: python3dist(pyyaml) = %{version}
+Provides: python3.15dist(pyyaml) = %{version}
 Requires: libyaml
 
 %description
