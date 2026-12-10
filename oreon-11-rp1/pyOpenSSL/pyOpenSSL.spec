@@ -17,6 +17,7 @@ URL:            https://pyopenssl.readthedocs.org/
 Source0:        %{pypi_source %{srcname} %{version}}
 
 Patch:          0001-Limit-list-of-elliptic-curves-tested-to-those-in-Fed.patch
+Patch1:         pyopenssl-tls13-master-key.patch
 
 BuildArch:      noarch
 
