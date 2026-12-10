@@ -1,0 +1,22 @@
+--- a/common/utils/vector.c
++++ b/common/utils/vector.c
+@@ -35,6 +35,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <stdbool.h>
++#include <stdint.h>
+ #include <unistd.h>
+ #include <errno.h>
+ #include <assert.h>
+@@ -76,6 +77,10 @@
+     newbytes = reqbytes;
+   }
+ 
++  if (newbytes > (size_t) PTRDIFF_MAX) {
++    errno = ENOMEM;
++    return -1;
++  }
+   *newcap_r = newcap;
+   *newbytes_r = newbytes;
+   return 0;
+ }

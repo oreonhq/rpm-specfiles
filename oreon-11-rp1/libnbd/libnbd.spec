@@ -29,6 +29,7 @@ Source1:        http://libguestfs.org/download/libnbd/%{source_directory}/%{name
 Source2:       https://download.libguestfs.org/rich@annexia.org-pubkey.txt
 
 Source3:        copy-patches.sh
+Patch0:         libnbd-vector-ptrdiff.patch
 
 %if 0%{verify_tarball_signature}
 BuildRequires: oreon-rpm-macros
