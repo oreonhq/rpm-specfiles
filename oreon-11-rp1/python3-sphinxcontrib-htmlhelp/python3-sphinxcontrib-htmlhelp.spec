@@ -23,9 +23,6 @@ BuildRequires: python3-build
 BuildRequires: python3-installer
 BuildRequires: python3-flit-core
 BuildRequires: python3-rpm-macros
-%if %{without bootstrap}
-BuildRequires: python3-sphinx
-%endif
 Requires: python3
 
 %description
