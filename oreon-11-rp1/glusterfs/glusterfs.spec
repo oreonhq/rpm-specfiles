@@ -803,17 +803,15 @@ install -m0644 -D glusterfs.sysusers.conf %{buildroot}%{_sysusersdir}/glusterfs.
 %endif
 exit 0
 
-%ldconfig_scriptlets libglusterfs0
+%ldconfig_scriptlets -n libglusterfs0
 
-%ldconfig_scriptlets libgfchangelog0
+%ldconfig_scriptlets -n libgfchangelog0
 
-%ldconfig_scriptlets libgfapi0
+%ldconfig_scriptlets -n libgfapi0
 
-%ldconfig_scriptlets libgfrpc0
+%ldconfig_scriptlets -n libgfrpc0
 
-%ldconfig_scriptlets libgfxdr0
-
-%ldconfig_scriptlets libgfglusterd0
+%ldconfig_scriptlets -n libgfxdr0
 
 %if ( 0%{!?_without_events:1} )
 %post events
