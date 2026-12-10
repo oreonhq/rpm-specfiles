@@ -239,6 +239,7 @@ BuildRequires: libxslt
 BuildRequires: gettext
 BuildRequires: systemd-rpm-macros
 BuildRequires: gawk
+BuildRequires: hostname
 %if %{with_native}
     %if %{with_libxl}
 BuildRequires: xen-devel
