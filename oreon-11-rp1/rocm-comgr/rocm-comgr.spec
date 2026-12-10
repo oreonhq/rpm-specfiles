@@ -81,6 +81,7 @@ cd amd/comgr
 %files
 %license amd/comgr/LICENSE.txt
 %doc amd/comgr/README.md
+%{_docdir}/amd_comgr/
 %{_libdir}/libamd_comgr.so.*
 
 %files devel
