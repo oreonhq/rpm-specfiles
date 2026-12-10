@@ -290,12 +290,29 @@ EOF
   -D system_user=pulse \
   -D system_group=pulse \
   -D access_group=pulse-access \
-  -D jack=%{?enable_jack:enabled}%{!?enable_jack:disabled} \
-  -D lirc=%{?enable_lirc:enabled}%{!?enable_lirc:disabled} \
+%if 0%{?enable_jack}
+  -D jack=enabled \
+%else
+  -D jack=disabled \
+%endif
+%if 0%{?enable_lirc}
+  -D lirc=enabled \
+%else
+  -D lirc=disabled \
+%endif
   -D tcpwrap=disabled \
-  -D bluez5=%{?with_bootstrap:disabled}%{!?with_bootstrap:enabled} \
-  -D gstreamer=%{?enable_gstreamer:enabled}%{!?enable_gstreamer:disabled} \
-  -D bluez5-gstreamer=%{?enable_gstreamer:enabled}%{!?enable_gstreamer:disabled} \
+%if %{with bootstrap}
+  -D bluez5=disabled \
+%else
+  -D bluez5=enabled \
+%endif
+%if 0%{?enable_gstreamer}
+  -D gstreamer=enabled \
+  -D bluez5-gstreamer=enabled \
+%else
+  -D gstreamer=disabled \
+  -D bluez5-gstreamer=disabled \
+%endif
   -D gsettings=enabled \
   -D elogind=disabled \
   -D soxr=enabled \
