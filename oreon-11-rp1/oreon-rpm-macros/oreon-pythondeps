@@ -101,6 +101,32 @@ def marker_ok(marker):
     return False
 
 
+def prefix_match(name, ver):
+    base = ver[:-2]
+    parts = [p for p in base.split(".") if p != ""]
+    if not parts or not all(p.isdigit() for p in parts):
+        return f"python3dist({name})"
+    if len(parts) == 1:
+        lower = parts[0]
+        upper = str(int(parts[0]) + 1)
+    else:
+        lower = ".".join(parts) + ".0"
+        head = parts[:-1]
+        head[-1] = str(int(head[-1]) + 1)
+        upper = ".".join(head)
+    return f"(python3dist({name}) >= {lower} with python3dist({name}) < {upper})"
+
+
+def compatible(name, ver):
+    parts = [p for p in ver.split(".") if p.isdigit()]
+    if len(parts) < 2:
+        return f"python3dist({name}) >= {ver}"
+    head = parts[:-1]
+    head[-1] = str(int(head[-1]) + 1)
+    upper = ".".join(head)
+    return f"(python3dist({name}) >= {ver} with python3dist({name}) < {upper})"
+
+
 def require_lines(raw):
     raw = raw.strip()
     if ";" in raw:
@@ -126,10 +152,12 @@ def require_lines(raw):
             continue
         op, ver = mm.groups()
         ver = ver.strip()
-        if op == "==":
+        if op == "==" and ver.endswith(".*"):
+            lines.append(prefix_match(name, ver))
+        elif op == "==":
             lines.append(f"python3dist({name}) = {ver}")
         elif op == "~=":
-            lines.append(f"python3dist({name}) >= {ver}")
+            lines.append(compatible(name, ver))
         elif op == "!=":
             continue
         else:
