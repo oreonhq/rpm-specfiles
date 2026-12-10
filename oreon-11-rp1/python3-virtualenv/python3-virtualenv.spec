@@ -8,7 +8,7 @@
 
 Name: python3-virtualenv
 Version: 21.15.6
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Virtual Python environment builder
 License: MIT
 URL: https://pypi.org/project/virtualenv/
@@ -28,6 +28,8 @@ BuildRequires: python3-packaging
 BuildRequires: python3-platformdirs
 BuildRequires: python3-python-discovery
 Requires: python3
+Provides: python3dist(virtualenv) = %{version}
+Provides: python3.15dist(virtualenv) = %{version}
 Requires: python3-distlib
 Requires: python3-filelock
 Requires: python3-packaging
