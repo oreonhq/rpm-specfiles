@@ -229,6 +229,7 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: python3-docutils
 BuildRequires: meson >= 0.56.0
+BuildRequires: make
 BuildRequires: ninja-build
 BuildRequires: git-core
 BuildRequires: perl-interpreter
