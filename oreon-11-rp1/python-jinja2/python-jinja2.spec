@@ -10,7 +10,7 @@
 
 Name:           python-jinja2
 Version:        3.1.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        General purpose template engine
 License:        BSD-3-Clause
 URL:            https://palletsprojects.com/p/jinja/
@@ -37,6 +37,8 @@ environments.}
 
 %package -n python3-jinja2
 Summary:        %{summary}
+Provides:       python3dist(jinja2) = %{version}
+Provides:       python3.15dist(jinja2) = %{version}
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3-markupsafe >= 2
