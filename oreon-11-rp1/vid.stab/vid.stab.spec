@@ -25,6 +25,7 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires:  cmake
 BuildRequires:  orc-devel
+BuildRequires:  libomp-devel
 BuildRequires:  ninja-build
 Requires:       glibc
 Provides:	%{name}-libs = %{version}-%{release}
@@ -50,6 +51,7 @@ sed -i 's|return units_failed==0;|return units_failed>0;|' tests/testframework.c
 
 %build
 export CMAKE_POLICY_VERSION_MINIMUM=3.5
+export LDFLAGS="%{build_ldflags} -lomp"
 %cmake
 %cmake_build
 
