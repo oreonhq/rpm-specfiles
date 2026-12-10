@@ -113,6 +113,7 @@ BuildRequires:  libcanberra-devel
 %endif
 BuildRequires:  libuv-devel
 BuildRequires:  speexdsp-devel
+BuildRequires:  pkgconfig(opus)
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  libebur128-devel
 BuildRequires:  fftw-devel
