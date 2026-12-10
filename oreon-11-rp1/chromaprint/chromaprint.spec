@@ -6,9 +6,11 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond_with bootstrap
-
-%bcond ffmpeg %{?_with_bootstrap:0}%{!?_with_bootstrap:1}
+%if 0%{?with_bootstrap}
+%bcond ffmpeg 0
+%else
+%bcond ffmpeg 1
+%endif
 %global sover 1
 
 Name:           chromaprint
