@@ -27,6 +27,7 @@ BuildRequires:  rubygem(kramdown-parser-gfm)
 BuildRequires:  rubygem(mustache)
 BuildRequires:  rubygem(nokogiri)
 BuildRequires:  rubygem(test-unit)
+BuildRequires:  rubygem(rdoc)
 BuildArch:      noarch
 
 Requires:       groff-base
