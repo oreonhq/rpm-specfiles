@@ -10,7 +10,7 @@
 
 Name: python3-pyparsing
 Version: 3.3.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: pyparsing - Classes and methods to define and execute parsing grammars
 License: MIT
 URL: https://pypi.org/project/pyparsing/
@@ -23,6 +23,8 @@ BuildRequires: python3-build
 BuildRequires: python3-installer
 BuildRequires: python3-flit-core
 Requires: python3
+Provides: python3dist(pyparsing) = %{version}
+Provides: python3.15dist(pyparsing) = %{version}
 
 %description
 pyparsing - Classes and methods to define and execute parsing grammars
