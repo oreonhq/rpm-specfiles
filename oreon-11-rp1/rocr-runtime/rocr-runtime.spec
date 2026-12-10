@@ -81,6 +81,7 @@ Headers and CMake config files for the ROCr HSA runtime.
 
 %files
 %license LICENSE.txt
+%{_docdir}/rocr/
 %{_libdir}/libhsa-runtime64.so.*
 
 %files devel
