@@ -56,7 +56,6 @@ Patch27: net-tools-iface-name-too-long.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
-BuildRequires: gcc
 BuildRequires: make
 BuildRequires: bluez-libs-devel
 BuildRequires: gettext
@@ -121,7 +120,7 @@ export LDFLAGS="${RPM_LD_FLAGS} -pie -Wl,-z,now"
 
 make
 make ether-wake
-gcc ${RPM_OPT_FLAGS} ${RPM_LD_FLAGS} -o mii-diag mii-diag.c
+${CC} ${RPM_OPT_FLAGS} ${RPM_LD_FLAGS} -o mii-diag mii-diag.c
 
 %install
 mv man/de_DE man/de
