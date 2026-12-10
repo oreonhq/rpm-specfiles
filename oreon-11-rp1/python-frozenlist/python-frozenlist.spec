@@ -34,7 +34,7 @@ BuildRequires:  gcc
 
 %prep
 %oreon_sha256
-%autosetup -n frozenlist-%{version}
+%autosetup -n frozenlist-%{version} -p1
 
 %generate_buildrequires
 %pyproject_buildrequires
