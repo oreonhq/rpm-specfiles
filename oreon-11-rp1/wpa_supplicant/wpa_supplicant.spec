@@ -86,7 +86,7 @@ pushd wpa_supplicant
   make %{_smp_mflags} V=1
 %if %with gui
   make %{_smp_mflags} V=1 wpa_gui-qt4 QTDIR=%{_libdir}/qt6 \
-     QMAKE='%{qmake_qt6}' LRELEASE='%{_qt6_bindir}/lrelease'
+     QMAKE=%{_libdir}/qt6/bin/qmake LRELEASE=%{_libdir}/qt6/bin/lrelease
 %endif
   make eapol_test V=1
   make -C doc/docbook man V=1
