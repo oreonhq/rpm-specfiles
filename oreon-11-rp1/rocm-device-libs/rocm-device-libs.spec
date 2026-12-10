@@ -60,6 +60,7 @@ cd amd/device-libs
 %install
 cd amd/device-libs
 %cmake_install
+rm -rf %{buildroot}%{_docdir}/rocm-device-libs
 mkdir -p %{buildroot}%{_prefix}/lib/clang/23/lib
 ln -s %{_prefix}/lib/amdgcn %{buildroot}%{_prefix}/lib/clang/23/lib/amdgcn
 
