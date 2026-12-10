@@ -8,7 +8,7 @@
 
 Name: python3-tomlkit
 Version: 0.15.2
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Style preserving TOML library
 License: MIT
 URL: https://pypi.org/project/tomlkit/
