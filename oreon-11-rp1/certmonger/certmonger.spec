@@ -20,6 +20,7 @@ BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  gettext-devel
 BuildRequires:  pkgconf
+BuildRequires:  make
 BuildRequires:  clang
 BuildRequires:  systemd-devel
 BuildRequires:  systemd-rpm-macros
