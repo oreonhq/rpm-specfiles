@@ -25,14 +25,21 @@
 
 %bcond_without alsa
 %bcond_without vulkan
-%bcond gstreamer %{?with_bootstrap:0}%{!?with_bootstrap:1}
-
-%bcond pulse %{?with_bootstrap:0}%{!?with_bootstrap:1}
-%bcond jack %{?with_bootstrap:0}%{!?with_bootstrap:1}
-
-%bcond jackserver_plugin %{?with_bootstrap:0}%{!?with_bootstrap:1}
-%bcond libmysofa %{?with_bootstrap:0}%{!?with_bootstrap:1}
-%bcond lv2 %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%if 0%{?with_bootstrap}
+%bcond gstreamer 0
+%bcond pulse 0
+%bcond jack 0
+%bcond jackserver_plugin 0
+%bcond libmysofa 0
+%bcond lv2 0
+%else
+%bcond gstreamer 1
+%bcond pulse 1
+%bcond jack 1
+%bcond jackserver_plugin 1
+%bcond libmysofa 1
+%bcond lv2 1
+%endif
 %bcond_with roc
 %bcond_with ffado
 %bcond_with onnx
@@ -40,7 +47,11 @@
 %if ("%{_arch}" == "s390x") || ("%{_arch}" == "ppc64le")
 %bcond_with libcamera_plugin
 %else
-%bcond libcamera_plugin %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%if 0%{?with_bootstrap}
+%bcond libcamera_plugin 0
+%else
+%bcond libcamera_plugin 1
+%endif
 %endif
 
 %bcond_without v4l2
@@ -427,7 +438,18 @@ cp %{SOURCE1} subprojects/packagefiles/
 
 %build
 %meson \
-    -D docs=enabled -D man=enabled -D gstreamer=%{?with_gstreamer:enabled}%{!?with_gstreamer:disabled} -D libsystemd=enabled	\
+    -D docs=enabled -D man=enabled \
+%if %{with gstreamer}
+    -D gstreamer=enabled \
+%else
+    -D gstreamer=disabled \
+%endif
+%if %{with pulse}
+    -D libpulse=enabled \
+%else
+    -D libpulse=disabled \
+%endif
+    -D libsystemd=enabled	\
     -D systemd-user-service=enabled 						\
     -D sdl2=disabled 								\
     -D audiotestsrc=disabled -D videotestsrc=disabled				\
@@ -440,14 +462,30 @@ cp %{SOURCE1} subprojects/packagefiles/
     -D session-managers=[] 							\
     -D rtprio-server=60 -D rtprio-client=55 -D rlimits-rtprio=70		\
     -D snap=disabled								\
-    %{!?with_jack:-D pipewire-jack=disabled} 					\
-    %{!?with_jackserver_plugin:-D jack=disabled} 				\
-    %{!?with_libcamera_plugin:-D libcamera=disabled} 				\
-    %{?with_jack:-D jack-devel=true} 						\
-    %{!?with_alsa:-D pipewire-alsa=disabled}					\
-    %{?with_vulkan:-D vulkan=enabled}						\
-    %{!?with_libmysofa:-D libmysofa=disabled}					\
-    %{!?with_lv2:-D lv2=disabled}						\
+%if !%{with jack}
+    -D pipewire-jack=disabled \
+%else
+    -D jack-devel=true \
+%endif
+%if !%{with jackserver_plugin}
+    -D jack=disabled \
+%endif
+%if !%{with libcamera_plugin}
+    -D libcamera=disabled \
+%endif
+%if %{with alsa}
+%else
+    -D pipewire-alsa=disabled \
+%endif
+%if %{with vulkan}
+    -D vulkan=enabled \
+%endif
+%if !%{with libmysofa}
+    -D libmysofa=disabled \
+%endif
+%if !%{with lv2}
+    -D lv2=disabled \
+%endif
     %{!?with_onnx:-D onnxruntime=disabled}					\
     %{!?with_roc:-D roc=disabled}						\
     %{!?with_ffado:-D libffado=disabled}					\
