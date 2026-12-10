@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 35f1008184c13de55793fa292b62a0c10739f1294f401a3b6a772edc145a4b3b
-%global source1_hash a871d912b8ec3d7bfe8908278e1b2c85ce7d773c027a484231dc1cce15eafddd
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -20,7 +19,6 @@ Summary:        A Unicode line-breaking library
 License:        Zlib
 URL:            %forgeurl
 Source0:        %forgesource
-Source1:        libunibreak-test-data.tar.gz
 
 Patch0:         0000-offline-files.patch
 Patch1:         0001-remove-unused-variable.patch
@@ -51,10 +49,7 @@ developing applications that use %{name}.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %forgeautosetup -p1
-
-tar xzf %{SOURCE1}
 
 sed -r -i 's|^(#!/usr/bin/)env (python)|\1\23|' src/*.py
 chmod a+x src/*.py
