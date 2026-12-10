@@ -671,6 +671,9 @@ EOF
 %endif
 
 %{_libdir}/gstreamer-%{majorminor}/libgstdebugutilsbad.so
+%if %{with dc1394}
+%{_libdir}/gstreamer-%{majorminor}/libgstdc1394.so
+%endif
 
 %if %{with extras}
 %files extras
@@ -680,9 +683,6 @@ EOF
 %{_libdir}/gstreamer-%{majorminor}/libgstavtp.so
 %{_libdir}/gstreamer-%{majorminor}/libgstbs2b.so
 %{_libdir}/gstreamer-%{majorminor}/libgstchromaprint.so
-%if %{with dc1394}
-%{_libdir}/gstreamer-%{majorminor}/libgstdc1394.so
-%endif
 %{_libdir}/gstreamer-%{majorminor}/libgstdecklink.so
 %{_libdir}/gstreamer-%{majorminor}/libgstdtsdec.so
 %{_libdir}/gstreamer-%{majorminor}/libgstflite.so
