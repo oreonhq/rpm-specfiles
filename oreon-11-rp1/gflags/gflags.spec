@@ -8,7 +8,7 @@
 
 Name:           gflags
 Version:        2.2.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Library for commandline flag processing
 
 License:        LicenseRef-Callaway-BSD
@@ -32,6 +32,7 @@ they're used.
 Summary:        Development files for %{name}
 
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Provides:       cmake(gflags) = %{version}
 
 %description devel
 This package contains development files for %{name}.
