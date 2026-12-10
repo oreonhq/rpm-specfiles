@@ -274,6 +274,7 @@ BuildRequires: libiscsi-devel
     %endif
 BuildRequires: parted-devel
 BuildRequires: device-mapper-devel
+BuildRequires: pkgconfig(devmapper)
     %if %{with_storage_rbd}
 BuildRequires: librados-devel
 BuildRequires: librbd-devel
