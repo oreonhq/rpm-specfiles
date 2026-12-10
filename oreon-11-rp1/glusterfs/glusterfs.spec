@@ -830,8 +830,6 @@ fi
 exit 0
 %endif
 
-%ldconfig_scriptlets libs
-
 %if ( 0%{!?_without_server:1} )
 %post server
 %systemd_post glusterd
