@@ -14,7 +14,7 @@ Summary:        Protocol Buffers - Google's data interchange format
 Name:           protobuf
 Version:        33.5
 %global so_version 33
-Release:        1%{?dist}
+Release:        2%{?dist}
 
 %global version_protoc %{version}
 %global version_cpp 6.%{version}
@@ -97,6 +97,8 @@ Requires:       zlib-devel
 Provides:       protobuf-lite-devel = %{version_cpp}-%{release}
 Provides:       bundled(utf8_range) = 1.0
 Provides:       upb-static
+Provides:       cmake(utf8_range)
+Provides:       pkgconfig(utf8_range)
 
 Obsoletes:      protobuf-lite-devel < 3.25.1-4
 Obsoletes:      protobuf-lite-static < 3.19.6-4
