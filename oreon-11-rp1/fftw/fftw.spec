@@ -38,7 +38,6 @@ Patch2:         fftw-quad-clang.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires:  gcc-gfortran
-BuildRequires:  libquadmath-devel
 
 %global quad 0
 %ifarch %{ix86} x86_64 ia64
@@ -49,6 +48,7 @@ BuildRequires:  libquadmath-devel
 %global nprec 3
 %if %{quad}
 %global nprec 4
+BuildRequires:  libquadmath-devel
 %endif
 %global nmpiprec 3
 
