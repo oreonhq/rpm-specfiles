@@ -62,13 +62,13 @@ Headers and CMake config files for the ROCr HSA runtime.
 %autosetup -n rocr-runtime -p1
 
 %build
-%cmake \\
-  -DCMAKE_C_COMPILER=%{_bindir}/clang \\
-  -DCMAKE_CXX_COMPILER=%{_bindir}/clang++ \\
-  -DCMAKE_PREFIX_PATH="%{_libdir}/llvm23;%{_prefix}" \\
-  -DLLVM_DIR=%{llvm_cmake} \\
-  -DClang_DIR=%{clang_cmake} \\
-  -DBUILD_SHARED_LIBS=ON \\
+%cmake \
+  -DCMAKE_C_COMPILER=%{_bindir}/clang \
+  -DCMAKE_CXX_COMPILER=%{_bindir}/clang++ \
+  -DCMAKE_PREFIX_PATH="%{_libdir}/llvm23;%{_prefix}" \
+  -DLLVM_DIR=%{llvm_cmake} \
+  -DClang_DIR=%{clang_cmake} \
+  -DBUILD_SHARED_LIBS=ON \
   -DCMAKE_DISABLE_FIND_PACKAGE_rocprofiler-register=ON
 %cmake_build
 
