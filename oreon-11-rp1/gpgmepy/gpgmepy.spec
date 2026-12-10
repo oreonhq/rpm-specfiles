@@ -51,7 +51,7 @@ mv src gpg
 %pyproject_save_files gpg
 
 %check
-ln -s build python3-gpg
+ln -s build python-gpg
 cd tests
 make check
 
