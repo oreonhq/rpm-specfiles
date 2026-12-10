@@ -8,7 +8,7 @@
 
 Name: python3-alabaster
 Version: 1.0.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: A light, configurable Sphinx theme
 License: BSD License
 URL: https://pypi.org/project/alabaster/
@@ -21,6 +21,8 @@ BuildRequires: python3-build
 BuildRequires: python3-installer
 BuildRequires: python3-flit-core
 Requires: python3
+Provides: python3dist(alabaster) = %{version}
+Provides: python3.15dist(alabaster) = %{version}
 
 %description
 A light, configurable Sphinx theme
