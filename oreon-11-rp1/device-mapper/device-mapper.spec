@@ -9,7 +9,7 @@
 
 Name: device-mapper
 Version: 2.03.31
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Device mapper library
 License: LGPL-2.1-or-later
 URL: https://sourceware.org/lvm2/
@@ -39,7 +39,7 @@ device-mapper is the library behind libcryptsetup.
 %autosetup -n LVM2.%{version} -p1
 
 %build
-%oreon_configure --enable-selinux --disable-udev-sync --disable-static
+%oreon_configure --enable-selinux --disable-udev-sync --disable-static --enable-pkgconfig --with-usrlibdir=%{_libdir}
 make %{?_smp_mflags} device-mapper
 
 %install
