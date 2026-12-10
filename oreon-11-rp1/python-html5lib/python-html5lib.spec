@@ -34,6 +34,9 @@ BuildRequires:  python3-devel
 
 BuildRequires:  python3dist(pytest)
 BuildRequires:  python3dist(pytest-expect)
+BuildRequires:  python3dist(chardet) >= 2.2
+BuildRequires:  python3dist(genshi)
+BuildRequires:  python3dist(webencodings)
 
 %description
 A python based HTML parser/tokenizer based on the WHATWG HTML5 
