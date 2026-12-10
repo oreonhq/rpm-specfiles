@@ -11,7 +11,7 @@
 
 Name:           urw-base35-fonts
 Version:        20200910
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Core Font Set containing 35 freely distributable fonts
 License:        AGPL-3.0-only WITH PS-or-PDF-font-exception-20170817
 URL:            https://github.com/ArtifexSoftware/urw-base35-fonts
@@ -25,6 +25,7 @@ BuildRequires:  oreon-rpm-macros
 
 Requires:       fontconfig
 Provides:       urw-base35-fonts-devel = %{version}-%{release}
+Provides:       urw-fonts = %{version}-%{release}
 
 %description
 The (URW)++ Core Font Set Level 2 contains 35 freely distributable fonts that
