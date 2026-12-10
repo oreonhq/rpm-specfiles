@@ -161,7 +161,7 @@ Version:        2.44
 #   generator to make the generated requires interchangeable between Rawhide
 #   and ELN (.elnYY < .fcXX).
 %global baserelease 2
-Release:        1%{?dist}
+Release:        2%{?dist}
 
 # Licenses:
 #
@@ -358,6 +358,7 @@ Patch17:        glibc-cs-path.patch
 Patch18:        glibc-rh2426825.patch
 Patch19:        glibc-rh2457183-1.patch
 Patch20:        glibc-rh2457183-2.patch
+Patch21:        glibc-clang-fortify-unused.patch
 
 ##############################################################################
 # Continued list of core "glibc" package information:

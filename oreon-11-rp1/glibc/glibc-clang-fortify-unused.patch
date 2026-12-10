@@ -1,0 +1,15 @@
+--- a/misc/sys/cdefs.h
++++ b/misc/sys/cdefs.h
+@@ -218,7 +218,11 @@
+ #if defined __clang_major__ && __clang_major__ >= 5
+ # define __fortify_use_clang 1
+ 
+-# define __fortify_function_error_function static __attribute__((__unused__))
++# if __clang_major__ >= 19
++#  define __fortify_function_error_function static __attribute__((__maybe_unused__))
++# else
++#  define __fortify_function_error_function static __attribute__((__unused__))
++# endif
+ 
+ # define __fortify_clang_pass_object_size_n(n) \
+   __attribute__ ((__pass_object_size__ (n)))
