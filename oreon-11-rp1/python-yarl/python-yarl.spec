@@ -33,7 +33,7 @@ BuildRequires:  gcc
 
 %prep
 %oreon_sha256
-%autosetup -n yarl-%{version}
+%autosetup -n yarl-%{version} -p1
 
 %generate_buildrequires
 export YARL_NO_BUILD_OPTIMIZATION_FLAGS=1

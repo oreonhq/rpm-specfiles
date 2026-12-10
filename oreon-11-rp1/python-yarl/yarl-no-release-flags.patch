@@ -1,4 +1,4 @@
-CHANGES/1592.packaging.rst b/CHANGES/1592.packaging.rst
+diff --git a/CHANGES/1592.packaging.rst b/CHANGES/1592.packaging.rst
 --- a/CHANGES/1592.packaging.rst	1969-12-31 16:00:00.000000000 -0800
 +++ b/CHANGES/1592.packaging.rst	2026-12-09 15:11:55.280504445 -0800
 @@ -0,0 +1,8 @@
@@ -10,7 +10,7 @@ CHANGES/1592.packaging.rst b/CHANGES/1592.packaging.rst
 +downstream packagers (Linux distributions, Homebrew, MacPorts, ...) can
 +build with their own :envvar:`CFLAGS` and :envvar:`LDFLAGS` and keep debug
 +symbols -- by :user:`aiolibsbot`.
-docs/conf.py b/docs/conf.py
+diff --git a/docs/conf.py b/docs/conf.py
 --- a/docs/conf.py	2026-09-15 11:33:08.586303700 -0700
 +++ b/docs/conf.py	2026-12-09 15:11:55.281132825 -0800
 @@ -445,6 +445,7 @@
@@ -21,7 +21,7 @@ docs/conf.py b/docs/conf.py
  ]
  
  # -- Options for towncrier_draft extension -----------------------------------
-docs/spelling_wordlist.txt b/docs/spelling_wordlist.txt
+diff --git a/docs/spelling_wordlist.txt b/docs/spelling_wordlist.txt
 --- a/docs/spelling_wordlist.txt	2026-09-15 11:33:08.586668300 -0700
 +++ b/docs/spelling_wordlist.txt	2026-12-09 15:11:55.281050945 -0800
 @@ -6,6 +6,7 @@
@@ -40,7 +40,7 @@ docs/spelling_wordlist.txt b/docs/spelling_wordlist.txt
  uncompiled
  unencoded
  unobvious
-packaging/pep517_backend/_backend.py b/packaging/pep517_backend/_backend.py
+diff --git a/packaging/pep517_backend/_backend.py b/packaging/pep517_backend/_backend.py
 --- a/packaging/pep517_backend/_backend.py	2026-09-15 11:33:08.587139100 -0700
 +++ b/packaging/pep517_backend/_backend.py	2026-12-09 15:11:55.280603154 -0800
 @@ -97,6 +97,23 @@
@@ -105,7 +105,7 @@ packaging/pep517_backend/_backend.py b/packaging/pep517_backend/_backend.py
              original_source_directory=original_src_dir,
              temporary_build_directory=tmp_build_dir,
          ):
-packaging/pep517_backend/_cython_configuration.py b/packaging/pep517_backend/_cython_configuration.py
+diff --git a/packaging/pep517_backend/_cython_configuration.py b/packaging/pep517_backend/_cython_configuration.py
 --- a/packaging/pep517_backend/_cython_configuration.py	2026-09-15 11:33:08.587139100 -0700
 +++ b/packaging/pep517_backend/_cython_configuration.py	2026-12-09 15:11:55.280999233 -0800
 @@ -184,6 +184,7 @@
