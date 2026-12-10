@@ -17,7 +17,6 @@ License:        Apache-2.0 WITH LLVM-exception
 URL:            https://github.com/ROCm/llvm-project
 Source0:        https://github.com/ROCm/llvm-project/archive/therock-10.1.tar.gz#/llvm-project-%{version}.tar.gz
 Patch0:         rocm-comgr-6.4.1-extend-isa-compatibility-check.patch
-Patch1:         rocm-comgr-6.1.0-dont-add-nogpulib.patch
 Patch2:         rocm-comgr-10.1.0-llvm-23-compat.patch
 Patch3:         rocm-comgr-10.1.0-llvm-23-gpu-rdc.patch
 Patch4:         rocm-comgr-10.1.0-test-llvm-dylib.patch
