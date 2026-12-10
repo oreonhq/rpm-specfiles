@@ -8,6 +8,7 @@
 %oreon_bootstrap
 
 %bcond_with check
+%global debug_package %{nil}
 
 Name: poppler-data
 Version: 0.4.12
