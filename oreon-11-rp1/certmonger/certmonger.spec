@@ -13,6 +13,7 @@ Summary:        Certificate status monitor and enrollment client
 License:        GPL-3.0-or-later
 URL:            https://codeberg.org/freeipa/certmonger
 Source0:        https://codeberg.org/freeipa/certmonger/archive/%{version}.tar.gz
+Patch0:         certmonger-nss-replace-cert.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  autoconf
