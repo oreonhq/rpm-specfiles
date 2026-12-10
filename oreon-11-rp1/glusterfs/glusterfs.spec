@@ -107,6 +107,7 @@ Source8:          glusterfsd.init
 Patch0001:        0001-configure.ac.patch
 Patch0002:        0002-contrib-aclocal-python.m4.patch
 Patch0003:        0003-makefile-am-subdirs.patch
+Patch0004:        0004-gfapi-clang-symver.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -644,6 +645,7 @@ echo '%{source8_hash}  %{SOURCE8}' | sha256sum -c -
 %endif
 %patch 0002 -p1
 %patch 0003 -p1
+%patch 0004 -p1
 %if ( ! %{_usepython3} )
 echo "fixing python shebangs..."
 for f in api events extras geo-replication libglusterfs tools xlators; do

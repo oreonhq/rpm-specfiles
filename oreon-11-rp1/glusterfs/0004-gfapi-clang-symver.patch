@@ -1,0 +1,11 @@
+--- a/api/src/glfs-internal.h
++++ b/api/src/glfs-internal.h
+@@ -79,7 +79,7 @@
+ #ifndef GFAPI_PRIVATE
+ #define GFAPI_PRIVATE(sym, ver) /**/
+ #endif
+-#if __GNUC__ >= 10
++#if defined(__clang__) || __GNUC__ >= 10
+ #define GFAPI_SYMVER_PUBLIC_DEFAULT(fn, ver)                                   \
+     __attribute__((__symver__(STR(fn) "@@GFAPI_" STR(ver))))
+ 
