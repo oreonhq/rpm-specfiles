@@ -52,13 +52,20 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %autosetup -n %{modname}-%{version} -p1
 cp -f %{SOURCE2} src/_bcrypt/Cargo.lock
 tar -C src/_bcrypt -xf %{SOURCE1}
-mkdir -p src/_bcrypt/.cargo
+mkdir -p .cargo src/_bcrypt/.cargo
 cat > src/_bcrypt/.cargo/config.toml << 'EOF'
 [source.crates-io]
 replace-with = "vendored-sources"
 
 [source.vendored-sources]
 directory = "vendor"
+EOF
+cat > .cargo/config.toml << 'EOF'
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "src/_bcrypt/vendor"
 EOF
 
 %generate_buildrequires
