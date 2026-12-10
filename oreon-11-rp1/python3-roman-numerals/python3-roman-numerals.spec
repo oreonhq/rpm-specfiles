@@ -8,7 +8,7 @@
 
 Name: python3-roman-numerals
 Version: 4.1.0
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Manipulate well-formed Roman numerals
 License: MIT
 URL: https://pypi.org/project/roman-numerals/
@@ -22,6 +22,8 @@ BuildRequires: python3-build
 BuildRequires: python3-installer
 BuildRequires: python3-flit-core
 Requires: python3
+Provides: python3dist(roman-numerals) = %{version}
+Provides: python3.15dist(roman-numerals) = %{version}
 
 %description
 Manipulate well-formed Roman numerals
