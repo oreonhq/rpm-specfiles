@@ -56,7 +56,7 @@ Certmonger monitors certificates and asks a CA to renew them.
 
 %prep
 %oreon_sha256
-%autosetup -n certmonger
+%autosetup -n certmonger -p1
 
 %build
 autoreconf -fi
