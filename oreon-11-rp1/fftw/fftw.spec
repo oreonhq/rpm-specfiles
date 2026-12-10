@@ -33,10 +33,12 @@ License:        GPL-2.0-or-later AND MIT AND BSD-2-Clause
 URL:            http://www.fftw.org
 Source0:        http://www.fftw.org/fftw-%{version}.tar.gz
 Patch1:         fix_autotools_build.patch
+Patch2:         fftw-quad-clang.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires:  gcc-gfortran
+BuildRequires:  libquadmath-devel
 
 %global quad 0
 %ifarch %{ix86} x86_64 ia64
