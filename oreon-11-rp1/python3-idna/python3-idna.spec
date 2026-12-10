@@ -8,7 +8,7 @@
 
 Name: python3-idna
 Version: 3.20
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Internationalized Domain Names in Applications (IDNA)
 License: MIT
 URL: https://pypi.org/project/idna/
