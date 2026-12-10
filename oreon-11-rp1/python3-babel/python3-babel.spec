@@ -8,7 +8,7 @@
 
 Name: python3-babel
 Version: 2.18.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Internationalization utilities
 License: BSD-3-Clause
 URL: https://pypi.org/project/babel/
@@ -24,6 +24,8 @@ BuildRequires: python3-setuptools
 Requires: python3
 Provides: python3dist(babel) = %{version}
 Provides: python3dist(Babel) = %{version}
+Provides: python3.15dist(babel) = %{version}
+Provides: python3.15dist(Babel) = %{version}
 
 %description
 Internationalization utilities
