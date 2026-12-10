@@ -8,7 +8,7 @@
 
 Name: python3-python-discovery
 Version: 1.9.5
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Discover Python interpreters
 License: MIT
 URL: https://pypi.org/project/python-discovery/
@@ -24,6 +24,8 @@ BuildRequires: python3-hatchling
 BuildRequires: python3-hatch-vcs
 BuildRequires: python3-hatch-fancy-pypi-readme
 Requires: python3
+Provides: python3dist(python-discovery) = %{version}
+Provides: python3.15dist(python-discovery) = %{version}
 
 %description
 Discover Python interpreters
