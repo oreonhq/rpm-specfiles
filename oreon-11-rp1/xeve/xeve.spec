@@ -1,8 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e9840ccee5ae117fde92bc28c33563083eb3cdd80df24077d2b574be3f502d11
-%global source1_hash e1122b7dab1e3650b53336196778756f1494ab2ab3b7e7808681716a85237e20
+%global source0_hash 5d1249212f431816b4723937c9ec8491b45ee1bb75c0f46692deaf7f59fbf19c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -14,8 +13,7 @@ Summary:        Reference MPEG-5 Part 1 (EVC) encoder
 
 License:        BSD-3-Clause
 URL:            https://github.com/mpeg5/xeve
-Source0:        %{name}-free-%{version}.tar.gz
-Source1:        %{name}_gen_free_tarball.sh
+Source0:        https://github.com/mpeg5/xeve/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Patch0:         xeve-fix-build-i386.patch
 
 BuildRequires: oreon-rpm-macros
@@ -62,8 +60,8 @@ developing applications that use %{name}.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1
+rm -rf src_main
 
 echo "v%{version}" > version.txt
 
