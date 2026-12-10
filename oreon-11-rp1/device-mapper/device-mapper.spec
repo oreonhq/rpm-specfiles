@@ -30,6 +30,7 @@ device-mapper is the library behind libcryptsetup.
 %package devel
 Summary: Device mapper library
 Requires: device-mapper%{?_isa} = %{version}-%{release}
+Provides: pkgconfig(devmapper) = %{version}
 
 %description devel
 device-mapper is the library behind libcryptsetup.
