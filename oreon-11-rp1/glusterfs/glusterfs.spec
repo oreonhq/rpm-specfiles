@@ -660,6 +660,7 @@ EOF
 %set_build_flags
 export CFLAGS="$(echo $CFLAGS) -DUATOMIC_NO_LINK_ERROR"
 %endif
+export LDFLAGS="$LDFLAGS -Wl,--undefined-version"
 sed -i -e 's/--quiet//' configure.ac
 echo "v%{version}-0" > VERSION
 cat VERSION
