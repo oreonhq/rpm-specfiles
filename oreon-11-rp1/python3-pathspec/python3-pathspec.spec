@@ -8,7 +8,7 @@
 
 Name: python3-pathspec
 Version: 1.1.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Utility library for gitignore style pattern matching of file paths.
 License: Mozilla Public License 2.0 (MPL 2.0)
 URL: https://pypi.org/project/pathspec/
