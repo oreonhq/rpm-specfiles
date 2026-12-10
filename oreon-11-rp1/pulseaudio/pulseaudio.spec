@@ -279,6 +279,7 @@ EOF
 %endif
 
 %build
+export LDFLAGS="$LDFLAGS -Wl,--undefined-version"
 %meson \
   -D client=true \
   -D valgrind=disabled \
