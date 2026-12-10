@@ -70,6 +70,8 @@ Summary: Development files for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: qt6-qtbase-devel%{?_isa}
 Requires: qt6-qtdeclarative-devel%{?_isa}
+Provides: cmake(Qt6Quick3D) = %{version}
+Provides: cmake(Qt6Quick3DRuntimeRender) = %{version}
 %description devel
 %{summary}.
 
