@@ -17,7 +17,7 @@
 Summary: Qt6 - QtDeclarative component
 Name:    qt6-%{qt_module}
 Version: 6.12.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://www.qt.io
@@ -66,6 +66,10 @@ Requires:  %{name}%{?_isa} = %{version}-%{release}
 Requires:  qt6-qtbase-devel%{?_isa}
 Obsoletes: qt6-qtquickcontrols2-devel < 6.2.0~beta3-1
 Provides:  qt6-qtquickcontrols2-devel = %{version}-%{release}
+Provides:  cmake(Qt6Qml) = %{version}
+Provides:  cmake(Qt6Quick) = %{version}
+Provides:  cmake(Qt6QuickWidgets) = %{version}
+Provides:  cmake(Qt6QuickControls2) = %{version}
 %description devel
 %{summary}.
 
