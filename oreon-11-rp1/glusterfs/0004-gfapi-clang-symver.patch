@@ -5,7 +5,32 @@
  #define GFAPI_PRIVATE(sym, ver) /**/
  #endif
 -#if __GNUC__ >= 10
-+#if defined(__clang__) || __GNUC__ >= 10
++#if !defined(__clang__) && __GNUC__ >= 10
  #define GFAPI_SYMVER_PUBLIC_DEFAULT(fn, ver)                                   \
      __attribute__((__symver__(STR(fn) "@@GFAPI_" STR(ver))))
  
+@@ -94,16 +94,20 @@
+ 
+ #else
+ #define GFAPI_SYMVER_PUBLIC_DEFAULT(fn, ver)                                   \
+-    asm(".symver pub_" STR(fn) ", " STR(fn) "@@GFAPI_" STR(ver));
++    asm(".symver pub_" STR(fn) ", " STR(fn) "@@GFAPI_" STR(ver));              \
++    __attribute__((used))
+ 
+ #define GFAPI_SYMVER_PRIVATE_DEFAULT(fn, ver)                                  \
+-    asm(".symver priv_" STR(fn) ", " STR(fn) "@@GFAPI_PRIVATE_" STR(ver));
++    asm(".symver priv_" STR(fn) ", " STR(fn) "@@GFAPI_PRIVATE_" STR(ver));     \
++    __attribute__((used))
+ 
+ #define GFAPI_SYMVER_PUBLIC(fn1, fn2, ver)                                     \
+-    asm(".symver pub_" STR(fn1) ", " STR(fn2) "@GFAPI_" STR(ver));
++    asm(".symver pub_" STR(fn1) ", " STR(fn2) "@GFAPI_" STR(ver));             \
++    __attribute__((used))
+ 
+ #define GFAPI_SYMVER_PRIVATE(fn1, fn2, ver)                                    \
+-    asm(".symver priv_" STR(fn1) ", " STR(fn2) "@GFAPI_PRIVATE_" STR(ver));
++    asm(".symver priv_" STR(fn1) ", " STR(fn2) "@GFAPI_PRIVATE_" STR(ver));    \
++    __attribute__((used))
+ #endif
+ #define STR(str) #str
+ #else
