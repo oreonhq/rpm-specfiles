@@ -8,7 +8,7 @@
 
 Name: python3-docutils
 Version: 0.22.4
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Docutils -- Python Documentation Utilities
 License: BSD License
 URL: https://pypi.org/project/docutils/
@@ -23,6 +23,8 @@ BuildRequires: python3-installer
 BuildRequires: python3-flit-core
 Requires: python3
 Provides: /usr/bin/rst2man
+Provides: python3dist(docutils) = %{version}
+Provides: python3.15dist(docutils) = %{version}
 
 %description
 Docutils -- Python Documentation Utilities
