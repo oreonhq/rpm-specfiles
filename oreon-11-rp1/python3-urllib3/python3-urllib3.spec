@@ -10,7 +10,7 @@
 
 Name: python3-urllib3
 Version: 2.8.0
-Release: 2%{?dist}
+Release:        3%{?dist}
 Summary: HTTP library with thread-safe connection pooling, file post, and more.
 License: MIT
 URL: https://pypi.org/project/urllib3/
