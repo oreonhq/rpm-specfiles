@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 78c51bcf21b54e58bb6329accbb4dae03b2ed79b520f9a01e734bd9de530953f
+%global source0_hash 250a9a213551795f7f11ea44ae1013a1a9ee2dbb910dc2616a954797bd0e272f
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -13,7 +13,7 @@ Summary:        Audio Plugin Standard
 
 License:        ISC
 URL:            https://lv2plug.in
-Source0:        https://lv2plug.in/spec/lv2-%{version}.tar.xz
+Source0:        https://github.com/lv2/lv2/archive/refs/tags/v%{version}.tar.gz#/lv2-%{version}.tar.gz
 Patch0:         %{name}-no-gtk2.patch
 
 BuildRequires: oreon-rpm-macros
