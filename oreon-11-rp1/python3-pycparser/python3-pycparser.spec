@@ -8,7 +8,7 @@
 
 Name: python3-pycparser
 Version: 3.12
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: C parser in Python
 License: BSD-3-Clause
 URL: https://pypi.org/project/pycparser/
@@ -21,6 +21,8 @@ BuildRequires: python3-build
 BuildRequires: python3-installer
 BuildRequires: python3-setuptools
 Requires: python3
+Provides: python3dist(pycparser) = %{version}
+Provides: python3.15dist(pycparser) = %{version}
 
 %description
 C parser in Python
