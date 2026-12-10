@@ -9,7 +9,7 @@
 
 Name: qt6-qtbase
 Version: 6.12.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Qt6 - QtBase components
 License: LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 URL: https://www.qt.io/
@@ -170,6 +170,28 @@ Requires: pkgconfig(zlib)
 
 %install
 %cmake_install
+cat > %{buildroot}%{_qt6_bindir}/qt.conf << EOF
+[Paths]
+Prefix=%{_prefix}
+HostPrefix=%{_prefix}
+Headers=include/qt6
+Libraries=%{_lib}
+HostLibraries=%{_lib}
+ArchData=%{_lib}/qt6
+HostArchData=%{_lib}/qt6
+Binaries=%{_lib}/qt6/bin
+HostBinaries=%{_lib}/qt6/bin
+LibraryExecutables=%{_lib}/qt6/libexec
+HostLibraryExecutables=%{_lib}/qt6/libexec
+Plugins=%{_lib}/qt6/plugins
+QmlImports=%{_lib}/qt6/qml
+Data=share/qt6
+HostData=share/qt6
+Translations=share/qt6/translations
+Documentation=share/doc/qt6
+Settings=/etc/xdg
+EOF
+cp -a %{buildroot}%{_qt6_bindir}/qt.conf %{buildroot}%{_qt6_bindir}/qt6.conf
 rm -rf %{buildroot}%{_prefix}/tests
 rm -rf %{buildroot}%{_qt6_archdatadir}/tests
 rm -f %{buildroot}%{_qt6_bindir}/syslocaleapp
