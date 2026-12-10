@@ -18,6 +18,7 @@ URL:            https://github.com/ROCm/rocm-systems
 Source0:        https://github.com/ROCm/rocm-systems/releases/download/therock-10.1/rocr-runtime.tar.gz#/rocr-runtime-%{version}.tar.gz
 Patch0:         rocr-runtime-10.1.0-use-system-hsakmt.patch
 Patch1:         rocr-runtime-10.1.0-resume-timestamps.patch
+Patch2:         rocr-runtime-10.1.0-device-lib-path.patch
 
 ExclusiveArch:  x86_64
 BuildRequires:  oreon-rpm-macros
@@ -69,7 +70,8 @@ Headers and CMake config files for the ROCr HSA runtime.
   -DLLVM_DIR=%{llvm_cmake} \
   -DClang_DIR=%{clang_cmake} \
   -DBUILD_SHARED_LIBS=ON \
-  -DCMAKE_DISABLE_FIND_PACKAGE_rocprofiler-register=ON
+  -DCMAKE_DISABLE_FIND_PACKAGE_rocprofiler-register=ON \
+  -DROCM_DEVICE_LIB_PATH=%{_prefix}/lib/amdgcn/bitcode
 %cmake_build
 
 %install

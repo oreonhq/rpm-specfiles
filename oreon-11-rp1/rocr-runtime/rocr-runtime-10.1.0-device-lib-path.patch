@@ -1,0 +1,22 @@
+--- a/runtime/hsa-runtime/image/blit_src/CMakeLists.txt
++++ b/runtime/hsa-runtime/image/blit_src/CMakeLists.txt
+@@ -45,6 +45,10 @@
+ 
+ cmake_minimum_required ( VERSION 3.7 )
+ 
++if(NOT ROCM_DEVICE_LIB_PATH)
++  set(ROCM_DEVICE_LIB_PATH "/usr/lib/amdgcn/bitcode")
++endif()
++
+ # Import target 'clang'
+ find_package(Clang REQUIRED HINTS ${CMAKE_PREFIX_PATH}/llvm PATHS /opt/rocm/llvm )
+ 
+@@ -70,7 +74,7 @@
+   endif()
+   separate_arguments(CLANG_ARG_LIST UNIX_COMMAND
+     "-O2 -x cl -Xclang -finclude-default-header -cl-denorms-are-zero -cl-std=CL2.0
+-    -target amdgcn-amd-amdhsa -mcpu=${TARGET_ID} -mcode-object-version=4 ${WIN_CL_COMPILE_OPTION}
++    -target amdgcn-amd-amdhsa -mcpu=${TARGET_ID} -mcode-object-version=4 --rocm-device-lib-path=${ROCM_DEVICE_LIB_PATH} ${WIN_CL_COMPILE_OPTION}
+     -o ${OUTPUT_FILE} ${INPUT_FILE}")
+ 
+   ## Add custom command to produce a code object file.
