@@ -5,7 +5,7 @@
 
 Name: python3-sortedcontainers
 Version: 2.4.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Sorted container types for Python
 License: Apache-2.0
 URL: https://github.com/grantjenks/python-sortedcontainers
