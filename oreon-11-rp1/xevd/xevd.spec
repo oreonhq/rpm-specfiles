@@ -1,8 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1ff5910bd50307a5fc164ee87f8e3a1ef3fc3be4fbfd6ed622c929ee05265c93
-%global source1_hash f6d04c0cb839d53587c368ff64474a81ab0f8317b16c08a6c16534e3b72a5502
+%global source0_hash 258d626fbb6c7ea1677b4fb0ffed3eaca2ec312810d6a76f67359fdc16068472
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -14,8 +13,7 @@ Summary:        Reference MPEG-5 Part 1 (EVC) decoder
 
 License:        BSD-3-Clause
 URL:            https://github.com/mpeg5/xevd
-Source0:        %{name}-free-%{version}.tar.gz
-Source1:        %{name}_gen_free_tarball.sh
+Source0:        https://github.com/mpeg5/xevd/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Patch0:         %{name}-format-overflow.patch
 
 BuildRequires: oreon-rpm-macros
@@ -62,8 +60,8 @@ developing applications that use %{name}.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1
+rm -rf src_main
 
 echo "v%{version}" > version.txt
 
