@@ -5,7 +5,7 @@
 
 Name: python3-hpack
 Version: 4.2.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: HTTP/2 header compression for Python
 License: MIT
 URL: https://github.com/python-hyper/hpack
