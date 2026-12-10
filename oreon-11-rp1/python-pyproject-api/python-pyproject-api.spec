@@ -25,6 +25,7 @@ API to interact with the python pyproject.toml based projects.
 Summary:        %{summary}
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
+BuildRequires:  python3-sbom+hatch
 
 %description -n python3-pyproject-api %{common_description}
 
