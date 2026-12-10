@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 4eeb0185c0fbfa889efed923b5b50e949cd869e7d82ac74138acd0c9c7165ec0
-%global source1_hash 766de812aaa69ca57392eaab3f3b3bd764b4ba71f8f8b229fd9787934563abd6
+%global source1_hash 180f18015ce01be1d10c24e13414134363d56f9efb741fda460358bb67d96684
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@ Summary:        Builds man pages from Markdown
 License:        MIT
 URL:            https://github.com/apjanke/ronn-ng
 Source0:        https://rubygems.org/gems/%{gem_name}-%{version}.gem
-Source1: %{gem_name}-%{version}-test.tar.gz
+Source1:        https://github.com/apjanke/%{gem_name}/archive/refs/tags/v%{version}.tar.gz#/%{gem_name}-%{version}-tests.tar.gz
 Patch0:         ronn-ng-pr125-ruby34-fileutils-deps.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  ruby(release)
@@ -52,7 +52,8 @@ Documentation for %{name}.
 %prep
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-%setup -q -n %{gem_name}-%{version} -b 1
+%setup -q -n %{gem_name}-%{version}
+tar -xf %{SOURCE1} -C %{_builddir} --strip-components=1 ronn-ng-%{version}/test
 (
 cd %{_builddir}/test
 %patch -P0 -p2
