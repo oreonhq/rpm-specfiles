@@ -61,14 +61,14 @@ popd
 
 %build
 cd amd/comgr
-%cmake \\
-  -DCMAKE_C_COMPILER=%{_bindir}/clang \\
-  -DCMAKE_CXX_COMPILER=%{_bindir}/clang++ \\
-  -DCMAKE_PREFIX_PATH="%{_libdir}/llvm23;%{_prefix}" \\
-  -DLLVM_DIR=%{llvm_cmake} \\
-  -DClang_DIR=%{clang_cmake} \\
-  -DCOMGR_DISABLE_SPIRV=ON \\
-  -DBUILD_TESTING=OFF \\
+%cmake \
+  -DCMAKE_C_COMPILER=%{_bindir}/clang \
+  -DCMAKE_CXX_COMPILER=%{_bindir}/clang++ \
+  -DCMAKE_PREFIX_PATH="%{_libdir}/llvm23;%{_prefix}" \
+  -DLLVM_DIR=%{llvm_cmake} \
+  -DClang_DIR=%{clang_cmake} \
+  -DCOMGR_DISABLE_SPIRV=ON \
+  -DBUILD_TESTING=OFF \
   -DBUILD_SHARED_LIBS=ON
 %cmake_build
 
