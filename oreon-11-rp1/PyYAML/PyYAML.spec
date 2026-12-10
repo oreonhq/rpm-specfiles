@@ -41,6 +41,8 @@ configuration files to object serialization and persistence.
 Summary:        %summary
 %py_provides    python3-yaml
 %py_provides    python3-PyYAML
+Provides:       python3dist(pyyaml) = %{version}
+Provides:       python3.15dist(pyyaml) = %{version}
 
 %description -n python3-pyyaml %_description
 
