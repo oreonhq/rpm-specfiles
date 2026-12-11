@@ -24,7 +24,7 @@ BuildRequires:  pkgconfig(cunit)
 BuildRequires:  pkgconfig(zlib)
 BuildRequires: make
 BuildRequires: ninja-build
-%{?!_without_tests:BuildRequires: nodejs, /usr/bin/node}
+%{?!_without_tests:BuildRequires: nodejs}
 
 %description
 This is a simple set of C functions to read AES SOFA files, if they
