@@ -71,6 +71,7 @@ mv nodejs-openssl.cnf deps/openssl
 %install
 %make_install
 install -D -m644 LICENSE %{buildroot}%{_datadir}/licenses/%{name}/LICENSE
+%oreon_autosplit
 
 %check
 ./out/Release/node -e "console.log('test')"
@@ -78,21 +79,11 @@ install -D -m644 LICENSE %{buildroot}%{_datadir}/licenses/%{name}/LICENSE
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_bindir}/node
-%{_bindir}/npm
-%{_bindir}/npx
-%{_bindir}/corepack
-%{_libdir}/libnode.so.*
-%{_prefix}/lib/node_modules/
-%{_mandir}/man1/node*
 
-%files devel
-%{_includedir}/node/
-%{_libdir}/libnode.so
-%{_libdir}/pkgconfig/*
+%oreon_files devel
 
 %changelog
 %autochangelog
