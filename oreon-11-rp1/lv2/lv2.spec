@@ -136,9 +136,11 @@ rm -fr %{buildroot}%{_docdir}/%{name}
 %{_libdir}/%{name}/worker.lv2
 
 %files devel
+%if !%{with bootstrap}
 %{_bindir}/lv2specgen.py
-%{_bindir}/lv2_validate
 %{_datadir}/lv2specgen
+%endif
+%{_bindir}/lv2_validate
 %{_includedir}/%{name}/
 %{_libdir}/pkgconfig/%{name}.pc
 %{_includedir}/lv2.h
