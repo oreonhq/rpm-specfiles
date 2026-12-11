@@ -58,6 +58,7 @@ Secure Reliable Transport protocol development libraries and header files
 %cmake \
   -DENABLE_STATIC=OFF \
   -DENABLE_UNITTESTS=ON \
+  -DUSE_CXX_STD=17 \
   -DENABLE_GETNAMEINFO=ON \
   -DENABLE_BONDING=ON \
   -DENABLE_PKTINFO=ON \
