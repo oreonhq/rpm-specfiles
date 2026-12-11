@@ -64,7 +64,6 @@ objects that use libcaca.
 
 %package -n caca-utils
 Summary: Colour AsCii Art Text mode graphics utilities based on libcaca
-Requires: toilet
 
 %description -n caca-utils
 This package contains utilities and demonstration programs for libcaca, the
