@@ -47,6 +47,7 @@ test -e %{_vpath_builddir}/rocm_agent_enumerator
 
 %files
 %license License.txt
+%{_docdir}/%{name}
 %{_bindir}/rocminfo
 %{_bindir}/rocm_agent_enumerator
 
