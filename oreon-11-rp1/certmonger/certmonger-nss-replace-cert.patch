@@ -1,22 +1,36 @@
 --- a/src/certsave-n.c
 +++ b/src/certsave-n.c
-@@ -602,6 +602,15 @@
+@@ -599,19 +599,37 @@
+ 				/* Import the certificate. */
+ 				newcert = CERT_DecodeCertFromPackage((char *)item->data, item->len);
+ 				if (newcert != NULL) {
++					SECKEYPrivateKey *oldkey = NULL;
  					PK11SlotInfo *internal_slot = NULL;
  					SECStatus ierror;
  
-+					if (oldcert != NULL) {
-+						if (!entry->cm_key_preserve) {
-+							privkey = PK11_FindKeyByAnyCert(oldcert, NULL);
-+							if (privkey != NULL)
-+								PK11_DeleteTokenPrivateKey(privkey, PR_TRUE);
-+						}
++					if (oldcert != NULL && !entry->cm_key_preserve)
++						oldkey = PK11_FindKeyByAnyCert(oldcert, NULL);
++					if (oldcert != NULL)
 +						SEC_DeletePermCertificate(oldcert);
-+					}
-+
  					error = PK11_ImportCert(sle->slot,
  						newcert,
  						CK_INVALID_HANDLE,
-@@ -611,7 +620,7 @@
+ 						entry->cm_cert_nickname,
+ 						PR_FALSE);
++					if (oldkey != NULL) {
++						SECKEYPrivateKey *newkey = NULL;
++						if (error == SECSuccess)
++							newkey = PK11_FindKeyByAnyCert(newcert, NULL);
++						if (error == SECSuccess && newkey != NULL &&
++						    (oldkey->pkcs11Slot != newkey->pkcs11Slot ||
++						     oldkey->pkcs11ID != newkey->pkcs11ID))
++							PK11_DeleteTokenPrivateKey(oldkey, PR_TRUE);
++						else
++							SECKEY_DestroyPrivateKey(oldkey);
++						if (newkey != NULL)
++							SECKEY_DestroyPrivateKey(newkey);
++					}
+ 
  					/* Import the updated cert into the internal slot if the
  					 * the configured token is not already internal */
  					internal_slot = PK11_GetInternalKeySlot();
