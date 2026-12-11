@@ -10,7 +10,7 @@
 
 Name:          tesseract
 Version:       5.5.4
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       Raw OCR Engine
 
 License:       Apache-2.0
@@ -76,6 +76,7 @@ open-sourced by HP and UNLV in 2005.}
 %package devel
 Summary:       Development files for %{name}
 Requires:      %{name}-libs%{?_isa} = %{version}-%{release}
+Provides:      pkgconfig(tesseract) = %{version}
 
 %description devel %_description
 
