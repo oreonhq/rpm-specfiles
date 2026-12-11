@@ -61,4 +61,6 @@ __pycache__/
 !oreon-11-rp1/jpegxl/third_party-0.11.2.tar.gz
 !oreon-11-rp1/net-tools/net-tools-2.0.20160912git.tar.xz
 !oreon-11-rp1/rust-rav1e/rav1e-0.8.1-vendor.tar.xz
+!oreon-11-rp1/rust-dolby_vision/dolby_vision-3.3.2-vendor.tar.xz
+!oreon-11-rp1/decklink/decklink-16.0.tar.gz
 !oreon-11-rp1/libyuv/libyuv-6067afde563c3946eebd94f146b3824ab7a97a9c.tar.gz
