@@ -46,7 +46,6 @@ BuildRequires:  python3-devel
 %pyproject_check_import -t
 
 %files -n python3-tox -f %{pyproject_files}
-%doc README*
 
 %changelog
 %autochangelog
