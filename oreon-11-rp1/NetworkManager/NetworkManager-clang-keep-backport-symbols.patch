@@ -5,7 +5,7 @@
                                   args)                                                          \
      return_type versioned_func                        args_typed;                               \
 -    _nm_externally_visible return_type versioned_func args_typed                                \
-+    __attribute__((used, retain, noinline)) return_type versioned_func args_typed               \
++    __attribute__((used, retain, noinline, visibility("default"))) return_type versioned_func args_typed \
      {                                                                                           \
          return orig_func args;                                                                  \
      }                                                                                           \
