@@ -74,14 +74,14 @@ BuildArch:      noarch
 %description    doc
 Documentation for the LV2 plugin API.
 
+%endif
+
 %package        example-plugins
 Summary:        Examples of the LV2 Audio Plugin Standard
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description    example-plugins
 Example plugins for the LV2 Audio Plugin Standard.
-
-%endif
 
 %prep
 %oreon_sha256
@@ -145,7 +145,6 @@ rm -fr %{buildroot}%{_docdir}/%{name}
 %{_libdir}/pkgconfig/%{name}.pc
 %{_includedir}/lv2.h
 
-%if !%{with bootstrap}
 %files example-plugins
 %{_libdir}/%{name}/eg-amp.lv2
 %{_libdir}/%{name}/eg-fifths.lv2
@@ -153,6 +152,7 @@ rm -fr %{buildroot}%{_docdir}/%{name}
 %{_libdir}/%{name}/eg-midigate.lv2
 %{_libdir}/%{name}/eg-params.lv2
 
+%if !%{with bootstrap}
 %files doc
 %doc %{_vpath_builddir}/doc/*
 
