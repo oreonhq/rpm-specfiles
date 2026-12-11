@@ -25,16 +25,15 @@
 
 %bcond_without alsa
 %bcond_without vulkan
+%bcond pulse 1
 %if 0%{?with_bootstrap}
 %bcond gstreamer 0
-%bcond pulse 0
 %bcond jack 0
 %bcond jackserver_plugin 0
 %bcond libmysofa 0
 %bcond lv2 0
 %else
 %bcond gstreamer 1
-%bcond pulse 1
 %bcond jack 1
 %bcond jackserver_plugin 1
 %bcond libmysofa 1
@@ -109,9 +108,7 @@ BuildRequires:  sbc-devel
 BuildRequires:  liblc3-devel
 BuildRequires:  libsndfile-devel
 BuildRequires:  ncurses-devel
-%if !%{with bootstrap}
 BuildRequires:  pulseaudio-libs-devel
-%endif
 BuildRequires:  avahi-devel
 BuildRequires:  pkgconfig(webrtc-audio-processing-2)
 BuildRequires:  libusb1-devel
