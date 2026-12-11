@@ -5,6 +5,7 @@
 %global source1_hash 777eef65d8fcf38baf17401097396dbdf5e9d07ba7f9d24268e8f8fa73f6688d
 %global llvm_cmake %{_libdir}/llvm23/%{_lib}/cmake/llvm
 %global clang_cmake %{_libdir}/llvm23/%{_lib}/cmake/clang
+%global _lto_cflags %{nil}
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -82,7 +83,9 @@ Headers and CMake config files for HIP on AMD GPUs.
 %autopatch -p1
 
 %build
+export CFLAGS="%{optflags} -fno-strict-aliasing -DNDEBUG"
 export CXXFLAGS="%{optflags} -fno-strict-aliasing -DNDEBUG"
+export LDFLAGS="%{build_ldflags} -Wl,--undefined-version"
 %cmake \
   -DCMAKE_C_COMPILER=%{_bindir}/clang \
   -DCMAKE_CXX_COMPILER=%{_bindir}/clang++ \
