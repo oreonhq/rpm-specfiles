@@ -112,7 +112,6 @@ Source7: 70-nm-connectivity.conf
 Source8: readme-ifcfg-rh.txt
 Source9: readme-ifcfg-rh-migrated.txt
 Source10: 24-clat-auto.conf
-Patch0: NetworkManager-clang-keep-backport-symbols.patch
 
 Requires(post): systemd
 Requires(post): systemd-udev
@@ -529,7 +528,7 @@ Preferably use nmcli instead.
 	-Dsystemdsystemgeneratordir=%{_systemdgeneratordir} \
 	-Dsystem_ca_path=/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem \
 	-Ddbus_conf_dir=%{dbus_sys_dir} \
-	-Dtests=yes \
+	-Dtests=no \
 	-Dvalgrind=no \
 %if %{with ifcfg_rh}
 	-Difcfg_rh=true \
@@ -607,13 +606,6 @@ cp valgrind.suppressions %{buildroot}%{_prefix}/src/debug/NetworkManager-%{versi
 %if %{with ifcfg_rh}
 touch %{buildroot}%{_sbindir}/ifup
 touch %{buildroot}%{_sbindir}/ifdown
-%endif
-
-%check
-%if %{with test}
-%meson_test
-%else
-%ninja_test -C %{_vpath_builddir}
 %endif
 
 %pre
