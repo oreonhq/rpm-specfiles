@@ -275,6 +275,7 @@ This package contains the PipeWire spa plugin to access cameras through libcamer
 Summary:        PipeWire media server vulkan support
 License:        MIT
 BuildRequires:  pkgconfig(vulkan)
+BuildRequires:  pkgconfig(libdrm)
 Recommends:     %{name}%{?_isa} = %{version}-%{release}
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
