@@ -112,6 +112,7 @@ Source7: 70-nm-connectivity.conf
 Source8: readme-ifcfg-rh.txt
 Source9: readme-ifcfg-rh-migrated.txt
 Source10: 24-clat-auto.conf
+Patch0: NetworkManager-clang-keep-backport-symbols.patch
 
 Requires(post): systemd
 Requires(post): systemd-udev
