@@ -8,7 +8,7 @@
 +						if (!entry->cm_key_preserve) {
 +							privkey = PK11_FindKeyByAnyCert(oldcert, NULL);
 +							if (privkey != NULL)
-+								PK11_DeleteTokenPrivateKey(privkey, PR_FALSE);
++								PK11_DeleteTokenPrivateKey(privkey, PR_TRUE);
 +						}
 +						SEC_DeletePermCertificate(oldcert);
 +					}
