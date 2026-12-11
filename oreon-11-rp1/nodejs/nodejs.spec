@@ -15,6 +15,7 @@ License:        MIT
 URL:            https://nodejs.org
 Source0:        https://nodejs.org/dist/v%{version}/node-v%{version}.tar.gz
 Patch0:         nodejs-shared-uv.patch
+Patch1:         nodejs-llvm23-transitive.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  ninja-build
