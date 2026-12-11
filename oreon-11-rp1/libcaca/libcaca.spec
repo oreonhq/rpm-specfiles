@@ -6,16 +6,11 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%{!?ruby_vendorlibdir: %global ruby_vendorlibdir %(ruby -r rbconfig -e 'print RbConfig::CONFIG["vendorlibdir"]')}
-%{!?ruby_vendorarchdir: %global ruby_vendorarchdir %(ruby -r rbconfig -e 'print RbConfig::CONFIG["vendorarchdir"]')}
-
 %if 0%{?el9}
 %bcond_with    gl
 %else
 %bcond_without gl
 %endif
-
-%bcond_without ruby
 
 %define beta beta20
 
@@ -45,10 +40,6 @@ BuildRequires: pkgconfig(imlib2)
 BuildRequires: pkgconfig(pangoft2)
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
-%if %{with ruby}
-BuildRequires: ruby
-BuildRequires: ruby-devel
-%endif
 %if %{with gl}
 BuildRequires: freeglut-devel
 BuildRequires: mesa-libGLU-devel
@@ -96,16 +87,6 @@ Summary: Python bindings for libcaca
 %description -n python3-caca
 This package contains the python bindings for using libcaca from python.
 
-%if %{with ruby}
-%package -n ruby-caca
-Summary: Ruby bindings for libcaca
-Requires: ruby(release)
-Provides: ruby(caca) = %{version}-%{release}
-
-%description -n ruby-caca
-This package contains the ruby bindings for using libcaca from ruby.
-%endif
-
 %prep
 %oreon_sha256
 %autosetup -p1 -n libcaca-%{version}.%{beta}
@@ -121,12 +102,11 @@ done
 
 export LDFLAGS="$(pkg-config --libs gio-2.0) $LDFLAGS"
 
-sed -i -e 's/sitearchdir/vendorarchdir/g' -e 's/sitelibdir/vendorlibdir/g' configure
-
 %configure \
   --disable-static \
   --disable-csharp \
-  --disable-java
+  --disable-java \
+  --disable-ruby
 
 %make_build
 
@@ -172,13 +152,6 @@ mv %{buildroot}%{_docdir}/libcaca-dev libcaca-dev-docs
 %files -n python3-caca
 %doc python/examples
 %{python3_sitelib}/caca/
-
-%if %{with ruby}
-%files -n ruby-caca
-%doc ruby/README
-%{ruby_vendorlibdir}/caca.rb
-%{ruby_vendorarchdir}/caca.so
-%endif
 
 %changelog
 %autochangelog
