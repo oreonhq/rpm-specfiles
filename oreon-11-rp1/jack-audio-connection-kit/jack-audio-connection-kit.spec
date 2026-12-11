@@ -141,7 +141,6 @@ install -m0644 -D jack-audio-connection-kit.sysusers.conf %{buildroot}%{_sysuser
 %{_bindir}/jackd
 %{_libdir}/jack/
 %{_libdir}/libjack.so.0*
-%{_libdir}/libjacknet.so.0*
 %{_libdir}/libjackserver.so.0*
 %config(noreplace) %{_sysconfdir}/security/limits.d/*.conf
 
@@ -157,7 +156,6 @@ install -m0644 -D jack-audio-connection-kit.sysusers.conf %{buildroot}%{_sysuser
 %doc reference/html/
 %{_includedir}/jack/
 %{_libdir}/libjack.so
-%{_libdir}/libjacknet.so
 %{_libdir}/libjackserver.so
 %{_libdir}/pkgconfig/jack.pc
 
