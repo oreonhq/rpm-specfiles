@@ -81,6 +81,13 @@ Headers and CMake config files for HIP on AMD GPUs.
 %oreon_sha256
 %setup -q -b 1 -n clr
 %autopatch -p1
+sed -e "s:# Search for HIP installation:set(HIP_ROOT_DIR \"%{_prefix}\"):" \
+    -e "s:#Set HIP_CLANG_PATH:set(HIP_CLANG_PATH \"%{_libdir}/llvm23/bin\"):" \
+    -i %{_builddir}/hip/cmake/FindHIP.cmake
+sed -e "s/ -Werror//g" -i hipamd/src/CMakeLists.txt
+sed -e "/asan COMPONENT asan/d" -i hipamd/packaging/CMakeLists.txt
+sed -e "s/@HIP_INSTALLS_HIPCC@/ON/g" -i hipamd/hip-config.cmake.in
+sed -e "s/NOT \${HIPCC_BIN_DIR}/INSTALL_HIPCC AND NOT \${HIPCC_BIN_DIR}/" -i hipamd/CMakeLists.txt
 
 %build
 export CFLAGS="%{optflags} -fno-strict-aliasing -DNDEBUG"
@@ -92,20 +99,21 @@ export LDFLAGS="%{build_ldflags} -Wl,--undefined-version"
   -DCMAKE_PREFIX_PATH="%{_libdir}/llvm23;%{_prefix}" \
   -DLLVM_DIR=%{llvm_cmake} \
   -DClang_DIR=%{clang_cmake} \
+  -Dclang=%{_libdir}/llvm23/bin/clang \
+  -Dllvm-mc=%{_libdir}/llvm23/bin/llvm-mc \
   -DCMAKE_SKIP_RPATH=ON \
   -D__HIP_ENABLE_PCH=OFF \
   -DCLR_BUILD_HIP=ON \
   -DCLR_BUILD_OCL=OFF \
   -DHIP_COMMON_DIR=%{_builddir}/hip \
   -DHIP_ENABLE_ROCPROFILER_REGISTER=OFF \
+  -DHIPCC_BIN_DIR=%{_bindir} \
   -DROCM_PATH=%{_prefix} \
   -DCMAKE_DISABLE_FIND_PACKAGE_Git=ON \
   -DCMAKE_DISABLE_FIND_PACKAGE_rocprofiler-register=ON \
   -DHIP_PLATFORM=amd \
   -DOpenGL_GL_PREFERENCE=GLVND \
   -DUSE_PROF_API=OFF \
-  -Dclang=%{_bindir}/clang \
-  -Dllvm-mc=%{_bindir}/llvm-mc \
   -DBUILD_SHARED_LIBS=ON
 %cmake_build
 
