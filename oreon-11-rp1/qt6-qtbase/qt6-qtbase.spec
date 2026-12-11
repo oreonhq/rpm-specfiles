@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53
+%global optflags %(echo %{optflags} | sed 's/-g /-g1 /')
 %global qt_major 6
 %global majmin 6.12
 
@@ -165,6 +166,8 @@ Requires: pkgconfig(zlib)
   -DQT_FEATURE_vulkan=ON \
   -DQT_FEATURE_xcb=ON \
   -DQT_FEATURE_xcb_glx_plugin=ON \
+  -DCMAKE_C_COMPILER_AR=/usr/bin/llvm-ar \
+  -DCMAKE_CXX_COMPILER_AR=/usr/bin/llvm-ar \
   -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON
 %cmake_build
 
