@@ -123,28 +123,14 @@ rm -f %{buildroot}%{_bindir}/hipcc %{buildroot}%{_bindir}/hipconfig
 rm -f %{buildroot}%{_bindir}/*.bat
 install -D -m755 %{_builddir}/hip/bin/hipcc_cmake_linker_helper %{buildroot}%{_bindir}/hipcc_cmake_linker_helper
 install -D -m755 %{_builddir}/hip/bin/hipdemangleatp %{buildroot}%{_bindir}/hipdemangleatp
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE.md %{_builddir}/hip/LICENSE.md
-%{_libdir}/libamdhip64.so.*
-%{_libdir}/libhiprtc.so.*
-%{_libdir}/libhiprtc-builtins.so.*
-%{_libdir}/.hipInfo
-%{_bindir}/hrr-playback
-%{_bindir}/hipcc_cmake_linker_helper
-%{_bindir}/hipdemangleatp
 
-%files devel
-%{_includedir}/hip/
-%{_libdir}/libamdhip64.so
-%{_libdir}/libhiprtc.so
-%{_libdir}/libhiprtc-builtins.so
-%{_libdir}/cmake/hip/
-%{_libdir}/cmake/hip-lang/
-%{_libdir}/cmake/hiprtc/
-%{_datadir}/hip/
+%oreon_files devel
 
 %changelog
 %autochangelog
