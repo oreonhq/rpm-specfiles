@@ -121,9 +121,7 @@ BuildRequires:  pkgconfig(webrtc-audio-processing-2)
 BuildRequires:  libusb1-devel
 BuildRequires:  readline-devel
 BuildRequires:  openssl-devel
-%if !%{with bootstrap}
 BuildRequires:  libcanberra-devel
-%endif
 BuildRequires:  libuv-devel
 BuildRequires:  speexdsp-devel
 BuildRequires:  pkgconfig(opus)
