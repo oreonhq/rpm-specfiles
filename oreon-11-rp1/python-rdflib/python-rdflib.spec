@@ -46,13 +46,15 @@ language for representing information as graphs.
 
 %install
 %pyproject_install
-%pyproject_save_files rdflib
+%oreon_autosplit \
+  python3-rdflib:%{_bindir} \
+  python3-rdflib:%{python3_sitelib}
 
 %check
 export PYTHONPATH=%{buildroot}%{python3_sitelib}
 python3 -c 'import rdflib; print(rdflib.__version__)'
 
-%files -n python3-rdflib -f %{pyproject_files}
+%oreon_files -n python3-rdflib
 %license LICENSE
 %doc README.md
 
