@@ -70,6 +70,8 @@ Provides:  cmake(Qt6Qml) = %{version}
 Provides:  cmake(Qt6Quick) = %{version}
 Provides:  cmake(Qt6QuickWidgets) = %{version}
 Provides:  cmake(Qt6QuickControls2) = %{version}
+Provides:  pkgconfig(Qt6Qml) = %{version}
+Provides:  pkgconfig(Qt6Quick) = %{version}
 %description devel
 %{summary}.
 
