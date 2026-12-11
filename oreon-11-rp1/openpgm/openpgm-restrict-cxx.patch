@@ -1,0 +1,15 @@
+--- openpgm-release-5-3-128/openpgm/pgm/include/pgm/types.h
++++ openpgm-release-5-3-128/openpgm/pgm/include/pgm/types.h
+@@ -90,7 +90,11 @@
+ #	define pgm_bool_t	bool
+ #endif
+ 
+-/* TBD: Older versions of Clang are reported to not include support for restrict */
++#if defined(__clang__) && defined(__cplusplus) && !defined(PGM_RESTRICT_DEFINED)
++#	define restrict __restrict
++#	define PGM_RESTRICT_DEFINED
++#endif
++
+ #if !defined( PGM_RESTRICT_DEFINED ) && (!defined( restrict ) || (defined( __STDC_VERSION__ ) && __STDC_VERSION__ < 199901L)) && !(defined( __clang__ ) && defined( __cplusplus ))
+ /* C89 ANSI standard */
+ #	define restrict
