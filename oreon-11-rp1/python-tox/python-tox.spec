@@ -46,6 +46,8 @@ BuildRequires:  python3-devel
 %pyproject_check_import -t
 
 %files -n python3-tox -f %{pyproject_files}
+%{_bindir}/tox
+%{_mandir}/man1/tox.1*
 
 %changelog
 %autochangelog
