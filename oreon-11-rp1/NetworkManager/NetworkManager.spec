@@ -453,7 +453,7 @@ Preferably use nmcli instead.
 	-Dmore_logging=false \
 	-Dmore_asserts=0 \
 %endif
-	-Dld_gc=true \
+	-Dld_gc=false \
 %if %{with lto}
 	-D b_lto=true \
 %else
@@ -612,7 +612,7 @@ touch %{buildroot}%{_sbindir}/ifdown
 %if %{with test}
 %meson_test
 %else
-%ninja_test -C %{_vpath_builddir} || :
+%ninja_test -C %{_vpath_builddir}
 %endif
 
 %pre
@@ -702,6 +702,7 @@ fi
 %{_libexecdir}/nm-dhcp-helper
 %{_libexecdir}/nm-dispatcher
 %{_libexecdir}/nm-initrd-generator
+%{_systemdgeneratordir}/nm-initrd-generator.sh
 %{_libexecdir}/nm-daemon-helper
 %{_libexecdir}/nm-libnm-helper
 %{_libexecdir}/nm-priv-helper
