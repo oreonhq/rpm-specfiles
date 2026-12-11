@@ -499,6 +499,8 @@ mkdir -p %{buildroot}%{_sysconfdir}/ld.so.conf.d/
 echo %{_libdir}/pipewire-%{apiversion}/jack/ > %{buildroot}%{_sysconfdir}/ld.so.conf.d/pipewire-jack-%{_arch}.conf
 %else
 rm %{buildroot}%{_datadir}/pipewire/jack.conf
+rm %{buildroot}%{_mandir}/man1/pw-jack.1
+rm %{buildroot}%{_mandir}/man5/pipewire-jack.conf.5
 
 %endif
 
