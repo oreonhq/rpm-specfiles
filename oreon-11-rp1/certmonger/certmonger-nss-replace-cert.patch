@@ -1,16 +1,22 @@
 --- a/src/certsave-n.c
 +++ b/src/certsave-n.c
-@@ -602,6 +602,9 @@
+@@ -602,6 +602,15 @@
  					PK11SlotInfo *internal_slot = NULL;
  					SECStatus ierror;
  
-+					if (oldcert != NULL)
++					if (oldcert != NULL) {
++						if (!entry->cm_key_preserve) {
++							privkey = PK11_FindKeyByAnyCert(oldcert, NULL);
++							if (privkey != NULL)
++								PK11_DeleteTokenPrivateKey(privkey, PR_FALSE);
++						}
 +						SEC_DeletePermCertificate(oldcert);
++					}
 +
  					error = PK11_ImportCert(sle->slot,
  						newcert,
  						CK_INVALID_HANDLE,
-@@ -611,7 +614,7 @@
+@@ -611,7 +620,7 @@
  					/* Import the updated cert into the internal slot if the
  					 * the configured token is not already internal */
  					internal_slot = PK11_GetInternalKeySlot();
