@@ -12,7 +12,7 @@ Version:       5.3.128
 %global version_main      5.3
 %global version_dash_main 5-3
 %global version_dash      %{version_dash_main}-128
-Release:        %{autorelease}
+Release:        %{autorelease -b 2}
 Summary:       An implementation of the PGM reliable multicast protocol
 
 License:       LGPL-2.1-or-later
