@@ -83,26 +83,26 @@ Headers and CMake config files for HIP on AMD GPUs.
 
 %build
 export CXXFLAGS="%{optflags} -fno-strict-aliasing -DNDEBUG"
-%cmake \\
-  -DCMAKE_C_COMPILER=%{_bindir}/clang \\
-  -DCMAKE_CXX_COMPILER=%{_bindir}/clang++ \\
-  -DCMAKE_PREFIX_PATH="%{_libdir}/llvm23;%{_prefix}" \\
-  -DLLVM_DIR=%{llvm_cmake} \\
-  -DClang_DIR=%{clang_cmake} \\
-  -DCMAKE_SKIP_RPATH=ON \\
-  -D__HIP_ENABLE_PCH=OFF \\
-  -DCLR_BUILD_HIP=ON \\
-  -DCLR_BUILD_OCL=OFF \\
-  -DHIP_COMMON_DIR=%{_builddir}/hip \\
-  -DHIP_ENABLE_ROCPROFILER_REGISTER=OFF \\
-  -DROCM_PATH=%{_prefix} \\
-  -DCMAKE_DISABLE_FIND_PACKAGE_Git=ON \\
-  -DCMAKE_DISABLE_FIND_PACKAGE_rocprofiler-register=ON \\
-  -DHIP_PLATFORM=amd \\
-  -DOpenGL_GL_PREFERENCE=GLVND \\
-  -DUSE_PROF_API=OFF \\
-  -Dclang=%{_bindir}/clang \\
-  -Dllvm-mc=%{_bindir}/llvm-mc \\
+%cmake \
+  -DCMAKE_C_COMPILER=%{_bindir}/clang \
+  -DCMAKE_CXX_COMPILER=%{_bindir}/clang++ \
+  -DCMAKE_PREFIX_PATH="%{_libdir}/llvm23;%{_prefix}" \
+  -DLLVM_DIR=%{llvm_cmake} \
+  -DClang_DIR=%{clang_cmake} \
+  -DCMAKE_SKIP_RPATH=ON \
+  -D__HIP_ENABLE_PCH=OFF \
+  -DCLR_BUILD_HIP=ON \
+  -DCLR_BUILD_OCL=OFF \
+  -DHIP_COMMON_DIR=%{_builddir}/hip \
+  -DHIP_ENABLE_ROCPROFILER_REGISTER=OFF \
+  -DROCM_PATH=%{_prefix} \
+  -DCMAKE_DISABLE_FIND_PACKAGE_Git=ON \
+  -DCMAKE_DISABLE_FIND_PACKAGE_rocprofiler-register=ON \
+  -DHIP_PLATFORM=amd \
+  -DOpenGL_GL_PREFERENCE=GLVND \
+  -DUSE_PROF_API=OFF \
+  -Dclang=%{_bindir}/clang \
+  -Dllvm-mc=%{_bindir}/llvm-mc \
   -DBUILD_SHARED_LIBS=ON
 %cmake_build
 
