@@ -26,15 +26,14 @@
 %bcond_without alsa
 %bcond_without vulkan
 %bcond pulse 1
+%bcond jack 1
 %if 0%{?with_bootstrap}
 %bcond gstreamer 0
-%bcond jack 0
 %bcond jackserver_plugin 0
 %bcond libmysofa 0
 %bcond lv2 0
 %else
 %bcond gstreamer 1
-%bcond jack 1
 %bcond jackserver_plugin 1
 %bcond libmysofa 1
 %bcond lv2 1
