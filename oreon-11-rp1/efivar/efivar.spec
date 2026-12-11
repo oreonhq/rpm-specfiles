@@ -31,6 +31,7 @@ Patch0002: 0002-ABI-update-after-glibc-changes.patch
 Patch0003: 0003-ABI-update-after-glibc-changes.patch
 Patch0004: 0004-efivarfs-Update-a-file-variable-store-On-SetVariable.patch
 Patch0005: 0005-clang-emit-symbol-versions.patch
+Patch0006: 0006-name-efi-cert-structs.patch
 
 %description
 efivar provides a simple command line interface to the UEFI variable facility.
