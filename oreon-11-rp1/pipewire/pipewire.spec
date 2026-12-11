@@ -443,6 +443,7 @@ cp %{SOURCE1} subprojects/packagefiles/
     -D gstreamer=enabled \
 %else
     -D gstreamer=disabled \
+    -D gstreamer-device-provider=disabled \
 %endif
 %if %{with pulse}
     -D libpulse=enabled \
