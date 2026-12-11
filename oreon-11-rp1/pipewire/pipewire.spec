@@ -105,13 +105,9 @@ BuildRequires:  libv4l-devel
 BuildRequires:  doxygen
 BuildRequires:  python3-docutils
 BuildRequires:  graphviz
-%if !%{with bootstrap}
 BuildRequires:  sbc-devel
-%endif
 BuildRequires:  liblc3-devel
-%if !%{with bootstrap}
 BuildRequires:  libsndfile-devel
-%endif
 BuildRequires:  ncurses-devel
 %if !%{with bootstrap}
 BuildRequires:  pulseaudio-libs-devel
@@ -491,7 +487,6 @@ cp %{SOURCE1} subprojects/packagefiles/
     %{!?with_onnx:-D onnxruntime=disabled}					\
     %{!?with_roc:-D roc=disabled}						\
     %{!?with_ffado:-D libffado=disabled}					\
-    %{?with_bootstrap:-D sndfile=disabled}					\
     %{nil}
 %meson_build
 
