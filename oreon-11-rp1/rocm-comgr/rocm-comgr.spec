@@ -33,7 +33,9 @@ BuildRequires:  lld
 BuildRequires:  lld-devel
 BuildRequires:  llvm-devel
 BuildRequires:  rocm-cmake
+%ifarch x86_64
 BuildRequires:  rocm-device-libs
+%endif
 
 Requires:       rocm-device-libs
 Requires:       hipcc
