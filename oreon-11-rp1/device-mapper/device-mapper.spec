@@ -22,6 +22,7 @@ BuildRequires: make
 BuildRequires: libblkid-devel
 BuildRequires: libselinux-devel
 BuildRequires: pkgconf
+BuildRequires: systemd-devel
 BuildRequires: patchelf
 
 %description
@@ -40,7 +41,7 @@ device-mapper is the library behind libcryptsetup.
 %autosetup -n LVM2.%{version} -p1
 
 %build
-%oreon_configure --enable-selinux --disable-udev-sync --disable-static --enable-pkgconfig --with-usrlibdir=%{_libdir}
+%oreon_configure --enable-selinux --enable-udev_sync --enable-udev_rules --with-udevdir=%{_prefix}/lib/udev/rules.d --disable-static --enable-pkgconfig --with-usrlibdir=%{_libdir}
 make %{?_smp_mflags} device-mapper
 
 %install
