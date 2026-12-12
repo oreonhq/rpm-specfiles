@@ -50,6 +50,7 @@ Source0: https://github.com/rhboot/pesign/releases/download/%{version}/pesign-%{
 Source2: pesign.py
 
 Patch0001: 0001-Work-around-OpenSC-changing-token-names-on-fedora-bu.patch
+Patch0002: pesign-no-werror.patch
 
 %description
 This package contains the pesign utility for signing UEFI binaries as
