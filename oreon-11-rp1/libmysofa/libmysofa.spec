@@ -63,7 +63,7 @@ Tools for %{name}.
 %{?!_without_tests:
 %check
 export MYSOFA2JSON=%{_builddir}/%{buildsubdir}/%{_vpath_builddir}/src/mysofa2json
-%ctest
+%ctest -j1
 }
 
 %files
