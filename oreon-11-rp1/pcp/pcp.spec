@@ -18,6 +18,7 @@ ExcludeArch: %{ix86}
 
 Patch1: pcp-libbpf.patch
 Patch2: pcp-bpftool.patch
+Patch3: pcp-getdomainname-export.patch
 
 %undefine _package_note_flags
 

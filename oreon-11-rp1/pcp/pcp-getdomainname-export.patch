@@ -1,0 +1,12 @@
+--- a/src/libpcp/src/exports.in
++++ b/src/libpcp/src/exports.in
+@@ -508,7 +508,9 @@
+     __pmtimevalParse;
+     __pmtimevalPause;
+     __pmtimevalSleep;
++#if ! HAVE_GETDOMAINNAME
+     getdomainname;
++#endif
+     getmachineid;
+     pmAddDerived;
+     pmAddDerivedMetric;
