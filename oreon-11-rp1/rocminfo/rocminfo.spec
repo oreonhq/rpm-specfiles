@@ -21,7 +21,9 @@ BuildRequires:  cmake
 BuildRequires:  ninja-build
 BuildRequires:  gcc-c++
 BuildRequires:  python3
+%ifarch x86_64
 BuildRequires:  rocr-runtime-devel
+%endif
 
 Requires:       rocr-runtime%{?_isa}
 Requires:       python3
