@@ -171,7 +171,9 @@ BuildRequires:  coreutils
 BuildRequires:  libmount-devel
 BuildRequires:  libfdisk-devel
 BuildRequires:  libpwquality-devel
+%if %{without bootstrap}
 BuildRequires:  cryptsetup-devel
+%endif
 BuildRequires:  p11-kit-devel
 BuildRequires:  qrencode-devel
 BuildRequires:  pcre2-devel
