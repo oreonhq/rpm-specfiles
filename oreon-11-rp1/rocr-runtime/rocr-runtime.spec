@@ -35,8 +35,10 @@ BuildRequires:  pkgconf
 BuildRequires:  pkgconfig(libelf)
 BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(libdrm_amdgpu)
+%ifarch x86_64
 BuildRequires:  roct-thunk-devel
 BuildRequires:  rocm-device-libs
+%endif
 BuildRequires:  rocm-cmake
 
 Requires:       roct-thunk%{?_isa} = %{version}-%{release}
