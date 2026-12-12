@@ -14,6 +14,7 @@ Summary:        C implementation of the varlink protocol
 License:        Apache-2.0
 URL:            https://github.com/varlink/libvarlink
 Source0:        https://github.com/varlink/libvarlink/archive/refs/tags/v%{version}.tar.gz
+Patch0:         https://github.com/varlink/libvarlink/commit/27e4f4504b3c60356b9507e926aae2b82ba47275.patch#/%{name}-const-strchr.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  meson
