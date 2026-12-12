@@ -40,6 +40,7 @@ BuildRequires:  pkgconfig(gl)
 BuildRequires:  pkgconfig(opengl)
 BuildRequires:  pkgconfig(xproto)
 BuildRequires:  rocm-cmake
+%ifarch x86_64
 BuildRequires:  rocm-core-devel
 BuildRequires:  rocm-device-libs
 BuildRequires:  rocm-comgr-devel
@@ -47,6 +48,7 @@ BuildRequires:  rocr-runtime-devel
 BuildRequires:  roct-thunk-devel
 BuildRequires:  hipcc
 BuildRequires:  rocminfo
+%endif
 
 Requires:       rocm-core%{?_isa}
 Requires:       rocm-device-libs
