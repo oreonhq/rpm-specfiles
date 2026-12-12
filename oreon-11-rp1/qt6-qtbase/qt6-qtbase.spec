@@ -9,7 +9,7 @@
 
 Name: qt6-qtbase
 Version: 6.12.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Qt6 - QtBase components
 License: LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 URL: https://www.qt.io/
@@ -188,7 +188,7 @@ HostLibraryExecutables=%{_lib}/qt6/libexec
 Plugins=%{_lib}/qt6/plugins
 QmlImports=%{_lib}/qt6/qml
 Data=share/qt6
-HostData=share/qt6
+HostData=%{_lib}/qt6
 Translations=share/qt6/translations
 Documentation=share/doc/qt6
 Settings=/etc/xdg
