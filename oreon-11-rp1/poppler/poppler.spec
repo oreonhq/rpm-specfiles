@@ -166,6 +166,7 @@ tar -C %{_builddir} -xf %{SOURCE1}
 %cmake_install
 
 %check
+export NSS_IGNORE_SYSTEM_POLICY=1
 %ctest -E fontsubsetting-basic-test
 
 %ldconfig_scriptlets
