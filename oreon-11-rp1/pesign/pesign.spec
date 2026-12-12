@@ -47,7 +47,6 @@ Requires:      rpm
 ExclusiveArch: %{ix86} x86_64 ia64 aarch64 %{arm} riscv64
 
 Source0: https://github.com/rhboot/pesign/releases/download/%{version}/pesign-%{version}.tar.bz2
-Source1: certs.tar.xz
 Source2: pesign.py
 
 Patch0001: 0001-Work-around-OpenSC-changing-token-names-on-fedora-bu.patch
@@ -59,7 +58,6 @@ well as other associated tools.
 %prep
 %oreon_sha256
 %setup -q -T -b 0
-%setup -q -T -D -c -n pesign-%{version}/ -a 1
 git init
 git config user.email "packaging@oreonhq.com"
 git config user.name "Oreon Packaging"
@@ -85,10 +83,6 @@ make CC=%{__cc} PREFIX=%{_prefix} LIBDIR=%{_libdir} INSTALLROOT=%{buildroot} \
 
 rm -rf %{buildroot}/boot %{buildroot}/usr/include
 rm -rf %{buildroot}%{_libdir}/libdpe*
-mkdir -p %{buildroot}%{_sysconfdir}/pki/pesign/
-mkdir -p %{buildroot}%{_sysconfdir}/pki/pesign-rh-test/
-cp -a etc/pki/pesign/* %{buildroot}%{_sysconfdir}/pki/pesign/
-cp -a etc/pki/pesign-rh-test/* %{buildroot}%{_sysconfdir}/pki/pesign-rh-test/
 
 if [ %{macrosdir} != %{_sysconfdir}/rpm ]; then
 	mkdir -p %{buildroot}%{macrosdir}
@@ -114,9 +108,6 @@ install -m0644 -D pesign.sysusers.conf %{buildroot}%{_sysusersdir}/pesign.conf
 %postun
 %systemd_postun_with_restart pesign.service
 
-%posttrans
-certutil -d %{_sysconfdir}/pki/pesign/ -X -L > /dev/null
-
 
 %files
 %{!?_licensedir:%global license %%doc}
@@ -130,9 +121,7 @@ certutil -d %{_sysconfdir}/pki/pesign/ -X -L > /dev/null
 %{_bindir}/pesum
 %dir %{_libexecdir}/pesign/
 %dir %attr(0770,pesign,pesign) %{_sysconfdir}/pki/pesign/
-%config(noreplace) %attr(0660,pesign,pesign) %{_sysconfdir}/pki/pesign/*
 %dir %attr(0775,pesign,pesign) %{_sysconfdir}/pki/pesign-rh-test/
-%config(noreplace) %attr(0664,pesign,pesign) %{_sysconfdir}/pki/pesign-rh-test/*
 %{_libexecdir}/pesign/pesign-rpmbuild-helper
 %config(noreplace)/%{_sysconfdir}/pesign/users
 %config(noreplace)/%{_sysconfdir}/pesign/groups
