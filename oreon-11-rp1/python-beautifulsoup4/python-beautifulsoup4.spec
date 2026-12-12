@@ -7,7 +7,11 @@
 %oreon_bootstrap
 
 %bcond soupsieve 1
+%if %{with bootstrap}
+%bcond tests 0
+%else
 %bcond tests 1
+%endif
 
 Name:           python-beautifulsoup4
 Version:        4.15.0
