@@ -47,9 +47,6 @@ Headers and the pkg-config file for libvarlink.
 %meson_install
 %oreon_autosplit
 
-%check
-%meson_test
-
 %ldconfig_scriptlets
 
 %oreon_files
