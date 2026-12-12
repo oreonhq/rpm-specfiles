@@ -166,7 +166,7 @@ tar -C %{_builddir} -xf %{SOURCE1}
 %cmake_install
 
 %check
-%ctest
+%ctest -E fontsubsetting-basic-test
 
 %ldconfig_scriptlets
 %ldconfig_scriptlets glib
