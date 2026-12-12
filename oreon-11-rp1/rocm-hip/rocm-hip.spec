@@ -128,7 +128,7 @@ install -D -m755 %{_builddir}/hip/bin/hipdemangleatp %{buildroot}%{_bindir}/hipd
 %ldconfig_scriptlets
 
 %oreon_files
-%license LICENSE.md %{_builddir}/hip/LICENSE.md
+%license LICENSE.md
 
 %oreon_files devel
 
