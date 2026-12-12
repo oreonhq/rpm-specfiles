@@ -45,23 +45,18 @@ Headers and the pkg-config file for libvarlink.
 
 %install
 %meson_install
+%oreon_autosplit
 
 %check
 %meson_test
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_bindir}/
-%{_libdir}/libvarlink.so.*
-%{_mandir}/man1/*
 
-%files devel
-%{_includedir}/varlink.h
-%{_libdir}/libvarlink.so
-%{_libdir}/pkgconfig/libvarlink.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
