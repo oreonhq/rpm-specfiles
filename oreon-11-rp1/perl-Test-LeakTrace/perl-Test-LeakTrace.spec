@@ -1,9 +1,6 @@
 %global source0_hash 777d64d2938f5ea586300eef97ef03eacb43d4c1853c9c3b1091eb3311467970
 
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
 %bcond_with check
-%oreon_bootstrap
 
 
 # some arches don't have valgrind so we need to disable its support on them
@@ -46,7 +43,6 @@ BuildRequires:	perl(Test::More) >= 0.62
 BuildRequires:	perl(threads)
 # Extra Tests
 %if %{with check}
-%if !%{with bootstrap}
 %if !%{defined perl_bootstrap}
 BuildRequires:	perl(Test::Pod) >= 1.14
 BuildRequires:	perl(Test::Pod::Coverage) >= 1.04
@@ -54,7 +50,6 @@ BuildRequires:	perl(Test::Spellunker)
 BuildRequires:	perl(Test::Synopsis)
 %if 0%{?with_valgrind}
 BuildRequires:	perl(Test::Valgrind)
-%endif
 %endif
 %endif
 %endif
