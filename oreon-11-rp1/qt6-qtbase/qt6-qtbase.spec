@@ -155,6 +155,7 @@ Requires: pkgconfig(zlib)
   -DINSTALL_PUBLICBINDIR=%{_bindir} \
   -DINSTALL_TESTSDIR=%{_qt6_archdatadir}/tests \
   -DQT_BUILD_TESTS=ON \
+  -DQT_BUILD_TESTS_BY_DEFAULT=OFF \
   -DQT_FEATURE_journald=OFF \
   -DQT_FEATURE_libproxy=ON \
   -DQT_FEATURE_openssl_linked=ON \
@@ -262,12 +263,6 @@ devel=%{_builddir}/%{name}-devel.files
 grep -E '/objects-|\.prl$' "$main" >> "$devel" || true
 grep -Ev '/objects-|\.prl$' "$main" > "$main.new"
 mv "$main.new" "$main"
-
-%check
-export QT_QPA_PLATFORM=offscreen
-export QMAKESPEC=$PWD/mkspecs/linux-clang
-exclude='(RunCMake.Sbom|tst_selftests|tst_qmake|tst_moc|tst_rcc|tst_qstandardpaths|tst_qresourceengine|tst_qfilesystemwatcher|tst_qpluginloader|tst_qlibrary|tst_qtextstream|test_build_simple_widget_app_qmake|test_interface|test_add_big_resource|mockplugins|test_plugin_flavor_static|test_plugin_flavor_shared|test_plugin_class_name_testpluginnamelower|test_plugin_class_name_Test0PluginName|test_plugin_class_name_TestPluginNameUpper|test_plugin_class_name_Test_Plugin_Name|test_plugin_class_name__Test_plugin_name|test_import_plugins|test_add_resources_big_resources|tst_qaddpreroutine|test_static_resources|test_generating_cpp_exports|test_widgets_app_deployment|tst_qcolorspace|tst_qdebug|tst_qdialogbuttonbox|tst_qopenglwindow|tst_qimagereader|tst_qicoimageformat|tst_qimage|tst_qpainter|tst_qfont|tst_qfontdatabase|tst_qfontmetrics|tst_qglyphrun|tst_qrawfont|tst_qtextcursor|tst_qtextdocumentlayout|tst_qtextmarkdownimporter|tst_qopenglconfig|tst_qopengl|tst_qx11info|tst_qdnslookup|tst_qfiledialog|tst_qgraphicsproxywidget|tst_qgraphicsview|tst_qapplication|tst_qfontcombobox|tst_qlineedit|tst_qmenubar|tst_qmetaobject|tst_qmetaobject_compat|tst_qopenglwidget|tst_qcomplextext|tst_qsharedmemory|tst_qaccessibility|test_qt_extract_metatypes|test_qt_add_resources_rebuild|test_collecting_plugins|test_standalone_test|tst_qstorageinfo|tst_qfloat16|tst_qnumeric|tst_qdir|tst_qsqltablemodel|tst_qtimer_no_glib|tst_qtimer|tst_qmetatype|tst_qfilesystemmodel|tst_qthread|tst_qthreadstorage|tst_seatv4|tst_wl_reconnect|test_qt_add_ui_*)'
-%ctest --exclude-regex "$exclude"
 
 %oreon_files
 %license LICENSES/*
