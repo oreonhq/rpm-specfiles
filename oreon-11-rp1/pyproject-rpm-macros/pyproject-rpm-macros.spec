@@ -92,6 +92,21 @@ BuildRequires:  rpm-build >= 4.14.90
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  dnf5
 
+%if %{with tests}
+BuildRequires:  python3-pytest
+BuildRequires:  python3-pyyaml
+BuildRequires:  python3-packaging
+BuildRequires:  python3-pip
+BuildRequires:  python3-setuptools
+BuildRequires:  (python3-wheel if python3-setuptools < 71)
+%if %{with pytest_xdist}
+BuildRequires:  python3-pytest-xdist
+%endif
+%if %{with tox_tests}
+BuildRequires:  python3-tox-current-env
+%endif
+%endif
+
 %description
 These macros allow projects that follow the Python packaging specifications
 to be packaged as RPMs.
@@ -113,28 +128,6 @@ which only work with setup.py.
 # Allows working on file names, as sources have no meaningful numbers
 %setup -c -T
 cp -p %{sources} .
-
-%generate_buildrequires
-%if %{with tests}
-need="python3-pytest python3-pyyaml python3-packaging python3-pip python3-setuptools"
-%if %{with pytest_xdist}
-need="$need python3-pytest-xdist"
-%endif
-%if %{with tox_tests}
-need="$need python3-tox-current-env"
-%endif
-missing=0
-for p in $need; do
-  /usr/bin/dnf repoquery -q --latest-limit 1 "$p" > /tmp/oreon-rq || exit 1
-  grep -q . /tmp/oreon-rq || missing=1
-done
-if [ "$missing" = 0 ]; then
-  for p in $need; do
-    echo "$p"
-  done
-  echo '(python3-wheel if python3-setuptools < 71)'
-fi
-%endif
 
 %build
 # nothing to do, sources are not buildable
@@ -158,11 +151,9 @@ install -pm 644 pyproject_verify_license.py %{buildroot}%{_rpmconfigdir}/oreon/
 
 %if %{with tests}
 %check
-if rpm -q python3-pytest python3-pyyaml python3-packaging python3-pip python3-setuptools %{?with_pytest_xdist:python3-pytest-xdist} >/dev/null 2>&1; then
 export HOSTNAME="rpmbuild"
 %pytest -vv --doctest-modules %{?with_pytest_xdist:-n auto} %{!?with_tox_tests:-k "not tox"}
 %{python3} compare_mandata.py -f %{_rpmconfigdir}/brp-compress
-fi
 %endif
 
 
