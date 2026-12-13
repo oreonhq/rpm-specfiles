@@ -25,6 +25,10 @@ BuildRequires:  python3-protobuf
 BuildRequires:  python3dist(pytest)
 %endif
 
+%if %{without bootstrap}
+BuildRequires:  python3dist(grpcio)
+%endif
+
 %global common_description %{expand:
 %{summary}.}
 
