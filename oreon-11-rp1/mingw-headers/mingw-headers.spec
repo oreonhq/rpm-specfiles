@@ -3,12 +3,7 @@
 
 %global source0_hash 6eaf921d9eb987d3820b364ea9775bc19b965ec81490b6fdd716526c28e1995c
 
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
-
 %global mingw_build_ucrt64 1
-%global bundle_dummy_pthread_headers %{?with_bootstrap:1}%{!?with_bootstrap:0}
 
 Name:           mingw-headers
 Version:        14.0.0
@@ -40,9 +35,7 @@ MinGW Windows cross-compiler Win32 and Win64 header files.
 %package -n mingw32-headers
 Summary:        MinGW Windows cross-compiler Win32 header files
 Requires:       mingw32-filesystem
-%if 0%{bundle_dummy_pthread_headers} == 0
 Requires:       mingw32-winpthreads
-%endif
 
 %description -n mingw32-headers
 MinGW Windows cross-compiler Win32 header files.
@@ -50,9 +43,7 @@ MinGW Windows cross-compiler Win32 header files.
 %package -n mingw64-headers
 Summary:        MinGW Windows cross-compiler Win64 header files
 Requires:       mingw64-filesystem
-%if 0%{bundle_dummy_pthread_headers} == 0
 Requires:       mingw64-winpthreads
-%endif
 
 %description -n mingw64-headers
 MinGW Windows cross-compiler Win64 header files.
@@ -60,9 +51,7 @@ MinGW Windows cross-compiler Win64 header files.
 %package -n ucrt64-headers
 Summary:        MinGW Windows cross-compiler Win64 header files
 Requires:       ucrt64-filesystem
-%if 0%{bundle_dummy_pthread_headers} == 0
 Requires:       ucrt64-winpthreads
-%endif
 
 %description -n ucrt64-headers
 MinGW Windows cross-compiler Win64 header files.
@@ -90,7 +79,6 @@ pushd mingw-w64-headers
     %mingw_make_install
 popd
 
-%if 0%{?bundle_dummy_pthread_headers} == 0
 rm -f %{buildroot}%{mingw32_includedir}/pthread_signal.h
 rm -f %{buildroot}%{mingw32_includedir}/pthread_time.h
 rm -f %{buildroot}%{mingw32_includedir}/pthread_unistd.h
@@ -100,7 +88,6 @@ rm -f %{buildroot}%{mingw64_includedir}/pthread_unistd.h
 rm -f %{buildroot}%{ucrt64_includedir}/pthread_signal.h
 rm -f %{buildroot}%{ucrt64_includedir}/pthread_time.h
 rm -f %{buildroot}%{ucrt64_includedir}/pthread_unistd.h
-%endif
 
 
 %files -n mingw32-headers
