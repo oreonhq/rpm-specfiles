@@ -9,7 +9,7 @@
 
 Name: qt6-qtbase
 Version: 6.12.1
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: Qt6 - QtBase components
 License: LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 URL: https://www.qt.io/
@@ -160,6 +160,7 @@ Requires: pkgconfig(zlib)
   -DQT_FEATURE_openssl_linked=ON \
   -DQT_FEATURE_qmake=ON \
   -DQT_FEATURE_reduce_relocations=OFF \
+  -DQT_FEATURE_rpath=OFF \
   -DQT_FEATURE_syslog=ON \
   -DQT_FEATURE_system_sqlite=ON \
   -DQT_FEATURE_vulkan=ON \
