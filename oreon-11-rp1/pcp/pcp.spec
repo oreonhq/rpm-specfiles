@@ -1017,6 +1017,8 @@ URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: perl-PCP-PMDA = %{version}-%{release}
 Requires: perl-Time-HiRes
+Requires: postfix-perl-scripts
+BuildRequires: postfix-perl-scripts
 %if "%{_vendor}" == "suse"
 Requires: postfix-doc
 BuildRequires: postfix-doc
