@@ -1,0 +1,2 @@
+g postdrop 90
+u postfix 89 "Postfix MTA" /var/spool/postfix /sbin/nologin
