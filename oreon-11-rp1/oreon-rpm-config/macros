@@ -246,7 +246,7 @@ for k,_ in pairs(stripped_flags) do print(k .. " ") end
   done ; \
   [ "%_configure_libtool_hardening_hack" = 1 ] && [ x != "x%{_hardened_ldflags}" ] && \
       for i in $(find . -name ltmain.sh) ; do \
-        %{__sed} -i.backup -e 's~compiler_flags=$~compiler_flags="%{_hardened_ldflags}"~' $i \
+        %{__sed} -i.backup -e 's~compiler_flags=$~compiler_flags="%[ "%{toolchain}" == "clang" ? "-Wl,-z,now -pie -fuse-ld=lld" : "%{_hardened_ldflags}" ]"~' $i \
       done
 
 %configure \
