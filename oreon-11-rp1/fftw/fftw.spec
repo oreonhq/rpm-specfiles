@@ -289,6 +289,11 @@ library.
 
 export F77=gfortran
 
+LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
+  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g' \
+  -e 's/-flto=thin//g')
+export LDFLAGS
+
 BASEFLAGS="--enable-shared --disable-dependency-tracking --enable-threads"
 BASEFLAGS+=" --enable-openmp"
 
