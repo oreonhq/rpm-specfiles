@@ -10,3 +10,15 @@
      getmachineid;
      pmAddDerived;
      pmAddDerivedMetric;
+--- a/src/libpcp3/src/exports.in
++++ b/src/libpcp3/src/exports.in
+@@ -664,7 +664,9 @@
+     random;
+     srandom;
+ #endif
++#if ! HAVE_GETDOMAINNAME
+     getdomainname;
++#endif
+     getmachineid;
+ } PCP_3.22;
+ 
