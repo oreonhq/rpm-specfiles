@@ -992,6 +992,7 @@ URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: perl-PCP-PMDA = %{version}-%{release}
 Requires: perl(DBI)
+BuildRequires: perl(DBI)
 
 %description pmda-oracle
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
