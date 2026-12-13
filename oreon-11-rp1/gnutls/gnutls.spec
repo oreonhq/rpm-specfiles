@@ -4,9 +4,6 @@
 %global source0_hash ffed8ec1bf09c2426d4f14aae377de4753b53e537d685e604e99a8b16ca9c97e
 %global source300_hash b5057cfb990108c4a9f21832f1f35f3d98115012d1628e00650558e6b49e8285
 
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
 %define srpmhash() %{lua:
 local files = rpm.expand("%_specdir/gnutls.spec")
 for i, p in ipairs(patches) do
@@ -29,7 +26,6 @@ Patch:        gnutls-3.2.7-rpath.patch
 Patch:        gnutls-3.8.8-tests-ktls-skip-tls12-chachapoly.patch
 Patch:        gnutls-3.8.13-lld-version-script.patch
 
-%bcond_without bootstrap
 %bcond_without dane
 %bcond_without fips
 %bcond_with tpm12
@@ -63,9 +59,7 @@ BuildRequires: readline-devel, libtasn1-devel >= 4.3
 %if %{with certificate_compression}
 BuildRequires: zlib-devel, brotli-devel, libzstd-devel
 %endif
-%if %{with bootstrap}
 BuildRequires: automake, autoconf, gperf, libtool, texinfo
-%endif
 BuildRequires: nettle-devel >= 3.10.1
 %if %{with leancrypto}
 BuildRequires: meson
@@ -339,9 +333,7 @@ export LEANCRYPTO_CFLAGS="-I$LEANCRYPTO_DIR/include"
 export LEANCRYPTO_LIBS="$LEANCRYPTO_DIR/lib/libleancrypto.a"
 %endif
 
-%if %{with bootstrap}
 autoreconf -fi
-%endif
 
 sed -i -e 's|sys_lib_dlsearch_path_spec="/lib /usr/lib|sys_lib_dlsearch_path_spec="/lib /usr/lib %{_libdir}|g' configure
 rm -f lib/minitasn1/*.c lib/minitasn1/*.h
