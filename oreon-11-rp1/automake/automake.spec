@@ -3,9 +3,6 @@
 
 %global source0_hash f6f34dad4cbe395715762b0710f7c511e39bd5cf777e6b95818ccbecf7714248
 
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global api_version 1.20
 
 # do not mangle shebang in files which are part of bootstraped project
@@ -106,7 +103,7 @@ cp contrib/multilib/README README.multilib
 
 %check
 # %%global TESTS_FLAGS t/preproc-errmsg t/preproc-basics
-%if %{without bootstrap} && %{with check}
+%if %{with check}
 make -k %{?_smp_mflags} check %{?TESTS_FLAGS: TESTS="%{TESTS_FLAGS}"} \
     || ( cat ./test-suite.log && false )
 %endif
