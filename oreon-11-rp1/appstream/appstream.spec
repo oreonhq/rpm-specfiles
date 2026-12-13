@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 2624f967068427edc94f3979edae3571bb077063f5bc231f737776da527bf467
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
 
 %bcond blake3 1
 %bcond stemming 0
@@ -64,14 +61,11 @@ AppStream database over a nice GObject-based interface.
 Summary: Development files for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Provides: pkgconfig(appstream) = %{version}
-%if %{without bootstrap}
 Provides: appstream-vala = %{version}-%{release}
-%endif
 
 %description devel
 Development files for %{name}.
 
-%if %{without bootstrap}
 %package compose
 Summary: Library for generating AppStream data
 Requires: %{name}%{?_isa} = %{version}-%{release}
@@ -102,7 +96,6 @@ Requires: pkgconfig(Qt6Core) >= 6.2.4
 
 %description qt-devel
 Development files for the %{name}-qt bindings.
-%endif
 
 %prep
 %oreon_sha256
@@ -111,23 +104,12 @@ Development files for the %{name}-qt bindings.
 
 %build
 %meson \
-%if %{with bootstrap}
- -Dcompose=false \
- -Dqt=false \
- -Dvapi=false \
- -Dgir=false \
- -Ddocs=false \
- -Dapidocs=false \
- -Dblake3-support=false \
- -Dstemming=false \
-%else
  -Dcompose=true \
  -Dqt=true \
  -Dvapi=true \
  -Dapidocs=false \
  -Dblake3-support=%{?with_blake3:true}%{!?with_blake3:false} \
  -Dstemming=%{?with_stemming:true}%{!?with_stemming:false} \
-%endif
  %{nil}
 %meson_build
 
@@ -137,7 +119,6 @@ Development files for the %{name}-qt bindings.
 mkdir -p %{buildroot}/var/cache/swcatalog/{icons,gv,xml}
 touch %{buildroot}/var/cache/swcatalog/cache.watch
 
-%if %{without bootstrap}
 %oreon_autosplit \
   qt:%{_libdir}/libAppStreamQt.so.* \
   qt-devel:%{_includedir}/AppStreamQt \
@@ -152,9 +133,6 @@ touch %{buildroot}/var/cache/swcatalog/cache.watch
   compose-devel:%{_libdir}/libappstream-compose.so \
   compose-devel:%{_libdir}/pkgconfig/appstream-compose.pc \
   compose-devel:%{_datadir}/gir-1.0/AppStreamCompose*
-%else
-%oreon_autosplit
-%endif
 
 %check
 %meson_test
@@ -171,9 +149,7 @@ touch %{buildroot}/var/cache/swcatalog/cache.watch
 %oreon_files
 %doc AUTHORS
 %license COPYING
-%if %{without bootstrap}
 %dir %{_libdir}/girepository-1.0/
-%endif
 %ghost /var/cache/swcatalog/cache.watch
 %dir /var/cache/swcatalog/
 %dir /var/cache/swcatalog/icons/
@@ -181,7 +157,6 @@ touch %{buildroot}/var/cache/swcatalog/cache.watch
 %dir /var/cache/swcatalog/xml/
 
 %oreon_files devel
-%if %{without bootstrap}
 %dir %{_datadir}/gir-1.0/
 %dir %{_datadir}/vala
 %dir %{_datadir}/vala/vapi
@@ -190,7 +165,6 @@ touch %{buildroot}/var/cache/swcatalog/cache.watch
 %oreon_files compose-devel
 %oreon_files qt
 %oreon_files qt-devel
-%endif
 
 %changelog
 %autochangelog
