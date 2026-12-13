@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 9af07d55281059542f20c5b411db668643543174e51ac71f53f7ac839164f285
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
 
 %{!?configure_options: %global configure_options %{nil}}
 %bcond_without cma
@@ -21,7 +18,7 @@
 %bcond_with    efa
 
 %ifarch x86_64
-%bcond rocm %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%bcond rocm 1
 %else
 %bcond_with rocm
 %endif
