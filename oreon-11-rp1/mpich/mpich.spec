@@ -18,7 +18,7 @@ Release:        %{autorelease}
 License:        mpich2
 URL:            https://www.mpich.org/
 
-Source0:        https://www.mpich.org/static/downloads/%{version}/%{name}-%{version}.tar.gz
+Source0:        https://github.com/pmodels/mpich/releases/download/v%{version}/%{name}-%{version}.tar.gz
 Source1:        mpich.macros
 Source3:        mpich.pth.py3
 
