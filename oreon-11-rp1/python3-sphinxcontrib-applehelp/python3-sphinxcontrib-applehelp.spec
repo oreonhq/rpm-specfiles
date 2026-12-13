@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 2f29ef331735ce958efa4734873f084941970894c6090408b079c61b2e1c06d1
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
 
 %bcond_with check
 
@@ -41,10 +38,8 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 
 %check
 %if %{with check}
-%if %{without bootstrap}
 cd /
 PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import sphinxcontrib.applehelp'
-%endif
 %endif
 
 %files -f %{_builddir}/%{name}.files
