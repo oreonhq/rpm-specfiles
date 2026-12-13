@@ -1,0 +1,94 @@
+--- a/src/libpcp_qed/src/qed_fileiconprovider.cpp
++++ b/src/libpcp_qed/src/qed_fileiconprovider.cpp
+@@ -12,6 +12,8 @@
+  * or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public
+  * License for more details.
+  */
++#include <QFile>
++#include <QFileInfo>
+ #include "qed_fileiconprovider.h"
+ #include "qed_console.h"
+ 
+diff -ruN a/src/libpcp_qed/src/qed_recorddialog.cpp b/src/libpcp_qed/src/qed_recorddialog.cpp
+--- a/src/libpcp_qed/src/qed_recorddialog.cpp
++++ b/src/libpcp_qed/src/qed_recorddialog.cpp
+@@ -13,6 +13,9 @@
+  * License for more details.
+  */
+ 
++#include <QDir>
++#include <QFile>
++#include <QFileInfo>
+ #include "qed_recorddialog.h"
+ #include <QDateTime>
+ #include <QTextStream>
+diff -ruN a/src/pmchart/chartdialog.cpp b/src/pmchart/chartdialog.cpp
+--- a/src/pmchart/chartdialog.cpp
++++ b/src/pmchart/chartdialog.cpp
+@@ -12,6 +12,7 @@
+  * or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+  * for more details.
+  */
++#include <QFileInfo>
+ #include <QHeaderView>
+ #include <QFileDialog>
+ #include <QMessageBox>
+diff -ruN a/src/pmchart/exportdialog.cpp b/src/pmchart/exportdialog.cpp
+--- a/src/pmchart/exportdialog.cpp
++++ b/src/pmchart/exportdialog.cpp
+@@ -12,6 +12,7 @@
+  * or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+  * for more details.
+  */
++#include <QFileInfo>
+ #include <QDir>
+ #include <QPainter>
+ #include <QMessageBox>
+diff -ruN a/src/pmchart/main.cpp b/src/pmchart/main.cpp
+--- a/src/pmchart/main.cpp
++++ b/src/pmchart/main.cpp
+@@ -13,6 +13,8 @@
+  * or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+  * for more details.
+  */
++#include <QDir>
++#include <QFileInfo>
+ #include <QScreen>
+ #include <QSettings>
+ #include <QStatusBar>
+diff -ruN a/src/pmchart/openviewdialog.cpp b/src/pmchart/openviewdialog.cpp
+--- a/src/pmchart/openviewdialog.cpp
++++ b/src/pmchart/openviewdialog.cpp
+@@ -12,6 +12,8 @@
+  * or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+  * for more details.
+  */
++#include <QDir>
++#include <QFileInfo>
+ #include "openviewdialog.h"
+ #include <QCompleter>
+ #include <QFileDialog>
+diff -ruN a/src/pmchart/recorddialog.cpp b/src/pmchart/recorddialog.cpp
+--- a/src/pmchart/recorddialog.cpp
++++ b/src/pmchart/recorddialog.cpp
+@@ -12,6 +12,9 @@
+  * or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+  * for more details.
+  */
++#include <QDir>
++#include <QFile>
++#include <QFileInfo>
+ #include "recorddialog.h"
+ #include <QTextStream>
+ #include <QMessageBox>
+diff -ruN a/src/pmchart/saveviewdialog.cpp b/src/pmchart/saveviewdialog.cpp
+--- a/src/pmchart/saveviewdialog.cpp
++++ b/src/pmchart/saveviewdialog.cpp
+@@ -12,6 +12,7 @@
+  * or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
+  * for more details.
+  */
++#include <QFileInfo>
+ #include "saveviewdialog.h"
+ #include <QDir>
+ #include <QCompleter>
