@@ -142,6 +142,11 @@ CONFIGURE_OPTS=(
         --with-yaksa
 )
 
+LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
+  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g' \
+  -e 's/-flto=thin//g')
+export LDFLAGS
+
 %configure "${CONFIGURE_OPTS[@]}"               \
   FFLAGS="$FFLAGS -fallow-argument-mismatch"    \
   FCFLAGS="$FCFLAGS -fallow-argument-mismatch"
