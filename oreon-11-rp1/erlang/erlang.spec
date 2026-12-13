@@ -3,10 +3,6 @@
 
 %global source0_hash fb915f16491604f6e29aab9bf7c6e95b58508e560c66af578b43ed09ac42ae24
 
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
-
 %bcond doc 0
 %bcond fips 1
 %bcond java 0
@@ -59,7 +55,7 @@ BuildRequires:	gdb
 BuildRequires:	flex
 BuildRequires:	make
 
-%if %{with doc} && %{without bootstrap}
+%if %{with doc}
 BuildRequires:	erlang
 %endif
 
