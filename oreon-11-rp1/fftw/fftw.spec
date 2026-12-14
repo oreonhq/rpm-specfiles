@@ -27,7 +27,7 @@
 
 Name:           fftw
 Version:        3.3.10
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A Fast Fourier Transform library
 License:        GPL-2.0-or-later AND MIT AND BSD-2-Clause
 URL:            http://www.fftw.org
@@ -290,7 +290,6 @@ library.
 export F77=gfortran
 
 LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
-  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g' \
   -e 's/-flto=thin//g')
 export LDFLAGS
 
