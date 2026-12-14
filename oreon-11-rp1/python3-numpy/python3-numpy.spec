@@ -9,7 +9,7 @@
 
 Name:           python3-numpy
 Version:        2.5.5
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Array processing for numbers, strings, records, and objects
 License:        BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
 URL:            https://numpy.org
@@ -72,11 +72,9 @@ FFLAGS=$(printf '%s\n' "$FFLAGS" | sed \
   -e 's/-I[^ ]*gfortran\/modules//g' \
   -e 's/-flto=[^ ]*//g' \
   -e 's/-ffat-lto-objects//g' \
-  -e 's/-flto//g' \
-  -e 's/--config=[^ ]*oreon-hardened-clang.cfg//g')
+  -e 's/-flto//g')
 FCFLAGS="$FFLAGS"
 LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
-  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g' \
   -e 's/-flto=[^ ]*//g' \
   -e 's/-ffat-lto-objects//g' \
   -e 's/-flto//g')
@@ -124,11 +122,9 @@ FFLAGS=$(printf '%s\n' "$FFLAGS" | sed \
   -e 's/-I[^ ]*gfortran\/modules//g' \
   -e 's/-flto=[^ ]*//g' \
   -e 's/-ffat-lto-objects//g' \
-  -e 's/-flto//g' \
-  -e 's/--config=[^ ]*oreon-hardened-clang.cfg//g')
+  -e 's/-flto//g')
 FCFLAGS="$FFLAGS"
 LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
-  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g' \
   -e 's/-flto=[^ ]*//g' \
   -e 's/-ffat-lto-objects//g' \
   -e 's/-flto//g')
