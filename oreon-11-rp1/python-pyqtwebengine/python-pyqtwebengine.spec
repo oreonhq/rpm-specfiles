@@ -53,6 +53,7 @@ Summary:        Development files for python3-pyqtwebengine
 Requires:       python3-pyqtwebengine%{?_isa} = %{version}-%{release}
 Requires:       python3-pyqt5-devel%{?_isa}
 Requires:       qt5-qtwebengine-devel
+Requires:       qt5-qttools
 
 %description -n python3-pyqtwebengine-devel
 Files needed to build other bindings for C++ classes that inherit from any of
