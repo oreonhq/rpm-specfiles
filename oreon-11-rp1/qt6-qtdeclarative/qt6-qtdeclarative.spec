@@ -17,7 +17,7 @@
 Summary: Qt6 - QtDeclarative component
 Name:    qt6-%{qt_module}
 Version: 6.12.1
-Release: 3%{?dist}
+Release: 4%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://www.qt.io
@@ -63,6 +63,7 @@ Provides:      qt6-qtquickcontrols2 = %{version}-%{release}
 Summary: Development files for %{name}
 Provides:  %{name}-private-devel = %{version}-%{release}
 Requires:  %{name}%{?_isa} = %{version}-%{release}
+Requires:  %{name}-static%{?_isa} = %{version}-%{release}
 Requires:  qt6-qtbase-devel%{?_isa}
 Obsoletes: qt6-qtquickcontrols2-devel < 6.2.0~beta3-1
 Provides:  qt6-qtquickcontrols2-devel = %{version}-%{release}
@@ -77,7 +78,6 @@ Provides:  pkgconfig(Qt6Quick) = %{version}
 
 %package static
 Summary: Static library files for %{name}
-Requires: %{name}-devel%{?_isa} = %{version}-%{release}
 %description static
 %{summary}.
 
