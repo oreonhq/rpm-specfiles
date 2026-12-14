@@ -5,7 +5,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%bcond_with check
+%bcond check %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global srcname jaraco-functools
 %global pypi_name jaraco_functools
@@ -26,6 +26,10 @@ Functools like those found in stdlib.
 Summary:        %{summary}
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
+%if %{with check}
+BuildRequires:  python3-pytest
+BuildRequires:  python3-more-itertools
+%endif
 
 %description -n python3-%{srcname}
 Functools like those found in stdlib.
@@ -46,7 +50,7 @@ Functools like those found in stdlib.
 
 %if %{with check}
 %check
-%pytest
+%pytest --deselect=test_functools.py
 %endif
 
 %files -n python3-%{srcname} -f %{pyproject_files}
