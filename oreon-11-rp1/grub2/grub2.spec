@@ -953,6 +953,7 @@ ln -s ../boot/grub2/grub.cfg					\\\
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:	autoconf
+BuildRequires:	autoconf-archive
 BuildRequires:	automake
 BuildRequires:	binutils
 BuildRequires:	bison
