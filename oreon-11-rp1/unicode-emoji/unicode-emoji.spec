@@ -30,6 +30,7 @@ Source4:        https://www.unicode.org/Public/%{version}/emoji/emoji-test.txt
 Source5:        https://www.unicode.org/Public/%{version}/ucd/emoji/emoji-variation-sequences.txt
 Source6:        https://www.unicode.org/Public/%{version}/emoji/emoji-zwj-sequences.txt
 BuildArch:      noarch
+BuildRequires:  oreon-rpm-macros
 
 %description
 Unicode Emoji Data Files are the machine-readable
