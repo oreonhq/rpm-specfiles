@@ -4,7 +4,7 @@
 %global source0_hash 7b632550ea1048fc10c741e46e2e3b093e5ca94dfa6209e9e0848800e247023b
 %global source1_hash 7493edc0df47c1bb9040331694922d4500b897b30515d698ec482c866ee5d9d3
 %global source10_hash a2a2f8f341f17493bcba3cef1c5c6c32072648f981bc0aefde68055aab74a31b
-%global source100_hash 5f6fb23a6c2f87ebc570dc2aa1d64d100c36b4abe0279ffa16805289532de34b
+%global source100_hash cd807af871b068faf20423b4b26ac2e04321b13c8d0720a5721fabf1e192c34f
 %global source5_hash 2d01cdbfd11a887a1729f1ce2c4e0ad0c080509cc009279090bd68521845be93
 %global source6_hash 5f44f1723eb599d4b82d22dc022725764b13c387aec66de51d6c06bee8cf50de
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -88,8 +88,8 @@ Patch61: qtbase-5.15.10-work-around-pyside2-brokenness.patch
 
 Patch90: %{name}-gcc11.patch
 
-Patch100: kde-5.15-rollup-20251104.patch.gz
-Source100: kde-5.15-rollup-20251104.patch.gz
+Patch100: kde-5.15-rollup-20261110.patch.gz
+Source100: kde-5.15-rollup-20261110.patch.gz
 
 Patch101: qtbase-5.15.10-fix-missing-qtsan-include.patch
 Patch102: qtbase-QTBUG-111994.patch
