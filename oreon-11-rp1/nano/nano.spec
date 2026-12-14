@@ -15,7 +15,7 @@ Release:        1%{?dist}
 License:         GPL-3.0-or-later
 URL:             https://www.nano-editor.org
 
-Source0:        https://www.nano-editor.org/dist/latest/nano-%{version}.tar.xz
+Source0:        https://www.nano-editor.org/dist/v9/nano-%{version}.tar.xz
 Source1:        nano-9.3.tar.xz.asc
 # gpg --keyserver keyserver.ubuntu.com --recv-key 168E6F4297BFD7A79AFD4496514BBE2EB8E1961F
 # gpg --output bensberg.pgp --armor --export bensberg@telfort.nl
