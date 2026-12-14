@@ -18,7 +18,7 @@ Summary:        Toolkit for RTMP streams
 SourceLicense:  GPL-2.0-or-later AND LGPL-2.0-or-later
 License:        GPL-2.0-or-later
 URL:            https://rtmpdump.mplayerhq.hu/
-Source0:        rtmpdump-%{version}.tar.gz
+Source0:        https://git.ffmpeg.org/gitweb/rtmpdump.git/snapshot/%{commit}.tar.gz#/rtmpdump-%{version}.tar.gz
 Patch0:         rtmpdump-nettle4.patch
 
 BuildRequires: oreon-rpm-macros
@@ -55,7 +55,7 @@ contains include files needed to develop applications using librtmp.
 
 %prep
 %oreon_sha256
-%autosetup -p1
+%autosetup -p1 -n rtmpdump-%{shortcommit}
 
 %build
 %make_build SYS=posix CRYPTO=GNUTLS SHARED=yes XCFLAGS="%{build_cflags}" XLDFLAGS="%{build_ldflags}"
