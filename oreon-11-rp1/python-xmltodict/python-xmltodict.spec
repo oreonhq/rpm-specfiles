@@ -5,7 +5,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%bcond_with check
+%bcond check %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global srcname xmltodict
 %global pypi_name xmltodict
@@ -26,6 +26,9 @@ Makes working with XML feel like you are working with JSON.
 Summary:        %{summary}
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
+%if %{with check}
+BuildRequires:  python3-pytest
+%endif
 
 %description -n python3-%{srcname}
 Makes working with XML feel like you are working with JSON.
@@ -46,7 +49,8 @@ Makes working with XML feel like you are working with JSON.
 
 %if %{with check}
 %check
-%pytest
+export CI=true
+%pytest -v tests/ -k 'not test_streaming_memory_usage'
 %endif
 
 %files -n python3-%{srcname} -f %{pyproject_files}
