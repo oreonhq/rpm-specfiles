@@ -131,6 +131,9 @@ def available(req):
         base.conf.logdir = os.path.join(tmp, "log")
         os.makedirs(base.conf.logdir, exist_ok=True)
         base.read_all_repos()
+        for repo in base.repos.iter_enabled():
+            repo.metadata_expire = -1
+            repo.skip_if_unavailable = False
         base.fill_sack(load_system_repo=False)
         if not base.sack.query().filterm(name__eq="glibc"):
             sys.stderr.write("oreon-bootstrap: no repo metadata loaded, cannot check %s\n" % name)
@@ -144,7 +147,8 @@ def available(req):
     except dnf.exceptions.RepoError as exc:
         sys.stderr.write("oreon-bootstrap: repo error while checking %s: %s\n" % (name, exc))
         return None
-    except dnf.exceptions.Error:
+    except dnf.exceptions.Error as exc:
+        sys.stderr.write("oreon-bootstrap: %s is not installable: %s\n" % (req, " ".join(str(exc).split())[:300]))
         return False
     except OSError as exc:
         sys.stderr.write("oreon-bootstrap: %s while checking %s\n" % (exc, name))
@@ -177,6 +181,8 @@ def main():
         sys.stderr.write("oreon-bootstrap: could not reach the repos, not deciding bootstrap\n")
         return 1
     if missing:
+        sys.stderr.write("oreon-bootstrap: %s: building the bootstrap form, BuildRequires not installable: %s\n"
+                         % (os.path.basename(spec), ", ".join(missing)))
         print("1")
     return 0
 
