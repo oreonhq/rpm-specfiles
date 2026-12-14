@@ -199,7 +199,7 @@ Patch103: qtbase-QTBUG-112136.patch
 
 Patch104: 0001-Update-SSL-trust-store-locations-for-modern-Red-Hat-.patch
 
-Patch105: qtbase-openssl4-opaque-structs.patch
+Patch105: qtbase-5.15.19-openssl4.patch
 
 Patch150: 0001-Use-Wayland-by-default-on-GNOME.patch
 
@@ -456,6 +456,7 @@ echo '%{source6_hash}  %{SOURCE6}' | sha256sum -c -
 %patch -P102 -p1
 %patch -P103 -p1
 %patch -P104 -p1
+%patch -P105 -p1
 
 %patch -P180 -p1
 
