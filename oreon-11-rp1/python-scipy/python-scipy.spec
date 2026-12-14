@@ -53,9 +53,7 @@ science and engineering modules together as a single package.
 %build
 export FC=flang
 export LDFLAGS="$LDFLAGS -lpython%{python3_version}"
-%pyproject_wheel \
-  -C setup-args=-Dblas=openblas \
-  -C setup-args=-Dlapack=openblas
+%pyproject_wheel
 
 %install
 %pyproject_install
