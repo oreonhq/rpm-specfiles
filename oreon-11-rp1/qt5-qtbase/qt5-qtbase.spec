@@ -258,6 +258,7 @@ BuildRequires: openssl-devel
 BuildRequires: pkgconfig(libpulse)
 BuildRequires: pkgconfig(libpulse-mainloop-glib)
 BuildRequires: pkgconfig(libinput)
+BuildRequires: pkgconfig(mtdev)
 BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(xcb-xkb) >= 1.10
 BuildRequires: pkgconfig(xcb-util)
@@ -523,6 +524,7 @@ export MAKEFLAGS="%{?_smp_mflags}"
   -optimized-qmake \
   -openssl-linked \
   -libproxy \
+  -mtdev \
   -sctp \
   %{!?examples:-nomake examples} \
   %{!?tests:-nomake tests} \
