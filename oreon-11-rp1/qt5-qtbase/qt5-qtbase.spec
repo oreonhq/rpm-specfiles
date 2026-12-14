@@ -126,8 +126,8 @@ Patch200: qtbase-use-qgnomeplatform-as-default-platform-theme-on-gnome.patch
 %global __requires_exclude_from ^%{_qt5_plugindir}/platformthemes/.*$
 %global __provides_exclude_from ^%{_qt5_plugindir}/.*\\.so$
 
-%if 0%{?use_clang}
 BuildRequires: oreon-rpm-macros
+%if 0%{?use_clang}
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires: clang >= 3.7.0
