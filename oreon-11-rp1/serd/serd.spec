@@ -25,13 +25,8 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  meson
-BuildRequires:  doxygen
-BuildRequires:  graphviz
 BuildRequires:  python3
 BuildRequires:  gnupg2
-BuildRequires:  python3-sphinx
-BuildRequires:  python3-sphinx_lv2_theme
-BuildRequires:  python-sphinxygen
 
 %description
 %{name} is a lightweight C library for RDF syntax which supports reading and 
@@ -59,13 +54,11 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %autosetup -p1
 
 %build
-%meson -Dman_html=disabled
+%meson -Dman_html=disabled -Ddocs=disabled
 %meson_build
 
 %install
 %meson_install
-install -d %{buildroot}%{_docdir}/%{name}
-mv %{buildroot}%{_docdir}/%{name}-%{maj} %{buildroot}%{_docdir}/%{name}
 
 %check
 %meson_test
@@ -78,7 +71,6 @@ mv %{buildroot}%{_docdir}/%{name}-%{maj} %{buildroot}%{_docdir}/%{name}
 %{_bindir}/serdi
 
 %files devel
-%doc %{_docdir}/%{name}/%{name}-%{maj}/
 %{_libdir}/lib%{name}-%{maj}*.so
 %{_libdir}/pkgconfig/%{name}*.pc
 %{_includedir}/%{name}-%{maj}/
