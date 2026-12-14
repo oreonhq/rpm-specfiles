@@ -33,8 +33,8 @@ Patch9: wpa_supplicant-Revert-Mark-authorization-completed-on-driver-indica.patc
 
 URL: http://w1.fi/wpa_supplicant/
 
-%if %with gui
 BuildRequires: oreon-rpm-macros
+%if %with gui
 BuildRequires: qt6-qtbase-devel
 BuildRequires: qt6-linguist
 %endif
