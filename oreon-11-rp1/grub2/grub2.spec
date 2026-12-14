@@ -76,7 +76,6 @@ Source14:	95-set-boot-entry.install
 		-e 's/-fexceptions//g'				\\\
 		-e 's/-fcf-protection//g'			\\\
 		-e 's/-fasynchronous-unwind-tables//g'		\\\
-		-e 's,--config=[^ ]*oreon-hardened-clang.cfg,,g'	\\\
 		-e 's/-mprefer-vector-width=[[:digit:]]*//g'	\\\
 		-e 's/^/ -fno-strict-aliasing /'		\\\
 		%{nil}
@@ -111,7 +110,6 @@ Source14:	95-set-boot-entry.install
 %global ldflags_sed						\\\
 	sed							\\\
 		-e 's,-specs=[[:alnum:]/_-]*annobin[[:alnum:]_-]*,,g' \\\
-		-e 's,--config=[^ ]*oreon-hardened-clang-ld.cfg,,g' \\\
 		-e 's/-fuse-ld=[[:alnum:]]*//g'		\\\
 		-e 's/^$//'					\\\
 		%{nil}
