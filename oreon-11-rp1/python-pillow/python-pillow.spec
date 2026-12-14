@@ -5,7 +5,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%bcond_with check
+%bcond check %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global srcname pillow
 %global pypi_name pillow
@@ -26,6 +26,9 @@ Summary:        %{summary}
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  clang
 BuildRequires:  python3-devel
+%if %{with check}
+BuildRequires:  python3-pytest
+%endif
 BuildRequires:  freetype-devel
 BuildRequires:  lcms2-devel
 BuildRequires:  libavif-devel
@@ -55,7 +58,7 @@ Python Imaging Library (fork).
 
 %if %{with check}
 %check
-%pytest
+%pytest Tests
 %endif
 
 %files -n python3-%{srcname} -f %{pyproject_files}
