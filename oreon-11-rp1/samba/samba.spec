@@ -30,16 +30,6 @@
 %bcond winexe 1
 
 %ifarch aarch64 ppc64le s390x x86_64 riscv64 loongarch64
-%bcond vfs_cephfs %{?with_bootstrap:0}%{!?with_bootstrap:1}
-%bcond vfs_ceph_rgw %{?with_bootstrap:0}%{!?with_bootstrap:1}
-%bcond ceph_mutex %{?with_bootstrap:0}%{!?with_bootstrap:1}
-%else
-%bcond vfs_cephfs 0
-%bcond vfs_ceph_rgw 0
-%bcond ceph_mutex 0
-%endif
-
-%ifarch aarch64 ppc64le s390x x86_64 riscv64 loongarch64
 %bcond vfs_glusterfs %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %else
 %bcond vfs_glusterfs 0
@@ -253,23 +243,12 @@ BuildRequires: glusterfs-api-devel >= 3.4.0.16
 BuildRequires: glusterfs-devel >= 3.4.0.16
 %endif
 
-%if %{with vfs_cephfs}
-BuildRequires: libcephfs-devel
-%endif
-
-%if %{with vfs_ceph_rgw}
-BuildRequires: librgw-devel
-%endif
-
 %if %{with vfs_io_uring}
 BuildRequires: liburing-devel >= 0.4
 %endif
 
 %if %{with pcp_pmda}
 BuildRequires: pcp-libs-devel
-%endif
-%if %{with ceph_mutex}
-BuildRequires: librados-devel
 %endif
 %if %{with etcd_mutex}
 BuildRequires: python3-etcd
@@ -587,36 +566,6 @@ Obsoletes: python3-samba-devel < %{samba_depver}
 The %{name}-devel package contains the header files for the libraries
 needed to develop programs that link against the SMB, RPC and other
 libraries in the Samba suite.
-
-%if %{with vfs_cephfs}
-%package vfs-cephfs
-Summary: Samba VFS module for Ceph distributed storage system
-Requires: %{name} = %{samba_depver}
-Requires: %{name}-client-libs = %{samba_depver}
-Requires: %{name}-libs = %{samba_depver}
-Requires: libldb = %{samba_depver}
-Requires: libwbclient = %{samba_depver}
-
-Provides: bundled(libreplace) = %{samba_depver}
-
-%description vfs-cephfs
-Samba VFS module for Ceph distributed storage system integration.
-%endif
-
-%if %{with vfs_ceph_rgw}
-%package vfs-ceph-rgw
-Summary: Samba VFS module for exporting Ceph-RGW buckets
-Requires: %{name} = %{samba_depver}
-Requires: %{name}-client-libs = %{samba_depver}
-Requires: %{name}-libs = %{samba_depver}
-Requires: libldb = %{samba_depver}
-Requires: libwbclient = %{samba_depver}
-
-Provides: bundled(libreplace) = %{samba_depver}
-
-%description vfs-ceph-rgw
-Samba VFS module for exporting Ceph-RGW buckets.
-%endif
 
 %if %{with vfs_io_uring}
 %package vfs-iouring
@@ -1070,17 +1019,6 @@ Support for using an existing ETCD cluster as a mutex helper for CTDB
 
 %endif
 
-%if %{with ceph_mutex}
-
-%package -n ctdb-ceph-mutex
-Summary: CTDB ceph mutex helper
-Requires: ctdb = %{samba_depver}
-
-%description -n ctdb-ceph-mutex
-Support for using an existing CEPH cluster as a mutex helper for CTDB
-
-%endif
-
 %endif
 
 %if %{with prometheus}
@@ -1265,9 +1203,6 @@ export PYTHONARCHDIR=%{python3_sitearch}
 %if %{with pcp_pmda}
         --enable-pmda \
 %endif
-%if %{with ceph_mutex}
-        --enable-ceph-reclock \
-%endif
 %if %{with etcd_mutex}
         --enable-etcd-reclock \
 %endif
@@ -1276,9 +1211,6 @@ export PYTHONARCHDIR=%{python3_sitearch}
 %endif
 %if %{with varlink}
         --with-systemd-userdb \
-%endif
-%if %{with vfs_ceph_rgw}
-        --enable-cephrgw \
 %endif
         --with-profiling-data \
         --with-systemd \
@@ -1396,14 +1328,9 @@ done
 rm -f %{buildroot}%{_mandir}/man8/vfs_glusterfs.8*
 %endif
 
-%if %{without vfs_cephfs}
 rm -f %{buildroot}%{_mandir}/man8/vfs_ceph.8*
 rm -f %{buildroot}%{_mandir}/man8/vfs_ceph_snapshots.8*
-%endif
-
-%if %{without vfs_ceph_rgw}
 rm -f %{buildroot}%{_mandir}/man8/vfs_ceph_rgw.8*
-%endif
 
 /sbin/ldconfig -N -n %{buildroot}%{_libdir}
 
@@ -2245,22 +2172,6 @@ fi
 
 %if %{without libwbclient}
 %{_includedir}/samba-4.0/wbclient.h
-%endif
-
-%if %{with vfs_cephfs}
-%files vfs-cephfs
-%{_libdir}/samba/vfs/ceph.so
-%{_libdir}/samba/vfs/ceph_new.so
-%{_libdir}/samba/vfs/ceph_snapshots.so
-%{_mandir}/man8/vfs_ceph.8*
-%{_mandir}/man8/vfs_ceph_new.8*
-%{_mandir}/man8/vfs_ceph_snapshots.8*
-%endif
-
-%if %{with vfs_ceph_rgw}
-%files vfs-ceph-rgw
-%{_libdir}/samba/vfs/ceph_rgw.so
-%{_mandir}/man8/vfs_ceph_rgw.8*
 %endif
 
 %if %{with vfs_io_uring}
@@ -3802,12 +3713,6 @@ fi
 %files -n ctdb-etcd-mutex
 %{_libexecdir}/ctdb/ctdb_etcd_lock
 %{_mandir}/man7/ctdb-etcd.7.gz
-%endif
-
-%if %{with ceph_mutex}
-%files -n ctdb-ceph-mutex
-%{_libexecdir}/ctdb/ctdb_mutex_ceph_rados_helper
-%{_mandir}/man7/ctdb_mutex_ceph_rados_helper.7.gz
 %endif
 
 %endif
