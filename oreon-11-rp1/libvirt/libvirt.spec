@@ -18,7 +18,6 @@
 %define arches_dmidecode        %{arches_x86} aarch64 riscv64
 %define arches_xen              %{arches_x86} aarch64
 %define arches_vbox             %{arches_x86}
-%define arches_ceph             %{arches_64bit}
 %define arches_zfs              %{arches_x86} %{power64} %{arm}
 %define arches_numactl          %{arches_x86} %{power64} aarch64 s390x
 %define arches_numad            %{arches_x86} %{power64} aarch64
@@ -56,8 +55,6 @@
 %define with_esx           0%{!?_without_esx:1}
 %define with_hyperv        0%{!?_without_hyperv:1}
 
-%define with_storage_rbd      0%{!?_without_storage_rbd:1}
-
 %define with_storage_gluster 0%{!?_without_storage_gluster:1}
 
     %define with_storage_zfs      0
@@ -89,9 +86,6 @@
 %endif
 %ifnarch %{arches_zfs}
     %define with_storage_zfs 0
-%endif
-%ifnarch %{arches_ceph}
-    %define with_storage_rbd 0
 %endif
 %ifnarch %{arches_ch}
     %define with_ch 0
@@ -151,7 +145,6 @@
 %define with_qemu_kvm 0
 %define with_qemu_tcg 0
 %define with_storage_gluster 0
-%define with_storage_rbd 0
 %define with_storage_iscsi_direct 0
 %define with_hyperv 0
 %define with_wireshark 0
@@ -277,10 +270,6 @@ BuildRequires: libiscsi-devel
 BuildRequires: parted-devel
 BuildRequires: device-mapper-devel
 BuildRequires: pkgconfig(devmapper)
-    %if %{with_storage_rbd}
-BuildRequires: librados-devel
-BuildRequires: librbd-devel
-    %endif
     %if %{with_storage_gluster}
 BuildRequires: glusterfs-api-devel >= 3.4.1
 BuildRequires: glusterfs-devel >= 3.4.1
@@ -526,9 +515,6 @@ Requires: scrub
     %if %{with_qemu}
 Requires: /usr/bin/qemu-img
     %endif
-    %if !%{with_storage_rbd}
-Obsoletes: libvirt-daemon-driver-storage-rbd < 5.2.0
-    %endif
 Obsoletes: libvirt-daemon-driver-storage-sheepdog < 8.8.0
 
 %description daemon-driver-storage-core
@@ -611,17 +597,6 @@ The storage driver backend adding implementation of the storage APIs for gluster
 volumes using libgfapi.
     %endif
 
-    %if %{with_storage_rbd}
-%package daemon-driver-storage-rbd
-Summary: Storage driver plugin for rbd
-Requires: libvirt-daemon-driver-storage-core = %{version}-%{release}
-Requires: libvirt-libs = %{version}-%{release}
-
-%description daemon-driver-storage-rbd
-The storage driver backend adding implementation of the storage APIs for rbd
-volumes using the ceph protocol.
-    %endif
-
     %if %{with_storage_zfs}
 %package daemon-driver-storage-zfs
 Summary: Storage driver plugin for ZFS
@@ -646,9 +621,6 @@ Requires: libvirt-daemon-driver-storage-iscsi-direct = %{version}-%{release}
     %endif
     %if %{with_storage_gluster}
 Requires: libvirt-daemon-driver-storage-gluster = %{version}-%{release}
-    %endif
-    %if %{with_storage_rbd}
-Requires: libvirt-daemon-driver-storage-rbd = %{version}-%{release}
     %endif
 
 %description daemon-driver-storage
@@ -1067,12 +1039,6 @@ exit 1
     %define arg_ch -Ddriver_ch=disabled
 %endif
 
-%if %{with_storage_rbd}
-    %define arg_storage_rbd -Dstorage_rbd=enabled
-%else
-    %define arg_storage_rbd -Dstorage_rbd=disabled
-%endif
-
 %if %{with_storage_gluster}
     %define arg_storage_gluster -Dstorage_gluster=enabled -Dglusterfs=enabled
 %else
@@ -1210,7 +1176,7 @@ export SOURCE_DATE_EPOCH=$(stat --printf='%Y' %{_specdir}/libvirt.spec)
            -Dstorage_scsi=enabled \
            -Dstorage_disk=enabled \
            -Dstorage_mpath=enabled \
-           %{?arg_storage_rbd} \
+           -Dstorage_rbd=disabled \
            %{?arg_storage_gluster} \
            %{?arg_storage_zfs} \
            -Dstorage_vstorage=disabled \
@@ -2089,11 +2055,6 @@ exit 0
 %files daemon-driver-storage-gluster
 %{_libdir}/libvirt/storage-backend/libvirt_storage_backend_gluster.so
 %{_libdir}/libvirt/storage-file/libvirt_storage_file_gluster.so
-    %endif
-
-    %if %{with_storage_rbd}
-%files daemon-driver-storage-rbd
-%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_rbd.so
     %endif
 
     %if %{with_storage_zfs}
