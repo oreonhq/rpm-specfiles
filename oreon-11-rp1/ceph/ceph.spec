@@ -68,11 +68,7 @@
 %endif
 %global weak_deps 1
 %if %{with selinux}
-%if 0%{?centos}
-%global _selinux_policy_version 0.0.0
-%else
 %{!?_selinux_policy_version: %global _selinux_policy_version 0.0.0}
-%endif
 %endif
 %bcond_with cephadm_bundling
 %bcond_without cephadm_pip_deps
