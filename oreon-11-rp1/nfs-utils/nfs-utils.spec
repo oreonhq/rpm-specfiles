@@ -29,7 +29,7 @@ BuildRequires:  libevent-devel
 BuildRequires:  libnl3-devel
 BuildRequires:  libtirpc-devel
 BuildRequires:  libxml2-devel
-BuildRequires:  lvm2-devel
+BuildRequires:  device-mapper-devel
 BuildRequires:  sqlite-devel
 BuildRequires:  libmount-devel
 BuildRequires:  kernel-headers
