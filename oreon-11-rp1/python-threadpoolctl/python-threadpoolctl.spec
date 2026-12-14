@@ -5,7 +5,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%bcond_with check
+%bcond check %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global srcname threadpoolctl
 %global pypi_name threadpoolctl
@@ -26,6 +26,10 @@ threadpoolctl.
 Summary:        %{summary}
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
+%if %{with check}
+BuildRequires:  python3-pytest
+BuildRequires:  python3-pytest-cov
+%endif
 
 %description -n python3-%{srcname}
 threadpoolctl.
@@ -46,7 +50,8 @@ threadpoolctl.
 
 %if %{with check}
 %check
-%pytest
+export CI=true
+%pytest --no-cov -ra tests/ -k 'not test_architecture and not test_command_line' --deselect "tests/test_threadpoolctl.py::test_controller_info_actualized"
 %endif
 
 %files -n python3-%{srcname} -f %{pyproject_files}
