@@ -108,7 +108,7 @@ export PATH=`pwd`:$PATH
 
 test -s %{_vpath_builddir}/src/qml/qtqml-config.h
 test -s %{_vpath_builddir}/src/qml/qtqml-config_p.h
-%cmake_build -j1
+%cmake_build
 
 %install
 %cmake_install
