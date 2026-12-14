@@ -9,6 +9,10 @@
 
 %undefine py_auto_byte_compile
 
+%ifarch %{ix86}
+%global _lto_cflags %{nil}
+%endif
+
 %bcond tests 0
 
 %global docver 2.7.16
@@ -60,6 +64,7 @@ BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires:  chrpath
+BuildRequires:  tix
 BuildRequires:  clang
 BuildRequires:  pkgconfig(bzip2)
 BuildRequires:  libdb-devel
@@ -71,11 +76,14 @@ BuildRequires:  pkgconfig(libffi)
 BuildRequires:  pkgconfig(ncursesw)
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(sqlite3)
+BuildRequires:  pkgconfig(tcl)
+BuildRequires:  pkgconfig(tk)
 BuildRequires:  pkgconfig(libtirpc)
 BuildRequires:  pkgconfig(libnsl)
 %if %{with valgrind}
 BuildRequires:  valgrind-devel
 %endif
+BuildConflicts: python-pyxml
 Provides:       python(abi) = %{api}
 Provides:       %{_bindir}/python2
 
@@ -133,6 +141,26 @@ in ASCII text files and in LaTeX source files.
 
 Install the python-docs package if you'd like to use the documentation
 for the Python language.
+
+%package -n tkinter2
+Summary:        A graphical user interface for the Python 2.x scripting language
+Requires:       %{name} = %{version}-%{release}
+Requires:       tcl
+Requires:       tk
+
+%description -n tkinter2
+The Tkinter (Tk interface) program is an graphical user interface for
+the Python 2.x scripting language.
+
+You should install the tkinter2 package if you'd like to use a graphical
+user interface for Python 2.x programming.
+
+%package -n tkinter2-apps
+Summary:        Various applications written using tkinter 2.x
+Requires:       tkinter2 = %{version}-%{release}
+
+%description -n tkinter2-apps
+Various applications written using tkinter 2.x.
 
 %package test
 Summary:        The self-test suite for the main python2 package
@@ -264,9 +292,47 @@ ln -sf ../../libpython%{api}.so %{buildroot}%{_libdir}/python%{dirver}/config; l
 
 mv -f %{buildroot}%{_bindir}/smtpd.py %{buildroot}%{_libdir}/python%{dirver}/
 
+cat << EOF > %{buildroot}%{_bindir}/pynche2
+#!/bin/bash
+exec %{_libdir}/python%{dirver}/site-packages/pynche/pynche
+EOF
+rm -f Tools/pynche/*.pyw
+cp -r Tools/pynche %{buildroot}%{_libdir}/python%{dirver}/site-packages/
+
+chmod 755 %{buildroot}%{_bindir}/pynche2
+
+ln -f Tools/pynche/README Tools/pynche/README.pynche
+
 %if %{with valgrind}
 install Misc/valgrind-python.supp -D %{buildroot}%{_libdir}/valgrind/valgrind-python.supp
 %endif
+
+mkdir -p %{buildroot}%{_datadir}/applications
+cat > %{buildroot}%{_datadir}/applications/oreon-tkinter2.desktop << EOF
+[Desktop Entry]
+Name=IDLE
+Name[ru]=IDLE
+Comment=IDE for Python
+Comment[ru]=IDE для Python
+Exec=%{_bindir}/idle2
+Icon=development_environment_section
+Terminal=false
+Type=Application
+Categories=Development;IDE;
+EOF
+
+cat > %{buildroot}%{_datadir}/applications/oreon-%{name}-docs.desktop << EOF
+[Desktop Entry]
+Name=Python documentation
+Name[ru]=Документация Python
+Comment=Python complete reference
+Comment[ru]=Полная документация Python
+Exec=%{_bindir}/xdg-open %{_defaultdocdir}/%{name}-docs/index.html
+Icon=documentation_section
+Terminal=false
+Type=Application
+Categories=Documentation;
+EOF
 
 chmod u+w %{buildroot}%{_libdir}/libpython%{api}.so.1.0
 
@@ -282,11 +348,7 @@ rm -rf \
     %{buildroot}%{_libdir}/python%{dirver}/lib2to3
 
 mv %{buildroot}%{_bindir}/pydoc %{buildroot}%{_bindir}/pydoc2
-
-rm -rf \
-    %{buildroot}%{_bindir}/idle \
-    %{buildroot}%{_libdir}/python%{dirver}/idlelib \
-    %{buildroot}%{_libdir}/python%{dirver}/lib-tk
+mv %{buildroot}%{_bindir}/idle %{buildroot}%{_bindir}/idle2
 
 %files
 %{_rpmmacrodir}/macros.python2
@@ -317,6 +379,7 @@ rm -rf \
 %{_libdir}/python%{dirver}/json
 %exclude %{_libdir}/python%{dirver}/json/tests
 %{_libdir}/python%{dirver}/lib-dynload
+%exclude %{_libdir}/python%{dirver}/lib-dynload/_tkinter.so
 %exclude %{_libdir}/python%{dirver}/lib-dynload/_ctypes_test.so
 %exclude %{_libdir}/python%{dirver}/lib-dynload/_testcapimodule.so
 %{_libdir}/python%{dirver}/logging
@@ -361,6 +424,19 @@ rm -rf \
 
 %files docs
 %doc html/*/*
+%{_datadir}/applications/oreon-%{name}-docs.desktop
+
+%files -n tkinter2
+%dir %{_libdir}/python%{dirver}/lib-tk
+%{_libdir}/python%{dirver}/lib-tk/*.py*
+%{_libdir}/python%{dirver}/lib-dynload/_tkinter.so
+%{_libdir}/python%{dirver}/idlelib
+%{_libdir}/python%{dirver}/site-packages/pynche
+
+%files -n tkinter2-apps
+%{_bindir}/idle2
+%{_bindir}/pynche2
+%{_datadir}/applications/oreon-tkinter2.desktop
 
 %files test
 %{_libdir}/python%{dirver}/bsddb/test
@@ -371,6 +447,7 @@ rm -rf \
 %{_libdir}/python%{dirver}/sqlite3/test
 %{_libdir}/python%{dirver}/unittest/test
 %{_libdir}/python%{dirver}/test/
+%{_libdir}/python%{dirver}/lib-tk/test/
 %{_libdir}/python%{dirver}/lib-dynload/_ctypes_test.so
 %{_libdir}/python%{dirver}/lib-dynload/_testcapimodule.so
 
