@@ -12,8 +12,6 @@
 
 %global multilib_archs x86_64 %{ix86} %{?mips} ppc64 ppc s390x s390 sparc64 sparcv9
 
-%global examples 1
-
 Summary: Qt6 - QtDeclarative component
 Name:    qt6-%{qt_module}
 Version: 6.12.1
@@ -81,16 +79,6 @@ Summary: Static library files for %{name}
 %description static
 %{summary}.
 
-%if 0%{?examples}
-%package examples
-Summary: Programming examples for %{name}
-Requires:  %{name}%{?_isa} = %{version}-%{release}
-Obsoletes: qt6-qtquickcontrols2-examples < 6.2.0~beta3-1
-Provides:  qt6-qtquickcontrols2-examples = %{version}-%{release}
-%description examples
-%{summary}.
-%endif
-
 %prep
 %oreon_sha256
 %autosetup -n %{qt_module}-everywhere-src-%{qt_version} -p1
@@ -102,9 +90,7 @@ export PATH=`pwd`:$PATH
 
 %cmake_qt6 \
   -DCMAKE_AR=%{_bindir}/llvm-ar \
-  -DCMAKE_RANLIB=%{_bindir}/llvm-ranlib \
-  -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
-  -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
+  -DCMAKE_RANLIB=%{_bindir}/llvm-ranlib
 
 test -s %{_vpath_builddir}/src/qml/qtqml-config.h
 test -s %{_vpath_builddir}/src/qml/qtqml-config_p.h
@@ -145,8 +131,7 @@ popd
 
 %oreon_autosplit \
   static:%{_libdir}/*.a \
-  static:%{_qt6_archdatadir}/objects-* \
-  examples:%{_qt6_examplesdir}
+  static:%{_qt6_archdatadir}/objects-*
 
 main=%{_builddir}/%{name}.files
 devel=%{_builddir}/%{name}-devel.files
@@ -174,10 +159,6 @@ make check -k -C tests ||:
 %oreon_files devel
 
 %oreon_files static
-
-%if 0%{?examples}
-%oreon_files examples
-%endif
 
 %changelog
 %autochangelog
