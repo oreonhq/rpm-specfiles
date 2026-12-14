@@ -178,7 +178,6 @@ echo '%{source4_hash}  %{SOURCE4}' | sha256sum -c -
 %build
 %set_build_flags
 LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
-  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g' \
   -e 's/-flto=thin//g')
 export LDFLAGS
 ./configure --prefix=%{_libdir}/%{name} \
