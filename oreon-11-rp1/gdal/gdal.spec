@@ -1,12 +1,10 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 023756ff18f17dd7d2e7bbf8ca34a5db34d61c21e6d4ec7d972e4207ccff42c6
+%global source0_hash a3348c2102dd91962290007d7c293b467bb1b0cd89f086f24bb97b9b653a9804
 %global source1_hash 96a779315297ed18bce15d0d9231ada3d235394c0558c5d87c50e31c1af3663d
 %global source2_hash a59d47f3092bf0026a982b90a18d9b99c4a089c7651544d398a403947d198b9c
 %global source3_hash d4e6977b8dfe8ca1213f6f8d039c27eee1092ad6fa7bd67d98a1a4935f3f45b5
-%global source4_hash f2ae00db0605d41731fc06550cce3d814ac772760e236278e6751e7a6239a229
-%global source5_hash 447208c76bde962a781559e4021276c8bba2753ee1671df5194729088ac54c8f
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -53,13 +51,11 @@ Summary:       GIS file format library
 License:       MIT
 URL:           http://www.gdal.org
 
-Source0:       %{name}-%{version}%{?pre:%pre}-fedora.tar.xz
+Source0:       https://download.osgeo.org/gdal/%{version}/%{name}-%{version}%{?pre:%pre}.tar.xz
 Source1:       http://download.osgeo.org/%{name}/%{version}/%{name}autotest-%{version}%{?pre:%pre}.zip
 Source2:       cpl-config.h
 Source3:       gdal-config
-Source4:       PROVENANCE.TXT-fedora
 
-Source5:       %{name}-cleaner.sh
 
 Patch0:        gdal_utils.patch
 Patch1:        gdal_CMP0190.patch
@@ -315,9 +311,7 @@ MinGW Windows Python3 GDAL bindings.
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 echo '%{source3_hash}  %{SOURCE3}' | sha256sum -c -
-echo '%{source4_hash}  %{SOURCE4}' | sha256sum -c -
-echo '%{source5_hash}  %{SOURCE5}' | sha256sum -c -
-%autosetup -N -p1 -n %{name}-%{version}%{?pre:%pre}-fedora
+%autosetup -N -p1 -n %{name}-%{version}%{?pre:%pre}
 
 rm -rf frmts/png/libpng
 rm -rf frmts/gif/giflib
@@ -332,7 +326,6 @@ mv %{name}autotest-%{version}%{?pre:%pre} autotest
 
 %autopatch -p1
 
-cp -a %{SOURCE4} .
 
 %build
 %cmake \
@@ -586,7 +579,7 @@ done
 
 %files libs
 %license LICENSE.TXT
-%doc NEWS.md PROVENANCE.TXT COMMITTERS PROVENANCE.TXT-fedora
+%doc NEWS.md PROVENANCE.TXT COMMITTERS
 %{_libdir}/libgdal.so.39
 %{_libdir}/libgdal.so.39.*
 %{_datadir}/%{name}/
