@@ -156,6 +156,7 @@ sed -i.rpath -e 's|"/lib /usr/lib|"/%{_lib} %{_libdir}|' configure
            --with-lcms2 \
            --with-magick_plus_plus \
            --with-modules \
+           --with-gs-font-dir=%{_datadir}/fonts/Type1 \
 %if 0%{?flatpak}
            --without-perl \
 %else
