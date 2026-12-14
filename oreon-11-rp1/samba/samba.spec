@@ -311,7 +311,7 @@ BuildRequires: tdb-tools
 %endif
 
 %if %{with testsuite}
-BuildRequires: bind-utils
+BuildRequires: bind
 BuildRequires: glibc-langpack-en
 BuildRequires: git
 BuildRequires: gnutls-utils
@@ -514,7 +514,7 @@ Requires: libldb = %{samba_depver}
 Requires: python3-%{name} = %{samba_depver}
 Requires: python3-%{name}-dc = %{samba_depver}
 Requires: krb5-server >= %{required_mit_krb5}
-Requires: bind-utils
+Requires: bind
 
 Provides: samba4-dc = %{samba_depver}
 Obsoletes: samba4-dc < %{samba_depver}
