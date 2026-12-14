@@ -1,0 +1,89 @@
+diff -ruN a/src/pulse/map-file b/src/pulse/map-file
+--- a/src/pulse/map-file	2024-01-12 09:22:09.000000000 -0800
++++ b/src/pulse/map-file	2026-12-13 19:34:57.032120835 -0800
+@@ -212,9 +212,6 @@
+ pa_get_library_version;
+ pa_get_user_name;
+ pa_gettimeofday;
+-pa_glib_mainloop_free;
+-pa_glib_mainloop_get_api;
+-pa_glib_mainloop_new;
+ pa_locale_to_utf8;
+ pa_mainloop_api_once;
+ pa_mainloop_dispatch;
+@@ -276,13 +273,6 @@
+ pa_signal_init;
+ pa_signal_new;
+ pa_signal_set_destroy;
+-pa_simple_drain;
+-pa_simple_flush;
+-pa_simple_free;
+-pa_simple_get_latency;
+-pa_simple_new;
+-pa_simple_read;
+-pa_simple_write;
+ pa_stream_begin_write;
+ pa_stream_cancel_write;
+ pa_stream_connect_playback;
+diff -ruN a/src/pulse/map-file-mainloop-glib b/src/pulse/map-file-mainloop-glib
+--- a/src/pulse/map-file-mainloop-glib	1969-12-31 16:00:00.000000000 -0800
++++ b/src/pulse/map-file-mainloop-glib	2026-12-13 19:34:57.032358056 -0800
+@@ -0,0 +1,8 @@
++PULSE_0 {
++global:
++pa_glib_mainloop_free;
++pa_glib_mainloop_get_api;
++pa_glib_mainloop_new;
++local:
++*;
++};
+diff -ruN a/src/pulse/map-file-simple b/src/pulse/map-file-simple
+--- a/src/pulse/map-file-simple	1969-12-31 16:00:00.000000000 -0800
++++ b/src/pulse/map-file-simple	2026-12-13 19:34:57.032314727 -0800
+@@ -0,0 +1,12 @@
++PULSE_0 {
++global:
++pa_simple_drain;
++pa_simple_flush;
++pa_simple_free;
++pa_simple_get_latency;
++pa_simple_new;
++pa_simple_read;
++pa_simple_write;
++local:
++*;
++};
+diff -ruN a/src/pulse/meson.build b/src/pulse/meson.build
+--- a/src/pulse/meson.build	2024-01-12 09:22:09.000000000 -0800
++++ b/src/pulse/meson.build	2026-12-13 19:34:57.032457768 -0800
+@@ -76,8 +76,12 @@
+                 [ libpulse_headers, 'simple.h', join_paths(meson.build_root(), 'src', 'pulse', 'version.h') ] ])
+ 
+   versioning_link_args = ['-Wl,-version-script=' + join_paths(meson.source_root(), 'src', 'pulse', 'map-file')]
++  versioning_link_args_simple = ['-Wl,-version-script=' + join_paths(meson.source_root(), 'src', 'pulse', 'map-file-simple')]
++  versioning_link_args_mainloop_glib = ['-Wl,-version-script=' + join_paths(meson.source_root(), 'src', 'pulse', 'map-file-mainloop-glib')]
+ else
+   versioning_link_args = []
++  versioning_link_args_simple = []
++  versioning_link_args_mainloop_glib = []
+ endif
+ 
+ libpulse = shared_library('pulse',
+@@ -106,7 +110,7 @@
+   'simple.h',
+   version : libpulse_simple_version,
+   c_args : [pa_c_args],
+-  link_args : [nodelete_link_args, versioning_link_args],
++  link_args : [nodelete_link_args, versioning_link_args_simple],
+   include_directories : [configinc, topinc],
+   dependencies : [libpulse_dep, libpulsecommon_dep],
+   install : true,
+@@ -121,7 +125,7 @@
+     'glib-mainloop.h',
+     version : libpulse_mainloop_glib_version,
+     c_args : [pa_c_args],
+-    link_args : [nodelete_link_args, versioning_link_args],
++    link_args : [nodelete_link_args, versioning_link_args_mainloop_glib],
+     include_directories : [configinc, topinc],
+     dependencies : [libpulse_dep, libpulsecommon_dep, glib_dep],
+     install : true,
