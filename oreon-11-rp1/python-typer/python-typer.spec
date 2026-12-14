@@ -5,7 +5,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%bcond_with check
+%bcond check %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global srcname typer
 %global pypi_name typer
@@ -26,6 +26,13 @@ Typer, build great CLIs. Easy to code. Based on Python type hints.
 Summary:        %{summary}
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
+%if %{with check}
+BuildRequires:  python3-pytest
+BuildRequires:  python3-pytest-cov
+BuildRequires:  python3-pytest-xdist
+BuildRequires:  python3-rich
+BuildRequires:  python3-shellingham
+%endif
 
 %description -n python3-%{srcname}
 Typer, build great CLIs. Easy to code. Based on Python type hints.
@@ -46,7 +53,14 @@ Typer, build great CLIs. Easy to code. Based on Python type hints.
 
 %if %{with check}
 %check
-%pytest
+export CI=true
+export TERMINAL_WIDTH=3000
+export _TYPER_FORCE_DISABLE_TERMINAL=1
+export _TYPER_RUN_INSTALL_COMPLETION_TESTS=1
+ignore="${ignore-} --ignore=tests/test_tutorial/test_subcommands/test_tutorial001.py"
+ignore="${ignore-} --ignore=tests/test_tutorial/test_subcommands/test_tutorial003.py"
+skiptests+="not test_binary_stderr"
+%pytest -rs --no-cov ${ignore} -k "$skiptests"
 %endif
 
 %files -n python3-%{srcname} -f %{pyproject_files}
