@@ -1135,8 +1135,6 @@ Patch0130: 0130-docs-grub-Document-signing-grub-with-an-appended-sig.patch
 Patch0131: 0131-dl-provide-a-fake-grub_dl_set_persistent-for-the-emu.patch
 Patch0132: 0132-pgp-factor-out-rsa_pad.patch
 Patch0133: 0133-crypto-move-storage-for-grub_crypto_pk_-to-crypto.c.patch
-Patch0134: 0134-libtasn1-disable-code-not-needed-in-grub.patch
-Patch0135: 0135-libtasn1-changes-for-grub-compatibility.patch
 Patch0136: 0136-grub-install-support-embedding-x509-certificates.patch
 Patch0137: 0137-appended-signatures-support-verifying-appended-signa.patch
 Patch0138: 0138-appended-signatures-verification-tests.patch
