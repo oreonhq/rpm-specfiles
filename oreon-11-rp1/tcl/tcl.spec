@@ -19,6 +19,7 @@ Summary:        Tool Command Language, pronounced tickle
 License:        TCL AND GPL-3.0-or-later WITH Bison-exception-2.2 AND BSD-3-Clause
 URL:            https://www.tcl-lang.org/
 Source0:        https://downloads.sourceforge.net/sourceforge/tcl/tcl-core%{version}-src.tar.gz
+Source1:        tcl.macros
 Patch0:         tcl-9.0.2-autopath.patch
 Patch1:         tcl-8.6.15-conf.patch
 Patch2:         tcl-9.0.0-tcltests-path-fix.patch
@@ -101,6 +102,8 @@ find generic unix -name "*.h" -exec cp -p '{}' %{buildroot}%{_includedir}/%{name
 sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{buildroot}%{_libdir}/%{name}Config.sh
 rm -rf %{buildroot}%{_datadir}/%{name}%{majorver}/ldAix
 
+install -m 0644 -D %{SOURCE1} %{buildroot}%{_rpmmacrodir}/macros.%{name}
+
 %check
 cd unix
 make test
@@ -111,6 +114,7 @@ make test
 %license license.terms
 %doc README.md changes.md
 %{_bindir}/tclsh*
+%{_rpmmacrodir}/macros.%{name}
 %{_datadir}/%{name}%{xver}
 %{_datadir}/%{name}%{majorver}
 %{_libdir}/lib%{name}%{majorver}.so
