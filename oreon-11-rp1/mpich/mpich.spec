@@ -14,7 +14,7 @@
 Summary:        A high-performance implementation of MPI
 Name:           mpich
 Version:        5.0.2
-Release:        %{autorelease}
+Release:        %{autorelease -b 2}
 License:        mpich2
 URL:            https://www.mpich.org/
 
@@ -143,7 +143,6 @@ CONFIGURE_OPTS=(
 )
 
 LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
-  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g' \
   -e 's/-flto=thin//g')
 export LDFLAGS
 
