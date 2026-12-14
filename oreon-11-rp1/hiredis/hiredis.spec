@@ -19,12 +19,12 @@ Source0:        https://github.com/redis/hiredis/archive/v%{version}/hiredis-%{v
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  openssl-devel
+BuildRequires: oreon-rpm-macros
 %ifnarch %{ix86}
 %bcond_with valkey
 %if %{with valkey}
 BuildRequires:  valkey
 %endif
-BuildRequires:  oreon-rpm-macros
 %endif
 
 %description 
