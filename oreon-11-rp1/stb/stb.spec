@@ -13,7 +13,7 @@
 %bcond stb_image_resize 1
 %bcond stb_sprintf 1
 %bcond doc 1
-%bcond devel_metapackage 0
+%bcond devel_metapackage 1
 %bcond mlpack_arched_dep 1
 
 Name:           stb
@@ -81,6 +81,7 @@ Patch:          cve-2026-79516.patch
 %if %{with stb_image_resize}
 %global stb_image_resize_version 0.97
 %endif
+%global stb_image_resize2_version 2.18
 %global stb_image_write_version 1.16
 %if %{with stb_include}
 %global stb_include_version 0.2
@@ -136,8 +137,8 @@ Requires:       stb_hexwave-devel = %{stb_hexwave_version}%{snapinfo}-%{release}
 Requires:       stb_hexwave-static = %{stb_hexwave_version}%{snapinfo}-%{release}
 Requires:       stb_image-devel = %{stb_image_version}%{snapinfo}-%{release}
 Requires:       stb_image-static = %{stb_image_version}%{snapinfo}-%{release}
-Requires:       stb_image_resize2-devel
-Requires:       stb_image_resize2-static
+Requires:       stb_image_resize2-devel = %{stb_image_resize2_version}%{snapinfo}-%{release}
+Requires:       stb_image_resize2-static = %{stb_image_resize2_version}%{snapinfo}-%{release}
 Requires:       stb_image_write-devel = %{stb_image_write_version}%{snapinfo}-%{release}
 Requires:       stb_image_write-static = %{stb_image_write_version}%{snapinfo}-%{release}
 %if %{with stb_include}
@@ -350,6 +351,21 @@ w/Mitchell filter, upsamples w/cubic interpolation.
 This is the original version of the stb_image_resize library. It has been
 deprecated by its developer; consider porting to stb_image_resize2 instead.
 %endif
+
+%package -n stb_image_resize2-devel
+Summary:        Resize images larger/smaller with good quality
+Version:        %{stb_image_resize2_version}%{snapinfo}
+License:        %{main_license}
+
+BuildArch:      noarch
+
+Provides:       stb_image_resize2-static = %{stb_image_resize2_version}%{snapinfo}-%{release}
+
+%description -n stb_image_resize2-devel
+Image resizing.
+
+Written with emphasis on usability, portability, and efficiency. Most of the
+routines have optimized SSE2, AVX, NEON and WASM versions.
 
 %package -n stb_image_write-devel
 Summary:        Image writing to disk: PNG, TGA, BMP
@@ -636,6 +652,8 @@ rm '%{buildroot}%{_includedir}/stb/stb_include.h'
 install -D --preserve-timestamps --mode=0644 \
     --target='%{buildroot}%{_includedir}/stb' deprecated/stb_image_resize.h
 %endif
+install -D --preserve-timestamps --mode=0644 \
+    --target='%{buildroot}%{_includedir}/stb' deprecated/stb_image_resize2.h
 %if %{with stb_sprintf}
 install -D --preserve-timestamps --mode=0644 \
     --target='%{buildroot}%{_includedir}/stb' deprecated/stb_sprintf.h
@@ -676,6 +694,7 @@ done <<'EOF'
 %if %{with stb_image_resize}
 %{stb_image_resize_version} stb_image_resize.h
 %endif
+%{stb_image_resize2_version} stb_image_resize2.h
 %{stb_image_write_version} stb_image_write.h
 %if %{with stb_include}
 %{stb_include_version} stb_include.h
@@ -765,6 +784,12 @@ EOF
 %{_includedir}/stb/stb_image_resize.h
 %{_includedir}/stb_image_resize.h
 %endif
+
+%files -n stb_image_resize2-devel
+%license LICENSE
+%dir %{_includedir}/stb
+%{_includedir}/stb/stb_image_resize2.h
+%{_includedir}/stb_image_resize2.h
 
 %files -n stb_image_write-devel
 %license LICENSE
