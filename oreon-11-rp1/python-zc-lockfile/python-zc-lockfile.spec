@@ -33,6 +33,7 @@ Basic inter-process locks.
 %prep
 %oreon_sha256
 %autosetup -n %{pypi_name}-%{version}
+%pyproject_patch_dependency setuptools:drop_upper
 
 %generate_buildrequires
 %pyproject_buildrequires
