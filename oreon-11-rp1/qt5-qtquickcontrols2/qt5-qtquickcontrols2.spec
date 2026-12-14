@@ -33,6 +33,9 @@ BuildRequires: cmake >= 3.11.0
 BuildRequires: qt5-qtbase-devel >= %{version}
 BuildRequires: qt5-qtbase-private-devel
 BuildRequires: qt5-qtdeclarative-devel >= %{version}
+# symbol mismatches when internal APIs or ABIs changed
+BuildConflicts: %{name}
+BuildConflicts: %{name}-devel
 %{?_qt5:Requires: %{_qt5}%{?_isa} = %{_qt5_version}}
 
 %description
