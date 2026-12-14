@@ -173,8 +173,8 @@ Requires(pre):	/usr/sbin/useradd
 Requires(pre):	/usr/sbin/groupadd
 %endif
 
-%if 0%{with cephfs_java}
 BuildRequires: oreon-rpm-macros
+%if 0%{with cephfs_java}
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:	java-devel
