@@ -5,7 +5,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%bcond_with check
+%bcond check %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global srcname jmespath
 %global pypi_name jmespath
@@ -26,6 +26,11 @@ JSON Matching Expressions.
 Summary:        %{summary}
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
+%if %{with check}
+BuildRequires:  python3-pytest
+BuildRequires:  python3-hypothesis
+BuildRequires:  python3-pytest-xdist
+%endif
 
 %description -n python3-%{srcname}
 JSON Matching Expressions.
@@ -46,7 +51,7 @@ JSON Matching Expressions.
 
 %if %{with check}
 %check
-%pytest
+%pytest --numprocesses=%{_smp_build_ncpus}
 %endif
 
 %files -n python3-%{srcname} -f %{pyproject_files}
