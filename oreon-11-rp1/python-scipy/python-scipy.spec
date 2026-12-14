@@ -38,6 +38,8 @@ science and engineering modules together as a single package.
 %prep
 %oreon_sha256
 %autosetup -n %{srcname}-%{version}
+%pyproject_patch_dependency cython:drop_upper
+%pyproject_patch_dependency meson-python:drop_upper
 
 %generate_buildrequires
 %pyproject_buildrequires
