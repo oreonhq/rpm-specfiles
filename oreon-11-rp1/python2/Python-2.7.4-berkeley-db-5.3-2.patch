@@ -1,0 +1,40 @@
+--- Python-2.7.4/Modules/_bsddb.c.orig	2012-05-12 21:36:33.122111084 +0100
++++ Python-2.7.4/Modules/_bsddb.c	2012-05-13 08:28:26.583406391 +0100
+@@ -7616,6 +7614,7 @@
+     char *host;
+     int port;
+     int flags = 0;
++    DB_SITE *dbSite;
+     static char* kwnames[] = {"host", "port", "flags", NULL};
+ 
+     if (!PyArg_ParseTupleAndKeywords(args, kwargs,
+@@ -7625,7 +7624,9 @@
+     }
+     CHECK_ENV_NOT_CLOSED(self);
+     MYDB_BEGIN_ALLOW_THREADS;
+-    err = self->db_env->repmgr_set_local_site(self->db_env, host, port, flags);
++    err = self->db_env->repmgr_site(self->db_env,host, port, &dbSite, flags);
++    dbSite->set_config(dbSite, DB_LOCAL_SITE, 1);
++    dbSite->close(dbSite);
+     MYDB_END_ALLOW_THREADS;
+     RETURN_IF_ERR();
+     RETURN_NONE();
+@@ -7640,6 +7641,7 @@
+     int port;
+     int flags = 0;
+     int eidp;
++    DB_SITE *dbSite;
+     static char* kwnames[] = {"host", "port", "flags", NULL};
+ 
+     if (!PyArg_ParseTupleAndKeywords(args, kwargs,
+@@ -7649,7 +7651,9 @@
+     }
+     CHECK_ENV_NOT_CLOSED(self);
+     MYDB_BEGIN_ALLOW_THREADS;
+-    err = self->db_env->repmgr_add_remote_site(self->db_env, host, port, &eidp, flags);
++    err = self->db_env->repmgr_site(self->db_env, host, port, &dbSite, flags);
++    dbSite->get_eid(dbSite, &eidp);
++    dbSite->close(dbSite);
+     MYDB_END_ALLOW_THREADS;
+     RETURN_IF_ERR();
+     return NUMBER_FromLong(eidp);
