@@ -6,6 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%global _lto_cflags %{nil}
 %{!?with_static: %global with_static 0}
 %bcond_with bundled_libpfm
 %ifarch %{arm}
