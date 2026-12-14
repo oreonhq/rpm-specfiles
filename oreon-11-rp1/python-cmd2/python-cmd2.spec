@@ -5,7 +5,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%bcond_with check
+%bcond check %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global srcname cmd2
 %global pypi_name cmd2
@@ -26,6 +26,9 @@ cmd2 - quickly build feature-rich and user-friendly interactive command line app
 Summary:        %{summary}
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
+%if %{with check}
+BuildRequires:  python3-pytest
+%endif
 
 %description -n python3-%{srcname}
 cmd2 - quickly build feature-rich and user-friendly interactive command line applications in Python.
