@@ -102,7 +102,7 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 %{_libdir}/tkConfig.sh
 %{_libdir}/libtk.so
 %{_libdir}/*.a
-%{_libdir}/pkgconfig/*.pc
+%{_libdir}/pkgconfig/tk.pc
 %{_mandir}/man3/*
 
 %changelog
