@@ -1,8 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9e3f95c7de7f349b8fb85746a3f46f5373326c4e27b3d787e9f4337fc1246fc1
-%global source1_hash 01f2fe119be529598f530d8a2d5da8c41b1d62ca5602403565784be24527caed
+%global source0_hash 7efd383d70508587fbc146e4c508771a2235a5fc8ae05bf6fe721c20a348bd7c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -15,8 +14,7 @@ Summary:        Software implementation of the OpenAL 3D audio API
 License:        LGPL-2.0-or-later AND BSD-3-Clause AND GPL-2.0-or-later AND Apache-2.0 AND (LGPL-2.0-or-later AND BSD-3-Clause) AND (MIT WITH fmt-exception) AND NCL AND MIT AND LicenseRef-Oreon-Public-Domain
 URL:            https://openal-soft.org/
 VCS:            https://github.com/kcat/openal-soft
-Source0:        openal-soft-1.24.2-clean.tar.xz
-Source:         make_tarball.sh
+Source0:        https://github.com/kcat/openal-soft/archive/%{version}/%{name}-%{version}.tar.gz
 Patch:          0001-Unbundle-fmt.diff
 
 BuildRequires: oreon-rpm-macros
@@ -63,7 +61,6 @@ Sample applications for OpenAl Soft.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1
 
 %build
