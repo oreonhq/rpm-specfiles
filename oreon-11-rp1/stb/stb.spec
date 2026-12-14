@@ -11,10 +11,10 @@
 
 %bcond stb_include 0
 %bcond stb_image_resize 1
-%bcond stb_sprintf %[ %{defined fc45} || %{defined fc44} || %{defined fc43} || %{defined el10} || %{defined oreon} ]
-%bcond doc %[ %{defined fc45} || %{defined fc44} || %{defined fc43} || %{defined el10} || %{defined oreon} ]
+%bcond stb_sprintf 1
+%bcond doc 1
 %bcond devel_metapackage 0
-%bcond mlpack_arched_dep %[ %{defined fc45} || %{defined fc44} || %{defined fc43} || %{defined el9} || %{defined oreon} ]
+%bcond mlpack_arched_dep 1
 
 Name:           stb
 %global snapinfo ^%{snapdate}.%{sub %{commit} 1 7}
@@ -136,10 +136,6 @@ Requires:       stb_hexwave-devel = %{stb_hexwave_version}%{snapinfo}-%{release}
 Requires:       stb_hexwave-static = %{stb_hexwave_version}%{snapinfo}-%{release}
 Requires:       stb_image-devel = %{stb_image_version}%{snapinfo}-%{release}
 Requires:       stb_image-static = %{stb_image_version}%{snapinfo}-%{release}
-%if %{with stb_image_resize} && %{defined el9}
-Requires:       stb_image_resize-devel = %{stb_image_resize_version}%{snapinfo}-%{release}
-Requires:       stb_image_resize-static = %{stb_image_resize_version}%{snapinfo}-%{release}
-%endif
 Requires:       stb_image_resize2-devel
 Requires:       stb_image_resize2-static
 Requires:       stb_image_write-devel = %{stb_image_write_version}%{snapinfo}-%{release}
