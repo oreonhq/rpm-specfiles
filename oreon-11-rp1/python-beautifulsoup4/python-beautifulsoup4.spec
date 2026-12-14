@@ -23,9 +23,9 @@ Source0:        https://files.pythonhosted.org/packages/source/b/beautifulsoup4/
 Patch0:         0001-libxml2-seems-to-have-reverted-changes-done-in-2.13..patch
 Patch11:        beautifulsoup4-4.14-disable-soupsieve.patch
 BuildArch:      noarch
+BuildRequires: oreon-rpm-macros
 %if !%{with bootstrap}
 %if %{with tests}
-BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-html5lib
 BuildRequires:  python3-lxml
 %endif
