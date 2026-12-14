@@ -434,7 +434,7 @@ Obsoletes: adwaita-qt5 <= 1.4.2
 Obsoletes: libadwaita-qt5 <= 1.4.2
 Obsoletes: qgnomeplatform-qt5 <= 0.9.2
 Provides:  qgnomeplatform-qt5 = %{version}-%{release}
-Requires: glx-utils
+Requires: mesa-demos-core
 %description gui
 Qt5 libraries used for drawing widgets and OpenGL items.
 
