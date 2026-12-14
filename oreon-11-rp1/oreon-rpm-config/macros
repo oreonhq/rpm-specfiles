@@ -359,8 +359,7 @@ for k,_ in pairs(stripped_flags) do print(k .. " ") end
 # from RPM spec files.
 
 %_hardening_gcc_cflags   -specs=/usr/lib/rpm/oreon/oreon-hardened-cc1
-%_hardening_clang_cflags --config=/usr/lib/rpm/oreon/oreon-hardened-clang.cfg
-%_hardening_cflags	 %{expand:%%{_hardening_%{toolchain}_cflags}} -fstack-protector-strong
+%_hardening_cflags	 %[ "%{toolchain}" == "gcc" ? "%{_hardening_gcc_cflags}" : "" ] -fstack-protector-strong
 
 # Have the linker generate errors instead of warnings for binaries that
 # contain memory regions with both write and execute permissions.
@@ -369,8 +368,7 @@ for k,_ in pairs(stripped_flags) do print(k .. " ") end
 
 # we don't escape symbols '~', '"', etc. so be careful when changing this
 %_hardening_gcc_ldflags   -specs=/usr/lib/rpm/oreon/oreon-hardened-ld %{?_hardened_linker_errors:%{_hardening_linker_errors}}
-%_hardening_clang_ldflags --config=/usr/lib/rpm/oreon/oreon-hardened-clang-ld.cfg
-%_hardening_ldflags	   -Wl,-z,now %{expand:%%{_hardening_%{toolchain}_ldflags}}
+%_hardening_ldflags	   -Wl,-z,now %[ "%{toolchain}" == "gcc" ? "%{_hardening_gcc_ldflags}" : "" ]
 
 # Harden packages by default.
 # Use "%undefine _hardened_build" to disable.

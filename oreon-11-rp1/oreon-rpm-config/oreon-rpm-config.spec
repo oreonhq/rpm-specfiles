@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5ae05cc68952e05c8b925d9f1a86af01582e2041d52dc29163e064527e822611
+%global source0_hash fbecaf8c12df6df90b3c6d989bf85e3503fb0acc35484d1193ff3343e865b2d7
 %global debug_package %{nil}
 %global rrcdir /usr/lib/rpm/oreon
 
 Name: oreon-rpm-config
 Version: 345
-Release: 23%{?dist}
+Release: 24%{?dist}
 Summary: Oreon rpm build configuration
 License: GPL-1.0-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic
 URL: https://github.com/oreonhq/rpm-specfiles
@@ -16,8 +16,6 @@ Source1: rpmrc
 Source2: oreon-hardened-cc1
 Source3: oreon-hardened-ld
 Source4: oreon-hardened-ld-errors
-Source5: oreon-hardened-clang.cfg
-Source6: oreon-hardened-clang-ld.cfg
 Source7: oreon-annobin-cc1
 Source8: oreon-annobin-select-gcc-built-plugin
 Source9: oreon-annobin-select-annobin-built-plugin
@@ -131,8 +129,6 @@ mkdir -p %{buildroot}%{_rpmconfigdir}/redhat
 install -p -m 644 oreon-hardened-cc1 %{buildroot}%{_rpmconfigdir}/redhat/redhat-hardened-cc1
 install -p -m 644 oreon-hardened-ld %{buildroot}%{_rpmconfigdir}/redhat/redhat-hardened-ld
 install -p -m 644 oreon-hardened-ld-errors %{buildroot}%{_rpmconfigdir}/redhat/redhat-hardened-ld-errors
-install -p -m 644 oreon-hardened-clang.cfg %{buildroot}%{_rpmconfigdir}/redhat/redhat-hardened-clang.cfg
-install -p -m 644 oreon-hardened-clang-ld.cfg %{buildroot}%{_rpmconfigdir}/redhat/redhat-hardened-clang-ld.cfg
 install -p -m 644 oreon-annobin-cc1 %{buildroot}%{_rpmconfigdir}/redhat/redhat-annobin-cc1
 
 install -p -m 644 %{SOURCE35} .
@@ -165,8 +161,6 @@ done
 %{rrcdir}/find-requires
 %{rrcdir}/macros
 %{rrcdir}/oreon-hardened-cc1
-%{rrcdir}/oreon-hardened-clang.cfg
-%{rrcdir}/oreon-hardened-clang-ld.cfg
 %{rrcdir}/oreon-hardened-ld
 %{rrcdir}/oreon-hardened-ld-errors
 %{rrcdir}/rpmrc
@@ -195,8 +189,6 @@ done
 %{_rpmconfigdir}/redhat/redhat-hardened-cc1
 %{_rpmconfigdir}/redhat/redhat-hardened-ld
 %{_rpmconfigdir}/redhat/redhat-hardened-ld-errors
-%{_rpmconfigdir}/redhat/redhat-hardened-clang.cfg
-%{_rpmconfigdir}/redhat/redhat-hardened-clang-ld.cfg
 %{_rpmconfigdir}/redhat/redhat-annobin-cc1
 
 %changelog
