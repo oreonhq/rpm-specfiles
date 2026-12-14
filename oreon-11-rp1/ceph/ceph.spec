@@ -61,11 +61,6 @@
 %bcond_without cephfs_shell
 %bcond_with system_arrow
 %bcond_with system_utf8proc
-%ifarch x86_64
-%bcond_with system_qat
-%else
-%bcond_with system_qat
-%endif
 %global weak_deps 1
 %if %{with selinux}
 %{!?_selinux_policy_version: %global _selinux_policy_version 0.0.0}
@@ -295,10 +290,6 @@ BuildRequires: xsimd-devel
 %endif
 %if 0%{with system_utf8proc}
 BuildRequires:	utf8proc-devel
-%endif
-%if 0%{with system_qat}
-BuildRequires:  qatlib-devel
-BuildRequires:  qatzip-devel
 %endif
 %if 0%{with crimson}
 BuildRequires:	c-ares-devel
@@ -1720,16 +1711,9 @@ env | sort
 %if 0%{with system_utf8proc}
     -DWITH_SYSTEM_UTF8PROC:BOOL=ON \
 %endif
-%ifarch x86_64 aarch64
-%if 0%{with system_qat}
-    -DWITH_SYSTEM_QATLIB:BOOL=ON \
-    -DWITH_SYSTEM_QATZIP:BOOL=ON \
-%endif
-%else
     -DWITH_QATDRV:BOOL=OFF \
     -DWITH_QATLIB:BOOL=OFF \
     -DWITH_QATZIP:BOOL=OFF \
-%endif
 %if 0%{with ld_mold}
     -DCMAKE_LINKER=%{_bindir}/ld.mold \
 %endif
@@ -1744,9 +1728,7 @@ env | sort
 %if 0%{with pypkg}
     -DWITH_PYPKG:BOOL=ON \
 %endif
-%ifarch aarch64
     -DWITH_UADK:BOOL=OFF \
-%endif
 %if 0%{with cephadm_bundling}
 %if 0%{with cephadm_pip_deps}
     -DCEPHADM_BUNDLED_DEPENDENCIES=pip
