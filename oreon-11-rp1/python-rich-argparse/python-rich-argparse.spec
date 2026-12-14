@@ -5,7 +5,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%bcond_with check
+%bcond check %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global srcname rich-argparse
 %global pypi_name rich_argparse
@@ -26,6 +26,9 @@ Rich help formatters for argparse and optparse.
 Summary:        %{summary}
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
+%if %{with check}
+BuildRequires:  python3-pytest
+%endif
 
 %description -n python3-%{srcname}
 Rich help formatters for argparse and optparse.
