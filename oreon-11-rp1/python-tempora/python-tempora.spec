@@ -33,6 +33,7 @@ tempora.
 %prep
 %oreon_sha256
 %autosetup -n %{pypi_name}-%{version}
+%pyproject_patch_dependency flit_core:drop_upper
 
 %generate_buildrequires
 %pyproject_buildrequires
