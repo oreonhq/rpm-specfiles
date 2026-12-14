@@ -34,7 +34,6 @@ Patch5: papi-pcp-7.2-units.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: make
-BuildRequires: autoconf
 BuildRequires: doxygen
 BuildRequires: ncurses-devel
 BuildRequires: gcc-gfortran
@@ -130,7 +129,6 @@ export PAPI_PCP_ROOT=/usr
 %endif
 
 cd src
-autoconf
 %configure --with-perf-events \
 %{?libpfm_config} \
 %{?static_lib_config} \
