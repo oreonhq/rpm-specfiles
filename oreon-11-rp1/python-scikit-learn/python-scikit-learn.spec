@@ -34,6 +34,7 @@ A set of python modules for machine learning and data mining.
 %prep
 %oreon_sha256
 %autosetup -n %{pypi_name}-%{version}
+%pyproject_patch_dependency cython:drop_upper
 
 %generate_buildrequires
 %pyproject_buildrequires
