@@ -75,8 +75,8 @@ Source2: https://raw.githubusercontent.com/apache/%{name}/v%{version}/bootstrap.
 Patch: configure-java-prefix.patch
 Patch: no-pip-install.patch
 
-%if 0%{?want_java} > 0
 BuildRequires: oreon-rpm-macros
+%if 0%{?want_java} > 0
 BuildRequires: pkgconf
 BuildRequires: clang
 BuildRequires: gcc-c++
