@@ -54,7 +54,6 @@ Patch0003: 0003-Don-t-log-battery-level-and-dock-status-every-minute.patch
 Patch0004: 0004-tests-Don-t-run-volume-tests-with-impossible-alignme.patch
 Patch0005: 0005-rtp-recv-Remove-inappropriate-byte-order-conversion.patch
 Patch0006: 0006-stream-fix-array-out-of-bounds-in-stream_get_timing_.patch
-Patch0007: pulseaudio-lld-version-scripts.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -259,7 +258,6 @@ echo '%{source5_hash}  %{SOURCE5}' | sha256sum -c -
 %patch 4 -p1 -b .volume_test
 %patch 5 -p1 -b .byte_order
 %patch 6 -p1 -b .array_oob
-%patch 7 -p1 -b .lld_version_scripts
 
 %patch 201 -p1 -b .autostart
 %if 0%{?systemd}
@@ -281,6 +279,7 @@ EOF
 %endif
 
 %build
+export LDFLAGS="$LDFLAGS -Wl,--undefined-version"
 %meson \
   -D client=true \
   -D valgrind=disabled \
