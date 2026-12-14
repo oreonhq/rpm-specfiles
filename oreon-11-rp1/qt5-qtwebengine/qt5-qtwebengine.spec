@@ -146,6 +146,9 @@ BuildRequires: pkgconfig(libva-x11)
 BuildRequires: pkgconfig(dri)
 BuildRequires: pkgconfig(xkbcommon)
 BuildRequires: pkgconfig(poppler-cpp)
+# As of 5.5.1, QtWebEngine finds an installed system Qt5WebEngine and uses its
+# headers, which prevents it from accessing new APIs
+BuildConflicts: pkgconfig(Qt5WebEngineCore)
 Requires: nss-softokn-freebl
 Requires: nss-softokn
 %{?_qt5:Requires: %{_qt5}%{?_isa} = %{_qt5_version}}
