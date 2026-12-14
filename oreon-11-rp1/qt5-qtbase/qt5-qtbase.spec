@@ -27,11 +27,7 @@
 
 %global __brp_remove_la_files %nil
 
-%global platform linux-g++
-
-%if 0%{?use_clang}
 %global platform linux-clang
-%endif
 
 %global qt_module qtbase
 
@@ -233,12 +229,9 @@ Patch200: qtbase-use-qgnomeplatform-as-default-platform-theme-on-gnome.patch
 %global __provides_exclude_from ^%{_qt5_plugindir}/.*\\.so$
 
 BuildRequires: oreon-rpm-macros
-%if 0%{?use_clang}
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires: clang >= 3.7.0
-%else
-%endif
 BuildRequires: make
 BuildRequires: cups-devel
 BuildRequires: desktop-file-utils
@@ -353,9 +346,7 @@ Requires: pkgconfig(gl)
 Requires: pkgconfig(vulkan)
 %endif
 Requires: qt5-rpm-macros
-%if 0%{?use_clang}
 Requires: clang >= 3.7.0
-%endif
 %description devel
 %{summary}.
 
@@ -492,9 +483,7 @@ sed -i -e "s|^#!/usr/bin/env perl$|#!%{__perl}|" \
 RPM_OPT_FLAGS=`echo $RPM_OPT_FLAGS | sed 's|-fexceptions||g'`
 RPM_OPT_FLAGS="$RPM_OPT_FLAGS %{?qt5_arm_flag} %{?qt5_deprecated_flag} %{?qt5_null_flag}"
 
-%if 0%{?use_clang}
 RPM_OPT_FLAGS=`echo $RPM_OPT_FLAGS | sed 's|-fno-delete-null-pointer-checks||g'`
-%endif
 
 export CFLAGS="$CFLAGS $RPM_OPT_FLAGS"
 export CXXFLAGS="$CXXFLAGS $RPM_OPT_FLAGS"
