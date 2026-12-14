@@ -48,7 +48,7 @@
 
 Name:          gdal
 Version:       3.13.3
-Release:       2%{?dist}
+Release:       1%{?dist}
 Summary:       GIS file format library
 License:       MIT
 URL:           http://www.gdal.org
