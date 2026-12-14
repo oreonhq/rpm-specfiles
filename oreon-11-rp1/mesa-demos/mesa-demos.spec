@@ -27,6 +27,7 @@ BuildRequires:  libdecor-devel
 BuildRequires:  libX11-devel
 BuildRequires:  libXext-devel
 BuildRequires:  libxkbcommon-devel
+BuildRequires:  libxkbcommon-x11-devel
 BuildRequires:  mesa-libGL-devel
 BuildRequires:  mesa-libEGL-devel
 BuildRequires:  mesa-libGLES-devel
@@ -54,6 +55,7 @@ eglinfo and glxgears.
 
 %build
 %meson \
+    --auto-features=auto \
     -Dlibdrm=enabled \
     -Dx11=enabled \
     -Dwayland=enabled \
