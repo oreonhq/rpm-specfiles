@@ -156,7 +156,7 @@ BuildRequires:  pkgconfig(bash-completion)
 BuildRequires:  sed
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  tcl
-%bcond_with tk
+%bcond tk 1
 %if %{with tk}
 BuildRequires:  tk
 %endif
