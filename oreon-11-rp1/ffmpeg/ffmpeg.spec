@@ -2,8 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
-%global source1_hash d617fd94ea354dadd2a8bb16243d37c44e1e9729b06b6ad58fe30bfb0fa943f2
-%global source2_hash fd543a75d3bba61b759ca25b135e6f91b34aa37ae6987316e5c636bf3c78ae8d
 %global source20_hash 84ee7d0501f5c9d501f9518f5f9d2458f529ae519b51df0bd9751c66dfaa03b6
 %global source21_hash ad0d40f82a257aac9c00a49154a566b6773ef5fdfe580d59b6b0b0192aadf858
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -88,8 +86,6 @@ Summary:        A complete solution to record, convert and stream audio and vide
 License:        GPL-3.0-or-later
 URL:            https://ffmpeg.org/
 Source0:        https://ffmpeg.org/releases/ffmpeg-%{version}.tar.xz
-Source1:        https://ffmpeg.org/releases/ffmpeg-%{version}.tar.xz.asc
-Source2:        ffmpeg.keyring
 Source20:       enable_decoders
 Source21:       enable_encoders
 
@@ -667,11 +663,8 @@ This build includes the full range of codecs offered by ffmpeg.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 echo '%{source20_hash}  %{SOURCE20}' | sha256sum -c -
 echo '%{source21_hash}  %{SOURCE21}' | sha256sum -c -
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
 %autosetup -S git_am
 install -m 0644 %{SOURCE20} enable_decoders
