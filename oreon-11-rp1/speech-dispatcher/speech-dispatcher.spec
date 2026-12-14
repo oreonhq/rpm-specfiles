@@ -11,7 +11,7 @@
 
 Name:          speech-dispatcher
 Version:       0.12.1
-Release:       2%{?dist}
+Release:       1%{?dist}
 Summary:       To provide a high-level device independent layer for speech synthesis
 
 License:       GPL-2.0-or-later AND LGPL-2.1-only OR LGPL-2.0-only
