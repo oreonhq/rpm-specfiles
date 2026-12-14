@@ -129,6 +129,11 @@ Development headers and files for %{name}.
 ln -s %{_bindir}/python2 python
 export PATH=$(pwd):$PATH
 export CFLAGS="%{optflags} -fPIC"
+%ifarch znver1
+# Workaround for infinite hang while building virtualbox 7.0.6
+# with yasm built with znver1 flags
+export CFLAGS="-O2 -g3 -gdwarf-4 -march=znver1 -fPIC"
+%endif
 
 %configure \
     --disable-rpath \
