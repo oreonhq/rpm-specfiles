@@ -15,7 +15,7 @@ Version:        2.24.2
 Release:        1%{?dist}
 Summary:        AsyncSSH: Asynchronous SSHv2 client and server library
 License:        EPL-2.0 OR GPL-2.0-or-later
-URL:            http://asyncssh.timeheart.net
+URL:            https://asyncssh.readthedocs.io/
 Source0:        https://files.pythonhosted.org/packages/source/a/asyncssh/asyncssh-%{version}.tar.gz
 BuildArch:      noarch
 
