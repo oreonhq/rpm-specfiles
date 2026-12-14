@@ -40,7 +40,15 @@ Requires:       python3-packaging
 Setuptools_scm handles managing your Python package versions in SCM metadata.
 It also handles file finders for the supported SCMs.
 
-%pyproject_extras_subpkg -n python%{python3_pkgversion}-setuptools_scm simple,toml,rich
+%package -n python%{python3_pkgversion}-setuptools_scm+toml
+Summary:        Metapackage for python%{python3_pkgversion}-setuptools_scm, toml extras
+Requires:       python%{python3_pkgversion}-setuptools_scm = %{version}-%{release}
+Provides:       python3dist(setuptools-scm[toml]) = %{version}
+
+%description -n python%{python3_pkgversion}-setuptools_scm+toml
+This is a metapackage bringing in the toml extras requirements for python%{python3_pkgversion}-setuptools_scm.
+
+%pyproject_extras_subpkg -n python%{python3_pkgversion}-setuptools_scm simple,rich
 
 %prep
 %oreon_sha256
@@ -78,6 +86,8 @@ ln -s ./setuptools-scm-%{python3_version} %{buildroot}%{_bindir}/setuptools-scm
 %if "%{python3_pkgversion}" == "3"
 %{_bindir}/setuptools-scm
 %endif
+
+%files -n python%{python3_pkgversion}-setuptools_scm+toml
 
 %changelog
 %autochangelog
