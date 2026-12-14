@@ -15,7 +15,7 @@ Version:        4.4.5
 Release:        1%{?dist}
 Summary:        cmd2 - quickly build feature-rich and user-friendly interactive command line applications in Python
 License:        MIT
-URL:            https://pypi.org/project/cmd2/
+URL:            https://github.com/python-cmd2/cmd2
 Source0:        https://files.pythonhosted.org/packages/source/c/cmd2/cmd2-%{version}.tar.gz
 BuildArch:      noarch
 
