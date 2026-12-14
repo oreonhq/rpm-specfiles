@@ -24,7 +24,7 @@ Release:        1%{?dist}
 %endif
 
 URL:            %{forgeurl}
-Source0:        %{commit}.tar.gz
+Source0:        %{forgesource}
 Patch0:         opus-format-security.patch
 Patch1:         sox-fix-curl-argv-overflow.patch
 
