@@ -5,7 +5,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%bcond_with check
+%bcond check %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global srcname cheroot
 %global pypi_name cheroot
@@ -26,6 +26,9 @@ Highly-optimized, pure-python HTTP server.
 Summary:        %{summary}
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
+%if %{with check}
+BuildRequires:  python3-pytest
+%endif
 
 %description -n python3-%{srcname}
 Highly-optimized, pure-python HTTP server.
