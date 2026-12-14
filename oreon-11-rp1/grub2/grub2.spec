@@ -1354,7 +1354,6 @@ Patch0351: 0351-workaround-enable-R_X86_64_32.patch
 Patch0352: 0352-arm64-add-missing-relocations-for-clang.patch
 Patch0353: 0353-freestanding-do-not-emit-.interp.patch
 Patch0354: 0354-fix-leftover-rebase-conflict-markers.patch
-Patch0355: 0355-apply-leftover-reject-hunks-that-apply-cleanly-to-2..patch
 Patch0356: 0356-restore-mkconfig-BLS-DTB-btrfs-exports-and-minicmd-e.patch
 
 %description
