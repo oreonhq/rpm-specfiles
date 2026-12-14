@@ -1,14 +1,12 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 31b6a7ff7ce2dd5e79e6df84e33cbd27399781e21dc8154fd6b0ae82861679cd
+%global source0_hash 5d68d69710be21e86e766753d2bd25cb2ad1c853b0bc80ebe6b49a6cc507bfc0
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global commit 138fdb258d9fc26f1843fd1b891180416c9dc575
-%global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global gitdate 20251114
+%global commit 6f6bb1353fc84f4cc37138baa99f586750028a01
 
 Name:           rtmpdump
 Version:        2.6
@@ -18,7 +16,7 @@ Summary:        Toolkit for RTMP streams
 SourceLicense:  GPL-2.0-or-later AND LGPL-2.0-or-later
 License:        GPL-2.0-or-later
 URL:            https://rtmpdump.mplayerhq.hu/
-Source0:        https://git.ffmpeg.org/gitweb/rtmpdump.git/snapshot/%{commit}.tar.gz#/rtmpdump-%{version}.tar.gz
+Source0:        https://github.com/mirror/rtmpdump/archive/%{commit}.tar.gz#/rtmpdump-%{version}.tar.gz
 Patch0:         rtmpdump-nettle4.patch
 
 BuildRequires: oreon-rpm-macros
@@ -55,7 +53,7 @@ contains include files needed to develop applications using librtmp.
 
 %prep
 %oreon_sha256
-%autosetup -p1 -n rtmpdump-%{shortcommit}
+%autosetup -p1 -n rtmpdump-%{commit}
 
 %build
 %make_build SYS=posix CRYPTO=GNUTLS SHARED=yes XCFLAGS="%{build_cflags}" XLDFLAGS="%{build_ldflags}"
