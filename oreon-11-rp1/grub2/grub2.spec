@@ -681,13 +681,6 @@ cd ..								\
 
 %define do_efi_install()					\
 cd grub-%{1}-%{tarversion}					\
-make DESTDIR=$RPM_BUILD_ROOT install				\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub.info ]; then		\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub.info		\
-fi								\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info ]; then	\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info		\
-fi								\
 find $RPM_BUILD_ROOT -iname "*.module" -exec chmod a-x {} '\;'	\
 ln -s ../boot/grub2/grub.cfg					\\\
 	$RPM_BUILD_ROOT%{_sysconfdir}/grub2-efi.cfg		\
@@ -713,13 +706,6 @@ cd ..								\
 
 %define do_legacy_install()					\
 cd grub-%{1}-%{tarversion}					\
-make DESTDIR=$RPM_BUILD_ROOT install				\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub.info ]; then		\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub.info		\
-fi								\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info ]; then	\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info		\
-fi								\
 %{expand:%ifarch ppc64le					\
 	install -m 700 %{grubelfname} $RPM_BUILD_ROOT/%{_libdir}/grub/%{1} \
 %endif}								\
@@ -765,19 +751,27 @@ cd ..								\
 
 %define do_xen_install()					\
 cd grub-%{1}-%{tarversion}					\
-make DESTDIR=$RPM_BUILD_ROOT install				\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub.info ]; then		\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub.info		\
-fi								\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info ]; then	\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info		\
-fi								\
 find $RPM_BUILD_ROOT -iname "*.module" -exec chmod a-x {} '\;'	\
 cd ..								\
 %{nil}
 
 %define do_xen_pvh_install()					\
 cd grub-%{1}-%{tarversion}					\
+find $RPM_BUILD_ROOT -iname "*.module" -exec chmod a-x {} '\;'	\
+cd ..								\
+%{nil}
+
+%define do_platform_install()					\
+cd grub-%{1}-%{tarversion}					\
+make DESTDIR=$RPM_BUILD_ROOT install				\
+rm -rf $RPM_BUILD_ROOT%{_sysconfdir}				\
+rm -rf $RPM_BUILD_ROOT%{_datadir}				\
+rm -rf $RPM_BUILD_ROOT%{_bindir}				\
+cd ..								\
+%{nil}
+
+%define do_tools_install()					\
+cd grub-tools-%{tarversion}					\
 make DESTDIR=$RPM_BUILD_ROOT install				\
 if [ -f $RPM_BUILD_ROOT%{_infodir}/grub.info ]; then		\
 	rm -f $RPM_BUILD_ROOT%{_infodir}/grub.info		\
@@ -785,7 +779,6 @@ fi								\
 if [ -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info ]; then	\
 	rm -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info		\
 fi								\
-find $RPM_BUILD_ROOT -iname "*.module" -exec chmod a-x {} '\;'	\
 cd ..								\
 %{nil}
 
@@ -1377,6 +1370,19 @@ makeinfo --html --no-split -I docs -o docs/grub.html \
 set -e
 rm -fr $RPM_BUILD_ROOT
 
+%if 0%{with_efi_arch}
+%{expand:%do_platform_install %%{grubefiarch}}
+%endif
+%if 0%{with_legacy_arch}
+%{expand:%do_platform_install %%{grublegacyarch}}
+%endif
+%if 0%{with_xen_arch}
+%{expand:%do_platform_install %%{grubxenarch}}
+%endif
+%if 0%{with_xen_pvh_arch}
+%{expand:%do_platform_install %%{grubxenpvharch}}
+%endif
+%{expand:%do_tools_install}
 %do_common_install
 %if 0%{with_efi_arch}
 %{expand:%do_efi_install %%{grubefiarch} %%{grubefiname} %%{grubeficdname}}
