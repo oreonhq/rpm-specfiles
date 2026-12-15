@@ -57,83 +57,22 @@ Source14:	95-set-boot-entry.install
 %global ccpath %{__cc}
 %endif
 
-%ifarch aarch64
-%global cc_equals "CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd -Wl,-z,noexecstack -Wl,--no-warn-rwx-segments --end-no-unused-arguments -fPIE -mbranch-protection=standard"
-%else
-%global cc_equals "CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd -Wl,-z,noexecstack -Wl,--no-warn-rwx-segments --end-no-unused-arguments -fPIE"
-%endif
+%global cc_equals "CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments"
 %global cc_equals_target "TARGET_CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments"
 %global cc_equals_build "BUILD_CC=%{ccpath}"
 %global tools_equals TARGET_OBJCOPY=llvm-objcopy TARGET_RANLIB=llvm-ranlib TARGET_STRIP=llvm-strip TARGET_NM=llvm-nm LD=ld.bfd MAKE=make
-%global ld_equals "LDFLAGS=-fuse-ld=bfd"
 
-%global cflags_sed						\\\
-	sed							\\\
-		-e 's/-O. //g'					\\\
-		-e 's/-fplugin=annobin//g'			\\\
-		-e 's,-specs=[[:alnum:]/_-]*annobin[[:alnum:]_-]*,,g' \\\
-		-e 's/-fstack-protector[[:alpha:]-]\\+//g'	\\\
-		-e 's/-[^ ]*D_FORTIFY_SOURCE=[[:digit:]][^ ]*\\+//g'	\\\
-		-e 's/--param=ssp-buffer-size=4//g'		\\\
-		-e 's/-mregparm=3/-mregparm=4/g'		\\\
-		-e 's/-fexceptions//g'				\\\
-		-e 's/-fcf-protection//g'			\\\
-		-e 's/-fasynchronous-unwind-tables//g'		\\\
-		-e 's/-mprefer-vector-width=[[:digit:]]*//g'	\\\
-		-e 's/^/ -fno-strict-aliasing /'		\\\
-		%{nil}
-
-%global host_cflags_ %{expand:%%(echo %{build_cflags} %{?_hardening_cflags} | %{cflags_sed})} -fPIE -fstack-protector-strong
-%ifarch x86_64
-%global host_cflags %{host_cflags_} -fcf-protection
-%else
-%global host_cflags %{host_cflags_}
+%global platform_cflags -fno-stack-protector
+%global platform_ldflags -fuse-ld=bfd
+%ifarch ppc ppc64 ppc64le
+%global platform_cflags -fno-stack-protector -mno-altivec
 %endif
-%global legacy_host_cflags					\\\
-	%{expand:%%(echo %{host_cflags} |			\\\
-	sed							\\\
-		-e 's/-m64//g'					\\\
-		-e 's/-mcpu=power[[:alnum:]]\\+/-mcpu=power6/g'	\\\
-	)}
-%global efi_host_cflags %{expand:%%(echo %{host_cflags})}
-%global xen_host_cflags %{expand:%%(echo %{host_cflags})}
-%global xen_pvh_host_cflags %{expand:%%(echo %{host_cflags})}
-
-%global target_cflags %{expand:%%(echo %{build_cflags} | %{cflags_sed})}
-%global legacy_target_cflags					\\\
-	%{expand:%%(echo %{target_cflags} | 			\\\
-	%{cflags_sed}						\\\
-		-e 's/-m64//g'					\\\
-		-e 's/-mcpu=power[[:alnum:]]\\+/-mcpu=power6/g'	\\\
-	)}
-%global efi_target_cflags %{expand:%%(echo %{target_cflags})}
-%global xen_target_cflags %{expand:%%(echo %{target_cflags})}
-%global xen_pvh_target_cflags %{expand:%%(echo %{target_cflags})}
-
-%global ldflags_sed						\\\
-	sed							\\\
-		-e 's,-specs=[[:alnum:]/_-]*annobin[[:alnum:]_-]*,,g' \\\
-		-e 's/-fuse-ld=[[:alnum:]]*//g'		\\\
-		-e 's/^$//'					\\\
-		%{nil}
-
-%global host_ldflags %{expand:%%(echo %{build_ldflags} %{?_hardening_ldflags} | %{ldflags_sed}) -pie}
-%global legacy_host_ldflags					\\\
-	%{expand:%%(echo %{host_ldflags} |			\\\
-	%{ldflags_sed}						\\\
-	)}
-%global efi_host_ldflags %{expand:%%(echo %{host_ldflags})}
-%global xen_host_ldflags %{expand:%%(echo %{host_ldflags})}
-%global xen_pvh_host_ldflags %{expand:%%(echo %{host_ldflags})}
-
-%global target_ldflags %{expand:%%(echo %{build_ldflags} -Wl,--no-warn-rwx-segments -static | %{ldflags_sed})}
-%global legacy_target_ldflags					\\\
-	%{expand:%%(echo %{target_ldflags} | 			\\\
-	%{ldflags_sed}						\\\
-	)}
-%global efi_target_ldflags %{expand:%%(echo %{target_ldflags})}
-%global xen_target_ldflags %{expand:%%(echo %{target_ldflags})}
-%global xen_pvh_target_ldflags %{expand:%%(echo %{target_ldflags})}
+%ifarch riscv64
+%global platform_cflags -fno-stack-protector -mno-relax
+%global platform_ldflags -mno-relax -fuse-ld=bfd
+%global platform_equals grub_cv_cc_mcmodel=no
+%endif
+%global flags_equals "CFLAGS=%{platform_cflags}" "BUILD_CFLAGS=%{platform_cflags}" "LDFLAGS=%{platform_ldflags}" "BUILD_LDFLAGS=%{platform_ldflags}"
 
 %global with_efi_arch 0
 %global with_alt_efi_arch 0
@@ -263,12 +202,6 @@ Source14:	95-set-boot-entry.install
 %global alt_platform efi
 %global alt_package_arch efi-ia32
 
-%global alt_efi_host_cflags %{expand:%%(echo %{efi_host_cflags})}
-%global alt_efi_target_cflags					\\\
-	%{expand:%%(echo %{target_cflags} |			\\\
-	%{cflags_sed}						\\\
-		-e 's/-m64//g'					\\\
-	)}
 %endif
 
 %ifarch aarch64
@@ -292,13 +225,6 @@ Source14:	95-set-boot-entry.install
 %global target_cpu_name arm
 %global grub_target_name arm-efi
 %global package_arch efi-arm
-%global efi_target_cflags						\\\
-	%{expand:%%(echo %{optflags} |					\\\
-	%{cflags_sed}							\\\
-		-e 's/-march=armv7-a[[:alnum:]+-]*/&+nofp/g'		\\\
-		-e 's/-mfpu=[[:alnum:]-]\\+//g'				\\\
-		-e 's/-mfloat-abi=[[:alpha:]]\\+/-mfloat-abi=soft/g'	\\\
-	)}
 %endif
 
 %global _target_platform %{target_cpu_name}-%{_vendor}-%{_target_os}%{?_gnu}
@@ -476,13 +402,8 @@ rm -r build-aux m4						\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
 	%{tools_equals}						\\\
-	%{ld_equals}						\\\
-	HOST_CFLAGS="%{3}"					\\\
-	HOST_CPPFLAGS="-I$(pwd)"				\\\
-	HOST_LDFLAGS="%{efi_host_ldflags}"			\\\
-	TARGET_CFLAGS="-Os %{2}"					\\\
-	TARGET_CPPFLAGS="-I$(pwd)"				\\\
-	TARGET_LDFLAGS="%{efi_target_ldflags}"			\\\
+	%{?platform_equals}					\\\
+	%{flags_equals}						\\\
 	--with-rpm-version=%{version}-%{release}		\\\
 	--with-platform=efi					\\\
 	--with-utils=host					\\\
@@ -500,13 +421,8 @@ git commit -m "After efi configure"				\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
 	%{tools_equals}						\\\
-	%{ld_equals}						\\\
-	HOST_CFLAGS="%{3}"					\\\
-	HOST_CPPFLAGS="-I$(pwd)"				\\\
-	HOST_LDFLAGS="%{xen_host_ldflags}"			\\\
-	TARGET_CFLAGS="-Os %{2}"					\\\
-	TARGET_CPPFLAGS="-I$(pwd)"				\\\
-	TARGET_LDFLAGS="%{xen_target_ldflags}"			\\\
+	%{?platform_equals}					\\\
+	%{flags_equals}						\\\
 	--with-rpm-version=%{version}-%{release}		\\\
 	--with-platform=xen					\\\
 	--with-utils=host					\\\
@@ -524,13 +440,8 @@ git commit -m "After xen configure"				\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
 	%{tools_equals}						\\\
-	%{ld_equals}						\\\
-	HOST_CFLAGS="%{3}"					\\\
-	HOST_CPPFLAGS="-I$(pwd)"				\\\
-	HOST_LDFLAGS="%{xen_pvh_host_ldflags}"			\\\
-	TARGET_CFLAGS="-Os %{2}"					\\\
-	TARGET_CPPFLAGS="-I$(pwd)"				\\\
-	TARGET_LDFLAGS="%{xen_pvh_target_ldflags}"			\\\
+	%{?platform_equals}					\\\
+	%{flags_equals}						\\\
 	--with-rpm-version=%{version}-%{release}		\\\
 	--with-platform=xen_pvh					\\\
 	--with-utils=host					\\\
@@ -647,18 +558,18 @@ cd ..							\
 
 %define do_primary_efi_build()					\
 cd grub-%{1}-%{tarversion}					\
-%{expand:%%do_efi_configure %%{4} %%{5} %%{6}}			\
+%{expand:%%do_efi_configure %%{4}}			\
 %do_efi_build_all						\
-%{expand:%%do_efi_build_images %{grub_target_name} %{2} %{3} ./ %%{7} %%{8} %%{9}} \
+%{expand:%%do_efi_build_images %{grub_target_name} %{2} %{3} ./ %%{5} %%{6} %%{7}} \
 cd ..								\
 %{nil}
 
 %define do_alt_efi_build()					\
 cd grub-%{1}-%{tarversion}					\
-%{expand:%%do_efi_configure %%{4} %%{5} %%{6}}			\
+%{expand:%%do_efi_configure %%{4}}			\
 %do_efi_build_modules						\
 %{expand:%%do_efi_link_utils %{grubefiarch}}			\
-%{expand:%%do_efi_build_images %{alt_grub_target_name} %{2} %{3} ../grub-%{grubefiarch}-%{tarversion}/ %%{7} %%{8} %%{9}} \
+%{expand:%%do_efi_build_images %{alt_grub_target_name} %{2} %{3} ../grub-%{grubefiarch}-%{tarversion}/ %%{5} %%{6} %%{7}} \
 cd ..								\
 %{nil}
 
@@ -669,13 +580,8 @@ cd grub-%{1}-%{tarversion}					\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
 	%{tools_equals}						\\\
-	%{ld_equals}						\\\
-	HOST_CFLAGS="%{legacy_host_cflags}"			\\\
-	HOST_CPPFLAGS="-I$(pwd)"				\\\
-	HOST_LDFLAGS="%{legacy_host_ldflags}"			\\\
-	TARGET_CFLAGS="-Os %{legacy_target_cflags}"			\\\
-	TARGET_CPPFLAGS="-I$(pwd)"				\\\
-	TARGET_LDFLAGS="%{legacy_target_ldflags}"		\\\
+	%{?platform_equals}					\\\
+	%{flags_equals}						\\\
 	--with-platform=%{platform}				\\\
 	--disable-efiemu					\\\
 	--with-utils=host					\\\
@@ -694,10 +600,7 @@ cd grub-emu-%{tarversion}					\
 %configure							\\\
 	%{cc_equals}						\\\
 	%{cc_equals_build}					\\\
-	%{ld_equals}						\\\
-	HOST_CFLAGS="%{legacy_host_cflags}"			\\\
-	HOST_CPPFLAGS="-I$(pwd)"				\\\
-	HOST_LDFLAGS="%{legacy_host_ldflags}"			\\\
+	%{flags_equals}						\\\
 	--with-platform=emu					\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
@@ -712,14 +615,14 @@ cd ..								\
 
 %define do_xen_build()					\
 cd grub-%{1}-%{tarversion}					\
-%{expand:%%do_xen_configure %%{2} %%{3} %%{4}}			\
+%{expand:%%do_xen_configure %%{2}}			\
 %do_xen_build_modules						\
 cd ..								\
 %{nil}
 
 %define do_xen_pvh_build()					\
 cd grub-%{1}-%{tarversion}					\
-%{expand:%%do_xen_pvh_configure %%{2} %%{3} %%{4}}			\
+%{expand:%%do_xen_pvh_configure %%{2}}			\
 %do_xen_pvh_build_modules						\
 cd ..								\
 %{nil}
@@ -1412,10 +1315,10 @@ git commit -m "After making subdirs"
 
 %build
 %if 0%{with_efi_arch}
-%{expand:%do_primary_efi_build %%{grubefiarch} %%{grubefiname} %%{grubeficdname} %%{_target_platform} %%{efi_target_cflags} %%{efi_host_cflags} %{sb_ca} %{sb_cer} %{sb_key}}
+%{expand:%do_primary_efi_build %%{grubefiarch} %%{grubefiname} %%{grubeficdname} %%{_target_platform} %{sb_ca} %{sb_cer} %{sb_key}}
 %endif
 %if 0%{with_alt_efi_arch}
-%{expand:%do_alt_efi_build %%{grubaltefiarch} %%{grubaltefiname} %%{grubalteficdname} %%{_alt_target_platform} %%{alt_efi_target_cflags} %%{alt_efi_host_cflags} %{sb_ca} %{sb_cer} %{sb_key}}
+%{expand:%do_alt_efi_build %%{grubaltefiarch} %%{grubaltefiname} %%{grubalteficdname} %%{_alt_target_platform} %{sb_ca} %{sb_cer} %{sb_key}}
 %endif
 %if 0%{with_legacy_arch}
 %{expand:%do_legacy_build %%{grublegacyarch}}
@@ -1424,10 +1327,10 @@ git commit -m "After making subdirs"
 %{expand:%do_emu_build}
 %endif
 %if 0%{with_xen_arch}
-%{expand:%do_xen_build %%{grubxenarch} %%{_target_platform} %%{xen_target_cflags} %%{xen_host_cflags}}
+%{expand:%do_xen_build %%{grubxenarch} %%{_target_platform}}
 %endif
 %if 0%{with_xen_pvh_arch}
-%{expand:%do_xen_pvh_build %%{grubxenpvharch} %%{_target_platform} %%{xen_pvh_target_cflags} %%{xen_pvh_host_cflags}}
+%{expand:%do_xen_pvh_build %%{grubxenpvharch} %%{_target_platform}}
 %endif
 %ifarch ppc64le
 %{expand:%do_ieee1275_build_images %%{grublegacyarch} %{grubelfname} %{sb_cer} %{sb_key}}
