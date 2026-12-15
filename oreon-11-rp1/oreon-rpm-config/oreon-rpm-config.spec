@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash fbecaf8c12df6df90b3c6d989bf85e3503fb0acc35484d1193ff3343e865b2d7
+%global source0_hash 95dcadd2e412250c0d2e74b30776d44ba19e0f7bf918d76bab02204c54ea8c02
 %global debug_package %{nil}
 %global rrcdir /usr/lib/rpm/oreon
 
