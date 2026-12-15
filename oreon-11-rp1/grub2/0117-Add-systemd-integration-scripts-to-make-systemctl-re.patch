@@ -123,7 +123,7 @@ index 224234d..1fbc7de 100644
 +systemdunitdir = ${prefix}/lib/systemd/system
 +systemd_logind_service_ddir = $(systemdunitdir)/systemd-logind.service.d
  
- CFLAGS_GNULIB = -Wno-undef -Wno-error=sign-compare -Wno-unused -Wno-unused-parameter -Wno-redundant-decls -Wno-unreachable-code -Wno-error=attributes -Werror=trampolines -fno-trampolines
+ CFLAGS_GNULIB = -Wno-undef -Wno-error=sign-compare -Wno-unused -Wno-unused-parameter -Wno-redundant-decls -Wno-unreachable-code -Wno-error=attributes
  CPPFLAGS_GNULIB = -I$(top_builddir)/grub-core/lib/gnulib -I$(top_srcdir)/grub-core/lib/gnulib
 @@ -136,6 +139,9 @@ platform_SCRIPTS =
  platform_PROGRAMS =

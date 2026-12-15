@@ -8,21 +8,20 @@ types
 
 Signed-off-by: Nicolas Frayer <nfrayer@redhat.com>
 ---
- configure.ac | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ configure.ac | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/configure.ac b/configure.ac
 index 52ce541..9785987 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -2474,8 +2474,8 @@ if test x"$enable_wextra" != xno ; then
+@@ -2474,6 +2474,9 @@ if test x"$enable_wextra" != xno ; then
    HOST_CFLAGS="$HOST_CFLAGS -Wextra"
  fi
  
--TARGET_CFLAGS="$TARGET_CFLAGS -Werror=trampolines -fno-trampolines"
--HOST_CFLAGS="$HOST_CFLAGS -Werror=trampolines -fno-trampolines"
-+TARGET_CFLAGS="$TARGET_CFLAGS -Werror=trampolines -fno-trampolines -Wno-incompatible-pointer-types"
-+HOST_CFLAGS="$HOST_CFLAGS -Werror=trampolines -fno-trampolines -Wno-incompatible-pointer-types"
- 
++TARGET_CFLAGS="$TARGET_CFLAGS -Wno-incompatible-pointer-types"
++HOST_CFLAGS="$HOST_CFLAGS -Wno-incompatible-pointer-types"
++
  TARGET_CPP="$TARGET_CC -E"
  TARGET_CCAS=$TARGET_CC
+ 

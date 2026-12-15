@@ -1110,7 +1110,6 @@ Patch0085: 0085-Add-more-dprintf-and-nerf-dprintf-in-script.c.patch
 Patch0086: 0086-Attempt-to-fix-up-all-the-places-Wsign-compare-error.patch
 Patch0087: 0087-Don-t-use-Wno-sign-compare-Wno-conversion-Wno-error-.patch
 Patch0088: 0088-Fix-getroot.c-s-trampolines.patch
-Patch0089: 0089-Do-not-allow-stack-trampolines-anywhere.patch
 Patch0090: 0090-Reimplement-boot_counter.patch
 Patch0091: 0091-Fix-menu-entry-selection-based-on-ID-and-title.patch
 Patch0092: 0092-Make-the-menu-entry-users-option-argument-to-be-opti.patch
