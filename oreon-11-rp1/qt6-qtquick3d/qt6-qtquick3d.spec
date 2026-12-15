@@ -101,6 +101,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %cmake_install
+rm -rf %{buildroot}%{_prefix}/tests
 
 mkdir -p %{buildroot}%{_bindir}
 pushd %{buildroot}%{_qt6_bindir}
