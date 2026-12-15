@@ -981,6 +981,7 @@ BuildRequires:	efi-srpm-macros
 BuildRequires:	flex
 BuildRequires:	freetype-devel
 BuildRequires:	fuse3-devel
+BuildRequires:	gawk
 BuildRequires:	clang
 BuildRequires:	gettext-devel
 BuildRequires:	libtasn1-devel
