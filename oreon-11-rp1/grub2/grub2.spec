@@ -1075,8 +1075,6 @@ Patch0126: 0126-ieee1275-Avoiding-many-unecessary-open-close.patch
 Patch0127: 0127-ieee1275-powerpc-implements-fibre-channel-discovery-.patch
 Patch0128: 0128-ieee1275-powerpc-enables-device-mapper-discovery.patch
 Patch0129: 0129-Add-at_keyboard_fallback_set-var-to-force-the-set-ma.patch
-Patch0130: 0130-docs-grub-Document-signing-grub-under-UEFI.patch
-Patch0131: 0131-docs-grub-Document-signing-grub-with-an-appended-sig.patch
 Patch0133: 0133-ieee1275-drop-HEAP_MAX_ADDR-HEAP_MIN_SIZE.patch
 Patch0134: 0134-ieee1275-ofdisk-retry-on-open-failure.patch
 Patch0135: 0135-efinet-Add-DHCP-proxy-support.patch
