@@ -7,6 +7,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%global _lto_cflags %{nil}
 %bcond_with java
 
 Name: hdf5
