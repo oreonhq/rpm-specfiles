@@ -64,6 +64,7 @@ Source14:	95-set-boot-entry.install
 %endif
 %global cc_equals_target "TARGET_CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments"
 %global cc_equals_build "BUILD_CC=%{ccpath}"
+%global tools_equals TARGET_OBJCOPY=llvm-objcopy TARGET_RANLIB=llvm-ranlib TARGET_STRIP=llvm-strip TARGET_NM=llvm-nm LD=ld.bfd MAKE=make
 %global ld_equals "LDFLAGS=-fuse-ld=bfd"
 
 %global cflags_sed						\\\
@@ -474,6 +475,7 @@ rm -r build-aux m4						\
 	%{cc_equals}						\\\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
+	%{tools_equals}						\\\
 	%{ld_equals}						\\\
 	HOST_CFLAGS="%{3}"					\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
@@ -497,6 +499,7 @@ git commit -m "After efi configure"				\
 	%{cc_equals}						\\\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
+	%{tools_equals}						\\\
 	%{ld_equals}						\\\
 	HOST_CFLAGS="%{3}"					\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
@@ -520,6 +523,7 @@ git commit -m "After xen configure"				\
 	%{cc_equals}						\\\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
+	%{tools_equals}						\\\
 	%{ld_equals}						\\\
 	HOST_CFLAGS="%{3}"					\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
@@ -664,6 +668,7 @@ cd grub-%{1}-%{tarversion}					\
 	%{cc_equals}						\\\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
+	%{tools_equals}						\\\
 	%{ld_equals}						\\\
 	HOST_CFLAGS="%{legacy_host_cflags}"			\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
@@ -972,6 +977,7 @@ BuildRequires:	autoconf
 BuildRequires:	autoconf-archive
 BuildRequires:	automake
 BuildRequires:	binutils
+BuildRequires:	llvm
 BuildRequires:	bison
 BuildRequires:	make
 BuildRequires:	bzip2-devel
