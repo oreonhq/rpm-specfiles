@@ -1692,7 +1692,7 @@ fi
 %{_sbindir}/grub2-install
 %exclude %{_datarootdir}/grub/themes
 %exclude %{_datarootdir}/grub/*.h
-%{_datarootdir}/bash-completion/completions/grub
+%{_datarootdir}/bash-completion/completions/grub*
 %{_sbindir}/grub2-mkconfig
 %{_sbindir}/grub2-switch-to-blscfg
 %{_sbindir}/grub2-reboot
