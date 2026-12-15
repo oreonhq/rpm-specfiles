@@ -1079,9 +1079,7 @@ Patch0054: 0054-Add-grub2-switch-to-blscfg.patch
 Patch0055: 0055-normal-don-t-draw-our-startup-message-if-debug-is-se.patch
 Patch0056: 0056-Work-around-some-minor-include-path-weirdnesses.patch
 Patch0057: 0057-Make-it-possible-to-enabled-build-id-sha1.patch
-Patch0058: 0058-make-better-backtraces.patch
 Patch0059: 0059-Fixup-for-newer-compiler.patch
-Patch0060: 0060-Don-t-attempt-to-export-the-start-and-_start-symbols.patch
 Patch0061: 0061-Fixup-for-newer-compiler.patch
 Patch0062: 0062-Add-support-for-non-Ethernet-network-cards.patch
 Patch0063: 0063-efinet-UEFI-IPv6-PXE-support.patch
