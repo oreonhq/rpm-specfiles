@@ -106,7 +106,7 @@ index 0000000..de0acb0
 +GRUB_MOD_LICENSE ("GPLv3+");
 +
 +static grub_err_t
-+grub_cmd_version (grub_command_t cmd UNUSED, int argc, char **args UNUSED)
++grub_cmd_version (grub_command_t cmd __attribute__ ((unused)), int argc, char **args __attribute__ ((unused)))
 +{
 +  if (argc != 0)
 +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("no arguments expected"));
