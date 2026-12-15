@@ -478,7 +478,7 @@ rm -r build-aux m4						\
 	HOST_CFLAGS="%{3}"					\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
 	HOST_LDFLAGS="%{efi_host_ldflags}"			\\\
-	TARGET_CFLAGS="%{2}"					\\\
+	TARGET_CFLAGS="-Os %{2}"					\\\
 	TARGET_CPPFLAGS="-I$(pwd)"				\\\
 	TARGET_LDFLAGS="%{efi_target_ldflags}"			\\\
 	--with-rpm-version=%{version}-%{release}		\\\
@@ -501,7 +501,7 @@ git commit -m "After efi configure"				\
 	HOST_CFLAGS="%{3}"					\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
 	HOST_LDFLAGS="%{xen_host_ldflags}"			\\\
-	TARGET_CFLAGS="%{2}"					\\\
+	TARGET_CFLAGS="-Os %{2}"					\\\
 	TARGET_CPPFLAGS="-I$(pwd)"				\\\
 	TARGET_LDFLAGS="%{xen_target_ldflags}"			\\\
 	--with-rpm-version=%{version}-%{release}		\\\
@@ -524,7 +524,7 @@ git commit -m "After xen configure"				\
 	HOST_CFLAGS="%{3}"					\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
 	HOST_LDFLAGS="%{xen_pvh_host_ldflags}"			\\\
-	TARGET_CFLAGS="%{2}"					\\\
+	TARGET_CFLAGS="-Os %{2}"					\\\
 	TARGET_CPPFLAGS="-I$(pwd)"				\\\
 	TARGET_LDFLAGS="%{xen_pvh_target_ldflags}"			\\\
 	--with-rpm-version=%{version}-%{release}		\\\
@@ -668,7 +668,7 @@ cd grub-%{1}-%{tarversion}					\
 	HOST_CFLAGS="%{legacy_host_cflags}"			\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
 	HOST_LDFLAGS="%{legacy_host_ldflags}"			\\\
-	TARGET_CFLAGS="%{legacy_target_cflags}"			\\\
+	TARGET_CFLAGS="-Os %{legacy_target_cflags}"			\\\
 	TARGET_CPPFLAGS="-I$(pwd)"				\\\
 	TARGET_LDFLAGS="%{legacy_target_ldflags}"		\\\
 	--with-platform=%{platform}				\\\
