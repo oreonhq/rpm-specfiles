@@ -973,6 +973,7 @@ BuildRequires:	autoconf-archive
 BuildRequires:	automake
 BuildRequires:	binutils
 BuildRequires:	bison
+BuildRequires:	make
 BuildRequires:	bzip2-devel
 BuildRequires:	dejavu-sans-fonts
 BuildRequires:	device-mapper-devel
