@@ -64,6 +64,7 @@ Source14:	95-set-boot-entry.install
 %endif
 %global cc_equals_target "TARGET_CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments"
 %global cc_equals_build "BUILD_CC=%{ccpath}"
+%global ld_equals "LDFLAGS=-fuse-ld=bfd"
 
 %global cflags_sed						\\\
 	sed							\\\
@@ -473,6 +474,7 @@ rm -r build-aux m4						\
 	%{cc_equals}						\\\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
+	%{ld_equals}						\\\
 	HOST_CFLAGS="%{3}"					\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
 	HOST_LDFLAGS="%{efi_host_ldflags}"			\\\
@@ -495,6 +497,7 @@ git commit -m "After efi configure"				\
 	%{cc_equals}						\\\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
+	%{ld_equals}						\\\
 	HOST_CFLAGS="%{3}"					\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
 	HOST_LDFLAGS="%{xen_host_ldflags}"			\\\
@@ -517,6 +520,7 @@ git commit -m "After xen configure"				\
 	%{cc_equals}						\\\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
+	%{ld_equals}						\\\
 	HOST_CFLAGS="%{3}"					\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
 	HOST_LDFLAGS="%{xen_pvh_host_ldflags}"			\\\
@@ -660,6 +664,7 @@ cd grub-%{1}-%{tarversion}					\
 	%{cc_equals}						\\\
 	%{cc_equals_target}					\\\
 	%{cc_equals_build}					\\\
+	%{ld_equals}						\\\
 	HOST_CFLAGS="%{legacy_host_cflags}"			\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
 	HOST_LDFLAGS="%{legacy_host_ldflags}"			\\\
@@ -683,6 +688,7 @@ cd grub-emu-%{tarversion}					\
 %configure							\\\
 	%{cc_equals}						\\\
 	%{cc_equals_build}					\\\
+	%{ld_equals}						\\\
 	HOST_CFLAGS="%{legacy_host_cflags}"			\\\
 	HOST_CPPFLAGS="-I$(pwd)"				\\\
 	HOST_LDFLAGS="%{legacy_host_ldflags}"			\\\
