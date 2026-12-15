@@ -672,6 +672,7 @@ cd grub-%{1}-%{tarversion}					\
 	TARGET_CPPFLAGS="-I$(pwd)"				\\\
 	TARGET_LDFLAGS="%{legacy_target_ldflags}"		\\\
 	--with-platform=%{platform}				\\\
+	--disable-efiemu					\\\
 	--with-utils=host					\\\
 	--target=%{_target_platform}				\\\
 	--with-grubdir=grub2					\\\
