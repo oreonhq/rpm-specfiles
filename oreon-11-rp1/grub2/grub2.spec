@@ -778,6 +778,7 @@ fi								\
 if [ -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info ]; then	\
 	rm -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info		\
 fi								\
+rm -rf $RPM_BUILD_ROOT%{_libdir}/grub/*-none					\
 cd ..								\
 %{nil}
 
