@@ -195,8 +195,6 @@ export JAVA_HOME=%{java_home}
   -DBUILD_TESTING:BOOL=ON \\\
 %{nil}
 
-export CC=gcc
-export CXX=g++
 export FC=gfortran
 mkdir build-serial
 pushd build-serial
