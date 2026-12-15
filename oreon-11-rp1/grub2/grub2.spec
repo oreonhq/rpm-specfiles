@@ -1173,6 +1173,7 @@ Patch0243: 0243-configure-Drop-Ttext-checks-for-i386-pc.patch
 Patch0244: 0244-configure-Add-image-base-check-for-non-i386.patch
 Patch0245: 0245-build-i386-cygwin-img-ld.sc-i386-cygwin-img.lds.patch
 Patch0246: 0246-conf-i386-cygwin-img.lds-Update-to-use-_grub_text_ba.patch
+Patch0247: 0247-configure-check-soft-float-options-for-all-utils-fla.patch
 
 %description
 %{desc}
