@@ -73,10 +73,9 @@ diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
 index a3cceea..4be1292 100644
 --- a/grub-core/kern/misc.c
 +++ b/grub-core/kern/misc.c
-@@ -28,6 +28,9 @@
+@@ -28,5 +28,8 @@
  #include <grub/charset.h>
  #include <stddef.h>
- #include <grub/backtrace.h>
 +#if DEBUG_WITH_TIMESTAMPS
 +#include <grub/time.h>
 +#endif

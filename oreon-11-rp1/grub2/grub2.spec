@@ -962,7 +962,6 @@ Patch0028: 0028-tcp-add-window-scaling-support.patch
 Patch0029: 0029-efinet-and-bootp-add-support-for-dhcpv6.patch
 Patch0030: 0030-bootp-New-net_bootp6-command.patch
 Patch0031: 0031-Add-grub-get-kernel-settings-and-use-it-in-10_linux.patch
-Patch0032: 0032-Make-grub_fatal-also-backtrace.patch
 Patch0033: 0033-Make-our-info-pages-say-grub2-where-appropriate.patch
 Patch0034: 0034-macos-just-build-chainloader-entries-don-t-try-any-x.patch
 Patch0035: 0035-grub2-btrfs-Add-ability-to-boot-from-subvolumes.patch
@@ -983,7 +982,6 @@ Patch0049: 0049-Don-t-guess-boot-efi-as-HFS-on-ppc-machines-in-grub-.patch
 Patch0050: 0050-20_linux_xen-load-xen-or-multiboot-2-modules-as-need.patch
 Patch0051: 0051-align-struct-efi_variable-better.patch
 Patch0052: 0052-Add-BLS-support-to-grub-mkconfig.patch
-Patch0053: 0053-Don-t-attempt-to-backtrace-on-grub_abort-for-grub-em.patch
 Patch0054: 0054-Add-grub2-switch-to-blscfg.patch
 Patch0055: 0055-normal-don-t-draw-our-startup-message-if-debug-is-se.patch
 Patch0056: 0056-Work-around-some-minor-include-path-weirdnesses.patch
