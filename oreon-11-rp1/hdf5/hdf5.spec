@@ -204,13 +204,15 @@ pushd build-serial
   %{cmake_opts} \
   ${libopt} \
   -DHDF5_BUILD_CPP_LIB:BOOL=ON \
+%if %{with java}
 %ifnarch %{ix86}
   -DHDF5_BUILD_JAVA:BOOL=ON \
 %endif
-  -DHDF5_INSTALL_CMAKE_DIR=%{_lib}/cmake/%{name} \
-  -DHDF5_INSTALL_DATA_DIR=share/%{name} \
   -DHDF5_INSTALL_JAR_DIR=%{_jnidir} \
   -DHDF5_INSTALL_JNI_LIB_DIR=%{_lib}/%{name} \
+%endif
+  -DHDF5_INSTALL_CMAKE_DIR=%{_lib}/cmake/%{name} \
+  -DHDF5_INSTALL_DATA_DIR=share/%{name} \
   -DHDF5_INSTALL_LIB_DIR=%{_lib} \
   -DHDF5_INSTALL_MODULE_DIR=%{_fmoddir}
 popd
