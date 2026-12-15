@@ -966,6 +966,7 @@ BuildRequires:	freetype-devel
 BuildRequires:	fuse3-devel
 BuildRequires:	clang
 BuildRequires:	gettext-devel
+BuildRequires:	libtasn1-devel
 BuildRequires:	git
 BuildRequires:	help2man
 BuildRequires:	ncurses-devel
@@ -1700,6 +1701,7 @@ fi
 %{_bindir}/grub2-menulst2cfg
 %{_bindir}/grub2-mkimage
 %{_bindir}/grub2-mkrelpath
+%{_bindir}/grub2-protect
 %{_bindir}/grub2-script-check
 %{_libexecdir}/grub2
 %{_datadir}/man/man?/*
