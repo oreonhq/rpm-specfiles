@@ -73,7 +73,7 @@ Source14:	95-set-boot-entry.install
 %global platform_equals grub_cv_cc_mcmodel=no
 %endif
 %global configure_args --disable-werror --enable-device-mapper --enable-cache-stats --enable-nls --enable-grub-mkfont --enable-grub-mount AWK=gawk
-%global host_tools_equals OBJCOPY=objcopy STRIP=strip AR=ar RANLIB=ranlib NM=nm LD=ld.bfd
+%global host_tools_equals OBJCOPY=objcopy STRIP=strip AR=ar RANLIB=ranlib NM=nm LD=ld.bfd HOST_CFLAGS="$CFLAGS" HOST_LDFLAGS="$LDFLAGS"
 %global flags_equals "CFLAGS=%{platform_cflags}" "BUILD_CFLAGS=%{platform_cflags}" "LDFLAGS=%{platform_ldflags}" "BUILD_LDFLAGS=%{platform_ldflags}"
 
 %global with_efi_arch 0
