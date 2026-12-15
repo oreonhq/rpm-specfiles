@@ -1178,6 +1178,15 @@ Patch0234: 0234-arm64-add-missing-relocations-for-clang.patch
 Patch0235: 0235-freestanding-do-not-emit-.interp.patch
 Patch0236: 0236-util-mkimage-Some-fixes-to-PE-binaries-section-size-.patch
 Patch0237: 0237-riscv64-remove-R_RISCV_ALIGN-from-the-allowed-reloca.patch
+Patch0238: 0238-include-grub-i386-pc-int.h-Move-GRUB_MACHINE_PCBIOS-.patch
+Patch0239: 0239-build-i386-pc-Update-kernel-image-generation.patch
+Patch0240: 0240-Revert-configure-Print-a-more-helpful-error-if-autoc.patch
+Patch0241: 0241-Revert-configure-Check-linker-for-image-base-support.patch
+Patch0242: 0242-Revert-INSTALL-Add-note-that-the-GNU-Autoconf-Archiv.patch
+Patch0243: 0243-configure-Drop-Ttext-checks-for-i386-pc.patch
+Patch0244: 0244-configure-Add-image-base-check-for-non-i386.patch
+Patch0245: 0245-build-i386-cygwin-img-ld.sc-i386-cygwin-img.lds.patch
+Patch0246: 0246-conf-i386-cygwin-img.lds-Update-to-use-_grub_text_ba.patch
 
 %description
 %{desc}
