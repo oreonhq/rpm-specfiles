@@ -72,6 +72,7 @@ Source14:	95-set-boot-entry.install
 %global platform_ldflags -mno-relax -fuse-ld=bfd
 %global platform_equals grub_cv_cc_mcmodel=no
 %endif
+%global configure_args --disable-werror --enable-device-mapper --enable-cache-stats --enable-nls --enable-grub-mkfont --enable-grub-mount AWK=gawk
 %global flags_equals "CFLAGS=%{platform_cflags}" "BUILD_CFLAGS=%{platform_cflags}" "LDFLAGS=%{platform_ldflags}" "BUILD_LDFLAGS=%{platform_ldflags}"
 
 %global with_efi_arch 0
@@ -406,11 +407,12 @@ rm -r build-aux m4						\
 	%{flags_equals}						\\\
 	--with-rpm-version=%{version}-%{release}		\\\
 	--with-platform=efi					\\\
+	--disable-efiemu					\\\
 	--with-utils=host					\\\
 	--target=%{1}						\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
-	--disable-werror || ( cat config.log ; exit 1 )		\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After efi configure"				\
 %{nil}
@@ -425,11 +427,12 @@ git commit -m "After efi configure"				\
 	%{flags_equals}						\\\
 	--with-rpm-version=%{version}-%{release}		\\\
 	--with-platform=xen					\\\
+	--disable-efiemu					\\\
 	--with-utils=host					\\\
 	--target=%{1}						\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
-	--disable-werror || ( cat config.log ; exit 1 )		\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After xen configure"				\
 %{nil}
@@ -444,11 +447,12 @@ git commit -m "After xen configure"				\
 	%{flags_equals}						\\\
 	--with-rpm-version=%{version}-%{release}		\\\
 	--with-platform=xen_pvh					\\\
+	--disable-efiemu					\\\
 	--with-utils=host					\\\
 	--target=%{1}						\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
-	--disable-werror || ( cat config.log ; exit 1 )		\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After xen_pvh configure"				\
 %{nil}
@@ -588,7 +592,7 @@ cd grub-%{1}-%{tarversion}					\
 	--target=%{_target_platform}				\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
-	--disable-werror || ( cat config.log ; exit 1 )		\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After legacy configure"				\
 make %{?_smp_mflags}						\
@@ -604,7 +608,7 @@ cd grub-emu-%{tarversion}					\
 	--with-platform=emu					\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
-	--disable-werror || ( cat config.log ; exit 1 )		\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After emu configure"				\
 make %{?_smp_mflags} ascii.h widthspec.h			\
