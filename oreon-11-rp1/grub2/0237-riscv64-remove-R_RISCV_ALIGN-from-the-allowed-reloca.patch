@@ -1,0 +1,25 @@
+From 41a4b451149d6445d9b9fdb17239e41c71308ea9 Mon Sep 17 00:00:00 2001
+From: Daniel Kolesa <q66@chimera-linux.org>
+Date: Tue, 15 Dec 2026 10:52:29 -0800
+Subject: [PATCH 237/237] riscv64: remove R_RISCV_ALIGN from the allowed
+ relocations
+
+---
+ util/grub-module-verifier.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
+index c4a2d35..86f4173 100644
+--- a/util/grub-module-verifier.c
++++ b/util/grub-module-verifier.c
+@@ -195,7 +195,6 @@ struct grub_module_verifier_arch archs[] = {
+       R_RISCV_SUB16,
+       R_RISCV_SUB32,
+       R_RISCV_SUB64,
+-      R_RISCV_ALIGN,
+       R_RISCV_BRANCH,
+       R_RISCV_CALL,
+       R_RISCV_CALL_PLT,
+-- 
+2.56.1
+

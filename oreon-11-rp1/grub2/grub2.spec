@@ -1256,6 +1256,7 @@ Patch0233: 0233-workaround-enable-R_X86_64_32.patch
 Patch0234: 0234-arm64-add-missing-relocations-for-clang.patch
 Patch0235: 0235-freestanding-do-not-emit-.interp.patch
 Patch0236: 0236-util-mkimage-Some-fixes-to-PE-binaries-section-size-.patch
+Patch0237: 0237-riscv64-remove-R_RISCV_ALIGN-from-the-allowed-reloca.patch
 
 %description
 %{desc}
