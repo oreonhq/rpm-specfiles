@@ -10,7 +10,6 @@
 
 %global _lto_cflags %{nil}
 
-%undefine _hardened_build
 %undefine _package_note_file
 
 %global tarversion 2.14
