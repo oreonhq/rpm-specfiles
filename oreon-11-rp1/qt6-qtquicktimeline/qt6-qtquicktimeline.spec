@@ -63,6 +63,7 @@ Requires: qt6-qtdeclarative-devel%{?_isa}
 
 %install
 %cmake_install
+rm -rf %{buildroot}%{_prefix}/tests
 
 %ldconfig_scriptlets
 
