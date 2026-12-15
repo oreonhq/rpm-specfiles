@@ -465,7 +465,7 @@ git add .							\
 git commit -a -q -m "%{tarversion} baseline."			\
 git am --whitespace=nowarn %%{patches} </dev/null		\
 rm -r build-aux m4						\
-./bootstrap							\
+./bootstrap --no-git --skip-po --gnulib-srcdir=gnulib	\
 %{nil}
 
 %define do_efi_configure()					\
