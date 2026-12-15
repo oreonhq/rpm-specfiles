@@ -58,9 +58,9 @@ Source14:	95-set-boot-entry.install
 %endif
 
 %ifarch aarch64
-%global cc_equals "CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments -fPIE -Wl,-z,noexecstack -Wl,--no-warn-rwx-segments -mbranch-protection=standard"
+%global cc_equals "CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd -Wl,-z,noexecstack -Wl,--no-warn-rwx-segments --end-no-unused-arguments -fPIE -mbranch-protection=standard"
 %else
-%global cc_equals "CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments -fPIE -Wl,-z,noexecstack -Wl,--no-warn-rwx-segments"
+%global cc_equals "CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd -Wl,-z,noexecstack -Wl,--no-warn-rwx-segments --end-no-unused-arguments -fPIE"
 %endif
 %global cc_equals_target "TARGET_CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments"
 %global cc_equals_build "BUILD_CC=%{ccpath}"
