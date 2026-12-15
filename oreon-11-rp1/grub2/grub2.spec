@@ -536,25 +536,18 @@ rm -f %{1}.conf							\
 mkdir -p memdisk/fonts						\
 cp %{4}/unicode.pf2 memdisk/fonts				\
 mksquashfs memdisk memdisk.squashfs -comp lzo			\
-%{4}./grub-mkimage -O %{1} -o %{2}.orig				\\\
+%{4}./grub-mkimage -O %{1} -o %{2}				\\\
 	-d grub-core						\\\
 	--sbat %{4}./sbat.csv					\\\
 	-m memdisk.squashfs					\\\
 	-p /EFI/%{efi_vendor}					\\\
 	${GRUB_MODULES}						\
-%{4}./grub-mkimage -O %{1} -o %{3}.orig				\\\
+%{4}./grub-mkimage -O %{1} -o %{3}				\\\
 	-d grub-core						\\\
 	--sbat %{4}./sbat.csv					\\\
 	-m memdisk.squashfs					\\\
 	-p /EFI/BOOT						\\\
 	${GRUB_MODULES}						\
-%{expand:%%define ___pesign_client_cert %{?___pesign_client_cert}%{!?___pesign_client_cert:%{__pesign_client_cert}}} \
-%{?__pesign_client_cert:%{expand:%%define __pesign_client_cert %{___pesign_client_cert}}} \
-%{expand:%%{pesign -s -i %%{2}.orig -o %%{2}.onesig -a %%{5} -c %%{6} -n %%{7}}}	\
-%{expand:%%{pesign -s -i %%{3}.orig -o %%{3}.onesig -a %%{5} -c %%{6} -n %%{7}}}	\
-%{expand:%%define __pesign_client_cert grub2-signer} \
-%{expand:%%{pesign -s -i %%{2}.onesig -o %%{2} -a %%{5} -c %%{6} -n %%{7}}}	\
-%{expand:%%{pesign -s -i %%{3}.onesig -o %%{3} -a %%{5} -c %%{6} -n %%{7}}}	\
 %{nil}
 %endif
 
@@ -571,7 +564,7 @@ mksquashfs memdisk memdisk.squashfs -comp lzo			\
 GRUB_MODULES+=%{grub_modules}					\
 GRUB_MODULES+=%{efi_modules}					\
 GRUB_MODULES+=%{platform_modules}				\
-%{expand:%%{efi_mkimage %{1} %{2} %{3} %{4} %%{5} %%{6} %%{7}}}			\
+%{efi_mkimage %{1} %{2} %{3} %{4}}			\
 %{nil}
 
 %define do_ieee1275_build_images()			\
@@ -586,7 +579,7 @@ cd ..							\
 cd grub-%{1}-%{tarversion}					\
 %{expand:%%do_efi_configure %%{4}}			\
 %do_efi_build_all						\
-%{expand:%%do_efi_build_images %{grub_target_name} %{2} %{3} ./ %%{5} %%{6} %%{7}} \
+%{expand:%%do_efi_build_images %{grub_target_name} %{2} %{3} ./} \
 cd ..								\
 %{nil}
 
@@ -595,7 +588,7 @@ cd grub-%{1}-%{tarversion}					\
 %{expand:%%do_efi_configure %%{4}}			\
 %do_efi_build_modules						\
 %{expand:%%do_efi_link_utils %{grubefiarch}}			\
-%{expand:%%do_efi_build_images %{alt_grub_target_name} %{2} %{3} ../grub-%{grubefiarch}-%{tarversion}/ %%{5} %%{6} %%{7}} \
+%{expand:%%do_efi_build_images %{alt_grub_target_name} %{2} %{3} ../grub-%{grubefiarch}-%{tarversion}/} \
 cd ..								\
 %{nil}
 
@@ -890,10 +883,6 @@ ln -s ../boot/grub2/grub.cfg					\\\
 %{_libdir}/grub/%{2}/*						\
 %exclude %{_libdir}/grub/%{2}/*.module				\
 %{nil}
-
-%define sb_ca	 %{nil}
-%define sb_cer	 %{nil}
-%define sb_key	 %{nil}
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:	autoconf
@@ -1344,10 +1333,10 @@ git commit -m "After making subdirs"
 %build
 %{expand:%do_tools_build}
 %if 0%{with_efi_arch}
-%{expand:%do_primary_efi_build %%{grubefiarch} %%{grubefiname} %%{grubeficdname} %%{_target_platform} %{sb_ca} %{sb_cer} %{sb_key}}
+%{expand:%do_primary_efi_build %%{grubefiarch} %%{grubefiname} %%{grubeficdname} %%{_target_platform}}
 %endif
 %if 0%{with_alt_efi_arch}
-%{expand:%do_alt_efi_build %%{grubaltefiarch} %%{grubaltefiname} %%{grubalteficdname} %%{_alt_target_platform} %{sb_ca} %{sb_cer} %{sb_key}}
+%{expand:%do_alt_efi_build %%{grubaltefiarch} %%{grubaltefiname} %%{grubalteficdname} %%{_alt_target_platform}}
 %endif
 %if 0%{with_legacy_arch}
 %{expand:%do_legacy_build %%{grublegacyarch}}
@@ -1362,7 +1351,7 @@ git commit -m "After making subdirs"
 %{expand:%do_xen_pvh_build %%{grubxenpvharch} %%{_target_platform}}
 %endif
 %ifarch ppc64le
-%{expand:%do_ieee1275_build_images %%{grublegacyarch} %{grubelfname} %{sb_cer} %{sb_key}}
+%{expand:%do_ieee1275_build_images %%{grublegacyarch} %{grubelfname}}
 %endif
 makeinfo --info --no-split -I docs -o docs/grub-dev.info \
 	docs/grub-dev.texi
