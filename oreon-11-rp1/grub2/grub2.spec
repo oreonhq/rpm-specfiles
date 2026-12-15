@@ -989,6 +989,7 @@ BuildRequires:	git
 BuildRequires:	help2man
 BuildRequires:	ncurses-devel
 BuildRequires:	python3
+BuildRequires:	pkgconf
 BuildRequires:	rpm-devel
 BuildRequires:	rpm-libs
 BuildRequires:	squashfs-tools
