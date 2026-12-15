@@ -73,6 +73,7 @@ Source14:	95-set-boot-entry.install
 %global platform_equals grub_cv_cc_mcmodel=no
 %endif
 %global configure_args --disable-werror --enable-device-mapper --enable-cache-stats --enable-nls --enable-grub-mkfont --enable-grub-mount AWK=gawk
+%global host_tools_equals OBJCOPY=objcopy STRIP=strip AR=ar RANLIB=ranlib NM=nm LD=ld.bfd
 %global flags_equals "CFLAGS=%{platform_cflags}" "BUILD_CFLAGS=%{platform_cflags}" "LDFLAGS=%{platform_ldflags}" "BUILD_LDFLAGS=%{platform_ldflags}"
 
 %global with_efi_arch 0
@@ -455,6 +456,28 @@ git commit -m "After xen configure"				\
 	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After xen_pvh configure"				\
+%{nil}
+
+%define do_tools_configure()					\
+%configure							\\\
+	%{cc_equals}						\\\
+	%{cc_equals_target}					\\\
+	%{cc_equals_build}					\\\
+	%{host_tools_equals}					\\\
+	--with-rpm-version=%{version}-%{release}		\\\
+	--with-platform=none					\\\
+	--with-grubdir=grub2					\\\
+	--program-transform-name=s,grub,grub2,		\\\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
+git add .							\
+git commit -m "After tools configure"			\
+%{nil}
+
+%define do_tools_build()					\
+cd grub-tools-%{tarversion}					\
+%do_tools_configure						\
+make %{?_smp_mflags}						\
+cd ..								\
 %{nil}
 
 %define do_efi_build_modules()					\
@@ -1312,9 +1335,14 @@ sed -e "s,@@VERSION@@,%{version},g" -e "s,@@VERSION_RELEASE@@,%{version}-%{relea
     %{SOURCE12} > grub-%{grubxenpvharch}-%{tarversion}/sbat.csv
 git add grub-%{grubxenpvharch}-%{tarversion}
 %endif
+mkdir grub-tools-%{tarversion}
+grep -A100000 '# stuff "make" creates' .gitignore > grub-tools-%{tarversion}/.gitignore
+cp %{SOURCE4} grub-tools-%{tarversion}/unifont.pcf.gz
+git add grub-tools-%{tarversion}
 git commit -m "After making subdirs"
 
 %build
+%{expand:%do_tools_build}
 %if 0%{with_efi_arch}
 %{expand:%do_primary_efi_build %%{grubefiarch} %%{grubefiname} %%{grubeficdname} %%{_target_platform} %{sb_ca} %{sb_cer} %{sb_key}}
 %endif
