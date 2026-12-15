@@ -916,10 +916,6 @@ BuildRequires:	xz-devel
 
 BuildRequires:	systemd-rpm-macros
 
-%ifarch %{efi_arch}
-BuildRequires:	pesign >= 0.99-8
-%endif
-
 %if %{?_with_ccache: 1}%{?!_with_ccache: 0}
 BuildRequires:	ccache
 %endif
