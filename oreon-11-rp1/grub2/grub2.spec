@@ -34,7 +34,6 @@ Source4:	https://unifoundry.com/pub/unifont/unifont-13.0.06/font-builds/unifont-
 Source6:	gitignore
 Source7:	bootstrap
 Source8:	bootstrap.conf
-Source9:	strtoull_test.c
 Source10:	20-grub.install
 Source12:	sbat.csv.in
 Source13:	gen_grub_cfgstub
@@ -449,7 +448,6 @@ rm -fv docs/*.info						\
 cp %{SOURCE6} .gitignore					\
 cp %{SOURCE7} bootstrap						\
 cp %{SOURCE8} bootstrap.conf					\
-cp %{SOURCE9} ./grub-core/tests/strtoull_test.c			\
 cp %{SOURCE2} gnulib-%{gnulibversion}.tar.gz			\
 tar -zxf gnulib-%{gnulibversion}.tar.gz				\
 mv gnulib-%{gnulibversion} gnulib				\
