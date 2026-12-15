@@ -1107,7 +1107,6 @@ Patch0175: 0175-include-proper-attribute-for-an-EFI-API-call-definit.patch
 Patch0176: 0176-cast-grub_error-status-parameter.patch
 Patch0177: 0177-remove-unused-varible.patch
 Patch0178: 0178-cast-grub_net_bootp_packet-pointer.patch
-Patch0179: 0179-fix-i386_pc-on-legacycfg-module.patch
 Patch0180: 0180-Make-any-of-the-loaders-that-link-in-efi-mode-honor-.patch
 Patch0181: 0181-Add-grub_qdprintf-grub_dprintf-without-the-file-line.patch
 Patch0182: 0182-Make-a-gdb-dprintf-that-tells-us-load-addresses.patch
