@@ -125,7 +125,7 @@ License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 Epoch:          %{perl_epoch}
 Version:        5.44.0
 # release number must be even higher, because dual-lived modules will be broken otherwise
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Practical Extraction and Report Language
 Url:            https://www.perl.org/
 Source0:        https://www.cpan.org/src/5.0/perl-%{version}.tar.xz
