@@ -21,6 +21,7 @@ BuildRequires: font-util-devel
 BuildRequires: pkgconfig(libxcvt)
 BuildRequires: pkgconfig(libdrm)
 BuildRequires: pkgconfig(gbm)
+BuildRequires: pkgconfig(dri)
 BuildRequires: pkgconfig(epoxy)
 BuildRequires: pkgconfig(wayland-client)
 BuildRequires: pkgconfig(wayland-protocols)
