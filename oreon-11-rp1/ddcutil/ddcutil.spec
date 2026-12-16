@@ -54,6 +54,7 @@ autoreconf -fi
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete -print
+%oreon_autosplit
 
 %check
 %if %{with check}
@@ -62,21 +63,11 @@ make check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS NEWS.md README.md
-%{_bindir}/ddcutil
-%{_libdir}/libddcutil.so.5*
-%{_udevrulesdir}/60-ddcutil-i2c.rules
-%{_udevrulesdir}/60-ddcutil-usb.rules
-%{_mandir}/man1/ddcutil.1*
-%{_datadir}/ddcutil/
 
-%files devel
-%{_includedir}/ddcutil_*.h
-%{_libdir}/libddcutil.so
-%{_libdir}/pkgconfig/ddcutil.pc
-%{_mandir}/man3/*.3*
+%oreon_files devel
 
 %changelog
 %autochangelog
