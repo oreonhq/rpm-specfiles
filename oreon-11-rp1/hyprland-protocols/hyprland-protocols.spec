@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash e41ab206d89259fdf2059fdc523c39133e23ed9efa8b0ef0de9aeed61be96e72
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: hyprland-protocols
@@ -16,12 +13,10 @@ URL: https://github.com/hyprwm/hyprland-protocols
 Source0: https://github.com/hyprwm/hyprland-protocols/archive/v0.8.0/hyprland-protocols-0.8.0.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: cmake
 BuildRequires: ninja-build
-%endif
 
 %description
 Wayland protocol XML files for the Hyprland-specific extensions used by
