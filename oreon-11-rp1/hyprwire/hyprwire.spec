@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 92a673d40ae6a7d66fbcd0a34ec071e026e17eaeeb0040c3375e4b2a80dba737
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: hyprwire
@@ -16,7 +13,6 @@ URL: https://github.com/hyprwm/hyprwire
 Source0: https://github.com/hyprwm/hyprwire/archive/v0.3.1/hyprwire-0.3.1.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: cmake
@@ -27,7 +23,6 @@ BuildRequires: pkgconfig(gtest)
 BuildRequires: pkgconfig(hyprutils) >= 0.9.0
 BuildRequires: pkgconfig(libffi)
 BuildRequires: pkgconfig(pugixml)
-%endif
 
 %description
 A fast and consistent wire protocol for IPC
