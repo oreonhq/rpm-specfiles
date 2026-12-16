@@ -7,6 +7,7 @@
 %oreon_bootstrap
 
 %global debug_package %{nil}
+%global _lto_cflags %{nil}
 
 Name:           safeint
 Version:        3.0.27
