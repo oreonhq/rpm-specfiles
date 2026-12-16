@@ -48,24 +48,15 @@ popd
 pushd subprojects/appmenu-gtk-module
 %meson_install
 popd
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license subprojects/appmenu-gtk-module/LICENSE
 %doc subprojects/appmenu-gtk-module/README.md
-%{_libdir}/libappmenu-gtk2-parser.so.*
-%{_libdir}/libappmenu-gtk3-parser.so.*
-%{_libdir}/gtk-2.0/
-%{_libdir}/gtk-3.0/
-%{_datadir}/glib-2.0/schemas/
-%{_userunitdir}/
 
-%files devel
-%{_includedir}/appmenu-gtk-parser/
-%{_libdir}/libappmenu-gtk2-parser.so
-%{_libdir}/libappmenu-gtk3-parser.so
-%{_libdir}/pkgconfig/appmenu-gtk*.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
