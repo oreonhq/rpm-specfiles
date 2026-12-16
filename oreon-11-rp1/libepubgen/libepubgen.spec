@@ -26,6 +26,7 @@ BuildRequires:  boost-devel
 BuildRequires:  pkgconfig(librevenge-0.0)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  make
+BuildRequires: pkgconfig(cppunit)
 
 %description
 A library that generates EPUB documents from librevenge document interfaces.
