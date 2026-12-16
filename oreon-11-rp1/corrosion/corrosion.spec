@@ -25,7 +25,6 @@ BuildRequires:  gcc-c++
 BuildRequires:  pkgconf
 BuildRequires:  cargo
 BuildRequires:  rust
-BuildRequires:  rust-cbindgen
 
 Provides:       cmake(Corrosion) = %{version}
 Provides:       corrosion-devel = %{version}-%{release}
