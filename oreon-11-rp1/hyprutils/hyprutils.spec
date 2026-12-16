@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash f8097938eee51ef82db73ff884f5b0780c251ef1a3c3ea28da0c19d2408013db
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: hyprutils
@@ -16,7 +13,6 @@ URL: https://github.com/hyprwm/hyprutils
 Source0: https://github.com/hyprwm/hyprutils/archive/v0.14.4/hyprutils-0.14.4.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: cmake
@@ -25,7 +21,6 @@ BuildRequires: patchelf
 BuildRequires: gcc-c++
 BuildRequires: pkgconfig(gtest)
 BuildRequires: pkgconfig(pixman-1)
-%endif
 
 %description
 Small C++ library for utilities used across the Hypr ecosystem
