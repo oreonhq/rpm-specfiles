@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 42339c3096c9de6582c0d71bc86b7e63334a3faf6a2b917d385ad093caf66c3c
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: aquamarine
@@ -16,7 +13,6 @@ URL: https://github.com/hyprwm/aquamarine
 Source0: https://github.com/hyprwm/aquamarine/archive/v0.16.0/aquamarine-0.16.0.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: cmake
@@ -37,7 +33,6 @@ BuildRequires: pkgconfig(pixman-1)
 BuildRequires: pkgconfig(wayland-client)
 BuildRequires: pkgconfig(wayland-protocols)
 BuildRequires: hyprwayland-scanner
-%endif
 
 %description
 A very light linux rendering backend library
