@@ -43,6 +43,7 @@ Headers, typelibs, and the pkg-config file for libaccounts-glib.
 %prep
 %oreon_sha256
 %autosetup -n libaccounts-glib-VERSION_%{version} -p1
+sed -e "/^subdir('docs')$/d" -i meson.build
 
 %build
 %meson
