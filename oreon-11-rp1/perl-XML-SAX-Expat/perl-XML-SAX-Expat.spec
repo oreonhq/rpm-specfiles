@@ -24,6 +24,7 @@ BuildRequires:  perl(XML::NamespaceSupport) >= 0.03
 BuildRequires:  perl(XML::Parser) >= 2.27
 BuildRequires:  perl(XML::SAX) >= 0.03
 BuildRequires:  perl(XML::SAX::Base) >= 1.00
+BuildRequires: perl(Test::More)
 
 Requires:       perl(XML::SAX) >= 0.03
 Requires:       perl(XML::SAX::Base) >= 1.00
