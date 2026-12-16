@@ -26,6 +26,7 @@ BuildRequires:  pkgconfig(expat)
 BuildRequires:  pkgconfig(libbrotlidec)
 BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  pkgconfig(zlib)
+BuildRequires: gmock-devel
 
 %description
 Exiv2 is a C++ library and a command-line utility to read, write, delete
