@@ -32,9 +32,9 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %autosetup -n lua-%{version} -p1
 
 %build
-%make_build MYCFLAGS="%{optflags} -fPIC" linux
+%make_build CC="%{__cc}" MYCFLAGS="%{optflags} -fPIC" MYLDFLAGS="%{build_ldflags}" linux
 cd src
-gcc %{optflags} -shared -Wl,-soname,liblua5.1.so.5.1 \
+%{__cc} %{optflags} %{build_ldflags} -shared -Wl,-soname,liblua5.1.so.5.1 \
   -o liblua5.1.so.%{version} \
   lapi.o lcode.o ldebug.o ldo.o ldump.o lfunc.o lgc.o llex.o lmem.o \
   lobject.o lopcodes.o lparser.o lstate.o lstring.o ltable.o ltm.o \
