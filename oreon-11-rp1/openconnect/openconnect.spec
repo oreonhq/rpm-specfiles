@@ -74,7 +74,6 @@ make check
 %{_includedir}/openconnect.h
 %{_libdir}/libopenconnect.so
 %{_libdir}/pkgconfig/openconnect.pc
-%{_mandir}/man3/*.3*
 
 %changelog
 %autochangelog
