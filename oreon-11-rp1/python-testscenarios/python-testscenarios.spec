@@ -25,6 +25,7 @@ Testscenarios, a unittest extension for dependency injection.
 Summary:        %{summary}
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
+BuildRequires: python3-testtools
 
 %description -n python3-testscenarios %{common_description}
 
