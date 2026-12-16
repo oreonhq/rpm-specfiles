@@ -72,6 +72,7 @@ freshclam downloads and updates the ClamAV virus databases.
   -DCLAMAV_GROUP=clamav \
   -DCLAMAV_USER=clamav \
   -DDATABASE_DIRECTORY=%{_sharedstatedir}/clamav \
+  -DDO_NOT_SET_RPATH=ON \
   -DENABLE_APP=ON \
   -DENABLE_CLAMONACC=OFF \
   -DENABLE_DOXYGEN=OFF \
