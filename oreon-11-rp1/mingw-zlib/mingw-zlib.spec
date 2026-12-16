@@ -61,9 +61,9 @@ rm -rf %{buildroot}%{mingw32_datadir}/doc/zlib
 rm -rf %{buildroot}%{mingw64_datadir}/doc/zlib
 
 %check
-mingw32-objdump -p %{buildroot}%{mingw32_bindir}/zlib1.dll |
+%{mingw32_objdump} -p %{buildroot}%{mingw32_bindir}/zlib1.dll |
   grep -F zlibVersion
-mingw64-objdump -p %{buildroot}%{mingw64_bindir}/zlib1.dll |
+%{mingw64_objdump} -p %{buildroot}%{mingw64_bindir}/zlib1.dll |
   grep -F zlibVersion
 
 %files -n mingw32-zlib
