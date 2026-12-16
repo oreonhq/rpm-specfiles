@@ -19,6 +19,7 @@ BuildRequires: pkgconfig
 BuildRequires: bison
 BuildRequires: gtk-doc
 BuildRequires: gobject-introspection
+BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(gio-unix-2.0)
 BuildRequires: pkgconfig(libcurl)
 BuildRequires: pkgconfig(libsoup-3.0)
