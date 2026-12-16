@@ -44,19 +44,16 @@ Headers and libraries for building against %{name}.
 
 %install
 %meson_install
+%oreon_autosplit
 
 %check
 %meson_test
 
-%files
+%oreon_files
 %license LICENSES/BSD-2-Clause.txt LICENSES/BSD-3-Clause.txt
 %doc AUTHORS NEWS README.rst
-%{_libdir}/libmpdclient.so.*
 
-%files devel
-%{_includedir}/mpd/
-%{_libdir}/libmpdclient.so
-%{_libdir}/pkgconfig/libmpdclient.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
