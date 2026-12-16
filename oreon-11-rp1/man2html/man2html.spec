@@ -99,7 +99,7 @@ export CC=%{__cc} BUILD_CC=%{__cc}
 make %{?_smp_mflags}
 
 cd debian/sources
-make %{?_smp_mflags}
+make %{?_smp_mflags} CC=%{__cc}
 
 %install
 make -C man2html DESTDIR=%{buildroot} install install-hman
