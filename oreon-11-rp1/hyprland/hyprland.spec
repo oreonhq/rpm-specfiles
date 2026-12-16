@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 34dbec0738ab88c8228caf89385662688ab1601ea58fbe5c60a6b6ab383db46d
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: hyprland
@@ -16,7 +13,6 @@ URL: https://github.com/hyprwm/Hyprland
 Source0: https://github.com/hyprwm/Hyprland/releases/download/v0.57.2/source-v0.57.2.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: cmake
@@ -65,7 +61,6 @@ BuildRequires: glslang-devel
 BuildRequires: hyprwayland-scanner
 BuildRequires: glaze
 BuildRequires: python3
-%endif
 
 %description
 Hyprland is a dynamic tiling Wayland compositor with animations,
