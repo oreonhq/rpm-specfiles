@@ -72,7 +72,6 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete -print
-%find_lang ostree --all-name
 
 %check
 %if %{with check}
@@ -81,7 +80,7 @@ make check
 
 %ldconfig_scriptlets
 
-%files -f ostree.lang
+%files
 %license COPYING
 %doc README.md
 %{_bindir}/ostree
