@@ -6,11 +6,11 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global major %(echo %{version} | cut -d. -f1-2)
 
 Summary:        GUI toolkit for Tcl
 Name:           tk
 Version:        9.0.4
+%global major %(echo %{version} | cut -d. -f1-2)
 Release:        1%{?dist}
 License:        TCL
 URL:            https://www.tcl-lang.org/
