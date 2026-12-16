@@ -23,6 +23,7 @@ Patch3:        %{name}-no-openssl-engines.patch
 Patch4:        %{name}-binutils.patch
 Patch5:        %{name}-unused-var.patch
 Patch6:        %{name}-intermediate-cert-verify.patch
+Patch7:        %{name}-no-werror.patch
 ExclusiveArch: x86_64 aarch64 %{arm} %{ix86} riscv64
 BuildRequires: oreon-rpm-macros
 BuildRequires: make
@@ -67,6 +68,7 @@ Tools to add signatures to EFI binaries and Drivers.
 %patch -p 1 -P 4
 %patch -p 1 -P 5
 %patch -p 1 -P 6
+%patch -p 1 -P 7
 
 %build
 ./autogen.sh
