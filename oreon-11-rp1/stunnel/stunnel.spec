@@ -22,6 +22,7 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  gnupg2
 BuildRequires:  openssl-devel
+BuildRequires: python3-cryptography
 
 %description
 stunnel is a TLS offloading and load-balancing proxy. It can be used to add
