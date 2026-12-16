@@ -19,6 +19,7 @@
 %bcond SuperLU 0
 %bcond scotch 0
 %bcond metis 0
+%bcond doc 0
 
 Name:           eigen3
 Version:        5.0.1
@@ -66,8 +67,10 @@ BuildRequires:  metis-devel
 
 BuildRequires:  cmake
 BuildRequires:  make
+%if %{with doc}
 BuildRequires:  doxygen
 BuildRequires:  graphviz
+%endif
 
 %if %{with mingw}
 BuildRequires:  mingw32-filesystem >= 95
@@ -110,6 +113,7 @@ Summary:        LAPACK library built on top of eigen3
 %description lapack
 %{summary}.
 
+%if %{with doc}
 %package doc
 Summary:        Developer documentation for Eigen
 Requires:       %{name}-devel = %{version}-%{release}
@@ -117,6 +121,7 @@ BuildArch:      noarch
 
 %description doc
 Developer documentation for Eigen.
+%endif
 
 %if %{with mingw}
 %package -n mingw32-%{name}
@@ -153,13 +158,16 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %if %{with metis}
     -DMETIS_INCLUDES=%{_includedir} -DMETIS_LIBRARIES="metis" \
 %endif
-    -DEIGEN_TEST_CXX11=ON
+    -DEIGEN_TEST_CXX11=ON \
+    -DEIGEN_BUILD_DOC:BOOL=%{?with_doc:ON}%{?!with_doc:OFF}
 
 %cmake_build
+%if %{with doc}
 %cmake_build --target doc
 
 rm -f %{_vpath_builddir}/doc/html/installdox
 rm -f %{_vpath_builddir}/doc/html/unsupported/installdox
+%endif
 
 %if %{with mingw}
 MINGW32_CMAKE_ARGS="-DINCLUDE_INSTALL_DIR=%{mingw32_includedir}/%{name} -DCMAKEPACKAGE_INSTALL_DIR=%{mingw32_datadir}/cmake/%{name}" \
@@ -189,8 +197,10 @@ MINGW64_CMAKE_ARGS="-DINCLUDE_INSTALL_DIR=%{mingw64_includedir}/%{name} -DCMAKEP
 %{_libdir}/libeigen_lapack.so
 %{_libdir}/libeigen_lapack_static.a
 
+%if %{with doc}
 %files doc
 %doc %{_vpath_builddir}/doc/html
+%endif
 
 %if %{with mingw}
 %files -n mingw32-%{name}
