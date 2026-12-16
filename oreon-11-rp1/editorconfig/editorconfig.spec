@@ -46,21 +46,16 @@ Headers, CMake config, and the pkg-config file for editorconfig.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md CHANGELOG
-%{_bindir}/editorconfig
-%{_libdir}/libeditorconfig.so.0*
 
-%files devel
-%{_includedir}/editorconfig/
-%{_libdir}/libeditorconfig.so
-%{_libdir}/pkgconfig/editorconfig.pc
-%{_libdir}/cmake/EditorConfig/
+%oreon_files devel
 
 %changelog
 %autochangelog
