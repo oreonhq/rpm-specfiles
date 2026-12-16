@@ -14,6 +14,7 @@ Summary:        GLib library for managing the accounts database
 License:        LGPL-2.1-only
 URL:            https://gitlab.com/accounts-sso/libaccounts-glib
 Source0:        https://gitlab.com/accounts-sso/libaccounts-glib/-/archive/VERSION_%{version}/libaccounts-glib-VERSION_%{version}.tar.gz
+Patch0:         libaccounts-glib-no-docs.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  meson
@@ -43,7 +44,6 @@ Headers, typelibs, and the pkg-config file for libaccounts-glib.
 %prep
 %oreon_sha256
 %autosetup -n libaccounts-glib-VERSION_%{version} -p1
-sed -e "/^subdir('docs')$/d" -i meson.build
 
 %build
 %meson
