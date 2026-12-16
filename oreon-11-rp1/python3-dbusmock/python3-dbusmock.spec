@@ -22,6 +22,7 @@ BuildRequires: python3-installer
 BuildRequires: python3-setuptools
 BuildRequires: python3-setuptools_scm
 BuildRequires: python3-wheel
+BuildRequires: python3-dbus
 Requires: python3
 Requires: python-dbus
 Requires: python3-gobject
