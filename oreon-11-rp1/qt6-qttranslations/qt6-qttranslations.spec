@@ -45,7 +45,7 @@ Translation catalogs for Qt 6, used by Qt and Qt-based applications.
 %cmake_install
 
 %files
-%license LICENSES/GPL* LICENSES/GFDL*
+%license LICENSES/GPL* LICENSES/Qt-GPL*
 %{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
 %{_qt6_translationdir}/
 
