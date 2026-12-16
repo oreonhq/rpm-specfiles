@@ -8,7 +8,7 @@
 
 Name: apr-util
 Version: 1.6.6
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Apache Portable Runtime Utility library
 License: Apache-2.0
 URL: https://apr.apache.org/
@@ -25,6 +25,7 @@ BuildRequires: expat-devel
 BuildRequires: sqlite-devel
 BuildRequires: libuuid-devel
 BuildRequires: libxcrypt-devel
+BuildRequires: pkgconfig(ldap)
 
 %description
 Apache Portable Runtime Utility library.
@@ -45,7 +46,8 @@ Headers and libraries for building against apr-util.
 export CC=clang
 export CFLAGS="%{optflags}"
 export LDFLAGS="%{build_ldflags}"
-%configure --with-apr=%{_prefix} --with-openssl --with-crypto --with-sqlite3 --with-expat=%{_prefix} --disable-static
+export ac_cv_ldap_set_rebind_proc_style=three
+%configure --with-apr=%{_prefix} --with-ldap --with-openssl --with-crypto --with-sqlite3 --with-expat=%{_prefix} --disable-static
 find . -type f \( -name Makefile -o -name '*.mk' -o -name 'libtool' -o -name '*.la' -o -name 'apu-*-config' \) -print0 \
   | xargs -0 sed -i \
     -e 's/^CC *=.*/CC = clang/' \
