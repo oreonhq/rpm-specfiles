@@ -88,47 +88,22 @@ for prl_file in libQt6*.prl ; do
   fi
 done
 popd
+%oreon_autosplit %{?examples:examples:%{_qt6_examplesdir}}
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" >> "$devel" || true
+grep -Ev '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" > "$main.new"
+mv "$main.new" "$main"
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/GPL* LICENSES/LGPL*
-%{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
-%{_qt6_libexecdir}/sdpscanner
-%{_qt6_libdir}/libQt6Bluetooth.so.6*
-%{_qt6_libdir}/libQt6Nfc.so.6*
 
-%files devel
-%{_qt6_headerdir}/QtBluetooth/
-%{_qt6_headerdir}/QtConnectivity/
-%{_qt6_libdir}/libQt6Bluetooth.so
-%{_qt6_libdir}/libQt6Bluetooth.prl
-%{_qt6_headerdir}/QtNfc/
-%{_qt6_libdir}/libQt6Nfc.so
-%{_qt6_libdir}/libQt6Nfc.prl
-%dir %{_qt6_libdir}/cmake/Qt6Bluetooth/
-%dir %{_qt6_libdir}/cmake/Qt6BluetoothPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Connectivity
-%dir %{_qt6_libdir}/cmake/Qt6NfcPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Nfc/
-%{_qt6_libdir}/cmake/Qt6/FindBlueZ.cmake
-%{_qt6_libdir}/cmake/Qt6/FindPCSCLITE.cmake
-%{_qt6_libdir}/cmake/Qt6BuildInternals/StandaloneTests/*.cmake
-%{_qt6_libdir}/cmake/Qt6Bluetooth/*.cmake
-%{_qt6_libdir}/cmake/Qt6BluetoothPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Connectivity/*.cmake
-%{_qt6_libdir}/cmake/Qt6NfcPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Nfc/*.cmake
-%{_qt6_archdatadir}/mkspecs/modules/qt_lib_bluetooth*.pri
-%{_qt6_archdatadir}/mkspecs/modules/qt_lib_connectivity_private.pri
-%{_qt6_archdatadir}/mkspecs/modules/qt_lib_nfc*.pri
-%{_qt6_libdir}/qt6/modules/*.json
-%{_qt6_libdir}/qt6/metatypes/qt6*_metatypes.json
-%{_qt6_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
 %if 0%{?examples}
-%files examples
-%{_qt6_examplesdir}/
+%oreon_files examples
 %endif
 
 %changelog
