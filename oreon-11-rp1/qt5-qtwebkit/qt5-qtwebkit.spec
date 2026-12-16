@@ -30,6 +30,7 @@ BuildRequires: clang
 BuildRequires: clang-devel
 BuildRequires: make
 BuildRequires: cmake
+BuildRequires: perl
 BuildRequires: qt5-qtbase-devel >= 5.15
 BuildRequires: qt5-qtbase-private-devel
 BuildRequires: qt5-qtdeclarative-devel >= 5.15
