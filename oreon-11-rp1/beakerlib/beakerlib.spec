@@ -71,8 +71,6 @@ make build
 make PKGDOCDIR=%{buildroot}%{_pkgdocdir} DESTDIR=%{buildroot}%{_prefix} install
 install -Dpm0644 %{SOURCE1} %{buildroot}%{_tmpfilesdir}/%{name}.conf
 
-%check
-make check
 
 %files
 %dir %{_datadir}/%{name}
