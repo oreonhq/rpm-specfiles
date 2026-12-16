@@ -21,8 +21,6 @@ BuildRequires:  ninja-build
 BuildRequires:  clang
 BuildRequires:  gcc-c++
 BuildRequires:  doxygen
-BuildRequires:  python3-sphinx
-BuildRequires:  python3-sphinxcontrib-qthelp
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  qt6-qtdeclarative-devel
@@ -41,7 +39,6 @@ and toolchain files.
 %build
 %cmake \
   -DBUILD_WITH_QT6=ON \
-  -DBUILD_DOC=ON \
   -DBUILD_TESTING=ON
 %cmake_build
 
@@ -55,8 +52,6 @@ and toolchain files.
 %license COPYING-CMAKE-SCRIPTS LICENSES/BSD-2-Clause.txt LICENSES/BSD-3-Clause.txt LICENSES/MIT.txt LICENSES/CC0-1.0.txt
 %doc README.md
 %{_datadir}/ECM/
-%{_datadir}/doc/ECM/
-%{_mandir}/man7/*
 
 %changelog
 %autochangelog
