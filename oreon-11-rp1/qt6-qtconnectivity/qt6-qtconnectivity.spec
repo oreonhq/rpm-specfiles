@@ -78,6 +78,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %install
 %cmake_install
 rm -rf %{buildroot}%{_prefix}/tests
+ln -sf ../%{_lib}/qt6/libexec/sdpscanner %{buildroot}%{_bindir}/sdpscanner6
 
 pushd %{buildroot}%{_qt6_libdir}
 for prl_file in libQt6*.prl ; do
