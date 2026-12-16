@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: CC-BY-SA-4.0
 
-%global source0_hash 1cbe6ca6ad3743a26b84ab17d3f7b8e5a885fcbcbb2d071ff0b74bccb5b44a53
+%global source0_hash 0017b6eecac789496e59f9a4786f2d332ee1f040ba4a71a9116e4be0879f23c4
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 
