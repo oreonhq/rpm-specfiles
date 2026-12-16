@@ -27,7 +27,6 @@ BuildRequires: alsa-lib-devel
 BuildRequires: desktop-file-utils
 BuildRequires: dotconf-devel
 BuildRequires: espeak-ng-devel
-BuildRequires: flite-devel >= 2.0
 Buildrequires: glib2-devel
 BuildRequires: help2man
 Buildrequires: intltool
@@ -127,7 +126,7 @@ tar xf %{SOURCE1}
 	--with-alsa --with-pulse --with-libao \
 	--with-espeak-ng \
 	--without-oss --without-nas --without-espeak \
-	--with-kali=no --with-baratinoo=no --with-ibmtts=no --with-voxin=no \
+	--without-flite --with-kali=no --with-baratinoo=no --with-ibmtts=no --with-voxin=no \
 	--sysconfdir=%{_sysconfdir} --with-default-audio-method=pulse \
 	--with-module-bindir=%{_libdir}/speech-dispatcher-modules/ \
 	--with-systemdsystemunitdir=%{_unitdir} \
