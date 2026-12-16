@@ -37,6 +37,8 @@ BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(p11-kit-1) >= 0.19.0
 BuildRequires: pkgconfig(systemd)
 BuildRequires: /usr/bin/gi-docgen
+BuildRequires: openssh-clients
+BuildRequires: pkgconfig(libsecret-1)
 %endif
 
 %description
