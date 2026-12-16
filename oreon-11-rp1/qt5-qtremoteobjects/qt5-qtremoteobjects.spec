@@ -78,7 +78,7 @@ popd
 %oreon_files devel
 %{_qt5_archdatadir}/mkspecs/modules/*.pri
 %{_libdir}/libQt5*.prl
-%{_qt5_archdatadir}/mkspecs/features/*.prf
+%{_qt5_archdatadir}/mkspecs/features/*
 
 %oreon_files examples
 
