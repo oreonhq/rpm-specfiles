@@ -30,6 +30,7 @@ BuildRequires: gcc
 BuildRequires: make
 BuildRequires: ncurses-devel
 BuildRequires: pkgconfig(ncurses)
+BuildRequires: flex
 
 %description
 cscope is a developers tool for browsing C source code.
