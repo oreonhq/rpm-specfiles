@@ -56,7 +56,7 @@ contains include files needed to develop applications using librtmp.
 %autosetup -p1 -n rtmpdump-%{commit}
 
 %build
-%make_build SYS=posix CRYPTO=GNUTLS SHARED=yes XCFLAGS="%{build_cflags}" XLDFLAGS="%{build_ldflags}"
+%make_build SYS=posix CRYPTO=GNUTLS SHARED=yes CC="%{__cc}" OPT="%{build_cflags}" XLDFLAGS="%{build_ldflags} %{build_cflags}"
 
 %install
 %make_install CRYPTO=GNUTLS SHARED=yes prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir} sbindir=%{_sbindir} install
