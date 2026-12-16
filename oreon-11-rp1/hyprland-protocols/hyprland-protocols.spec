@@ -6,7 +6,7 @@
 
 Name: hyprland-protocols
 Version: 0.8.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Wayland protocol extensions used by Hyprland
 License: BSD-3-Clause
 URL: https://github.com/hyprwm/hyprland-protocols
@@ -28,6 +28,7 @@ Hyprland and its tools.
 
 %build
 %oreon_cmake \
+  -DCMAKE_INSTALL_DATADIR=share \
   -DCMAKE_SKIP_RPATH=ON
 %oreon_cmake_build
 
