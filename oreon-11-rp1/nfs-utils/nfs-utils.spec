@@ -21,6 +21,7 @@ BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  pkgconf
 BuildRequires:  rpcsvc-proto-devel
+BuildRequires: rpcgen
 BuildRequires:  krb5-devel
 BuildRequires:  keyutils-libs-devel
 BuildRequires:  libcap-devel
