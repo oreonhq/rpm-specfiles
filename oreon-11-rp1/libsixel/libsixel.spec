@@ -20,7 +20,6 @@ BuildRequires: pkgconfig(libjpeg)
 BuildRequires: pkgconfig(libpng)
 BuildRequires: pkgconfig(gdk-pixbuf-2.0)
 BuildRequires: pkgconfig(libcurl)
-BuildRequires: pkgconfig(gdlib)
 
 %description
 libsixel encodes and decodes SIXEL terminal graphics.
@@ -42,7 +41,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
   -Dlibcurl=enabled \
   -Djpeg=enabled \
   -Dpng=enabled \
-  -Dgd=enabled
+  -Dgd=disabled
 %meson_build
 
 %install
