@@ -36,6 +36,8 @@ bubblewrap creates restricted unprivileged environments for running programs.
 %install
 %meson_install
 
+%check
+%meson_test --exclude test-run.sh
 
 %files
 %license COPYING COPYING.LIB
