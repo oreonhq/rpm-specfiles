@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash d10a0778b646e04d83e8b90cc0f764fb96958c01a15c3c0678d95a40fc647ed5
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: hyprlang
@@ -16,7 +13,6 @@ URL: https://github.com/hyprwm/hyprlang
 Source0: https://github.com/hyprwm/hyprlang/archive/v0.6.8/hyprlang-0.6.8.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: cmake
@@ -24,7 +20,6 @@ BuildRequires: ninja-build
 BuildRequires: patchelf
 BuildRequires: gcc-c++
 BuildRequires: pkgconfig(hyprutils) >= 0.7.1
-%endif
 
 %description
 A library to parse hypr config files
