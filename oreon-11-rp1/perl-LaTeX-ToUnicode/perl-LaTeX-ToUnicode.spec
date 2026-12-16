@@ -1,4 +1,4 @@
-%global source0_hash 6e75c41b5c3260761231156fd9b5f256134bc0e1f03ee0a44e445b431adf09d7
+%global source0_hash 6e75c41b5c3260761231156fd9b5f256134bc0e1f03ee0a44e445f10576aecc7
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
