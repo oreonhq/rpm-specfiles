@@ -54,7 +54,7 @@ Headers, typelibs, and the pkg-config file for libaccounts-glib.
 %meson_install
 
 %check
-dbus-run-session -- %meson_test
+dbus-run-session -- %{__meson} test -C %{_vpath_builddir} --num-processes %{_smp_build_ncpus} --print-errorlogs
 
 %ldconfig_scriptlets
 
