@@ -17,6 +17,7 @@ VCS:            https://github.com/PortAudio/portaudio
 Source0:        %{VCS}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch:          portaudio-pkgconfig-alsa.patch
 Patch:          portaudio-audacity.patch
+Patch:          portaudio-alsa-goto.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang

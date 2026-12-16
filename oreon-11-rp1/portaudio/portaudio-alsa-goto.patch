@@ -1,0 +1,43 @@
+From 7e47f1c2bcbcc33bc3fafa9c487aed85cd546be3 Mon Sep 17 00:00:00 2001
+From: Phil Burk <philburk@mobileer.com>
+Date: Thu, 21 Aug 2025 15:20:50 -0700
+Subject: [PATCH] alsa: fix goto related errors reported by clang (#1059)
+
+Move labels around to prevent the errors.
+
+Fixes #516
+
+Thanks to @ongyx on Github for the patch.
+---
+ src/hostapi/alsa/pa_linux_alsa.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/src/hostapi/alsa/pa_linux_alsa.c b/src/hostapi/alsa/pa_linux_alsa.c
+index 37b3fd185..e52cbf9e0 100644
+--- a/src/hostapi/alsa/pa_linux_alsa.c
++++ b/src/hostapi/alsa/pa_linux_alsa.c
+@@ -4458,17 +4458,17 @@ static void *CallbackThreadFunc( void *userData )
+         }
+     }
+ 
++    /* Note that we will not fall into this error label from above.
++     * It is a while(1) loop that only exits using a goto.
++     */
++error:
++    PA_DEBUG(( "%s: Thread %d is canceled due to error %d\n ", __FUNCTION__, pthread_self(), result ));
++
+ end:
+-    ; /* Hack to fix "label at end of compound statement" error caused by pthread_cleanup_pop(1) macro. */
++    PA_DEBUG(( "%s: Thread %d exiting\n ", __FUNCTION__, pthread_self() ));
+     /* Match pthread_cleanup_push */
+     pthread_cleanup_pop( 1 );
+-
+-    PA_DEBUG(( "%s: Thread %d exiting\n ", __FUNCTION__, pthread_self() ));
+     PaUnixThreading_EXIT( result );
+-
+-error:
+-    PA_DEBUG(( "%s: Thread %d is canceled due to error %d\n ", __FUNCTION__, pthread_self(), result ));
+-    goto end;
+ }
+ 
+ /* Blocking interface */
