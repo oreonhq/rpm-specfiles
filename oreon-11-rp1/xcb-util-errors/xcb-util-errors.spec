@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 5628c87b984259ad927bacd8a42958319c36bdf4b065887803c9d820fb80f357
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: xcb-util-errors
@@ -16,7 +13,6 @@ URL: https://gitlab.freedesktop.org/xorg/lib/libxcb-errors/-/issues
 Source0: https://xorg.freedesktop.org/archive/individual/lib/xcb-util-errors-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: make
@@ -25,7 +21,6 @@ BuildRequires: m4
 BuildRequires: python3
 BuildRequires: pkgconfig(xcb) >= 1.4
 BuildRequires: pkgconfig(xcb-proto)
-%endif
 
 %description
 xcb-util-errors turns X11 error codes, major and minor opcodes and event
