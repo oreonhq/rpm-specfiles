@@ -73,7 +73,6 @@ popd
 %{_mandir}/man5/hunspell.5*
 %lang(hu) %{_mandir}/hu/man1/hunspell.1*
 %lang(hu) %{_mandir}/hu/man5/hunspell.5*
-%{_datadir}/hunspell/
 
 %files devel
 %{_bindir}/analyze
