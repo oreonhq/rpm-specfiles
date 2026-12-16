@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 53a6fb2b190ad37c5986caed3e98bede7c3c602399ee4f93c8fc054303d76dab
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: libnma
@@ -16,7 +13,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libnma/1.10/libnma-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -35,7 +31,6 @@ BuildRequires: pkgconfig(libnm) >= 1.7
 BuildRequires: pkgconfig(mobile-broadband-provider-info)
 BuildRequires: pkgconfig(gcr-4) >= 3.92
 BuildRequires: pkgconfig(gck-2) >= 3.92
-%endif
 
 %description
 libnma
