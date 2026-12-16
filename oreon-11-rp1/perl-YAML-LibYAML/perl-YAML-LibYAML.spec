@@ -73,6 +73,7 @@ BuildRequires:  perl(utf8)
 BuildRequires:  perl(boolean)
 BuildRequires:  perl(JSON::PP)
 BuildRequires:  perl(Path::Class)
+BuildRequires: perl(Test::Warnings)
 %endif
 
 # Dependencies
