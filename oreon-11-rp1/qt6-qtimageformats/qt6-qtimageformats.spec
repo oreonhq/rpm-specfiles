@@ -71,22 +71,20 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %cmake_install
+%oreon_autosplit %{?examples:examples:%{_qt6_examplesdir}}
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" >> "$devel" || true
+grep -Ev '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" > "$main.new"
+mv "$main.new" "$main"
 
-%files
+%oreon_files
 %license LICENSES/GPL* LICENSES/LGPL*
-%{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
-%{_qt6_plugindir}/imageformats/libq*.so
 
-%files devel
-%{_qt6_archdatadir}/mkspecs/modules/*.pri
-%{_qt6_libdir}/cmake/Qt6Gui/*.cmake
-%dir %{_qt6_libdir}/cmake/Qt6ImageFormatsPrivate/
-%{_qt6_libdir}/cmake/Qt6ImageFormatsPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6BuildInternals/StandaloneTests/QtImageFormatsTestsConfig.cmake
+%oreon_files devel
 
 %if 0%{?examples}
-%files examples
-%{_qt6_examplesdir}/
+%oreon_files examples
 %endif
 
 %changelog
