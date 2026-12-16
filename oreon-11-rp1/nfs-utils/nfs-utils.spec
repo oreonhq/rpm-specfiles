@@ -22,7 +22,7 @@ BuildRequires:  libtool
 BuildRequires:  pkgconf
 BuildRequires:  rpcsvc-proto-devel
 BuildRequires:  krb5-devel
-BuildRequires:  keyutils-devel
+BuildRequires:  keyutils-libs-devel
 BuildRequires:  libcap-devel
 BuildRequires:  libedit-devel
 BuildRequires:  libevent-devel
