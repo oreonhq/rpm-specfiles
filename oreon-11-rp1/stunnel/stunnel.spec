@@ -22,6 +22,7 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  gnupg2
 BuildRequires:  openssl-devel
+BuildRequires: openssl
 BuildRequires: python3-cryptography
 
 %description
