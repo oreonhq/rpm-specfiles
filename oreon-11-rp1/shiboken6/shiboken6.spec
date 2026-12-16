@@ -57,6 +57,7 @@ Headers, pkg-config, and CMake config files for shiboken6.
   -DBUILD_SHIBOKEN=ON \
   -DBUILD_PYSIDE=OFF \
   -DBUILD_TESTS=ON \
+  -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON \
   -DLIB_SUFFIX=%{pyside_lib_suffix} \
   -DPython_EXECUTABLE=%{__python3} \
   -DFORCE_LIMITED_API=yes
