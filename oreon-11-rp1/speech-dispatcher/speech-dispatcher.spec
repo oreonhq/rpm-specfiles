@@ -7,8 +7,6 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global festival_backend 1
-
 Name:          speech-dispatcher
 Version:       0.12.1
 Release:       1%{?dist}
@@ -110,16 +108,6 @@ Requires:       %{name}%{_isa} = %{version}-%{release}
 %description espeak-ng
 This package contains the espeak-ng output module for Speech Dispatcher.
 
-%if %{festival_backend}
-%package festival
-Summary:        Speech Dispatcher festival module
-Requires:       %{name}%{_isa} = %{version}-%{release}
-Requires:       festival-freebsoft-utils
-
-%description festival
-This package contains the festival output module for Speech Dispatcher.
-%endif
-
 %package -n python3-speechd
 Summary:        Python 3 Client API for speech-dispatcher
 License:        GPL-2.0-or-later
@@ -172,10 +160,8 @@ sed 's/# AudioOutputMethod "pulse,alsa"/AudioOutputMethod "pulse,alsa"/' %{build
 
 sed -i 's/#AddModule "espeak-ng"                "sd_espeak-ng" "espeak-ng.conf"/AddModule "espeak-ng"                "sd_espeak-ng" "espeak-ng.conf"/' %{buildroot}%{_sysconfdir}/speech-dispatcher/speechd.conf
 
-%if %{festival_backend} == 0
 rm %{buildroot}%{_sysconfdir}/speech-dispatcher/modules/festival.conf
 rm %{buildroot}%{_libdir}/speech-dispatcher-modules/sd_festival
-%endif
 
 %post 
 %systemd_post speech-dispatcherd.service
@@ -241,12 +227,6 @@ rm %{buildroot}%{_libdir}/speech-dispatcher-modules/sd_festival
 %config(noreplace) %{_sysconfdir}/speech-dispatcher/modules/espeak-ng.conf
 %{_libdir}/speech-dispatcher-modules/sd_espeak-ng
 %{_libdir}/speech-dispatcher-modules/sd_espeak-ng-mbrola
-
-%if %{festival_backend}
-%files festival
-%config(noreplace) %{_sysconfdir}/speech-dispatcher/modules/festival.conf
-%{_libdir}/speech-dispatcher-modules/sd_festival
-%endif
 
 %files -n python3-speechd
 %{python3_sitearch}/speechd*
