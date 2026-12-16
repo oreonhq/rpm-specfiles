@@ -29,6 +29,7 @@ BuildRequires:  pkgconfig(gio-2.0)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  pkgconfig(check)
+BuildRequires: /usr/bin/dbus-run-session
 
 %description
 A low-level GLib library for managing account settings used by Accounts-SSO.
@@ -53,7 +54,7 @@ Headers, typelibs, and the pkg-config file for libaccounts-glib.
 %meson_install
 
 %check
-%meson_test
+dbus-run-session -- %meson_test
 
 %ldconfig_scriptlets
 
