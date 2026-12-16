@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
-%global source20_hash 84ee7d0501f5c9d501f9518f5f9d2458f529ae519b51df0bd9751c66dfaa03b6
-%global source21_hash ad0d40f82a257aac9c00a49154a566b6773ef5fdfe580d59b6b0b0192aadf858
+%global source20_hash d831ced769261fbedb11458be9def56a19039ddba20f72f280aeaa5703f9de64
+%global source21_hash 27ac5df4666f3a91cf8304065f988d50d5a229e560b038b4cb780f6cc69fd047
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -90,7 +90,6 @@ Source20:       enable_decoders
 Source21:       enable_encoders
 
 Patch1:         ffmpeg-codec-choice.patch
-Patch2:         ffmpeg-allow-fdk-aac-free.patch
 Patch3:         ffmpeg-allow-decklink.patch
 Patch4:         ffmpeg-vapoursynth-lib-rename.patch
 Patch5:         https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/883e8a6336b2651f7be79a6a9aa5f3cc22937948.patch#/ffmpeg-openh264-flush-callback.patch
@@ -113,7 +112,6 @@ BuildRequires: gcc
 BuildRequires: llvm
 BuildRequires:  AMF-devel
 BuildRequires:  decklink-static
-BuildRequires:  fdk-aac-free-devel
 %if %{with flite}
 BuildRequires:  flite-devel >= 2.2
 %endif
@@ -754,7 +752,6 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
 %endif
     --enable-libdvdnav \
     --enable-libdvdread \
-    --enable-libfdk-aac \
 %if %{with flite}
     --enable-libflite \
 %endif
