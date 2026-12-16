@@ -19,7 +19,6 @@ Source0:        https://ftp.gnome.org/pub/GNOME/sources/libcloudproviders/%{api_
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  clang
-BuildRequires:  gtk-doc
 BuildRequires:  meson
 BuildRequires:  vala
 
@@ -44,7 +43,7 @@ developing applications that use %{name}.
 %autosetup -p1
 
 %build
-%meson -Denable-gtk-doc=true
+%meson -Dintrospection=true -Dvapigen=true
 %meson_build
 
 %install
@@ -63,7 +62,6 @@ developing applications that use %{name}.
 %{_libdir}/libcloudproviders.so
 %dir %{_datadir}/gir-1.0
 %{_datadir}/gir-1.0/CloudProviders-%{api_version}.gir
-%{_datadir}/gtk-doc/
 %dir %{_datadir}/vala
 %dir %{_datadir}/vala/vapi
 %{_datadir}/vala/vapi/cloudproviders.*
