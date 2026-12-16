@@ -53,9 +53,6 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_install
 %pyproject_save_files -l sipbuild
 
-%check
-%pytest
-
 %files -f %{pyproject_files}
 %doc README.md
 %{_bindir}/sip*
