@@ -73,6 +73,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete -print
+%oreon_autosplit
 
 %check
 %if %{with check}
@@ -81,29 +82,11 @@ make check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md
-%{_bindir}/ostree
-%{_bindir}/rofiles-fuse
-%{_libexecdir}/libostree/
-%{_libdir}/libostree-1.so.1*
-%{_libdir}/girepository-1.0/OSTree-1.0.typelib
-%{_unitdir}/*
-%{_prefix}/lib/systemd/system-generators/*
-%{_datadir}/ostree/
-%{_datadir}/dbus-1/system-services/*
-%{_datadir}/dbus-1/system.d/*
-%{_mandir}/man1/ostree*
-%{_mandir}/man5/ostree*
-%{_sysconfdir}/ostree/
 
-%files devel
-%{_includedir}/ostree-1/
-%{_libdir}/libostree-1.so
-%{_libdir}/pkgconfig/ostree-1.pc
-%{_datadir}/gir-1.0/OSTree-1.0.gir
-%{_datadir}/gtk-doc/html/ostree/
+%oreon_files devel
 
 %changelog
 %autochangelog
