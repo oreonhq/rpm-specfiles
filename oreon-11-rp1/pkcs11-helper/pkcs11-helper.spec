@@ -51,19 +51,15 @@ Headers and the pkg-config file for pkcs11-helper.
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING COPYING.BSD COPYING.GPL
 %doc README AUTHORS
-%{_libdir}/libpkcs11-helper.so.1*
 
-%files devel
-%{_includedir}/pkcs11-helper-1.0/
-%{_libdir}/libpkcs11-helper.so
-%{_libdir}/pkgconfig/libpkcs11-helper-1.pc
-%{_mandir}/man8/pkcs11-helper-1.8*
+%oreon_files devel
 
 %changelog
 %autochangelog
