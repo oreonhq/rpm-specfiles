@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash fea19225b0bf46912e8a78f3ab35aa1680f5517c6c207b997ac4b4f088de1a02
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: hyprgraphics
@@ -16,7 +13,6 @@ URL: https://github.com/hyprwm/hyprgraphics
 Source0: https://github.com/hyprwm/hyprgraphics/archive/v0.7.0/hyprgraphics-0.7.0.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: cmake
@@ -39,7 +35,6 @@ BuildRequires: pkgconfig(librsvg-2.0)
 BuildRequires: pkgconfig(libwebp)
 BuildRequires: pkgconfig(pangocairo)
 BuildRequires: pkgconfig(pixman-1)
-%endif
 
 %description
 Small C++ library for graphics / resource utilities used across the Hypr ecosystem
