@@ -33,9 +33,10 @@ TLS encryption to existing clients and servers without code changes.
 %oreon_sha256
 %oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data %{SOURCE0}
 %autosetup
+rm tests/plugins/p10_fips.py tests/plugins/p11_fips_cipher.py
 
 %build
-%configure --enable-ipv6
+%configure --enable-ipv6 --disable-fips
 %make_build
 
 %install
