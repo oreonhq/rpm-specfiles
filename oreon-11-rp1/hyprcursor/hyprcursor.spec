@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash f835995a1225ab169723d5e4e7510e31231dbb3048c4da6de6f6a51794e4cb38
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: hyprcursor
@@ -16,7 +13,6 @@ URL: https://github.com/hyprwm/hyprcursor
 Source0: https://github.com/hyprwm/hyprcursor/archive/v0.1.14/hyprcursor-0.1.14.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: cmake
@@ -28,7 +24,6 @@ BuildRequires: pkgconfig(hyprlang) >= 0.4.2
 BuildRequires: pkgconfig(librsvg-2.0)
 BuildRequires: pkgconfig(libzip)
 BuildRequires: pkgconfig(tomlplusplus)
-%endif
 
 %description
 A library and toolkit for the Hyprland cursor format
