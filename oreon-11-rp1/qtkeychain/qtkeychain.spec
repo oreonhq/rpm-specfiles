@@ -42,19 +42,13 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %cmake_install
+%oreon_autosplit
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libqt6keychain.so.1*
-%dir %{_datadir}/qt6keychain/
-%{_datadir}/qt6keychain/translations/
 
-%files devel
-%{_includedir}/qt6keychain/
-%{_libdir}/libqt6keychain.so
-%{_libdir}/cmake/Qt6Keychain/
-%{_libdir}/pkgconfig/Qt6Keychain.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
