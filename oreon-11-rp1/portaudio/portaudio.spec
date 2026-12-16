@@ -54,13 +54,9 @@ portaudio library.
 %oreon_sha256
 %autosetup -p1 -n %{name}-%{version}
 autoreconf -fiv
-autoreconf -fiv
 
 %build
-%configure --disable-static --enable-cxx \
-%if %{with bootstrap}
-    --without-jack \
-%endif
+%configure --disable-static --enable-cxx %{?with_bootstrap:--without-jack}
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' bindings/cpp/libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' bindings/cpp/libtool
 make
