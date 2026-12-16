@@ -33,7 +33,7 @@ BuildRequires: python3dist(numpy)
 BuildRequires: boost-devel
 %endif
 
-BuildRequires: cmake(Eigen3)
+BuildRequires: eigen3-devel
 BuildRequires: cmake(Catch2)
 BuildRequires: ninja-build
 
