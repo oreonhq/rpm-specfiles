@@ -20,7 +20,7 @@ BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(gio-unix-2.0)
 BuildRequires: docbook-style-xsl
 BuildRequires: libxslt
-BuildRequires: dbus
+BuildRequires: dbus-daemon
 
 %description
 xdg-dbus-proxy is a filtering proxy for D-Bus connections, used by Flatpak
