@@ -21,8 +21,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: python3-devel
 BuildRequires: python3-build
 BuildRequires: python3-installer
-BuildRequires: python3-setuptools
-BuildRequires: python3-wheel
+BuildRequires: python3-flit-core
 BuildRequires: python3-sphinx
 BuildRequires: python3-astroid
 BuildRequires: python3-jinja2
