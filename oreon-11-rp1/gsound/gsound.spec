@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash ca2d039e1ebd148647017a7f548862350bc9af01986d39f10cfdc8e95f07881a
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: gsound
@@ -16,7 +13,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/gsound/1.0/gsound-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -26,7 +22,6 @@ BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(gobject-2.0)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(libcanberra)
-%endif
 
 %description
 GSound is a GObject wrapper around libcanberra for playing event sounds
