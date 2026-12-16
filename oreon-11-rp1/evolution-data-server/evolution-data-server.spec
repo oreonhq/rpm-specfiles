@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 7872fc206b682e8fd8899bb251ad8790704f7b84f3bade48700051333573253d
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: evolution-data-server
@@ -16,7 +13,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/evolution-data-server/3.62/evolution-data-server-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: glibc-devel
@@ -49,7 +45,6 @@ BuildRequires: pkgconfig(libcanberra-gtk3)
 BuildRequires: pkgconfig(gobject-introspection-1.0) >= 1.59.1
 BuildRequires: pkgconfig(zlib)
 BuildRequires: libdb-devel
-%endif
 
 %description
 The Evolution Data Server package provides a unified backend for programs that work with
