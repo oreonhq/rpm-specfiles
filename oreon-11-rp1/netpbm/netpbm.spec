@@ -110,6 +110,24 @@ rm -rf converter/other/jbig/libjbig/
 %set_build_flags
 ./configure <<EOF
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 EOF
 
 TOP=`pwd`
