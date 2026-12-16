@@ -16,6 +16,7 @@ Summary: Multipurpose relay for bidirectional data transfer
 License: GPL-2.0-or-later
 URL: http://www.dest-unreach.org/socat/
 Source0: http://www.dest-unreach.org/socat/download/socat-%{version}.tar.gz
+Patch0: socat-openssl4.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
