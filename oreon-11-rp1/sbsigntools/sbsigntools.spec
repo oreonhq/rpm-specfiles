@@ -7,7 +7,6 @@
 %oreon_bootstrap
 
 %bcond_without check
-%define _warning_options -Wall -Werror=format-security -Wno-deprecated-declarations -Wno-maybe-uninitialized
 
 Name:          sbsigntools
 Version:       0.9.5
