@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 608dc9002b45a91d11ed59e352469ecc05e4f58fc1259fc9a9f5b8f0f8348a03
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: sassc
@@ -16,7 +13,6 @@ URL: https://github.com/sass/sassc
 Source0: https://github.com/sass/sassc/archive/3.6.2/sassc-3.6.2.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: glibc-devel
@@ -26,7 +22,6 @@ BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: libtool
 BuildRequires: libsass-devel
-%endif
 
 %description
 SassC is a command-line wrapper around libsass that compiles Sass and SCSS files to CSS.
