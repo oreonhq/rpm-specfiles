@@ -53,7 +53,7 @@ portaudio library.
 %prep
 %oreon_sha256
 %autosetup -p1 -n %{name}-%{version}
-autoreconf -fiv
+autoreconf -fi . bindings/cpp
 
 %build
 %configure --disable-static --enable-cxx %{?with_bootstrap:--without-jack}
