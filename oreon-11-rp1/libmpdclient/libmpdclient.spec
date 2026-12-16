@@ -50,7 +50,7 @@ Headers and libraries for building against %{name}.
 
 %files
 %license LICENSES/BSD-2-Clause.txt LICENSES/BSD-3-Clause.txt
-%doc AUTHORS NEWS README.md
+%doc AUTHORS NEWS README.rst
 %{_libdir}/libmpdclient.so.*
 
 %files devel
