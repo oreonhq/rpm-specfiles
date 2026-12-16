@@ -29,7 +29,6 @@ BuildRequires: pkgconfig(openssl)
 BuildRequires: pkgconfig(liblzma)
 BuildRequires: pkgconfig(libselinux)
 BuildRequires: pkgconfig(mount)
-BuildRequires: pkgconfig(avahi-client)
 BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(fuse3)
 BuildRequires: pkgconfig(libsodium)
@@ -64,7 +63,6 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
   --with-soup3 \
   --with-selinux \
   --with-libmount \
-  --with-avahi \
   --with-libsystemd \
   --with-ed25519-libsodium \
   --enable-gtk-doc \
