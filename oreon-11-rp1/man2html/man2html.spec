@@ -93,6 +93,7 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 
 %build
 CFLAGS="${CFLAGS:-%optflags} -std=gnu17" ; export CFLAGS ;
+export CC=%{__cc} BUILD_CC=%{__cc}
 
 ./configure -d +fhs
 make %{?_smp_mflags}
