@@ -17,7 +17,7 @@
 %global libversion   %{soversion}.%(bash -c '((intversion = (%{minorversion} * 100) + %{microversion})); echo ${intversion}').0
 %global ms_version   0.4.2
 
-%global baserelease 2
+%global baserelease 3
 
 %global _hardened_build 1
 
