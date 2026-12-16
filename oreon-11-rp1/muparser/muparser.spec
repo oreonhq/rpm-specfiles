@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 20b43cc68c655665db83711906f01b20c51909368973116dfc8d7b3c4ddb5dd4
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: muparser
@@ -16,13 +13,11 @@ URL: https://github.com/beltoforion/muparser
 Source0: https://github.com/beltoforion/muparser/archive/v2.3.5/muparser-2.3.5.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: cmake
 BuildRequires: ninja-build
 BuildRequires: gcc-c++
-%endif
 
 %description
 muparser parses and evaluates mathematical expressions given as strings
