@@ -56,24 +56,18 @@ Headers, pkg-config, and CMake config for exiv2.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING LICENSE.txt
 %doc README.md
-%{_bindir}/exiv2
-%{_libdir}/libexiv2.so.28*
-%{_mandir}/man1/exiv2.1*
 
-%files devel
-%{_includedir}/exiv2/
-%{_libdir}/libexiv2.so
-%{_libdir}/pkgconfig/exiv2.pc
-%{_libdir}/cmake/exiv2/
+%oreon_files devel
 
 %changelog
 %autochangelog
