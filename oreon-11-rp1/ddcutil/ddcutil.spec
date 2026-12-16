@@ -11,6 +11,7 @@ Summary: Query and change monitor settings via DDC/CI
 License: GPL-2.0-or-later
 URL: https://www.ddcutil.com
 Source0: https://github.com/rockowitz/ddcutil/archive/refs/tags/v%{version}.tar.gz
+Patch0: no-werror.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: autoconf
