@@ -6,7 +6,7 @@
 
 Name: muparser
 Version: 2.3.5
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Fast math expression parser library
 License: BSD-2-Clause
 URL: https://github.com/beltoforion/muparser
@@ -29,6 +29,8 @@ at runtime, with user-defined variables, constants and functions.
 
 %build
 %oreon_cmake \
+  -DCMAKE_INSTALL_LIBDIR=%{_lib} \
+  -DCMAKE_INSTALL_INCLUDEDIR=include \
   -DCMAKE_SKIP_RPATH=ON \
   -DBUILD_STATIC_LIBS=OFF
 %oreon_cmake_build
