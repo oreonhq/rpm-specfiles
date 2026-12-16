@@ -43,7 +43,7 @@ Headers and unversioned library symlinks for aspell.
 %autosetup -p1
 
 %build
-%configure --disable-static --enable-curses --enable-wide-curses --enable-pspell-compatibility
+%configure --disable-rpath --disable-static --enable-curses --enable-wide-curses --enable-pspell-compatibility
 %make_build
 
 %install
