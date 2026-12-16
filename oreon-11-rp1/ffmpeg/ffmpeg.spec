@@ -110,6 +110,7 @@ Requires:       libswscale%{?pkg_suffix}%{_isa} = %{version}-%{release}
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
+BuildRequires: llvm
 BuildRequires:  AMF-devel
 BuildRequires:  decklink-static
 BuildRequires:  fdk-aac-free-devel
@@ -685,6 +686,16 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
     --libdir=%{_libdir} \
     --mandir=%{_mandir} \
     --arch=%{_target_cpu} \
+    --cc=%{__cc} \
+    --cxx=%{__cxx} \
+    --ld=%{__cc} \
+    --as=%{__cc} \
+    --ar=llvm-ar \
+    --nm=llvm-nm \
+    --host-cc=%{__cc} \
+    --host-ld=%{__cc} \
+    --host-cflags="%{build_cflags}" \
+    --host-ldflags="%{build_ldflags}" \
     --optflags="%{build_cflags}" \
     --extra-cflags="-I%{_includedir}/decklink" \
     --extra-cxxflags="-I%{_includedir}/decklink" \
