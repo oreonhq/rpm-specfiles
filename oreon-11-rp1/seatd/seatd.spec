@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 302564d54d8e28191fadfd734f2675ecb0c9e0615a58011b89ef15dfa4dbaa96
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: seatd
@@ -16,7 +13,6 @@ URL: https://git.sr.ht/~kennylevinsen/seatd
 Source0: https://git.sr.ht/~kennylevinsen/seatd/archive/%{version}.tar.gz#/seatd-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -24,7 +20,6 @@ BuildRequires: ninja-build
 BuildRequires: patchelf
 BuildRequires: scdoc
 BuildRequires: pkgconfig(libsystemd)
-%endif
 
 %description
 seatd is a minimal seat management daemon, and libseat is a library that
