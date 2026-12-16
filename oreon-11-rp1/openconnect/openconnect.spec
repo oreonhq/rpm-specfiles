@@ -63,7 +63,7 @@ make check
 
 %files -f openconnect.lang
 %license COPYING.LGPL
-%doc README
+%doc README.md
 %{_bindir}/openconnect
 %{_libdir}/libopenconnect.so.5*
 %{_mandir}/man8/openconnect.8*
