@@ -33,6 +33,7 @@ BuildRequires:  libnghttp2-devel
 BuildRequires:  libuuid-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  lua-devel
+BuildRequires:  openldap-devel
 BuildRequires:  openssl-devel
 BuildRequires:  pcre2-devel
 BuildRequires:  zlib-devel
@@ -83,6 +84,8 @@ Headers and the apxs tool for building modules for the Apache HTTP Server.
     --enable-disk-cache \
     --enable-mem-cache \
     --enable-file-cache \
+    --enable-ldap \
+    --enable-authnz-ldap \
     --enable-cgid \
     --enable-cgi \
     --enable-authn-anon \
