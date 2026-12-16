@@ -53,37 +53,18 @@ find %{buildroot} -name '*.la' -delete
 pushd %{buildroot}%{_libdir}
 ln -s libhunspell-1.7.so libhunspell.so
 popd
-%find_lang %{name}
+%oreon_autosplit
 
 %check
 %make_build check
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING COPYING.LESSER COPYING.MPL
 %doc README.md NEWS AUTHORS
-%{_bindir}/hunspell
-%{_bindir}/hzip
-%{_bindir}/hunzip
-%{_libdir}/libhunspell-1.7.so.0*
-%{_mandir}/man1/hunspell.1*
-%{_mandir}/man1/hzip.1*
-%{_mandir}/man1/hunzip.1*
-%{_mandir}/man5/hunspell.5*
-%lang(hu) %{_mandir}/hu/man1/hunspell.1*
-%lang(hu) %{_mandir}/hu/man5/hunspell.5*
 
-%files devel
-%{_bindir}/analyze
-%{_bindir}/chmorph
-%{_bindir}/munch
-%{_bindir}/unmunch
-%{_includedir}/hunspell/
-%{_libdir}/libhunspell-1.7.so
-%{_libdir}/libhunspell.so
-%{_libdir}/pkgconfig/hunspell.pc
-%{_mandir}/man3/hunspell.3*
+%oreon_files devel
 
 %changelog
 %autochangelog
