@@ -67,6 +67,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %meson_install
+rm -f %{buildroot}%{_mandir}/man1/Xserver.1*
 
 %files
 %license COPYING
