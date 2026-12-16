@@ -14,6 +14,7 @@ Summary:        Image metadata library and tools
 License:        GPL-2.0-or-later AND BSD-3-Clause-No-Military-License
 URL:            https://exiv2.org
 Source0:        https://github.com/Exiv2/exiv2/archive/refs/tags/v%{version}.tar.gz
+Patch0:         tests-no-template-exv.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
