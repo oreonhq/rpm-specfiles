@@ -32,7 +32,7 @@ ncompress is a fast compression and decompression package.
 
 %prep
 %oreon_sha256
-%autosetup -n ncompress-%{version} -p1
+%autosetup -n ncompress-%{version} -p2
 
 %build
 %make_build
