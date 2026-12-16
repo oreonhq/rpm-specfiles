@@ -57,7 +57,7 @@ install -dpm0755 %{buildroot}%{_sharedstatedir}/geoclue
 %pre
 %sysusers_create_compat %{buildroot}%{_sysusersdir}/geoclue-sysusers.conf
 
-%ldconfig_scriptlets
+%post
 %systemd_post geoclue.service
 
 %preun
