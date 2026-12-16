@@ -71,7 +71,7 @@ rm -f %{buildroot}%{_infodir}/dir
 %doc AUTHORS ChangeLog NEWS README THANKS TODO
 %{_bindir}/*
 %{_infodir}/*
-%{_mandir}/man1/*
+%{_mandir}/man?/*
 
 %changelog
 %autochangelog
