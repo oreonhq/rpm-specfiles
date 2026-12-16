@@ -10,6 +10,7 @@ Summary: Lightweight programming language, version 5.1
 License: MIT
 URL: https://www.lua.org
 Source0: https://www.lua.org/ftp/lua-%{version}.tar.gz
+Patch0: xxx-free-mycflags.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: make
@@ -32,7 +33,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %autosetup -n lua-%{version} -p1
 
 %build
-%make_build CC="%{__cc}" MYCFLAGS="%{optflags} -fPIC" MYLDFLAGS="%{build_ldflags}" linux
+%make_build CC="%{__cc}" MYCFLAGS="%{optflags} -fPIC -DLUA_USE_LINUX" MYLDFLAGS="%{build_ldflags}" linux
 cd src
 %{__cc} %{optflags} %{build_ldflags} -shared -Wl,-soname,liblua5.1.so.5.1 \
   -o liblua5.1.so.%{version} \
