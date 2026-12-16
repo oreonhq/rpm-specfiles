@@ -30,6 +30,7 @@ BuildRequires: pkgconfig(xext)
 BuildRequires: pkgconfig(xrandr)
 BuildRequires: pkgconfig(udev)
 BuildRequires: pkgconfig(libsystemd)
+BuildRequires: pkgconfig(libacl)
 
 %description
 ddcutil queries and changes monitor settings over DDC/CI.
