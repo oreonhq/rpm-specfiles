@@ -128,6 +128,7 @@ install -d %{buildroot}%{_sharedstatedir}/clamav %{buildroot}%{_localstatedir}/l
 %license COPYING.txt
 %doc README.md NEWS.md
 %dir %{_sysconfdir}/clamav
+%{_sysconfdir}/clamav/certs/
 %config(noreplace) %{_sysconfdir}/clamav/clamd.conf
 %dir %attr(0755,clamav,clamav) %{_localstatedir}/log/clamav
 
