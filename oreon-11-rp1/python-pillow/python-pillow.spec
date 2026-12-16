@@ -38,6 +38,7 @@ BuildRequires:  libwebp-devel
 BuildRequires:  openjpeg-devel
 BuildRequires:  pybind11-devel
 BuildRequires:  zlib-devel
+BuildRequires: /usr/bin/llvm-ar
 
 %description -n python3-%{srcname}
 Python Imaging Library (fork).
