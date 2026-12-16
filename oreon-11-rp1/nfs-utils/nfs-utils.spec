@@ -26,6 +26,7 @@ BuildRequires:  krb5-devel
 BuildRequires:  keyutils-libs-devel
 BuildRequires:  libcap-devel
 BuildRequires:  libedit-devel
+BuildRequires: pkgconfig(readline)
 BuildRequires:  libevent-devel
 BuildRequires:  libnl3-devel
 BuildRequires:  libtirpc-devel
