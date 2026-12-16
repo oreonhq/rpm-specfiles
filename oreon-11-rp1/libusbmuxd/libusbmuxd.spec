@@ -49,22 +49,15 @@ Headers and the pkg-config file for libusbmuxd.
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md AUTHORS NEWS
-%{_bindir}/iproxy
-%{_bindir}/inetcat
-%{_libdir}/libusbmuxd-2.0.so.7*
-%{_mandir}/man1/iproxy.1*
-%{_mandir}/man1/inetcat.1*
 
-%files devel
-%{_includedir}/usbmuxd.h
-%{_libdir}/libusbmuxd-2.0.so
-%{_libdir}/pkgconfig/libusbmuxd-2.0.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
