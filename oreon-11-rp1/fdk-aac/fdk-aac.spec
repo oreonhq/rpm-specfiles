@@ -21,12 +21,19 @@ BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: ninja-build
 
+Provides:       fdk-aac-free = %{version}-%{release}
+Provides:       fdk-aac-free%{?_isa} = %{version}-%{release}
+Obsoletes:      fdk-aac-free < 2.0.3-2
+
 %description
 A standalone library of the Fraunhofer FDK AAC code from Android.
 
 %package        devel
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Provides:       fdk-aac-free-devel = %{version}-%{release}
+Provides:       fdk-aac-free-devel%{?_isa} = %{version}-%{release}
+Obsoletes:      fdk-aac-free-devel < 2.0.3-2
 
 %description    devel
 The %{name}-devel package contains libraries and header files for
