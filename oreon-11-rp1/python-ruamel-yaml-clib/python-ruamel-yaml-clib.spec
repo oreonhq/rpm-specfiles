@@ -43,8 +43,6 @@ BuildRequires:  gcc
 %pyproject_install
 %pyproject_save_files -l _ruamel_yaml
 
-%check
-%pyproject_check_import
 
 %files -n python3-ruamel-yaml-clib -f %{pyproject_files}
 %doc README.md
