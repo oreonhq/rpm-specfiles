@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 142948339c5b971d8f6a8c7099521f6fd319b6fe73d2694b4e6d3310ed28b6e6
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: libsecret
@@ -16,7 +13,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libsecret/0.21/libsecret-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -36,7 +32,6 @@ BuildRequires: pkgconfig(libgcrypt) >= 1.2.2
 BuildRequires: /usr/bin/dbus-run-session
 BuildRequires: /usr/bin/gi-docgen
 BuildRequires: /usr/bin/xsltproc
-%endif
 
 %description
 A [GObject]-based library for storing and receiving secrets. libsecret provides
