@@ -311,7 +311,9 @@ This build of ffmpeg is limited in the number of codecs supported.
 %files -n %{pkg_name}
 %doc CREDITS README.md
 %{_bindir}/ffmpeg
+%if !%{with bootstrap}
 %{_bindir}/ffplay
+%endif
 %{_bindir}/ffprobe
 %{_mandir}/man1/ff*.1*
 %dir %{_datadir}/%{name}
