@@ -14,6 +14,7 @@ Summary:        Helper library for multiple PKCS#11 providers
 License:        GPL-2.0-only OR BSD-3-Clause
 URL:            https://github.com/OpenSC/pkcs11-helper
 Source0:        %{url}/releases/download/%{name}-%{version}/%{name}-%{version}.tar.bz2
+Patch0:         pkcs11-helper-openssl4.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  autoconf
