@@ -90,7 +90,6 @@ Source20:       enable_decoders
 Source21:       enable_encoders
 
 Patch1:         ffmpeg-codec-choice.patch
-Patch3:         ffmpeg-allow-decklink.patch
 Patch4:         ffmpeg-vapoursynth-lib-rename.patch
 Patch5:         https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/883e8a6336b2651f7be79a6a9aa5f3cc22937948.patch#/ffmpeg-openh264-flush-callback.patch
 Patch6:         https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24968.patch#/ffmpeg-fix-streamcopy-pts.patch
@@ -111,7 +110,6 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: llvm
 BuildRequires:  AMF-devel
-BuildRequires:  decklink-static
 %if %{with flite}
 BuildRequires:  flite-devel >= 2.2
 %endif
@@ -695,8 +693,6 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
     --host-cflags="%{build_cflags}" \
     --host-ldflags="%{build_ldflags}" \
     --optflags="%{build_cflags}" \
-    --extra-cflags="-I%{_includedir}/decklink" \
-    --extra-cxxflags="-I%{_includedir}/decklink" \
     --extra-ldflags="%{build_ldflags}" \
     --disable-htmlpages \
     --disable-static \
@@ -721,7 +717,6 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
 %if %{with ffnvcodec}
     --enable-cuvid \
 %endif
-    --enable-decklink \
 %if !%{with bootstrap}
     --enable-frei0r \
 %else
