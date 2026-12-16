@@ -2,9 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash bad10f3c553a0e1854649ab59c5b2434da22ca1a54ae6138f1f53961567e1ab7
-%global oreon_bootstrap %{nil}
-%bcond bootstrap 0
-%oreon_bootstrap
 %global debug_package %{nil}
 
 Name: gcr3
@@ -16,7 +13,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/gcr/3.41/gcr-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -39,7 +35,6 @@ BuildRequires: pkgconfig(systemd)
 BuildRequires: /usr/bin/gi-docgen
 BuildRequires: openssh-clients
 BuildRequires: pkgconfig(libsecret-1)
-%endif
 
 %description
 GCR 3 displays certificates, crypto UI and key stores for GTK 3
