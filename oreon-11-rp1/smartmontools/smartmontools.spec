@@ -43,6 +43,7 @@ hard disks and solid-state drives.
 %oreon_files
 %license COPYING
 %doc AUTHORS NEWS README
+%{_datadir}/smartmontools/drivedb.h
 
 %changelog
 %autochangelog
