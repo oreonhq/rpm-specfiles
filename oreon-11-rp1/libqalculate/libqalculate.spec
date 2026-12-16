@@ -56,26 +56,18 @@ NOCONFIGURE=1 ./autogen.sh
 
 %install
 %make_install
-%find_lang %{name} --all-name
+%oreon_autosplit
 
 %check
 %make_build check
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
 %doc README.md
-%{_bindir}/qalc
-%{_libdir}/libqalculate.so.*
-%{_datadir}/qalculate/
-%{_mandir}/man1/qalc.1*
 
-%files devel
-%{_includedir}/libqalculate/
-%{_libdir}/libqalculate.so
-%{_libdir}/pkgconfig/libqalculate.pc
-
+%oreon_files devel
 
 %changelog
 %autochangelog
