@@ -81,7 +81,7 @@ enhancements. This package contains development files for %{name}.
 
 %prep
 %oreon_sha256
-%autosetup -n %{name}-%{version}
+%autosetup -n %{name}-%{version} -p1
 
 %build
 ./autogen.sh
