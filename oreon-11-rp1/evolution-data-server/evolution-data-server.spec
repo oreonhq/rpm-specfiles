@@ -18,7 +18,6 @@ BuildRequires: gcc-c++
 BuildRequires: glibc-devel
 BuildRequires: cmake
 BuildRequires: ninja-build
-BuildRequires: patchelf
 BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(gmodule-2.0)
 BuildRequires: pkgconfig(libsoup-3.0)
@@ -49,37 +48,9 @@ BuildRequires: libdb-devel
 %description
 The Evolution Data Server package provides a unified backend for programs that work with
 
-%package -n libedataserver
-Summary: libedataserver
-
-%description -n libedataserver
-libedataserver
-
-%package -n libebackend
-Summary: libebackend
-
-%description -n libebackend
-libebackend
-
-%package -n libebook
-Summary: libebook
-
-%description -n libebook
-libebook
-
-%package -n libecal
-Summary: libecal
-
-%description -n libecal
-libecal
-
 %package devel
 Summary: The Evolution Data Server package provides a unified backend for programs that work with
 Requires: evolution-data-server%{?_isa} = %{version}-%{release}
-Requires: libedataserver%{?_isa} = %{version}-%{release}
-Requires: libebackend%{?_isa} = %{version}-%{release}
-Requires: libebook%{?_isa} = %{version}-%{release}
-Requires: libecal%{?_isa} = %{version}-%{release}
 
 %description devel
 The Evolution Data Server package provides a unified backend for programs that work with
@@ -101,54 +72,9 @@ The Evolution Data Server package provides a unified backend for programs that w
 
 %install
 %oreon_cmake_install
-rm -f %{buildroot}%{_libdir}/*.la
-find %{buildroot} -type f | while read -r f; do
-  file -b "$f" | grep -q '^ELF' || continue
-  r=$(patchelf --print-rpath "$f")
-  if [ -n "$r" ]; then
-    chmod u+w "$f"
-    patchelf --remove-rpath "$f"
-  fi
-done
-%oreon_filelist_devel
-python3 - %{_builddir}/%{name}.files << 'PY'
-import sys
-from pathlib import Path
-subs = {
-    "libedataserver": ["/libedataserver.so.", "/edataserver.so."],
-    "libebackend": ["/libebackend.so.", "/ebackend.so."],
-    "libebook": ["/libebook.so.", "/ebook.so."],
-    "libecal": ["/libecal.so.", "/ecal.so."],
-}
-main = Path(sys.argv[1])
-rows = main.read_text().splitlines()
-keep = []
-moved = {key: [] for key in subs}
-for line in rows:
-    item = line.split()[-1] if line else ''
-    hit = ''
-    for key, globs in subs.items():
-        if any(glob in item for glob in globs):
-            hit = key
-            break
-    if hit:
-        moved[hit].append(line)
-    else:
-        keep.append(line)
-main.write_text('\n'.join(keep) + ('\n' if keep else ''))
-for key, lines in moved.items():
-    Path(str(main.parent / (key + '.files'))).write_text('\n'.join(lines) + ('\n' if lines else ''))
-PY
+%oreon_autosplit
 
-%files -f %{_builddir}/%{name}.files
+%oreon_files
 %license COPYING
 
-%files devel -f %{_builddir}/%{name}-devel.files
-
-%files -n libedataserver -f %{_builddir}/libedataserver.files
-
-%files -n libebackend -f %{_builddir}/libebackend.files
-
-%files -n libebook -f %{_builddir}/libebook.files
-
-%files -n libecal -f %{_builddir}/libecal.files
+%oreon_files devel
