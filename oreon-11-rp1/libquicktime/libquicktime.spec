@@ -20,6 +20,8 @@ License:    GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:        http://libquicktime.sourceforge.net/
 Source0:    https://downloads.sourceforge.net/project/libquicktime/libquicktime/%{version}/libquicktime-%{version}.tar.gz
 Patch0:     %{name}-modern-c.patch
+Patch1:     %{name}-1.2.4-implicit-func-decl.patch
+Patch2:     %{name}-1.2.4-c23.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
