@@ -8,6 +8,7 @@
 
 
 %global qt_module qttranslations
+%global debug_package %{nil}
 
 Summary: Qt6 translation catalogs
 Name:    qt6-%{qt_module}
