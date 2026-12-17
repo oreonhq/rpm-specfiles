@@ -27,6 +27,7 @@ BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  libaccounts-glib-devel
 BuildRequires:  make
+BuildRequires: dbus-daemon
 
 %description
 Qt bindings for the accounts database used by Accounts-SSO.
