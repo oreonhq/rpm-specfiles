@@ -14,6 +14,7 @@ Summary:        Extra CMake modules and scripts for KDE
 License:        BSD-2-Clause AND BSD-3-Clause AND MIT AND CC0-1.0
 URL:            https://invent.kde.org/frameworks/extra-cmake-modules
 Source0:        https://download.kde.org/stable/frameworks/6.32/%{name}-%{version}.tar.xz
+Patch0:         dc2bc9b098ded38d12a9b8e30df575de6e070095.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
