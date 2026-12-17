@@ -64,7 +64,6 @@ BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires:  chrpath
-BuildRequires:  tix
 BuildRequires:  clang
 BuildRequires:  pkgconfig(bzip2)
 BuildRequires:  libdb-devel
