@@ -87,7 +87,7 @@ done
 %check
 %oreon_meson_test
 
-%ldconfig_scriptlets
+%post
 %systemd_post upower.service
 
 %preun
