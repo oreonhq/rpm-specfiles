@@ -90,7 +90,6 @@ The Evolution Data Server package provides a unified backend for programs that w
 
 %build
 %oreon_cmake \
-  -DCMAKE_SKIP_RPATH=ON \
   -DBUILD_TESTING=OFF \
   -DENABLE_OAUTH2_WEBKITGTK=OFF \
   -DENABLE_OAUTH2_WEBKITGTK4=OFF \
