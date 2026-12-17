@@ -13,7 +13,7 @@
 
 Name:           tcl
 Version:        %{majorver}.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Epoch:          1
 Summary:        Tool Command Language, pronounced tickle
 License:        TCL AND GPL-3.0-or-later WITH Bison-exception-2.2 AND BSD-3-Clause
@@ -29,10 +29,10 @@ BuildRequires:  make
 BuildRequires:  autoconf
 BuildRequires:  gcc
 BuildRequires:  zlib-devel
+BuildRequires:  pkgconfig(libtommath)
 BuildRequires:  systemtap-sdt-devel
 BuildRequires:  systemtap-sdt-dtrace
 
-Provides:       bundled(libtommath) = 1.3.0
 Provides:       bundled(zlib) = 1.3.2
 Provides:       tcl(abi) = %{majorver}
 Provides:       /usr/bin/tclsh
@@ -77,7 +77,7 @@ autoconf
     --enable-dtrace \
     --enable-symbols \
     --enable-shared \
-    --with-system-libtommath=no \
+    --with-system-libtommath \
     --disable-rpath
 %make_build CFLAGS="%{optflags}" TCL_LIBRARY=%{_datadir}/%{name}%{majorver}
 popd
