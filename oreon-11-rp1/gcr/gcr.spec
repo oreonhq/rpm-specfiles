@@ -36,6 +36,7 @@ BuildRequires:  pkgconfig(libsecret-1)
 BuildRequires:  pkgconfig(p11-kit-1)
 BuildRequires:  pkgconfig(libsystemd)
 BuildRequires:  pkgconfig(systemd)
+BuildRequires: openssh-clients
 
 %description
 GCR is a library for displaying certificates and crypto UI and for accessing
