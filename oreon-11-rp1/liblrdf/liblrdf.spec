@@ -21,6 +21,9 @@ BuildRequires: ladspa-devel
 BuildRequires: openssl-devel
 BuildRequires: raptor2-devel
 BuildRequires: make
+BuildRequires: autoconf
+BuildRequires: automake
+BuildRequires: libtool
 Requires:     ladspa
 
 %description
@@ -39,9 +42,11 @@ LADSPA plugins. This package includes the development tools.
 %prep
 %oreon_sha256
 %setup -q -n LRDF-%{version}
+autoreconf -fi
 
 %build
 %configure --disable-static
+%make_build
 
 %install
 %{make_install}
