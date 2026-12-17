@@ -22,16 +22,11 @@ Source1:        known_failures.txt
 Patch01:        fix-soname.patch
 Patch02:        copy-headers.patch
 Patch03:        tests-increase-timeout.patch
-Patch09:        icu_sources_data.py-Decouple-from-Mozilla-build-system.patch
 Patch10:        icu_sources_data-Write-command-output-to-our-stderr.patch
-Patch12:        emitter.patch
 Patch13:        tests-Use-native-TemporaryDirectory.patch
 Patch14:        init_patch.patch
-Patch15:        remove-sloppy-m4-detection-from-bundled-autoconf.patch
-Patch16:        firefox-112.0-commasplit.patch
 Patch20:        spidermonkey_checks_disable.patch
-Patch21:        D261512.1755672843.diff
-Patch22:        FixExtraGCTracing.diff
+Patch21:        d497aa4.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cargo
