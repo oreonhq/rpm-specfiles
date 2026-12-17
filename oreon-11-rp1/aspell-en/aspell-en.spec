@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 77a5cb437c45d1115f3b593802c20651d8c93803ed1073278dc1a1240016f10d
+%global debug_package %{nil}
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -33,15 +34,10 @@ The English word list and dictionaries used by the aspell spell checker.
 
 %install
 %make_install
+%oreon_autosplit
 
-%files
+%oreon_files
 %license Copyright
-%{_libdir}/aspell-0.60/*.rws
-%{_libdir}/aspell-0.60/*.multi
-%{_libdir}/aspell-0.60/*.alias
-%{_datadir}/aspell/en.dat
-%{_datadir}/aspell/en_phonet.dat
-%{_datadir}/aspell/en_affix.dat
 
 %changelog
 %autochangelog
