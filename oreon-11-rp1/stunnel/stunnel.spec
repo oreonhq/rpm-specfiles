@@ -43,17 +43,13 @@ rm tests/plugins/p10_fips.py tests/plugins/p11_fips_cipher.py
 %make_install
 find %{buildroot} -name '*.la' -delete
 mkdir -p %{buildroot}%{_sysconfdir}/stunnel
+%oreon_autosplit
 
 %check
 make check
 
-%files
+%oreon_files
 %license COPYING.md COPYRIGHT.md
-%doc AUTHORS.md NEWS.md README.md tools/stunnel.conf-sample
-%{_bindir}/stunnel
-%{_bindir}/stunnel3
-%{_libdir}/stunnel/
-%{_mandir}/man8/stunnel.8*
 %dir %{_sysconfdir}/stunnel
 
 %changelog
