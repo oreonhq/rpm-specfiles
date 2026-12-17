@@ -89,8 +89,10 @@ sip-build \
     --no-make \
     --confirm-license \
     --qmake=%{_qt5_bindir}/qmake \
-    --dbus=%{_includedir}/dbus-1.0
-find . -name Makefile | xargs sed -i -e 's,-flto,-fno-lto,g'
+    --dbus=%{_includedir}/dbus-1.0 \
+    --qmake-setting QMAKE_CFLAGS_RELEASE="%{build_cflags}" \
+    --qmake-setting QMAKE_CXXFLAGS_RELEASE="%{build_cxxflags}" \
+    --qmake-setting QMAKE_LFLAGS_RELEASE="%{build_ldflags}"
 %make_build -C build
 
 %install
