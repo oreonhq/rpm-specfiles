@@ -22,6 +22,7 @@ BuildRequires:  libtool
 BuildRequires:  clang
 BuildRequires:  gcc-c++
 BuildRequires:  gettext
+BuildRequires:  gettext-devel
 BuildRequires:  perl
 BuildRequires:  pkgconf
 BuildRequires:  pkgconfig(ncurses)
@@ -41,6 +42,8 @@ Headers and unversioned library symlinks for aspell.
 %prep
 %oreon_sha256
 %autosetup -p1
+rm m4/lt* m4/libtool.m4
+autoreconf -fi
 
 %build
 %configure --disable-rpath --disable-static --enable-curses --enable-wide-curses --enable-pspell-compatibility
