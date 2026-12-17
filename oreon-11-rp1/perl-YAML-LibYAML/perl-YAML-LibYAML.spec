@@ -65,6 +65,7 @@ BuildRequires:  perl(Test::More) >= 0.90
 BuildRequires:  perl(Tie::Array)
 BuildRequires:  perl(Tie::Hash)
 BuildRequires:  perl(utf8)
+BuildRequires:  perl(Test::Warnings)
 
 # A build cycle: perl-YAML-LibYAML → perl-boolean → perl-JSON-MaybeXS
 # → perl-Cpanel-JSON-XS → perl-YAML-LibYAML
@@ -73,7 +74,6 @@ BuildRequires:  perl(utf8)
 BuildRequires:  perl(boolean)
 BuildRequires:  perl(JSON::PP)
 BuildRequires:  perl(Path::Class)
-BuildRequires: perl(Test::Warnings)
 %endif
 
 # Dependencies
