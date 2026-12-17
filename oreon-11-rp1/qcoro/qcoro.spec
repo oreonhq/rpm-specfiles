@@ -24,6 +24,7 @@ BuildRequires:  pkgconf
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwebsockets-devel
+BuildRequires: dbus-daemon
 
 %description
 C++ coroutine library for Qt, used by KDE Plasma components.
