@@ -27,6 +27,8 @@ Patch13:        tests-Use-native-TemporaryDirectory.patch
 Patch14:        init_patch.patch
 Patch20:        spidermonkey_checks_disable.patch
 Patch21:        d497aa4.patch
+Patch22:        014-rust-target.patch
+Patch23:        015-drop-rustc-validation.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cargo
@@ -83,6 +85,7 @@ sed -i 's/icu-i18n/icu-uc &/' js/moz.configure
 export M4=m4
 export AWK=awk
 export AC_MACRODIR=./build/autoconf/
+export RUST_TARGET=%{_target_cpu}-unknown-linux-gnu
 
 pushd js/src/
 %configure \
