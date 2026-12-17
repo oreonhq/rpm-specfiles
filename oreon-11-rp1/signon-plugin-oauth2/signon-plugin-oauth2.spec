@@ -16,6 +16,7 @@ Summary:        OAuth 1.0 and 2.0 plugin for signond
 License:        LGPL-2.1-only
 URL:            https://gitlab.com/accounts-sso/signon-plugin-oauth2
 Source0:        https://gitlab.com/accounts-sso/signon-plugin-oauth2/-/archive/%{commit}/signon-plugin-oauth2-%{commit}.tar.gz
+Patch0:         qt6.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  qt6-rpm-macros
