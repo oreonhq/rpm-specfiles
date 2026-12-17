@@ -46,28 +46,18 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %meson_install
+%oreon_autosplit
 
 %check
 %meson_test
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_bindir}/img2sixel
-%{_bindir}/sixel2png
-%{_libdir}/libsixel.so.1*
-%{_mandir}/man1/img2sixel.1*
-%{_mandir}/man1/sixel2png.1*
-%{_datadir}/bash-completion/completions/img2sixel
-%{_datadir}/zsh/site-functions/_img2sixel
 
-%files devel
-%{_includedir}/sixel.h
-%{_libdir}/libsixel.so
-%{_libdir}/pkgconfig/libsixel.pc
-%{_mandir}/man3/sixel.3*
+%oreon_files devel
 
 %changelog
 %autochangelog
