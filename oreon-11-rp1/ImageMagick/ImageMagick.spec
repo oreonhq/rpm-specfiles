@@ -21,7 +21,7 @@
 Name:           ImageMagick
 Epoch:          1
 Version:        7.1.2.36
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An X application for displaying and manipulating images
 
 %global VER %(foo=%{version}; echo ${foo:0:5})
@@ -307,20 +307,6 @@ if [ -z perl-pkg-files ] ; then
         exit -1
 fi
 %endif
-
-function multilibFileVersions(){
-mv $1 ${1%%.h}-%{__isa_bits}.h
-
-local basename=$(basename $1)
-
-cat >$1 <<EOF
-
-EOF
-}
-
-multilibFileVersions %{buildroot}%{_includedir}/%{name}-7/MagickCore/magick-config.h
-multilibFileVersions %{buildroot}%{_includedir}/%{name}-7/MagickCore/magick-baseconfig.h
-multilibFileVersions %{buildroot}%{_includedir}/%{name}-7/MagickCore/version.h
 
 find %{buildroot} -type f -name "*%{subsover}*" >/dev/null 2>&1
 if [ $? -ne 0 ]; then
