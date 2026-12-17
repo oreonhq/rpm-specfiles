@@ -51,7 +51,6 @@ Headers, pkg-config, and CMake config for QCA built with Qt 6.
   -DBUILD_WITH_QT6=ON \
   -DBUILD_TESTS=ON \
   -DBUILD_TOOLS=ON \
-  -DBUILD_PLUGINS=all \
   -DLIB_INSTALL_DIR=%{_libdir} \
   -DQCA_PLUGINS_INSTALL_DIR=%{_libdir}/qt6/plugins \
   -DQCA_FEATURE_INSTALL_DIR=%{_libdir}/qt6/mkspecs/features \
