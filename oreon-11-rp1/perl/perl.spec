@@ -125,7 +125,7 @@ License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 Epoch:          %{perl_epoch}
 Version:        5.44.0
 # release number must be even higher, because dual-lived modules will be broken otherwise
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Practical Extraction and Report Language
 Url:            https://www.perl.org/
 Source0:        https://www.cpan.org/src/5.0/perl-%{version}.tar.xz
@@ -1026,8 +1026,8 @@ in CPAN::Meta::Spec.
 %package CPAN-Meta-Requirements
 Summary:        Set of version requirements for a CPAN dist
 Epoch:          0
-# Real version 2.140
-Version:        2.140
+# Real version 2.145
+Version:        2.145
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 BuildArch:      noarch
 # CPAN-Meta-Requirements used to have six decimal places
@@ -4606,7 +4606,9 @@ rm %{buildroot}%{_mandir}/man3/constant.3*
 
 # CPAN-Meta-Requirements
 rm %{buildroot}%{privlib}/CPAN/Meta/Requirements.pm
+rm -rf %{buildroot}%{privlib}/CPAN/Meta/Requirements
 rm %{buildroot}%{_mandir}/man3/CPAN::Meta::Requirements.3*
+rm %{buildroot}%{_mandir}/man3/CPAN::Meta::Requirements::Range.3*
 
 # CPAN-Meta-YAML
 rm %{buildroot}%{privlib}/CPAN/Meta/YAML.pm
@@ -5653,7 +5655,10 @@ ln -s /app/bin/perl %{buildroot}/usr/bin/perl
 %dir %{privlib}/CPAN
 %dir %{privlib}/CPAN/Meta
 %{privlib}/CPAN/Meta/Requirements.pm
+%dir %{privlib}/CPAN/Meta/Requirements
+%{privlib}/CPAN/Meta/Requirements/Range.pm
 %{_mandir}/man3/CPAN::Meta::Requirements.3*
+%{_mandir}/man3/CPAN::Meta::Requirements::Range.3*
 %endif
 
 %if %{dual_life} || %{rebuild_from_scratch}
