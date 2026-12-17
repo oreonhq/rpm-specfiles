@@ -12,6 +12,7 @@ License: LGPL-2.0-or-later
 URL: https://ostreedev.github.io/ostree
 Source0: https://github.com/ostreedev/ostree/releases/download/v%{version}/libostree-%{version}.tar.xz
 Patch0: remove-gcc-override.patch
+Patch1: type-redef.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: make
