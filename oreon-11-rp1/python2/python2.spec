@@ -9,9 +9,7 @@
 
 %undefine py_auto_byte_compile
 
-%ifarch %{ix86}
 %global _lto_cflags %{nil}
-%endif
 
 %bcond tests 0
 
