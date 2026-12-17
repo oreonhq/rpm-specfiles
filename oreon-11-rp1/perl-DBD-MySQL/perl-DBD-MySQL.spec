@@ -28,6 +28,8 @@ Source4:        test-env.sh
 Patch0:         DBD-mysql-4.050-no-dot-inc.patch
 Patch1:         DBD-mysql-4.050-fix-float-type-conversion.patch
 Patch2:         DBD-mysql-4.050-fix-for-MariaDB-10.3.13-with-zerofil.patch
+Patch3:         DBD-mysql-3620fe064550cd00d466f660c973b56148c772ba.patch
+Patch4:         DBD-mysql-a3f01420715fa140cf7758d6e971015f927acfc9.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  coreutils
