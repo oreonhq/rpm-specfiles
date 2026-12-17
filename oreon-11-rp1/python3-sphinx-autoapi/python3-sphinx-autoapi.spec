@@ -40,7 +40,7 @@ Sphinx AutoAPI generates API docs by parsing source without importing it.
 %autosetup -n sphinx_autoapi-%{version}
 
 %build
-python3 -m build --wheel --no-isolation
+python3 -m build --wheel --no-isolation --skip-dependency-check
 
 %install
 python3 -m installer --destdir %{buildroot} dist/*.whl
