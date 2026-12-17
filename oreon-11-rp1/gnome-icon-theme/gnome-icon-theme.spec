@@ -19,7 +19,7 @@ BuildRequires:  oreon-rpm-macros
 BuildRequires:  make
 BuildRequires:  intltool
 BuildRequires:  hicolor-icon-theme
-BuildRequires:  icon-naming-utils >= 0.8.7
+BuildRequires:  pkgconfig(icon-naming-utils) >= 0.8.7
 BuildRequires:  gtk2-devel
 
 Requires:       hicolor-icon-theme
