@@ -16,13 +16,11 @@
 %global perl 1
 %endif
 
-%global multilib_archs x86_64 %{ix86} ppc64 ppc64le ppc s390x s390 sparc64 sparcv9
-
 %global __provides_exclude_from ^%{_libdir}/GraphicsMagick-%{version}/.*\\.(la|so)$
 
 Name: GraphicsMagick
 Version: 1.3.45
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: An ImageMagick fork, offering faster image generation and better quality
 Url: http://www.graphicsmagick.org/
 License: MIT
@@ -208,27 +206,12 @@ rm -rfv %{buildroot}%{_datadir}/GraphicsMagick
 rm -rfv %{buildroot}%{_datadir}/%{name}-%{version}/[a-b,d-z,A-Z]*
 rm -fv  %{buildroot}%{_libdir}/lib*.la
 
-%ifarch %{multilib_archs}
-mv %{buildroot}%{_includedir}/GraphicsMagick/magick/magick_types.h \
-   %{buildroot}%{_includedir}/GraphicsMagick/magick/magick_types-%{__isa_bits}.h
-
-cat >%{buildroot}%{_includedir}/GraphicsMagick/magick/magick_types.h <<EOF
-
-EOF
-%endif
-
 %check
 %if 0%{?perl}
 make test -C PerlMagick ||:
 %endif
 time \
 %make_build check ||:
-%ifarch %{multilib_archs}
-%if ! (%{__isa_bits} == 32 || %{__isa_bits} == 64)
-echo "multilib hack currently only supports 64/32 bits, not %{__isa_bits} (yet)"
-exit 1
-%endif
-%endif
 
 %ldconfig_scriptlets
 
