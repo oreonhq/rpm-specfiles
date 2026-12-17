@@ -52,7 +52,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %install
 %meson_install
 install -dpm0755 %{buildroot}%{_sharedstatedir}/geoclue
-%find_lang geoclue
+%oreon_autosplit skip:%{_sysconfdir}/geoclue
 
 %pre
 %sysusers_create_compat %{buildroot}%{_sysusersdir}/geoclue-sysusers.conf
@@ -66,33 +66,14 @@ install -dpm0755 %{buildroot}%{_sharedstatedir}/geoclue
 %postun
 %systemd_postun_with_restart geoclue.service
 
-%files -f geoclue.lang
+%oreon_files
 %license COPYING COPYING.LIB
 %doc NEWS README.md
-%{_libexecdir}/geoclue
-%{_libexecdir}/geoclue-2.0/
-%{_libdir}/libgeoclue-2.so.0*
-%{_unitdir}/geoclue.service
-%{_sysusersdir}/geoclue-sysusers.conf
+%dir %{_sysconfdir}/geoclue
+%config(noreplace) %{_sysconfdir}/geoclue/geoclue.conf
 %dir %attr(0755,geoclue,geoclue) %{_sharedstatedir}/geoclue
-%{_sysconfdir}/geoclue/
-%{_datadir}/dbus-1/system-services/org.freedesktop.GeoClue2.service
-%{_datadir}/dbus-1/system.d/org.freedesktop.GeoClue2.conf
-%{_datadir}/dbus-1/system.d/org.freedesktop.GeoClue2.Agent.conf
-%{_datadir}/dbus-1/services/org.freedesktop.GeoClue2.Agent.service
-%{_datadir}/applications/geoclue-demo-agent.desktop
-%{_datadir}/polkit-1/rules.d/*
-%{_libdir}/girepository-1.0/Geoclue-2.0.typelib
-%{_mandir}/man5/geoclue.5*
 
-%files devel
-%{_includedir}/libgeoclue-2.0/
-%{_libdir}/libgeoclue-2.so
-%{_libdir}/pkgconfig/libgeoclue-2.0.pc
-%{_datadir}/gir-1.0/Geoclue-2.0.gir
-%{_datadir}/vala/vapi/libgeoclue-2.0.vapi
-%{_datadir}/vala/vapi/libgeoclue-2.0.deps
-%{_datadir}/gtk-doc/html/libgeoclue/
+%oreon_files devel
 
 %changelog
 %autochangelog
