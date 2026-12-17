@@ -70,7 +70,7 @@ mv fig2dev.1.in.new man/fig2dev.1.in
 %install
 %make_install
 
-%if %{with tests}
+%if %{with tests} && !%{with bootstrap}
 %check
 %make_build check
 %endif
