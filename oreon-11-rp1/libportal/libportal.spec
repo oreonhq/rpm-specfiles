@@ -10,6 +10,8 @@ Summary: Flatpak portal library
 License: LGPL-3.0-or-later
 URL: https://github.com/flatpak/libportal
 Source0: https://github.com/flatpak/libportal/releases/download/%{version}/libportal-%{version}.tar.xz
+Patch0: 796053d2eebe4532aad6bd3fd80cdf3b197806ec.patch
+Patch1: pid_t.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: meson
@@ -25,6 +27,7 @@ BuildRequires: pkgconfig(gio-unix-2.0)
 BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(gtk4)
 BuildRequires: qt6-qtbase-devel
+BuildRequires: qt6-qtbase-private-devel
 
 %description
 libportal provides GIO-style async APIs for the XDG desktop portals.
@@ -82,7 +85,11 @@ Requires: qt6-qtbase-devel%{?_isa}
 %autosetup -n libportal-%{version} -p1
 
 %build
-%meson
+%meson \
+  -Dbackend-gtk3=enabled \
+  -Dbackend-gtk4=enabled \
+  -Dbackend-qt5=disabled \
+  -Dbackend-qt6=enabled
 %meson_build
 
 %install
