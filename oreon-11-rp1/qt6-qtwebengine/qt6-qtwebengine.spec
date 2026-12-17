@@ -103,7 +103,7 @@ BuildRequires: libxslt-devel
 BuildRequires: mesa-libgbm-devel
 BuildRequires: mesa-libGL-devel
 BuildRequires: mesa-libEGL-devel
-BuildRequires: minizip-ng-devel
+BuildRequires: pkgconfig(minizip)
 BuildRequires: nspr-devel
 BuildRequires: nss-devel
 BuildRequires: openh264-devel
