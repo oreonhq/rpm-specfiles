@@ -15,6 +15,7 @@ Summary:		Transport Independent RPC Library
 License:		SISSL AND BSD-3-Clause
 URL:  			http://git.linux-nfs.org/?p=steved/libtirpc.git;a=summary
 Source0:        http://downloads.sourceforge.net/libtirpc/libtirpc-%{version}.tar.bz2
+Patch0:         tirpc-1.3.7-clang-22.patch
 
 BuildRequires:		automake, autoconf, libtool, pkgconfig
 BuildRequires:		krb5-devel
