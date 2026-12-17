@@ -39,7 +39,6 @@ BuildRequires:  qt5-qtspeech-devel
 BuildRequires:  qt5-qtsvg-devel
 BuildRequires:  qt5-qttools-devel
 BuildRequires:  qt5-qtwebchannel-devel
-BuildRequires:  qt5-qtwebkit-devel
 BuildRequires:  qt5-qtwebsockets-devel
 BuildRequires:  qt5-qtxmlpatterns-devel
 
@@ -61,7 +60,6 @@ QtOpenGL, QtPrintSupport, QtSql, QtTest, QtWidgets, QtX11Extras and QtXml.
 %package -n python3-pyqt5
 Summary:        Python bindings for the Qt5 modules
 Requires:       python3-pyqt5-base%{?_isa} = %{version}-%{release}
-Requires:       python3-pyqt5-webkit%{?_isa} = %{version}-%{release}
 Provides:       python3-qt5 = %{version}-%{release}
 Provides:       python3-PyQt5 = %{version}-%{release}
 
@@ -70,13 +68,6 @@ Python bindings for the Qt5 modules beyond the base set: QtBluetooth,
 QtDesigner, QtHelp, QtLocation, QtMultimedia, QtNfc, QtPositioning, QtQml,
 QtQuick, QtRemoteObjects, QtSensors, QtSerialPort, QtSvg, QtTextToSpeech,
 QtWebChannel, QtWebSockets and QtXmlPatterns.
-
-%package -n python3-pyqt5-webkit
-Summary:        Python bindings for Qt5 WebKit
-Requires:       python3-pyqt5-base%{?_isa} = %{version}-%{release}
-
-%description -n python3-pyqt5-webkit
-Python bindings for QtWebKit and QtWebKitWidgets.
 
 %package -n python3-pyqt5-devel
 Summary:        Development files for python3-pyqt5-base
@@ -109,7 +100,6 @@ rm -rf %{buildroot}%{python3_sitearch}/PyQt5/uic/port_v2
 find %{buildroot}%{python3_sitearch}/PyQt5 -name '*.so' -exec chmod a+rx {} +
 %oreon_autosplit \
   'python3-pyqt5-devel:%{python3_sitearch}/PyQt5/bindings/*' \
-  'python3-pyqt5-webkit:%{python3_sitearch}/PyQt5/QtWebKit*' \
   'python3-pyqt5:%{python3_sitearch}/PyQt5/Qt.*' \
   'python3-pyqt5:%{python3_sitearch}/PyQt5/QtBluetooth.*' \
   'python3-pyqt5:%{python3_sitearch}/PyQt5/QtDesigner.*' \
@@ -140,8 +130,6 @@ find %{buildroot}%{python3_sitearch}/PyQt5 -name '*.so' -exec chmod a+rx {} +
 %doc NEWS
 
 %oreon_files -n python3-pyqt5
-
-%oreon_files -n python3-pyqt5-webkit
 
 %oreon_files -n python3-pyqt5-devel
 
