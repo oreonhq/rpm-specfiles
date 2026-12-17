@@ -9,8 +9,6 @@
 
 %global qt_module qtimageformats
 
-%global examples 1
-
 Summary: Qt6 plugins for additional image formats
 Name:    qt6-%{qt_module}
 Version: 6.12.1
@@ -50,28 +48,18 @@ Requires: qt6-qtbase-devel%{?_isa}
 %description devel
 %{summary}.
 
-%if 0%{?examples}
-%package examples
-Summary: Programming examples for %{name}
-Requires: %{name}%{?_isa} = %{version}-%{release}
-%description examples
-%{summary}.
-%endif
-
 %prep
 %oreon_sha256
 %autosetup -n %{qt_module}-everywhere-src-%{qt_version} -p1
 
 %build
 %cmake_qt6 \
-  -DQT_FEATURE_jasper=ON \
-  -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
-  -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
+  -DQT_FEATURE_jasper=ON
 %cmake_build
 
 %install
 %cmake_install
-%oreon_autosplit %{?examples:examples:%{_qt6_examplesdir}}
+%oreon_autosplit
 main=%{_builddir}/%{name}.files
 devel=%{_builddir}/%{name}-devel.files
 grep -E '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" >> "$devel" || true
@@ -82,10 +70,6 @@ mv "$main.new" "$main"
 %license LICENSES/GPL* LICENSES/LGPL*
 
 %oreon_files devel
-
-%if 0%{?examples}
-%oreon_files examples
-%endif
 
 %changelog
 %autochangelog
