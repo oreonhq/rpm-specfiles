@@ -37,16 +37,16 @@ and toolchain files.
 %autosetup -p1
 
 %build
-%cmake \
+%oreon_cmake \
   -DBUILD_WITH_QT6=ON \
   -DBUILD_TESTING=ON
-%cmake_build
+%oreon_cmake_build
 
 %install
-%cmake_install
+%oreon_cmake_install
 
 %check
-%ctest
+%oreon_ctest
 
 %files
 %license COPYING-CMAKE-SCRIPTS LICENSES/BSD-2-Clause.txt LICENSES/BSD-3-Clause.txt LICENSES/MIT.txt LICENSES/CC0-1.0.txt
