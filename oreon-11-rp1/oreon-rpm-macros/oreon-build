@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 set -euo pipefail
 
-default_cflags="-O2 -g -pipe -Wall -Werror=format-security -fexceptions -fstack-protector-strong -Wp,-D_FORTIFY_SOURCE=3"
+default_cflags="-O2 -g -pipe -Wall -Werror=format-security -fstack-protector-strong -Wp,-D_FORTIFY_SOURCE=3"
 default_ldflags="-Wl,-z,relro -Wl,-z,now -Wl,--as-needed"
 
 prefix=/usr
