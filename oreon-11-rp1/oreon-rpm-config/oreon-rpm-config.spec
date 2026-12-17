@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 95dcadd2e412250c0d2e74b30776d44ba19e0f7bf918d76bab02204c54ea8c02
+%global source0_hash 3f142b517613c882f9b05fc33f4a1cb2dff8adbe160c561ab03e3a5b39f04647
 %global debug_package %{nil}
 %global rrcdir /usr/lib/rpm/oreon
 
 Name: oreon-rpm-config
 Version: 345
-Release: 25%{?dist}
+Release: 26%{?dist}
 Summary: Oreon rpm build configuration
 License: GPL-1.0-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic
 URL: https://github.com/oreonhq/rpm-specfiles
