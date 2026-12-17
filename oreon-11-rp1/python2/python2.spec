@@ -16,9 +16,9 @@
 %bcond tests 0
 
 %global docver 2.7.16
-%global dirver %(echo %{version} | cut -d. -f1-2)
+%define dirver %(echo %{version} | cut -d. -f1-2)
 
-%global api %{dirver}
+%define api %{dirver}
 %global major 1
 
 %ifarch %{ix86} x86_64 ppc
