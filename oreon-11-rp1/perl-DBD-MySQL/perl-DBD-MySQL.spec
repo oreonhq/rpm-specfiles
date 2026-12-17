@@ -1,4 +1,4 @@
-%global source0_hash c5fee5207e6a340e59cfa67df211698271f7b4c885f740e52bb5c2c3a10df55c
+%global source0_hash 4f48541ff15a0a7405f76adc10f81627c33996fbf56c95c26c094444c0928d78
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -15,8 +15,8 @@
 
 
 Name:           perl-DBD-MySQL
-Version:        5.014
-Release:        3%{?dist}
+Version:        4.050
+Release:        1%{?dist}
 Summary:        A MySQL interface for Perl
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/%{cpan_name}
@@ -25,6 +25,9 @@ Source1:        test-setup.t
 Source2:        test-clean.t
 Source3:        testrules.yml
 Source4:        test-env.sh
+Patch0:         DBD-mysql-4.050-no-dot-inc.patch
+Patch1:         DBD-mysql-4.050-fix-float-type-conversion.patch
+Patch2:         DBD-mysql-4.050-fix-for-MariaDB-10.3.13-with-zerofil.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  coreutils
@@ -126,6 +129,8 @@ done
 . %{SOURCE4}
 perl Makefile.PL INSTALLDIRS=vendor OPTIMIZE="%{optflags}" \
   NO_PACKLIST=1 NO_PERLLOCAL=1 \
+  --ssl \
+  --mysql_config=%{_bindir}/mariadb_config \
   --testdb=$DBD_MYSQL_TESTDB \
   --testuser=$DBD_MYSQL_TESTUSER \
   --testpassword=$DBD_MYSQL_TESTPASSWORD \
@@ -190,7 +195,7 @@ make test %{?with_perl_DBD_MySQL_enables_leak_test:EXTENDED_TESTING=1}
 
 %files
 %license LICENSE
-%doc Changes README.md  SECURITY.md
+%doc Changes README.md
 %{perl_vendorarch}/DBD/
 %{perl_vendorarch}/auto/DBD/
 %{_mandir}/man3/DBD::mysql*.3*
