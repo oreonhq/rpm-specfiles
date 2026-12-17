@@ -35,6 +35,7 @@ BuildRequires:  device-mapper-devel
 BuildRequires:  sqlite-devel
 BuildRequires:  libmount-devel
 BuildRequires:  kernel-headers
+BuildRequires: pkgconfig(uuid)
 
 Requires:       rpcbind
 Requires:       python3
