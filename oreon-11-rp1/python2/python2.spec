@@ -81,6 +81,7 @@ BuildRequires:  pkgconfig(libtirpc)
 BuildRequires:  pkgconfig(libnsl)
 %if %{with valgrind}
 BuildRequires:  valgrind-devel
+BuildRequires: llvm
 %endif
 BuildConflicts: python-pyxml
 Provides:       python(abi) = %{api}
