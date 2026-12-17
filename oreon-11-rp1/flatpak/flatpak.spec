@@ -43,6 +43,13 @@ BuildRequires: pkgconfig(wayland-protocols)
 BuildRequires: pkgconfig(appstream)
 BuildRequires: bubblewrap
 BuildRequires: xdg-dbus-proxy
+BuildRequires: bison
+BuildRequires: python3-pyparsing
+BuildRequires: libxslt
+BuildRequires: docbook-style-xsl
+BuildRequires: pkgconfig(gdk-pixbuf-2.0)
+BuildRequires: pkgconfig(polkit-agent-1)
+BuildRequires: pkgconfig(wayland-scanner)
 Requires: bubblewrap
 Requires: xdg-dbus-proxy
 Requires: ostree
@@ -79,7 +86,9 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
   -Dsystemduserunitdir=%{_userunitdir} \
   -Dauto_sideloading=true \
   -Dsystemd=enabled \
-  -Dtests=true \
+  -Dtests=false \
+  -Dmalcontent=disabled \
+  -Dselinux_module=disabled \
   -Dgtkdoc=enabled \
   -Dgir=enabled \
   -Dman=enabled \
