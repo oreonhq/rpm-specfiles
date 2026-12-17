@@ -59,6 +59,12 @@ Headers and CMake config files for qcoro.
 
 %install
 %cmake_install
+%oreon_autosplit
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/mkspecs/' "$main" >> "$devel" || true
+grep -Ev '/mkspecs/' "$main" > "$main.new"
+mv "$main.new" "$main"
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -66,24 +72,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_libdir}/libQCoro6*.so.*
 
-%files devel
-%{_includedir}/qcoro6/
-%{_includedir}/QCoro6/
-%{_libdir}/libQCoro6*.so
-%{_libdir}/cmake/QCoro6/
-%{_libdir}/cmake/QCoro6Core/
-%{_libdir}/cmake/QCoro6DBus/
-%{_libdir}/cmake/QCoro6Network/
-%{_libdir}/cmake/QCoro6Qml/
-%{_libdir}/cmake/QCoro6Quick/
-%{_libdir}/cmake/QCoro6WebSockets/
-%{_libdir}/cmake/QCoro6Coro/
-%{_qt6_archdatadir}/mkspecs/modules/
+%oreon_files devel
 
 %changelog
 %autochangelog
