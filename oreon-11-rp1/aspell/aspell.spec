@@ -52,40 +52,15 @@ autoreconf -fi
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
-%doc README README.md AUTHORS
-%{_bindir}/aspell
-%{_bindir}/prezip-bin
-%{_bindir}/word-list-compress
-%{_bindir}/run-with-aspell
-%{_bindir}/aspell-import
-%{_bindir}/pspell-config
-%{_libdir}/libaspell.so.15*
-%{_libdir}/libpspell.so.15*
-%dir %{_libdir}/aspell-0.60
-%{_libdir}/aspell-0.60/*.so*
-%dir %{_datadir}/aspell
-%{_datadir}/aspell/*.cmap
-%{_datadir}/aspell/*.cset
-%{_datadir}/aspell/*.kbd
-%{_datadir}/aspell/spell
-%{_datadir}/aspell/ispell
-%{_mandir}/man1/aspell.1*
-%{_mandir}/man1/prezip-bin.1*
-%{_mandir}/man1/word-list-compress.1*
-%{_mandir}/man1/run-with-aspell.1*
-%{_mandir}/man1/aspell-import.1*
-%{_mandir}/man1/pspell-config.1*
+%doc README
 
-%files devel
-%{_includedir}/aspell.h
-%{_includedir}/pspell/
-%{_libdir}/libaspell.so
-%{_libdir}/libpspell.so
+%oreon_files devel
 
 %changelog
 %autochangelog
