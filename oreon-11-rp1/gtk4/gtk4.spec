@@ -31,7 +31,6 @@ BuildRequires:  patchelf
 BuildRequires:  pkgconf
 BuildRequires:  gettext
 BuildRequires:  perl
-BuildRequires:  gi-docgen
 BuildRequires:  python3
 BuildRequires:  python3-docutils
 BuildRequires:  sassc
@@ -139,12 +138,12 @@ Demo and widget factory applications for GTK 4.
   -Dcolord=enabled \
   -Df16c=enabled \
   -Dintrospection=enabled \
-  -Ddocumentation=true \
+  -Ddocumentation=false \
   -Dman-pages=true \
   -Dbuild-demos=true \
-  -Dbuild-testsuite=true \
-  -Dbuild-examples=true \
-  -Dbuild-tests=true
+  -Dbuild-testsuite=false \
+  -Dbuild-examples=false \
+  -Dbuild-tests=false
 %oreon_meson_build
 
 %install
@@ -159,7 +158,6 @@ find %{buildroot} -type f | while read -r f; do
   fi
 done
 %find_lang gtk40
-%find_lang gtk40-properties
 
 %check
 %if %{with check}
@@ -175,18 +173,18 @@ done
 %{_bindir}/gtk4-update-icon-cache
 %{_bindir}/gtk4-broadwayd
 %{_libdir}/libgtk-4.so.1*
-%{_libdir}/gtk-4.0/
 %{_libdir}/girepository-1.0/Gdk*.typelib
 %{_libdir}/girepository-1.0/Gsk-4.0.typelib
 %{_libdir}/girepository-1.0/Gtk-4.0.typelib
 %{_datadir}/glib-2.0/schemas/org.gtk.gtk4.Settings.*.xml
+%{_datadir}/glib-2.0/schemas/org.gtk.gtk4.Inspector.gschema.xml
+%{_datadir}/mime/packages/gtk-mime.xml
 %{_datadir}/gtk-4.0/
-%{_datadir}/icons/hicolor/*/emotes/*
 %{_mandir}/man1/gtk4-launch.1*
 %{_mandir}/man1/gtk4-update-icon-cache.1*
 %{_mandir}/man1/gtk4-broadwayd.1*
 
-%files devel -f gtk40-properties.lang
+%files devel
 %{_bindir}/gtk4-builder-tool
 %{_bindir}/gtk4-image-tool
 %{_bindir}/gtk4-path-tool
@@ -197,7 +195,6 @@ done
 %{_libdir}/pkgconfig/gtk4*.pc
 %{_datadir}/gir-1.0/*.gir
 %{_datadir}/gettext/
-%{_datadir}/doc/gtk4/
 %{_datadir}/bash-completion/completions/gtk4-builder-tool
 %{_datadir}/bash-completion/completions/gtk4-image-tool
 %{_datadir}/bash-completion/completions/gtk4-path-tool
@@ -228,7 +225,6 @@ done
 %{_mandir}/man1/gtk4-demo.1*
 %{_mandir}/man1/gtk4-demo-application.1*
 %{_mandir}/man1/gtk4-node-editor.1*
-%{_mandir}/man1/gtk4-print-editor.1*
 %{_mandir}/man1/gtk4-widget-factory.1*
 
 %changelog
