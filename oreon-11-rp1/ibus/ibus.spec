@@ -44,6 +44,7 @@ BuildRequires: pkgconfig(dbusmenu-glib-0.4)
 BuildRequires: pkgconfig(dbusmenu-gtk3-0.4)
 BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(dbus-1)
+BuildRequires: pkgconfig(wayland-protocols)
 
 %description
 IBus is an input method framework with support for GTK and Wayland.
