@@ -104,7 +104,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %meson_test
 %endif
 
-%ldconfig_scriptlets
+%post
 %systemd_post flatpak-system-helper.service
 
 %preun
