@@ -11,9 +11,13 @@ Summary: Operating system and container binary deployment
 License: LGPL-2.0-or-later
 URL: https://ostreedev.github.io/ostree
 Source0: https://github.com/ostreedev/ostree/releases/download/v%{version}/libostree-%{version}.tar.xz
+Patch0: remove-gcc-override.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: make
+BuildRequires: autoconf
+BuildRequires: automake
+BuildRequires: libtool
 BuildRequires: gcc
 BuildRequires: pkgconfig
 BuildRequires: bison
@@ -53,6 +57,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %prep
 %oreon_sha256
 %autosetup -n libostree-%{version} -p1
+autoreconf -fi
 
 %build
 %configure \
