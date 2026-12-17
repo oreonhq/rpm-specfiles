@@ -8,6 +8,7 @@
 %oreon_bootstrap
 
 %bcond_with check
+%undefine _debugsource_packages
 
 Name:           corrosion
 Version:        0.6.1
