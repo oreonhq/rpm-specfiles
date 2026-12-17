@@ -10,7 +10,7 @@
 
 Name:			libtirpc
 Version:        1.3.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:		Transport Independent RPC Library
 License:		SISSL AND BSD-3-Clause
 URL:  			http://git.linux-nfs.org/?p=steved/libtirpc.git;a=summary
@@ -71,6 +71,18 @@ rm -f %{buildroot}%{_root_libdir}/*.{a,la}
 # Creat the man diretory
 mv %{buildroot}%{_mandir}/man3 %{buildroot}%{_mandir}/man3t
 
+install -d %{buildroot}%{_includedir}/{rpc,rpcsvc}/
+cd %{buildroot}%{_includedir}/tirpc/rpc
+for i in *.h; do
+    ln -sf ../tirpc/rpc/$i %{buildroot}%{_includedir}/rpc/$i
+done
+cd ../rpcsvc
+for i in *.h; do
+    ln -sf ../tirpc/rpcsvc/$i %{buildroot}%{_includedir}/rpcsvc/$i
+done
+cd %{buildroot}%{_includedir}
+ln -s tirpc/netconfig.h .
+
 
 %files
 %{!?_licensedir:%global license %%doc}
@@ -89,6 +101,9 @@ mv %{buildroot}%{_mandir}/man3 %{buildroot}%{_mandir}/man3t
 %{_root_libdir}/libtirpc.so
 %{_libdir}/pkgconfig/libtirpc.pc
 %{_includedir}/tirpc/netconfig.h
+%{_includedir}/netconfig.h
+%{_includedir}/rpc/*.h
+%{_includedir}/rpcsvc/*.h
 %{_includedir}/tirpc/rpc/auth.h
 %{_includedir}/tirpc/rpc/auth_des.h
 %{_includedir}/tirpc/rpc/auth_gss.h
