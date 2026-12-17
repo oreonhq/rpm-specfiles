@@ -185,6 +185,7 @@ popd
 rm -rf "$DIR"
 EOF
 chmod +x %{buildroot}%{_libexecdir}/%{name}/test
+%oreon_autosplit tests:%{_libexecdir}/%{name}
 
 %check
 %if %{with check}
@@ -195,15 +196,11 @@ make test %{?with_perl_DBD_MySQL_enables_leak_test:EXTENDED_TESTING=1}
 
 %endif
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changes README.md
-%{perl_vendorarch}/DBD/
-%{perl_vendorarch}/auto/DBD/
-%{_mandir}/man3/DBD::mysql*.3*
 
-%files tests
-%{_libexecdir}/%{name}
+%oreon_files tests
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 5.013-3
