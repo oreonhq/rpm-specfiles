@@ -20,7 +20,6 @@ BuildRequires: meson
 BuildRequires: ninja-build
 BuildRequires: gcc
 BuildRequires: glibc-devel
-BuildRequires: patchelf
 BuildRequires: pkgconfig
 BuildRequires: gtk-doc
 BuildRequires: gobject-introspection
@@ -76,16 +75,8 @@ API documentation for upower.
 
 %install
 %oreon_meson_install
-rm -f %{buildroot}%{_libdir}/*.la
-find %{buildroot} -type f | while read -r f; do
-  file -b "$f" | grep -q '^ELF' || continue
-  r=$(patchelf --print-rpath "$f")
-  if [ -n "$r" ]; then
-    chmod u+w "$f"
-    patchelf --remove-rpath "$f"
-  fi
-done
-%find_lang upower
+rm -rf %{buildroot}%{_libexecdir}/upower/integration-test.py %{buildroot}%{_libexecdir}/upower/output_checker.py %{buildroot}%{_libexecdir}/upower/tests %{buildroot}%{_datadir}/installed-tests
+%oreon_autosplit 'skip:%{_sysconfdir}/UPower/UPower.conf' 'devel-docs:%{_datadir}/gtk-doc'
 
 %check
 %oreon_meson_test
@@ -99,33 +90,16 @@ done
 %postun
 %systemd_postun_with_restart upower.service
 
-%files -f upower.lang
+%oreon_files
 %license COPYING
 %doc NEWS README.md
-%{_bindir}/upower
-%{_libexecdir}/upowerd
-%{_libdir}/libupower-glib.so.3*
-%{_unitdir}/upower.service
-%{_udevrulesdir}/*.rules
-%{_udevhwdbdir}/*.hwdb
-%{_datadir}/dbus-1/system-services/org.freedesktop.UPower.service
-%{_datadir}/dbus-1/system.d/org.freedesktop.UPower.conf
-%{_datadir}/polkit-1/actions/org.freedesktop.upower.policy
-%{_datadir}/zsh/site-functions/_upower
-%{_mandir}/man1/upower.1*
-%{_mandir}/man8/upowerd.8*
-%{_mandir}/man8/UPower.8*
-%{_sysconfdir}/UPower/
-%{_libdir}/girepository-1.0/UPowerGlib-1.0.typelib
+%dir %{_sysconfdir}/UPower
+%config(noreplace) %{_sysconfdir}/UPower/UPower.conf
+%dir %{_localstatedir}/lib/upower
 
-%files devel
-%{_includedir}/libupower-glib/
-%{_libdir}/libupower-glib.so
-%{_libdir}/pkgconfig/upower-glib.pc
-%{_datadir}/gir-1.0/UPowerGlib-1.0.gir
+%oreon_files devel
 
-%files devel-docs
-%{_datadir}/gtk-doc/html/UPower/
+%oreon_files devel-docs
 
 %changelog
 %autochangelog
