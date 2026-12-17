@@ -50,6 +50,7 @@ BuildRequires: docbook-style-xsl
 BuildRequires: pkgconfig(gdk-pixbuf-2.0)
 BuildRequires: pkgconfig(polkit-agent-1)
 BuildRequires: pkgconfig(wayland-scanner)
+BuildRequires: /usr/bin/fusermount3
 Requires: bubblewrap
 Requires: xdg-dbus-proxy
 Requires: ostree
