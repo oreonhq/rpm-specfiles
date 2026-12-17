@@ -14,6 +14,7 @@ Summary:        Qt 6 bindings for GPGME
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            https://gnupg.org/software/gpgme/index.html
 Source0:        https://www.gnupg.org/ftp/gcrypt/qgpgme/%{name}-%{version}.tar.xz
+Patch0:         0001-Avoid-assertion-on-empty-string-or-trailing-delimite.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
