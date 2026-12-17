@@ -29,12 +29,18 @@ Patch20:        spidermonkey_checks_disable.patch
 Patch21:        d497aa4.patch
 Patch22:        014-rust-target.patch
 Patch23:        015-drop-rustc-validation.patch
+Patch24:        017-no-lto-readelf.patch
+Patch25:        fixup-public-usage.patch
+Patch26:        llvm23.patch
+Patch27:        python314.patch
+Patch28:        rust-lto.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cargo
 BuildRequires:  clang
 BuildRequires:  clang-devel
 BuildRequires:  llvm
+BuildRequires:  lld
 BuildRequires:  rust
 BuildRequires:  rustfmt
 BuildRequires:  cbindgen
@@ -84,28 +90,41 @@ sed -i 's/icu-i18n/icu-uc &/' js/moz.configure
 %build
 export M4=m4
 export AWK=awk
-export AC_MACRODIR=./build/autoconf/
+export SHELL=/usr/bin/sh
+export AS=%{__cc}
+export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=system
+export MOZBUILD_STATE_PATH=$PWD/.mozbuild
+export MOZ_OBJDIR=$PWD/objdir
+export MOZ_MAKE_FLAGS=%{_smp_mflags}
 export RUST_TARGET=%{_target_cpu}-unknown-linux-gnu
 
-pushd js/src/
-%configure \
+mkdir -p objdir
+cd objdir
+../mach configure \
+  --prefix=%{_prefix} \
+  --libdir=%{_libdir} \
+  --enable-application=js \
+  --disable-hardening \
+  --disable-install-strip \
+  --disable-strip \
+  --enable-linker=lld \
+  --enable-optimize \
+  --enable-release \
+  %{?_lto_cflags:--enable-lto=cross} \
   --with-system-icu \
   --with-system-zlib \
-  --disable-tests \
-  --disable-strip \
-  --with-intl-api \
+  --enable-ctypes \
   --enable-readline \
   --enable-shared-js \
-  --enable-optimize \
+  --enable-system-ffi \
+  --with-intl-api \
+  --disable-tests \
   --disable-debug \
-  --enable-pie \
   --disable-jemalloc
-
-%make_build
+../mach build --priority normal
 
 %install
-pushd js/src/
-%make_install
+make -C objdir install DESTDIR=%{buildroot}
 
 chmod -x %{buildroot}%{_libdir}/pkgconfig/*.pc
 
@@ -155,8 +174,8 @@ chmod -x %{buildroot}%{_includedir}/mozjs-%{major}/js-config.h
 
 %check
 pushd js/src/
-%{python3} tests/jstests.py -d -s -t 2400 --exclude-file=known_failures.txt --no-progress --wpt=disabled ../../js/src/dist/bin/js%{major}
-%{python3} jit-test/jit_test.py -s -t 2400 --no-progress ../../js/src/dist/bin/js%{major} basic
+%{python3} tests/jstests.py -d -s -t 2400 --exclude-file=known_failures.txt --no-progress --wpt=disabled ../../objdir/dist/bin/js%{major}
+%{python3} jit-test/jit_test.py -s -t 2400 --no-progress ../../objdir/dist/bin/js%{major} basic
 
 %files
 %doc js/src/README.html
