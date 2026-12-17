@@ -9,7 +9,7 @@
 
 Name:           pkcs11-helper
 Version:        1.30.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Helper library for multiple PKCS#11 providers
 License:        GPL-2.0-only OR BSD-3-Clause
 URL:            https://github.com/OpenSC/pkcs11-helper
@@ -24,8 +24,6 @@ BuildRequires:  clang
 BuildRequires:  gcc
 BuildRequires:  pkgconf
 BuildRequires:  pkgconfig(openssl)
-BuildRequires:  pkgconfig(gnutls)
-BuildRequires:  pkgconfig(nss)
 BuildRequires:  make
 
 %description
