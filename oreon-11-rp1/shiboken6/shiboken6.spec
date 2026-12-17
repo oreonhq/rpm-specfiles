@@ -66,28 +66,18 @@ Headers, pkg-config, and CMake config files for shiboken6.
 %install
 %cmake_install
 %py3_shebang_fix %{buildroot}%{_bindir}/shiboken_tool.py
+%oreon_autosplit
 
 %check
 %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.shiboken6.md README.shiboken6-generator.md
-%{_bindir}/shiboken6
-%{_bindir}/shiboken_tool.py
-%{_libdir}/libshiboken6*.so.*
-%{python3_sitearch}/shiboken6/
-%{python3_sitearch}/shiboken6_generator/
 
-%files devel
-%{_libdir}/libshiboken6*.so
-%{_libdir}/cmake/Shiboken6/
-%{_libdir}/cmake/Shiboken6Tools/
-%{_libdir}/pkgconfig/shiboken6*.pc
-%{_includedir}/shiboken6/
-%{_prefix}/shiboken6/
+%oreon_files devel
 
 %changelog
 %autochangelog
