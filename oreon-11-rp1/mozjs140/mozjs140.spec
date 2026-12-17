@@ -50,6 +50,7 @@ BuildRequires:  nasm
 BuildRequires:  libicu-devel
 BuildRequires:  perl-devel
 BuildRequires:  pkgconfig(libffi)
+BuildRequires:  pkgconfig(nspr)
 BuildRequires:  pkgconfig(zlib)
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -112,6 +113,7 @@ cd objdir
   --enable-release \
   %{?_lto_cflags:--enable-lto=cross} \
   --with-system-icu \
+  --with-system-nspr \
   --with-system-zlib \
   --enable-ctypes \
   --enable-readline \
