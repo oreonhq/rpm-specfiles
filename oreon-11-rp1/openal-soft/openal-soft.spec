@@ -15,7 +15,6 @@ License:        LGPL-2.0-or-later AND BSD-3-Clause AND GPL-2.0-or-later AND Apac
 URL:            https://openal-soft.org/
 VCS:            https://github.com/kcat/openal-soft
 Source0:        https://github.com/kcat/openal-soft/archive/%{version}/%{name}-%{version}.tar.gz
-Patch:          0001-Unbundle-fmt.diff
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -24,7 +23,6 @@ BuildRequires: gcc-c++
 BuildRequires:  cmake
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(alsa)
-BuildRequires:  pkgconfig(fmt)
 BuildRequires:  pkgconfig(jack)
 BuildRequires:  pkgconfig(libavcodec)
 BuildRequires:  pkgconfig(libpulse)
