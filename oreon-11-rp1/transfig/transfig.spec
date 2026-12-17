@@ -19,6 +19,7 @@ Source0:        https://downloads.sourceforge.net/project/mcj/fig2dev-%{version}
 
 Patch:          0001-Avoid-integer-overflow.patch
 Patch:          0002-Fix-invalid-value-passed-to-strchr.patch
+Patch:          fig2dev-3.2.9a-prototypes.patch
 
 Requires:       ghostscript
 Requires:       bc
