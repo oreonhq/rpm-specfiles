@@ -65,6 +65,7 @@ Headers, pkg-config, and CMake config files for shiboken6.
 
 %install
 %cmake_install
+%py3_shebang_fix %{buildroot}%{_bindir}/shiboken_tool.py
 
 %check
 %ctest
