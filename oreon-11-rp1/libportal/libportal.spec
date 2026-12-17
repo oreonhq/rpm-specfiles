@@ -94,6 +94,7 @@ Requires: qt6-qtbase-devel%{?_isa}
 
 %install
 %meson_install
+%oreon_autosplit 'gtk3-devel:%{_libdir}/libportal-gtk3.so' 'gtk3-devel:%{_libdir}/pkgconfig/libportal-gtk3.pc' 'gtk3-devel:%{_datadir}/gir-1.0/XdpGtk3-1.0.gir' 'gtk3-devel:%{_datadir}/vala/vapi/libportal-gtk3.*' 'gtk3:%{_libdir}/libportal-gtk3.so.*' 'gtk3:%{_libdir}/girepository-1.0/XdpGtk3-1.0.typelib' 'gtk4-devel:%{_libdir}/libportal-gtk4.so' 'gtk4-devel:%{_libdir}/pkgconfig/libportal-gtk4.pc' 'gtk4-devel:%{_datadir}/gir-1.0/XdpGtk4-1.0.gir' 'gtk4-devel:%{_datadir}/vala/vapi/libportal-gtk4.*' 'gtk4:%{_libdir}/libportal-gtk4.so.*' 'gtk4:%{_libdir}/girepository-1.0/XdpGtk4-1.0.typelib' 'qt6-devel:%{_includedir}/libportal-qt6' 'qt6-devel:%{_libdir}/libportal-qt6.so' 'qt6-devel:%{_libdir}/pkgconfig/libportal-qt6.pc' 'qt6:%{_libdir}/libportal-qt6.so.*'
 
 %check
 %meson_test
@@ -103,51 +104,23 @@ Requires: qt6-qtbase-devel%{?_isa}
 %ldconfig_scriptlets gtk4
 %ldconfig_scriptlets qt6
 
-%files
+%oreon_files
 %license COPYING
 %doc NEWS README.md
-%{_libdir}/libportal.so.1*
-%{_libdir}/girepository-1.0/Xdp-1.0.typelib
 
-%files devel
-%{_includedir}/libportal/
-%{_libdir}/libportal.so
-%{_libdir}/pkgconfig/libportal.pc
-%{_datadir}/gir-1.0/Xdp-1.0.gir
-%{_datadir}/vala/vapi/libportal.vapi
-%{_datadir}/vala/vapi/libportal.deps
-%{_datadir}/doc/libportal/
+%oreon_files devel
 
-%files gtk3
-%{_libdir}/libportal-gtk3.so.1*
-%{_libdir}/girepository-1.0/XdpGtk3-1.0.typelib
+%oreon_files gtk3
 
-%files gtk3-devel
-%{_libdir}/libportal-gtk3.so
-%{_libdir}/pkgconfig/libportal-gtk3.pc
-%{_datadir}/gir-1.0/XdpGtk3-1.0.gir
-%{_datadir}/vala/vapi/libportal-gtk3.vapi
-%{_datadir}/vala/vapi/libportal-gtk3.deps
+%oreon_files gtk3-devel
 
-%files gtk4
-%{_libdir}/libportal-gtk4.so.1*
-%{_libdir}/girepository-1.0/XdpGtk4-1.0.typelib
+%oreon_files gtk4
 
-%files gtk4-devel
-%{_libdir}/libportal-gtk4.so
-%{_libdir}/pkgconfig/libportal-gtk4.pc
-%{_datadir}/gir-1.0/XdpGtk4-1.0.gir
-%{_datadir}/vala/vapi/libportal-gtk4.vapi
-%{_datadir}/vala/vapi/libportal-gtk4.deps
+%oreon_files gtk4-devel
 
-%files qt6
-%{_libdir}/libportal-qt6.so.1*
+%oreon_files qt6
 
-%files qt6-devel
-%{_includedir}/libportal-qt6/
-%{_libdir}/libportal-qt6.so
-%{_libdir}/pkgconfig/libportal-qt6.pc
-%{_libdir}/cmake/libportal/
+%oreon_files qt6-devel
 
 %changelog
 %autochangelog
