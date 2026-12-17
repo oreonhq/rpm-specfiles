@@ -103,7 +103,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %meson_install
-%find_lang flatpak --all-name
+%oreon_autosplit
 
 %pre
 %sysusers_create_compat %{buildroot}%{_sysusersdir}/flatpak.conf
@@ -122,40 +122,11 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %postun
 %systemd_postun_with_restart flatpak-system-helper.service
 
-%files -f flatpak.lang
+%oreon_files
 %license COPYING
 %doc NEWS README.md
-%{_bindir}/flatpak
-%{_bindir}/flatpak-*
-%{_libexecdir}/flatpak*
-%{_libdir}/libflatpak.so.0*
-%{_libdir}/girepository-1.0/Flatpak-1.0.typelib
-%{_unitdir}/*
-%{_userunitdir}/*
-%{_prefix}/lib/systemd/system-environment-generators/*
-%{_prefix}/lib/systemd/user-environment-generators/*
-%{_sysusersdir}/*
-%{_tmpfilesdir}/*
-%{_datadir}/flatpak/
-%{_datadir}/dbus-1/services/*
-%{_datadir}/dbus-1/system-services/*
-%{_datadir}/dbus-1/system.d/*
-%{_datadir}/polkit-1/actions/*
-%{_datadir}/polkit-1/rules.d/*
-%{_datadir}/bash-completion/completions/flatpak
-%{_datadir}/zsh/site-functions/_flatpak
-%{_datadir}/fish/vendor_completions.d/flatpak.fish
-%{_datadir}/metainfo/*
-%{_mandir}/man1/flatpak*
-%{_mandir}/man5/flatpak*
-%dir %{_localstatedir}/lib/flatpak
 
-%files devel
-%{_includedir}/flatpak/
-%{_libdir}/libflatpak.so
-%{_libdir}/pkgconfig/flatpak.pc
-%{_datadir}/gir-1.0/Flatpak-1.0.gir
-%{_datadir}/gtk-doc/html/flatpak/
+%oreon_files devel
 
 %changelog
 %autochangelog
