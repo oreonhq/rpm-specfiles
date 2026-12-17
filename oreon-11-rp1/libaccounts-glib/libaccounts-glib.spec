@@ -52,29 +52,18 @@ Headers, typelibs, and the pkg-config file for libaccounts-glib.
 
 %install
 %meson_install
+%oreon_autosplit
 
 %check
 dbus-run-session -- %{__meson} test -C %{_vpath_builddir} --num-processes %{_smp_build_ncpus} --print-errorlogs
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md
-%{_bindir}/ag-backup
-%{_bindir}/ag-tool
-%{_libdir}/libaccounts-glib.so.0*
-%{_libdir}/girepository-1.0/
-%{_datadir}/xml/accounts/
-%{_datadir}/dbus-1/
 
-%files devel
-%{_includedir}/libaccounts-glib/
-%{_libdir}/libaccounts-glib.so
-%{_libdir}/pkgconfig/libaccounts-glib.pc
-%{_datadir}/gir-1.0/
-%{_datadir}/vala/vapi/
-%{_datadir}/gettext/its/
+%oreon_files devel
 
 %changelog
 %autochangelog
