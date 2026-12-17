@@ -43,6 +43,9 @@ BuildRequires: python3
 BuildRequires: python-dbus
 BuildRequires: python3-gobject
 BuildRequires: python3-dbusmock
+BuildRequires: dbus-daemon
+BuildRequires: python3-packaging
+BuildRequires: umockdev
 Requires: systemd
 
 %description
