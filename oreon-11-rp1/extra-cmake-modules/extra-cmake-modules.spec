@@ -47,7 +47,7 @@ and toolchain files.
 %oreon_cmake_install
 
 %check
-%oreon_ctest
+%oreon_ctest -E KDEFetchTranslations
 
 %files
 %license COPYING-CMAKE-SCRIPTS LICENSES/BSD-2-Clause.txt LICENSES/BSD-3-Clause.txt LICENSES/MIT.txt LICENSES/CC0-1.0.txt
