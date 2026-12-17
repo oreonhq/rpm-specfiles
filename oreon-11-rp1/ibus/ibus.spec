@@ -98,7 +98,8 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete -print
-%find_lang ibus --all-name
+mv %{buildroot}%{_datadir}/bash-completion/completions/ibus.bash %{buildroot}%{_datadir}/bash-completion/completions/ibus
+%oreon_autosplit 'gtk2:%{_libdir}/gtk-2.0' 'gtk3:%{_libdir}/gtk-3.0' 'gtk4:%{_libdir}/gtk-4.0'
 
 %check
 %if %{with check}
@@ -107,47 +108,17 @@ make check
 
 %ldconfig_scriptlets
 
-%files -f ibus.lang
+%oreon_files
 %license COPYING COPYING.unicode
 %doc AUTHORS NEWS README
-%{_bindir}/ibus
-%{_bindir}/ibus-daemon
-%{_bindir}/ibus-setup
-%{_bindir}/ibus-engine
-%{_libexecdir}/ibus-*
-%{_libdir}/libibus-1.0.so.5*
-%{_libdir}/girepository-1.0/IBus-1.0.typelib
-%{_userunitdir}/*
-%{_datadir}/ibus/
-%{_datadir}/applications/*.desktop
-%{_datadir}/glib-2.0/schemas/*
-%{_datadir}/dbus-1/services/*
-%{_datadir}/icons/hicolor/*/apps/ibus*
-%{_datadir}/metainfo/*
-%{_datadir}/bash-completion/completions/ibus
-%{_mandir}/man1/ibus.1*
-%{_mandir}/man1/ibus-daemon.1*
-%{_mandir}/man1/ibus-setup.1*
-%{_mandir}/man5/ibus.5*
-%{python3_sitelib}/gi/overrides/IBus.py*
 
-%files gtk2
-%{_libdir}/gtk-2.0/*/immodules/im-ibus.so
+%oreon_files gtk2
 
-%files gtk3
-%{_libdir}/gtk-3.0/*/immodules/im-ibus.so
+%oreon_files gtk3
 
-%files gtk4
-%{_libdir}/gtk-4.0/*/immodules/libim-ibus.so
+%oreon_files gtk4
 
-%files devel
-%{_includedir}/ibus-1.0/
-%{_libdir}/libibus-1.0.so
-%{_libdir}/pkgconfig/ibus-1.0.pc
-%{_datadir}/gir-1.0/IBus-1.0.gir
-%{_datadir}/vala/vapi/ibus-1.0.vapi
-%{_datadir}/vala/vapi/ibus-1.0.deps
-%{_datadir}/gtk-doc/html/ibus/
+%oreon_files devel
 
 %changelog
 %autochangelog
