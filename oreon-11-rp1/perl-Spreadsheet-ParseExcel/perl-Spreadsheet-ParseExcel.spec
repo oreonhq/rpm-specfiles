@@ -144,9 +144,9 @@ mkdir -p %{buildroot}%{_libexecdir}/%{name}
 cp -a t %{buildroot}%{_libexecdir}/%{name}
 %if %{with perl_Spreadsheet_ParseExcel_enables_extra_test}
 cp -a META.yml t %{buildroot}%{_libexecdir}/%{name}
-%endif
 # Remove tests that expect modules in a current working directory
 rm %{buildroot}%{_libexecdir}/%{name}/t/90_pod.t
+%endif
 cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
 #!/bin/bash
 set -e
