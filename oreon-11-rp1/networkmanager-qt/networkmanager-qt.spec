@@ -25,6 +25,7 @@ BuildRequires:  pkgconf
 BuildRequires:  pkgconfig(libnm)
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: dbus-daemon
 Requires:       NetworkManager
 
 %description
@@ -50,23 +51,18 @@ Headers and CMake config files for networkmanager-qt.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
-%ctest
+dbus-run-session -- %ctest -j1
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6NetworkManagerQt.so.6*
-%{_qt6_archdatadir}/qml/org/kde/networkmanager/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6NetworkManagerQt/
+%oreon_files devel
 
 %changelog
 %autochangelog
