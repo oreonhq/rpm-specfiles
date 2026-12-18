@@ -37,7 +37,7 @@ This Phonon backend plays audio and video through libmpv.
 
 %install
 %cmake_install
-%oreon_autosplit
+%oreon_filelist
 
 %oreon_files
 %license COPYING.LIB
