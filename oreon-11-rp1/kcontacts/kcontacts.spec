@@ -29,8 +29,7 @@ BuildRequires:  kcoreaddons-devel
 BuildRequires:  ki18n-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
-BuildRequires: xorg-server
-
+BuildRequires: xwayland-run
 %description
 KDE Frameworks library implementing an address book API.
 
@@ -57,7 +56,7 @@ Headers and CMake config files for kcontacts.
 
 
 %check
-xvfb-run -a %ctest -E "kcontacts-addresstest"
+wlheadless-run -- %ctest -E "kcontacts-addresstest"
 
 %ldconfig_scriptlets
 
