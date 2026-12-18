@@ -51,6 +51,7 @@ Headers and CMake config files for kstatusnotifieritem.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -58,19 +59,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6StatusNotifierItem.so.6*
-%{_datadir}/dbus-1/interfaces/*StatusNotifier*.xml
-%{_datadir}/qlogging-categories6/
 
-%{python3_sitearch}/KStatusNotifierItem*
-
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6StatusNotifierItem/
+%oreon_files devel
 
 %changelog
 %autochangelog
