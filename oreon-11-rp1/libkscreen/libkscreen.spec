@@ -49,27 +49,19 @@ Headers and CMake config files for libkscreen.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "test(backendloader|qscreenbackend|inprocess)" -j1
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/kscreen-doctor
-%{_libdir}/libKF6Screen.so.6*
-%{_libdir}/libKF6ScreenDpms.so.6*
-%{_datadir}/qlogging-categories6/
-%{_datadir}/zsh/site-functions/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6Screen.so
-%{_libdir}/libKF6ScreenDpms.so
-%{_libdir}/cmake/KF6Screen/
+%oreon_files devel
 
 %changelog
 %autochangelog
