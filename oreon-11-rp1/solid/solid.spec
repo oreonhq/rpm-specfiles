@@ -54,26 +54,19 @@ Headers and CMake config files for solid.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 %ctest
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6Solid.so.6*
-%{_bindir}/solid-hardware6
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Solid/
-%{_libdir}/qt6/mkspecs/modules/qt_Solid.pri
+%oreon_files devel
 
 %changelog
 %autochangelog
