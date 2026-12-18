@@ -59,31 +59,18 @@ Headers and CMake config files for kirigami-addons.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_qt6_archdatadir}/qml/org/kde/kirigamiaddons/
-%{_qt6_archdatadir}/qml/org/kde/kirigamiaddonsformcard/
-%{_qt6_archdatadir}/qml/org/kde/kirigamiaddonssettings/
-%{_qt6_archdatadir}/qml/org/kde/kirigamiaddonsstatefulapp/
-%{_qt6_archdatadir}/qml/org/kde/kirigamiaddonstreeview/
-%{_qt6_archdatadir}/qml/org/kde/kirigamiaddonsdelegates/
-%{_qt6_archdatadir}/qml/org/kde/kirigamiaddonscomponents/
-%{_qt6_archdatadir}/qml/org/kde/kirigamiaddonsdateandtime/
-%{_qt6_archdatadir}/qml/org/kde/kirigamiaddonslabs/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KirigamiAddons/
-%{_includedir}/kirigami-addons/
-%{_libdir}/cmake/KFKirigamiAddons/
+%oreon_files devel
 
 %changelog
 %autochangelog
