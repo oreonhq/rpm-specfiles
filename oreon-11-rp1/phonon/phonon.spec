@@ -52,6 +52,7 @@ Headers and CMake config files for phonon.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -59,22 +60,10 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING.LIB COPYING
-%{_bindir}/phononsettings
-%{_libdir}/libphonon4qt6.so.*
-%{_libdir}/libphonon4qt6experimental.so.*
-%{_libdir}/qt6/plugins/designer/
-%{_datadir}/phonon4qt6/
-%{_datadir}/applications/
 
-%files devel
-%{_includedir}/phonon4qt6/
-%{_libdir}/libphonon4qt6.so
-%{_libdir}/libphonon4qt6experimental.so
-%{_libdir}/cmake/Phonon4Qt6/
-%{_libdir}/cmake/phonon4qt6/
-%{_libdir}/pkgconfig/phonon4qt6.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
