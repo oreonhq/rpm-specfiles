@@ -65,7 +65,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %oreon_files
 %license COPYING
-%doc README.md
+%doc NEWS.md README.md
 
 %oreon_files devel
 
