@@ -49,6 +49,11 @@ BuildRequires:  pkgconfig(xcb-xfixes)
 BuildRequires:  pkgconfig(xcursor)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  xwayland
+BuildRequires: pkgconfig(libevdev)
+BuildRequires: pkgconfig(x11-xcb)
+BuildRequires: pkgconfig(xcb-shm)
+BuildRequires: pkgconfig(xcb-xkb)
+BuildRequires: pkgconfig(libxml-2.0)
 
 %description
 Weston is the reference implementation of a Wayland compositor.
