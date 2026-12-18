@@ -55,27 +55,12 @@ Bluetooth integration for the Plasma desktop.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
-%check
-%if %{with check}
-export QT_QPA_PLATFORM=offscreen
-%ctest
-%endif
-
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/knotifications6/
-%{_datadir}/metainfo/
-%{_datadir}/plasma/
-%{_datadir}/qlogging-categories6/
-%{_userunitdir}/
 
 %changelog
 %autochangelog
