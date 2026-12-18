@@ -38,7 +38,7 @@ BuildRequires:  knotifications-devel
 BuildRequires:  kpackage-devel
 BuildRequires:  ksvg-devel
 BuildRequires:  plasma-activities-devel
-BuildRequires:  plasma-wayland-protocols
+BuildRequires:  plasma-wayland-protocols-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtsvg-devel
