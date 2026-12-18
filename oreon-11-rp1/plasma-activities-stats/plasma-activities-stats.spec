@@ -28,6 +28,7 @@ BuildRequires:  kcoreaddons-devel
 BuildRequires:  plasma-activities-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires: dbus-daemon
+BuildRequires: kactivitymanagerd
 
 %description
 A library for accessing usage statistics collected by the KDE activity manager.
