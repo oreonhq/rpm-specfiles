@@ -15,6 +15,10 @@ URL:            https://mjpeg.sourceforge.io/
 Source0:        https://downloads.sourceforge.net/mjpeg/%{name}/%{version}/%{name}-%{version}.tar.gz
 Patch:          7b1989861157b1af5b98a797bd7a9080609a31f2.patch
 Patch:          https://sources.debian.org/data/main/m/mjpegtools/1%3A2.1.0%2Bdebian-8.1/debian/patches/10_usr_local.patch
+Patch:          mjpegtools-2.2.1-c++17-register-fix.patch
+Patch:          mjpegtools-2.2.1-c++17-no-auto_ptr-fix.patch
+Patch:          mjpegtools-2.2.1-lto.patch
+Patch:          mjpegtools-2.2.1-puts-c99-configure.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -102,6 +106,7 @@ for f in docs/yuvfps.1 ; do
 done
 
 %build
+export CFLAGS="%{optflags} -std=gnu17"
 %configure --disable-static
 %make_build
 
