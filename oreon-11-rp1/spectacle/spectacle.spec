@@ -73,27 +73,16 @@ A screenshot and screen recording utility for Plasma.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/spectacle
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/dbus-1/
-%{_datadir}/icons/
-%{_datadir}/kglobalaccel/
-%{_datadir}/knotifications6/
-%{_datadir}/metainfo/
-%{_datadir}/qlogging-categories6/
-%{_userunitdir}/
 
 %changelog
 %autochangelog
