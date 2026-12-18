@@ -38,8 +38,7 @@ BuildRequires:  kservice-devel
 BuildRequires:  prison-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
-BuildRequires: xorg-server
-
+BuildRequires: xwayland-run
 Requires:       accounts-qml-module
 Requires:       kcmutils
 Requires:       kitemmodels
@@ -70,7 +69,7 @@ Headers and CMake config files for purpose.
 
 
 %check
-xvfb-run -a %ctest -E "(menutest|alternativesmodeltest)"
+wlheadless-run -- %ctest -E "(menutest|alternativesmodeltest)"
 
 %ldconfig_scriptlets
 
