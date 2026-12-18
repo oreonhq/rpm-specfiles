@@ -75,7 +75,7 @@ mv %{_builddir}/%{name}.files.new %{_builddir}/%{name}.files
 
 %oreon_files
 %license COPYING.LIB
-%doc AUTHORS NEWS
+%doc README AUTHORS NEWS
 
 %oreon_files devel
 
