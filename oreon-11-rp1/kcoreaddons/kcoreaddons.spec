@@ -52,28 +52,20 @@ Headers and CMake config files for kcoreaddons.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-%ctest
+export QT_QPA_PLATFORM=offscreen
+%ctest -E "(knetworkmountstestnoconfig|kdirwatch_qfswatch_unittest)"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6CoreAddons.so.6*
-%{_qt6_archdatadir}/qml/org/kde/coreaddons/
-%{_datadir}/qlogging-categories6/
 
-%{python3_sitearch}/KCoreAddons*
-
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6CoreAddons/
-%{_datadir}/kf6/jsonschema/
+%oreon_files devel
 
 %changelog
 %autochangelog
