@@ -19,7 +19,7 @@ BuildRequires: gcc
 BuildRequires: pkgconfig
 BuildRequires: gettext
 BuildRequires: gtk-doc
-BuildRequires: gobject-introspection
+BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: xmlto
 BuildRequires: python3
 BuildRequires: pkgconfig(gio-unix-2.0)
