@@ -27,6 +27,7 @@ BuildRequires:  python3
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires: iso-codes
+BuildRequires: glibc-langpack-fr
 Requires:       iso-codes
 
 %description
