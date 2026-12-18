@@ -64,8 +64,8 @@ Headers and CMake config files for kwallet.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -73,24 +73,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/kwallet-query
-%{_libexecdir}/kf6/kwalletd6
-%{_libexecdir}/kf6/ksecretd
-%{_libdir}/libKF6Wallet.so.6*
-%{_libdir}/libKF6WalletBackend.so.6*
-%{_datadir}/qlogging-categories6/
-%{_datadir}/dbus-1/
-%{_userunitdir}/
-%{_datadir}/xdg-desktop-portal/
-%{_datadir}/applications/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Wallet/
+%oreon_files devel
 
 %changelog
 %autochangelog
