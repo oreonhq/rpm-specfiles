@@ -41,6 +41,7 @@ GNOME JavaScript
 
 %install
 %oreon_meson_install
+rm -rf %{buildroot}%{_libexecdir}/installed-tests %{buildroot}%{_libdir}/installed-tests %{buildroot}%{_datadir}/installed-tests
 %oreon_filelist
 
 %files -f %{_builddir}/%{name}.files
