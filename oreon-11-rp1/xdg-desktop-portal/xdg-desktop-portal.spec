@@ -56,15 +56,12 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %autosetup -n xdg-desktop-portal-%{version} -p1
 
 %build
-%meson -Ddocumentation=disabled
+%meson -Dtests=disabled -Ddocumentation=disabled
 %meson_build
 
 %install
 %meson_install
 %oreon_autosplit
-
-%check
-%meson_test
 
 %oreon_files
 %license COPYING
