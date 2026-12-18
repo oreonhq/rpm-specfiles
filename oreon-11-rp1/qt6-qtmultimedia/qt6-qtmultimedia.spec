@@ -128,6 +128,7 @@ for prl_file in *.prl ; do
   fi
 done
 popd
+rm -r %{buildroot}%{_qt6_archdatadir}/mkspecs/features/ios/add_ios_ffmpeg_libraries.prf
 %oreon_autosplit %{?examples:examples:%{_qt6_examplesdir}}
 main=%{_builddir}/%{name}.files
 devel=%{_builddir}/%{name}-devel.files
@@ -135,7 +136,6 @@ grep -E '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" >> "$devel" || true
 grep -Ev '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" > "$main.new"
 mv "$main.new" "$main"
 
-rm -r %{buildroot}%{_qt6_archdatadir}/mkspecs/features/ios/add_ios_ffmpeg_libraries.prf
 
 %ldconfig_scriptlets
 
