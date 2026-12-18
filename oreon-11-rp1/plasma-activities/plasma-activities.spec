@@ -51,6 +51,7 @@ Headers and CMake config files for plasma-activities.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -58,19 +59,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/plasma-activities-cli6
-%{_libdir}/libPlasmaActivities.so.*
-%{_qt6_archdatadir}/qml/org/kde/activities/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/PlasmaActivities/
-%{_includedir}/plasma/activities/
-%{_libdir}/libPlasmaActivities.so
-%{_libdir}/cmake/PlasmaActivities/
+%oreon_files devel
 
 %changelog
 %autochangelog
