@@ -27,6 +27,7 @@ BuildRequires:  kconfig-devel
 BuildRequires:  kcoreaddons-devel
 BuildRequires:  plasma-activities-devel
 BuildRequires:  qt6-qtdeclarative-devel
+BuildRequires: dbus-daemon
 
 %description
 A library for accessing usage statistics collected by the KDE activity manager.
@@ -51,24 +52,19 @@ Headers and CMake config files for plasma-activities-stats.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libPlasmaActivitiesStats.so.*
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/PlasmaActivitiesStats/
-%{_includedir}/plasmaactivitiesstats/
-%{_libdir}/libPlasmaActivitiesStats.so
-%{_libdir}/cmake/PlasmaActivitiesStats/
+%oreon_files devel
 
 %changelog
 %autochangelog
