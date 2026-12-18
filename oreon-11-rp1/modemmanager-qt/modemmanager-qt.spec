@@ -24,6 +24,7 @@ BuildRequires:  extra-cmake-modules
 BuildRequires:  pkgconf
 BuildRequires:  pkgconfig(mm-glib)
 BuildRequires:  qt6-qttools-devel
+BuildRequires: dbus-daemon
 Requires:       ModemManager
 
 %description
@@ -49,22 +50,18 @@ Headers and CMake config files for modemmanager-qt.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
-%ctest
+dbus-run-session -- %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6ModemManagerQt.so.6*
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6ModemManagerQt/
+%oreon_files devel
 
 %changelog
 %autochangelog
