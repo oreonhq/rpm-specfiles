@@ -100,6 +100,7 @@ Headers, typesystem files, pkg-config, and CMake config for PySide6.
 
 %install
 %cmake_install
+%py3_shebang_fix %{buildroot}%{_bindir}/pyside_tool.py %{buildroot}%{_bindir}/qtpy2cpp_lib/tests/baseline/basic_test.py
 %oreon_autosplit
 
 %check
