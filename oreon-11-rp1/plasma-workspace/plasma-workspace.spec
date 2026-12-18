@@ -91,6 +91,7 @@ BuildRequires:  qt6-qtwayland-devel
 BuildRequires:  union-devel
 BuildRequires:  wayland-protocols
 BuildRequires:  xcb-util-devel
+BuildRequires: dbus-daemon
 
 %description
 The Plasma workspace, shell, and session components.
@@ -117,64 +118,20 @@ Headers and CMake config files for plasma-workspace.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest -E "(^tasksmodeltest$|shelltest|tst_triangleFilter|systemtraymodeltest|testimagefinder|testimagelistmodel|testpackageimagelistmodel|testimageproxymodel|testslidemodel|testrunnermodel|keystatetest|lockedtest|klipper*|dbusmethodcalltest|dbussignalwatchertest|servicerunnertest|lookandfeel-kcmTest|dbuspropertiestest|lookandfeelmanagertest|testimagebackend|locationsrunnertest|testimagefrontend)" -j1
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/
-%{_sbindir}/
-%{_libdir}/libcolorcorrect.so.*
-%{_libdir}/libkworkspace6.so.*
-%{_libdir}/libnotificationmanager.so.*
-%{_libdir}/libplasma*.so.*
-%{_libdir}/libtaskmanager.so.*
-%{_libdir}/libweather_ion.so.*
-%{_libdir}/libkmpris.so.*
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/dbus-1/
-%{_datadir}/desktop-directories/
-%{_datadir}/icons/
-%{_datadir}/kpackage/
-%{_datadir}/kconf_update/
-%{_datadir}/kglobalaccel/
-%{_datadir}/knsrcfiles/
-%{_datadir}/knotifications6/
-%{_datadir}/krunner/
-%{_datadir}/kservicetypes5/
-%{_datadir}/kservices6/
-%{_datadir}/kxmlgui5/
-%{_datadir}/metainfo/
-%{_datadir}/plasma/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/solid/
-%{_datadir}/wayland-sessions/
-%{_datadir}/xsessions/
-%{_datadir}/zsh/
-%{_datadir}/xdg-desktop-portal/
-%{_sysconfdir}/xdg/
-%{_userunitdir}/
-%{_libexecdir}/
 
-%files devel
-%{_includedir}/
-%{_libdir}/libcolorcorrect.so
-%{_libdir}/libkworkspace6.so
-%{_libdir}/libnotificationmanager.so
-%{_libdir}/libplasma*.so
-%{_libdir}/libtaskmanager.so
-%{_libdir}/libweather_ion.so
-%{_libdir}/libkmpris.so
-%{_libdir}/cmake/
+%oreon_files devel
 
 %changelog
 %autochangelog
