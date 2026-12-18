@@ -37,19 +37,18 @@ QML bindings for the Accounts-SSO and SignOn-SSO stack.
 %autosetup -n accounts-qml-module-%{commit} -p1
 
 %build
-%qmake_qt6 PREFIX=%{_prefix} LIBDIR=%{_libdir}
+%qmake_qt6 PREFIX=%{_prefix} LIBDIR=%{_libdir} CONFIG+=no_docs
 %make_build
 
 %install
 export QT_QPA_PLATFORM=offscreen
 %make_install INSTALL_ROOT=%{buildroot}
 rm -f %{buildroot}%{_bindir}/tst_plugin
+%oreon_autosplit
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md
-%{_qt6_archdatadir}/qml/SSO/OnlineAccounts/
-%{_datadir}/accounts-qml-module/
 
 %changelog
 %autochangelog
