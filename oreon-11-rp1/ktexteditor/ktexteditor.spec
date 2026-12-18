@@ -68,7 +68,7 @@ Headers and CMake config files for ktexteditor.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- %ctest -E "katedocument_test" -j1
+dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process -E "katedocument_test" -j1
 
 %ldconfig_scriptlets
 
