@@ -10,7 +10,7 @@
 
 Name:           assimp
 Version:        6.0.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Library to import various 3D model formats into applications
 
 License:        BSD-3-Clause AND MIT AND BSL-1.0 AND Unlicense AND Zlib
@@ -67,6 +67,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: poly2tri-devel
 Requires: pugixml-devel
 Requires: zlib-devel
+Requires: pkgconfig(minizip)
 
 %description devel
 This package contains the header files and libraries
