@@ -57,28 +57,16 @@ Headers and CMake config files for ksvg.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
-
-%check
-%if %{with check}
-export QT_QPA_PLATFORM=offscreen
-%ctest
-%endif
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6Svg.so.6*
-%{_qt6_archdatadir}/qml/org/kde/ksvg/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Svg/
+%oreon_files devel
 
 %changelog
 %autochangelog
