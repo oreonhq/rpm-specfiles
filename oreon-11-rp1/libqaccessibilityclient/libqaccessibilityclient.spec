@@ -53,7 +53,7 @@ Headers and CMake config files for libqaccessibilityclient.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- %ctest -E libkdeaccessibilityclient-tst_accessibilityclient
+dbus-run-session -- \%ctest -E libkdeaccessibilityclient-tst_accessibilityclient
 
 %ldconfig_scriptlets
 
