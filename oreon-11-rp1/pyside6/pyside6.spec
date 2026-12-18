@@ -98,6 +98,7 @@ Headers, typesystem files, pkg-config, and CMake config for PySide6.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -105,20 +106,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.pyside6.md
-%{_bindir}/pyside6-*
-%{_libdir}/libpyside6*.so.*
-%{python3_sitearch}/PySide6/
-%{_datadir}/PySide6/
 
-%files devel
-%{_libdir}/libpyside6*.so
-%{_libdir}/cmake/PySide6/
-%{_libdir}/pkgconfig/pyside6*.pc
-%{_includedir}/PySide6/
-%{_prefix}/PySide6/
+%oreon_files devel
 
 %changelog
 %autochangelog
