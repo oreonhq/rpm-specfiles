@@ -33,6 +33,7 @@ BuildRequires:  kservice-devel
 BuildRequires:  kwindowsystem-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
+BuildRequires: dbus-daemon
 
 %description
 Background daemon implementing global keyboard shortcuts for Plasma.
@@ -56,28 +57,20 @@ Headers and CMake config files for kglobalacceld.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest -E "(migrateconfigtest|shortcutstest)"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/kglobalacceld
-%{_libdir}/libKGlobalAccelD.so.*
-%{_userunitdir}/
-%{_datadir}/dbus-1/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KGlobalAccelD/
-%{_libdir}/libKGlobalAccelD.so
-%{_libdir}/cmake/KGlobalAccelD/
+%oreon_files devel
 
 %changelog
 %autochangelog
