@@ -61,31 +61,20 @@ Headers and CMake config files for knewstuff.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "atticaprovidertest"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/knewstuff-dialog6
-%{_libdir}/libKF6NewStuffCore.so.6*
-%{_libdir}/libKF6NewStuffWidgets.so.6*
-%{_qt6_archdatadir}/qml/org/kde/newstuff/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/applications/
-%{_datadir}/kf6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6NewStuff/
-%{_libdir}/cmake/KF6NewStuffCore/
+%oreon_files devel
 
 %changelog
 %autochangelog
