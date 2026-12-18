@@ -62,18 +62,11 @@ tty, curses, Qt, and GNOME 3 frontends, with libsecret support.
 
 %install
 %make_install
+%oreon_autosplit
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS NEWS README
-%{_bindir}/pinentry
-%{_bindir}/pinentry-tty
-%{_bindir}/pinentry-curses
-%{_bindir}/pinentry-gnome3
-%{_bindir}/pinentry-qt
-%{_datadir}/applications/org.gnupg.pinentry-qt.desktop
-%{_datadir}/pixmaps/pinentry.png
-%{_infodir}/pinentry.info*
 
 %changelog
 %autochangelog
