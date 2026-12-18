@@ -59,8 +59,8 @@ Headers and CMake config files for frameworkintegration.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -68,19 +68,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6Style.so.6*
-%{_libexecdir}/kf6/
-%{_libdir}/qt6/plugins/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/knotifications6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6FrameworkIntegration/
+%oreon_files devel
 
 %changelog
 %autochangelog
