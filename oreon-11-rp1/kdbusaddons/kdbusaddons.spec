@@ -24,6 +24,7 @@ BuildRequires:  extra-cmake-modules
 BuildRequires:  pkgconf
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: dbus-daemon
 
 %description
 KDBusAddons provides convenience classes on top of Qt D-Bus, including the kquitapp6 utility.
@@ -47,25 +48,19 @@ Headers and CMake config files for kdbusaddons.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-%ctest
+dbus-run-session -- %ctest
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6DBusAddons.so.6*
-%{_bindir}/kquitapp6
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6DBusAddons/
+%oreon_files devel
 
 %changelog
 %autochangelog
