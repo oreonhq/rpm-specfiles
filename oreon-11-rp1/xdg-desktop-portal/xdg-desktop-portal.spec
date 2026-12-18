@@ -19,7 +19,6 @@ BuildRequires: pkgconfig
 BuildRequires: gettext
 BuildRequires: python3
 BuildRequires: python3-docutils
-BuildRequires: python3-sphinx
 BuildRequires: python-dbus
 BuildRequires: python3-gobject
 BuildRequires: python3-dbusmock
@@ -39,6 +38,7 @@ BuildRequires: pkgconfig(umockdev-1.0)
 BuildRequires: bubblewrap
 BuildRequires: dbus-daemon
 BuildRequires: python3-pytest
+BuildRequires: gstreamer1-plugins-good
 Requires: bubblewrap
 
 %description
@@ -56,7 +56,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %autosetup -n xdg-desktop-portal-%{version} -p1
 
 %build
-%meson
+%meson -Ddocumentation=disabled
 %meson_build
 
 %install
