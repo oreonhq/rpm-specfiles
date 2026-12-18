@@ -59,8 +59,8 @@ Headers and CMake config files for union.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -68,23 +68,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/
-%{_libdir}/libUnion.so.*
-%{_libdir}/qt6/plugins/styles/
-%{_libdir}/qt6/plugins/union/
-%{_libdir}/qt6/plugins/kf6/kirigami/platform/
-%{_qt6_archdatadir}/qml/org/kde/kirigami/styles/org.kde.union/
-%{_datadir}/kstyle/themes/
-%{_datadir}/union/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/union/
-%{_libdir}/libUnion.so
-%{_libdir}/cmake/Union/
+%oreon_files devel
 
 %changelog
 %autochangelog
