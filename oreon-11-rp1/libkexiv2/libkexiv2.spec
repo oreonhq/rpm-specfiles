@@ -52,8 +52,8 @@ Headers and CMake config files for libkexiv2.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -61,17 +61,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README
-%{_libdir}/libKExiv2Qt6.so.*
 
-%files devel
-%{_includedir}/KExiv2Qt6/
-%{_includedir}/libkexiv2-qt6/
-%{_libdir}/libKExiv2Qt6.so
-%{_libdir}/cmake/KExiv2/
-%{_libdir}/cmake/KExiv2Qt6/
+%oreon_files devel
 
 %changelog
 %autochangelog
