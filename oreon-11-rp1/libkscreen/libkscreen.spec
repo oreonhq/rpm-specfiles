@@ -54,7 +54,7 @@ Headers and CMake config files for libkscreen.
 %oreon_autosplit
 
 %check
-xwfb-run -- %ctest -E "test(backendloader|qscreenbackend|inprocess)" -j1
+xwfb-run -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process -E "test(backendloader|qscreenbackend|inprocess)" -j1
 
 %ldconfig_scriptlets
 
