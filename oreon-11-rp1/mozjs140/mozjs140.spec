@@ -120,7 +120,7 @@ cd objdir
   --enable-shared-js \
   --enable-system-ffi \
   --with-intl-api \
-  --disable-tests \
+  --enable-tests \
   --disable-debug \
   --disable-jemalloc
 ../mach build --priority normal
