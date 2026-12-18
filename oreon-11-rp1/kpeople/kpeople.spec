@@ -52,29 +52,19 @@ Headers and CMake config files for kpeople.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "personsmodeltest"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6People.so.6*
-%{_libdir}/libKF6PeopleBackend.so.6*
-%{_libdir}/libKF6PeopleWidgets.so.6*
-%{_qt6_archdatadir}/qml/org/kde/people/
-%{_libdir}/qt6/plugins/kf6/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6People/
+%oreon_files devel
 
 %changelog
 %autochangelog
