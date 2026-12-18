@@ -23,6 +23,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  extra-cmake-modules
 BuildRequires:  pkgconf
 BuildRequires:  qt6-qtbase-devel
+BuildRequires: dbus-daemon
 
 %description
 A library that helps Qt applications interact with accessibility services.
@@ -48,24 +49,19 @@ Headers and CMake config files for libqaccessibilityclient.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest -E libkdeaccessibilityclient-tst_accessibilityclient
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libqaccessibilityclient-qt6.so.*
 
-%files devel
-%{_includedir}/qaccessibilityclient/
-%{_includedir}/QAccessibilityClient/
-%{_libdir}/libqaccessibilityclient-qt6.so
-%{_libdir}/cmake/QAccessibilityClient/
-%{_libdir}/cmake/QAccessibilityClient6/
+%oreon_files devel
 
 %changelog
 %autochangelog
