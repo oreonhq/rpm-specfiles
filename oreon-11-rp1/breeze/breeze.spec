@@ -58,8 +58,8 @@ Headers and CMake config files for breeze.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -67,27 +67,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libbreezecommon6.so.*
-%{_libdir}/qt6/plugins/styles/
-%{_libdir}/qt6/plugins/org.kde.kdecoration3/
-%{_libdir}/qt6/plugins/kstyle_config/
-%{_libdir}/qt6/plugins/plasma/kcms/
-%{_datadir}/breeze/
-%{_datadir}/color-schemes/
-%{_datadir}/icons/breeze/
-%{_datadir}/icons/breeze-dark/
-%{_datadir}/kstyle/
-%{_datadir}/plasma/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/wallpapers/
 
-%files devel
-%{_includedir}/Breeze/
-%{_libdir}/libbreezecommon6.so
-%{_libdir}/cmake/Breeze/
+%oreon_files devel
 
 %changelog
 %autochangelog
