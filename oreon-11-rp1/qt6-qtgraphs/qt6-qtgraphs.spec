@@ -81,7 +81,7 @@ grep -Ev '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" > "$main.new"
 mv "$main.new" "$main"
 
 %oreon_files
-%license LICENSES/GPL* LICENSES/LGPL*
+%license LICENSES/*
 
 %oreon_files devel
 
