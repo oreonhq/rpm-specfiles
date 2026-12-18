@@ -53,7 +53,7 @@ Headers and CMake config files for modemmanager-qt.
 %oreon_autosplit
 
 %check
-dbus-run-session -- %ctest
+dbus-run-session -- \%ctest
 
 %ldconfig_scriptlets
 
