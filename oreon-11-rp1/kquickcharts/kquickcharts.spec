@@ -25,6 +25,7 @@ BuildRequires:  pkgconf
 BuildRequires:  spirv-tools
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: qt6-qtshadertools-devel
 
 %description
 KDE Frameworks Qt Quick module for high-performance charts.
@@ -49,6 +50,7 @@ Headers and CMake config files for kquickcharts.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -56,16 +58,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libQuickCharts*.so*
-%{_qt6_archdatadir}/qml/org/kde/quickcharts/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/cmake/KF6QuickCharts/
+%oreon_files devel
 
 %changelog
 %autochangelog
