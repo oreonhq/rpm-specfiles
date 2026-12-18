@@ -333,7 +333,7 @@ Categories=Documentation;
 EOF
 
 chmod u+w %{buildroot}%{_libdir}/libpython%{api}.so.1.0
-find %{buildroot}%{_libdir}/python%{dirver} -type f -name "*.py" -exec sed -i -e "1s|^#! */usr/bin/env python$|#!/usr/bin/python2|" {} +
+find %{buildroot}%{_libdir}/python%{dirver} -type f -exec sed -i -e "1s|^#! */usr/bin/env python$|#!/usr/bin/python2|" {} +
 
 mkdir -p %{buildroot}%{_rpmmacrodir}
 install -m644 %{SOURCE3} %{buildroot}%{_rpmmacrodir}/macros.python2
