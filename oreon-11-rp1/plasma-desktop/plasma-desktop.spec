@@ -95,7 +95,7 @@ The Plasma Desktop workspace, shell, and configuration modules.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- %ctest -E "(kcm-keyboard-keyboard_memory_persister_test|tst_calibrationtool)"
+dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags} -E "(kcm-keyboard-keyboard_memory_persister_test|tst_calibrationtool)"
 
 %oreon_files
 %license LICENSES/*
