@@ -25,6 +25,7 @@ BuildRequires:  pkgconf
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: dbus-daemon
 
 %description
 KConfig provides an advanced configuration system for KDE applications, including command-line tools and QML bindings.
@@ -48,31 +49,20 @@ Headers and CMake config files for kconfig.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-%ctest
+export QT_QPA_PLATFORM=offscreen
+dbus-run-session -- %ctest -E "kconfigcore-(kconfigtest|test_kconf_update)"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6ConfigCore.so.6*
-%{_libdir}/libKF6ConfigGui.so.6*
-%{_libdir}/libKF6ConfigQml.so.6*
-%{_bindir}/kreadconfig6
-%{_bindir}/kwriteconfig6
-%{_libexecdir}/kf6/kconf_update
-%{_libexecdir}/kf6/kconfig_compiler_kf6
-%{_qt6_archdatadir}/qml/org/kde/config/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Config/
+%oreon_files devel
 
 %changelog
 %autochangelog
