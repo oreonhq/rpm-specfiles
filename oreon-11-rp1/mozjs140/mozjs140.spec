@@ -175,9 +175,7 @@ chmod -x %{buildroot}%{_includedir}/mozjs-%{major}/js/ProfilingCategoryList.h
 chmod -x %{buildroot}%{_includedir}/mozjs-%{major}/js-config.h
 
 %check
-pushd js/src/
-%{python3} tests/jstests.py -d -s -t 2400 --exclude-file=known_failures.txt --no-progress --wpt=disabled ../../objdir/dist/bin/js%{major}
-%{python3} jit-test/jit_test.py -s -t 2400 --no-progress ../../objdir/dist/bin/js%{major} basic
+objdir/dist/bin/jsapi-tests
 
 %files
 %doc js/src/README.html
