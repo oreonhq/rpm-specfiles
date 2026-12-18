@@ -22,7 +22,7 @@ BuildRequires:  clang
 BuildRequires:  gcc-c++
 BuildRequires:  extra-cmake-modules
 BuildRequires:  pkgconf
-BuildRequires:  plasma-wayland-protocols
+BuildRequires:  plasma-wayland-protocols-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  qt6-qtwayland-devel
