@@ -53,8 +53,8 @@ Headers and CMake config files for milou.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -62,18 +62,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libmilou.so.*
-%{_qt6_archdatadir}/qml/org/kde/milou/
-%{_datadir}/plasma/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/milou/
-%{_libdir}/libmilou.so
-%{_libdir}/cmake/Milou/
+%oreon_files devel
 
 %changelog
 %autochangelog
