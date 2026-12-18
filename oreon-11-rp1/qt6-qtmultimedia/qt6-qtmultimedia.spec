@@ -128,98 +128,24 @@ for prl_file in *.prl ; do
   fi
 done
 popd
+%oreon_autosplit %{?examples:examples:%{_qt6_examplesdir}}
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" >> "$devel" || true
+grep -Ev '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" > "$main.new"
+mv "$main.new" "$main"
 
 rm -r %{buildroot}%{_qt6_archdatadir}/mkspecs/features/ios/add_ios_ffmpeg_libraries.prf
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
-%{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
-%{_qt6_libdir}/libQt6Multimedia.so.6*
-%{_qt6_libdir}/libQt6MultimediaQuick.so.6*
-%{_qt6_libdir}/libQt6MultimediaWidgets.so.6*
-%{_qt6_libdir}/libQt6SpatialAudio.so.6*
-%{_qt6_libdir}/libQt6Quick3DSpatialAudio.so.6*
-%{_qt6_archdatadir}/qml/QtMultimedia/
-%dir %{_qt6_archdatadir}/qml/QtQuick3D/SpatialAudio
-%{_qt6_archdatadir}/qml/QtQuick3D/SpatialAudio/
-%dir %{_qt6_plugindir}/multimedia
-%{_qt6_plugindir}/multimedia/libgstreamermediaplugin.so
-%if %{with ffmpeg}
-%{_qt6_plugindir}/multimedia/libffmpegmediaplugin.so
-%endif
 
-%files devel
-%if %{with ffmpeg}
-%{_qt6_headerdir}/QtFFmpegMediaPluginImpl/
-%endif
-%{_qt6_headerdir}/QtGstreamerMediaPluginImpl/
-%{_qt6_headerdir}/QtMultimedia/
-%{_qt6_headerdir}/QtMultimediaTestLib/
-%{_qt6_headerdir}/QtMultimediaQuick/
-%{_qt6_headerdir}/QtMultimediaWidgets/
-%{_qt6_headerdir}/QtSpatialAudio/
-%{_qt6_headerdir}/QtQuick3DSpatialAudio/
-%{_qt6_libdir}/libQt6BundledResonanceAudio.a
-%if %{with ffmpeg}
-%{_qt6_libdir}/libQt6FFmpegMediaPluginImpl.a
-%{_qt6_libdir}/libQt6FFmpegMediaPluginImpl.prl
-%endif
-%{_qt6_libdir}/libQt6GstreamerMediaPluginImpl.a
-%{_qt6_libdir}/libQt6GstreamerMediaPluginImpl.prl
-%{_qt6_libdir}/libQt6Multimedia.so
-%{_qt6_libdir}/libQt6Multimedia.prl
-%{_qt6_libdir}/libQt6MultimediaTestLib.a
-%{_qt6_libdir}/libQt6MultimediaTestLib.prl
-%{_qt6_libdir}/libQt6MultimediaQuick.so
-%{_qt6_libdir}/libQt6MultimediaQuick.prl
-%{_qt6_libdir}/libQt6MultimediaWidgets.so
-%{_qt6_libdir}/libQt6MultimediaWidgets.prl
-%{_qt6_libdir}/libQt6SpatialAudio.so
-%{_qt6_libdir}/libQt6SpatialAudio.prl
-%{_qt6_libdir}/libQt6Quick3DSpatialAudio.so
-%{_qt6_libdir}/libQt6Quick3DSpatialAudio.prl
-%dir  %{_qt6_libdir}/cmake/Qt6MultimediaQuickPrivate
-%dir %{_qt6_libdir}/cmake/Qt6BundledResonanceAudio/
-%if %{with ffmpeg}
-%dir %{_qt6_libdir}/cmake/Qt6FFmpegMediaPluginImplPrivate
-%endif
-%dir %{_qt6_libdir}/cmake/Qt6GstreamerMediaPluginImplPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Multimedia
-%dir %{_qt6_libdir}/cmake/Qt6MultimediaPrivate
-%dir %{_qt6_libdir}/cmake/Qt6MultimediaTestLibPrivate/
-%dir %{_qt6_libdir}/cmake/Qt6MultimediaWidgets
-%dir %{_qt6_libdir}/cmake/Qt6MultimediaWidgetsPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Qml/QmlPlugins
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DSpatialAudioPrivate
-%dir %{_qt6_libdir}/cmake/Qt6SpatialAudio/
-%dir %{_qt6_libdir}/cmake/Qt6SpatialAudioPrivate
-%{_qt6_libdir}/cmake/Qt6/*.cmake
-%{_qt6_libdir}/cmake/Qt6BuildInternals/StandaloneTests/*.cmake
-%{_qt6_libdir}/cmake/Qt6BundledResonanceAudio/*.cmake
-%if %{with ffmpeg}
-%{_qt6_libdir}/cmake/Qt6FFmpegMediaPluginImplPrivate/*.cmake
-%endif
-%{_qt6_libdir}/cmake/Qt6GstreamerMediaPluginImplPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Multimedia/*.cmake
-%{_qt6_libdir}/cmake/Qt6MultimediaPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6MultimediaQuickPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6MultimediaTestLibPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6MultimediaWidgets/*.cmake
-%{_qt6_libdir}/cmake/Qt6MultimediaWidgetsPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Qml/QmlPlugins/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DSpatialAudioPrivate/*cmake
-%{_qt6_libdir}/cmake/Qt6SpatialAudio/*cmake
-%{_qt6_libdir}/cmake/Qt6SpatialAudioPrivate/*.cmake
-%{_qt6_archdatadir}/mkspecs/modules/*.pri
-%{_qt6_libdir}/qt6/metatypes/qt6*_metatypes.json
-%{_qt6_libdir}/qt6/modules/*.json
-%{_qt6_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
 %if 0%{?examples}
-%files examples
-%{_qt6_examplesdir}/
+%oreon_files examples
 %endif
 
 %changelog
