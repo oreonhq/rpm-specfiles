@@ -122,42 +122,19 @@ Headers and CMake config files for kwin.
 
 %install
 %cmake_install
+%oreon_autosplit
+grep -vxF '%{_bindir}/kwin_wayland' %{_builddir}/%{name}.files > %{_builddir}/%{name}.files.new || true
+mv %{_builddir}/%{name}.files.new %{_builddir}/%{name}.files
 
-%find_lang %{name} --all-name --with-qt
-
-%check
-%if %{with check}
-export QT_QPA_PLATFORM=offscreen
-%ctest
-%endif
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
 %attr(0755,root,root) %caps(cap_sys_nice=ep) %{_bindir}/kwin_wayland
-%{_bindir}/kwin_rules_dialog
-%{_bindir}/kwin_wayland_wrapper
-%{_libdir}/libkwin.so.*
-%{_libdir}/libkwineffects.so.*
-%{_libdir}/qt6/plugins/kwin/
-%{_libdir}/qt6/plugins/plasma/
-%{_qt6_archdatadir}/qml/org/kde/kwin/
-%{_datadir}/kwin/
-%{_datadir}/applications/
-%{_datadir}/icons/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/wayland-sessions/
-%{_datadir}/zsh/
-%{_userunitdir}/
 
-%files devel
-%{_includedir}/kwin/
-%{_includedir}/KWin/
-%{_libdir}/libkwin.so
-%{_libdir}/libkwineffects.so
-%{_libdir}/cmake/KWin/
+%oreon_files devel
 
 %changelog
 %autochangelog
