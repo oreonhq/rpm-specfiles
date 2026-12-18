@@ -63,33 +63,21 @@ Headers and the pkg-config file for enchant.
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit
+grep -E "/vala/vapi/" %{_builddir}/%{name}.files >> %{_builddir}/%{name}-devel.files || true
+grep -Ev "/vala/vapi/" %{_builddir}/%{name}.files > %{_builddir}/%{name}.files.new
+mv %{_builddir}/%{name}.files.new %{_builddir}/%{name}.files
 
 %check
 %make_build check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING.LIB
 %doc README.md AUTHORS NEWS
-%{_bindir}/enchant-2
-%{_bindir}/enchant-lsmod-2
-%{_libdir}/libenchant-2.so.2*
-%dir %{_libdir}/enchant-2
-%{_libdir}/enchant-2/enchant_aspell.so
-%{_libdir}/enchant-2/enchant_hunspell.so
-%{_libdir}/enchant-2/enchant_nuspell.so
-%{_datadir}/enchant-2/
-%{_mandir}/man1/enchant-2.1*
-%{_mandir}/man1/enchant-lsmod-2.1*
-%{_mandir}/man5/enchant.5*
 
-%files devel
-%{_includedir}/enchant-2/
-%{_libdir}/libenchant-2.so
-%{_libdir}/pkgconfig/enchant-2.pc
-%{_datadir}/vala/vapi/enchant-2.vapi
-%{_datadir}/vala/vapi/enchant-2.deps
+%oreon_files devel
 
 %changelog
 %autochangelog
