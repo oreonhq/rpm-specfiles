@@ -51,6 +51,7 @@ Headers and CMake config files for layer-shell-qt.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -58,16 +59,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libLayerShellQtInterface.so.*
-%{_libdir}/qt6/plugins/wayland-shell-integration/
 
-%files devel
-%{_includedir}/LayerShellQt/
-%{_libdir}/libLayerShellQtInterface.so
-%{_libdir}/cmake/LayerShellQt/
+%oreon_files devel
 
 %changelog
 %autochangelog
