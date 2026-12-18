@@ -54,23 +54,17 @@ CMake config files for qqc2-breeze-style.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_qt6_archdatadir}/qml/org/kde/breeze/
-%{_qt6_archdatadir}/qml/QtQuick/Controls/org.kde.breeze/
-%{_libdir}/qt6/plugins/kf6/
-%{_datadir}/color-schemes/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/QQC2BreezeStyle/
-%{_libdir}/cmake/QQC2BreezeStyle/
+%oreon_files devel
 
 %changelog
 %autochangelog
