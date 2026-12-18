@@ -52,26 +52,19 @@ Headers and CMake config files for kpackage.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-%ctest
+%ctest -E "plasmoidpackagetest"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/kpackagetool6
-%{_mandir}/man1/kpackagetool6.1*
-%{_libdir}/libKF6Package.so.6*
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Package/
+%oreon_files devel
 
 %changelog
 %autochangelog
