@@ -64,7 +64,7 @@ Headers and CMake config files for kwindowsystem.
 
 
 %check
-wlheadless-run -- %ctest -E "((thread|kwindowsystemx11|kwindowinfox11)test|netrootinfotestwm)" -j1
+wlheadless-run -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process -E "((thread|kwindowsystemx11|kwindowinfox11)test|netrootinfotestwm)" -j1
 
 %ldconfig_scriptlets
 
