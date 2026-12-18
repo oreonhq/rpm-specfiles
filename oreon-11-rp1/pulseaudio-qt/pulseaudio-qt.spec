@@ -49,6 +49,7 @@ Headers and CMake config files for pulseaudio-qt.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -56,15 +57,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libPulseAudioQt.so.*
 
-%files devel
-%{_includedir}/PulseAudioQt/
-%{_libdir}/libPulseAudioQt.so
-%{_libdir}/cmake/PulseAudioQt/
+%oreon_files devel
 
 %changelog
 %autochangelog
