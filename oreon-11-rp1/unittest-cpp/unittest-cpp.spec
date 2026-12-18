@@ -39,17 +39,14 @@ UnitTest++ is a lightweight unit testing framework for C++.
 
 %install
 %cmake_install
+%oreon_filelist
 
 %check
 %cmake_build --target TestUnitTest++
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_libdir}/libUnitTest++.a
-%{_includedir}/UnitTest++/
-%{_libdir}/pkgconfig/UnitTest++.pc
-%{_libdir}/cmake/UnitTest++/
 
 %changelog
 %autochangelog
