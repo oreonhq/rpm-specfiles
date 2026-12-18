@@ -1,11 +1,11 @@
-%global source0_hash b47216b3530da76d02a3a1acbf1846a9cd41d24caa86448f9c46f78f20b6e0ac
+%global source0_hash 49dd87d18cb229384264d2f69cb5a51f14f61a111e9227bfedb91b3ca8c39643
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           weston
-Version:        14.0.2
+Version:        16.0.2
 Release:        1%{?dist}
 Summary:        Reference implementation of a Wayland compositor
 License:        MIT
@@ -46,6 +46,11 @@ BuildRequires:  pkgconfig(wayland-server)
 BuildRequires:  pkgconfig(xcb)
 BuildRequires:  pkgconfig(xcb-composite)
 BuildRequires:  pkgconfig(xcb-xfixes)
+BuildRequires:  pkgconfig(xcb-cursor)
+BuildRequires:  pkgconfig(x11)
+BuildRequires:  pkgconfig(cairo-xcb)
+BuildRequires:  pkgconfig(wayland-cursor)
+BuildRequires:  pkgconfig(wayland-egl)
 BuildRequires:  pkgconfig(xcursor)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  xwayland
@@ -72,11 +77,12 @@ Headers and development files for %{name}.
 %build
 %meson \
   -Dsystemd=false \
-  -Dpipewire=true \
-  -Dremoting=false \
+  -Dbackend-pipewire=true \
+  -Ddeprecated-remoting=false \
   -Dbackend-rdp=false \
   -Dbackend-vnc=false \
-  -Dbackend-drm-screencast-vaapi=true \
+  -Drenderer-vulkan=false \
+  -Dshell-lua=false \
   -Dcolor-management-lcms=true \
   -Dtest-junit-xml=false \
   -Ddefault_library=shared
