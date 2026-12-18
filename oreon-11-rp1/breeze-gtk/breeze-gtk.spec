@@ -42,17 +42,16 @@ Breeze widget theme so GTK applications match the Plasma desktop.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_datadir}/themes/Breeze*/
 
 %changelog
 %autochangelog
