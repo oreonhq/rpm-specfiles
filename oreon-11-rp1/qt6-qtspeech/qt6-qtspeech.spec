@@ -80,6 +80,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %{summary}.
 
 %package devel
+Provides:       cmake(Qt6TextToSpeech)
 Summary: Development files for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: qt6-qtbase-devel%{?_isa}
