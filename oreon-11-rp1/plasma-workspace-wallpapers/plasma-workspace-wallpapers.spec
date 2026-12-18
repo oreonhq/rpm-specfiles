@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash fa4ff783f41c8fa08a58d32f094d7acc6c5ac268e23354bd49a40a35617463d6
+%global debug_package %{nil}
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -23,6 +24,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  extra-cmake-modules
 BuildRequires:  pkgconf
 BuildRequires:  gettext
+BuildRequires: qt6-qtbase-devel
 
 %description
 Default wallpapers for the Plasma workspace.
@@ -38,15 +40,15 @@ Default wallpapers for the Plasma workspace.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_datadir}/wallpapers/
 
 %changelog
 %autochangelog
