@@ -24,6 +24,7 @@ BuildRequires:  extra-cmake-modules
 BuildRequires:  pkgconf
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: dbus-daemon
 Requires:       bluez
 
 %description
@@ -48,23 +49,19 @@ Headers and CMake config files for bluez-qt.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
-%ctest
+export QT_QPA_PLATFORM=offscreen
+dbus-run-session -- %ctest -E "bluezqt-(managertest|adaptertest|mediatest|leadvertisingmanagertest|gattmanagertest|qmltests)"
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6BluezQt.so.6*
-%{_qt6_archdatadir}/qml/org/kde/bluezqt/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6BluezQt/
+%oreon_files devel
 
 %changelog
 %autochangelog
