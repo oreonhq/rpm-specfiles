@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash f13f85e49cac35be429c50e95b21ce281f4a6bba02ecd006a073adcd4f299ab8
+%global debug_package %{nil}
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -34,11 +35,11 @@ The Ocean sound theme used by KDE Plasma.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_datadir}/sounds/ocean/
 
 %changelog
 %autochangelog
