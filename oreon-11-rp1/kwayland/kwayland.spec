@@ -51,6 +51,7 @@ Headers and CMake config files for kwayland.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -58,19 +59,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKWaylandClient.so.*
-%{_libdir}/libKWayland.so.*
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KWayland/
-%{_includedir}/kwayland/
-%{_libdir}/libKWaylandClient.so
-%{_libdir}/libKWayland.so
-%{_libdir}/cmake/KWayland/
+%oreon_files devel
 
 %changelog
 %autochangelog
