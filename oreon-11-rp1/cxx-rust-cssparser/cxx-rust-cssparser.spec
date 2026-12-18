@@ -64,6 +64,7 @@ EOF
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 %if %{with check}
@@ -73,16 +74,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libcxx-rust-cssparser.so.1*
 
-%files devel
-%{_includedir}/cxx-rust-cssparser/
-%{_libdir}/libcxx-rust-cssparser.so
-%{_libdir}/cmake/cxx-rust-cssparser/
-
+%oreon_files devel
 
 %changelog
 %autochangelog
