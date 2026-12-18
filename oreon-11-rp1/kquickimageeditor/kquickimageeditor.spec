@@ -36,6 +36,9 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %autosetup -n kquickimageeditor-%{version} -p1
 
 %build
+%ifarch x86_64
+export CXXFLAGS="%{optflags} -DHWY_COMPILE_ONLY_STATIC"
+%endif
 %cmake -DBUILD_TESTING=ON
 %cmake_build
 
