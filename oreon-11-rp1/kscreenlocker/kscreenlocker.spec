@@ -40,6 +40,7 @@ BuildRequires:  pam_wrapper-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires: dbus-daemon
+BuildRequires: xorg-server
 
 %description
 Library and components that implement a secure lock screen for Plasma.
@@ -67,8 +68,7 @@ Headers and CMake config files for kscreenlocker.
 
 
 %check
-export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- %ctest -E "(kscreenlocker-kill|ksmserver-ksld)Test"
+dbus-run-session -- xvfb-run -a %ctest -E "(kscreenlocker-kill|ksmserver-ksld)Test"
 
 %ldconfig_scriptlets
 
