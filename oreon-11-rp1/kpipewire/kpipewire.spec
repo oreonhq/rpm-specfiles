@@ -35,7 +35,7 @@ BuildRequires:  kcoreaddons-devel
 BuildRequires:  ki18n-devel
 BuildRequires:  libva-devel
 BuildRequires:  pipewire-devel
-BuildRequires:  plasma-wayland-protocols
+BuildRequires:  plasma-wayland-protocols-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwayland-devel
 
