@@ -39,14 +39,14 @@ A signond extension that stores credentials in KWallet.
 
 %install
 %cmake_install
+%oreon_filelist
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/signon/extensions/
 
 %changelog
 %autochangelog
