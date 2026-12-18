@@ -74,6 +74,7 @@ BuildRequires:  wayland-devel
 BuildRequires:  wayland-protocols
 BuildRequires:  xcb-util-devel
 BuildRequires: dbus-daemon
+BuildRequires: iso-codes
 
 %description
 The Plasma Desktop workspace, shell, and configuration modules.
