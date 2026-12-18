@@ -67,7 +67,7 @@ Headers and CMake config files for baloo.
 
 
 %check
-dbus-run-session -- %ctest -j1
+dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process -j1
 
 %ldconfig_scriptlets
 
