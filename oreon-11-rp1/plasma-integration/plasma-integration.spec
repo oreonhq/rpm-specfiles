@@ -63,7 +63,7 @@ Qt platform theme integration plugins for the Plasma workspaces.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- %ctest -E "(kdeplatformtheme|kfontsettingsdata|kfiledialog_unittest6|kfiledialogqml)"
+dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags} -E "(kdeplatformtheme|kfontsettingsdata|kfiledialog_unittest6|kfiledialogqml)"
 
 %ldconfig_scriptlets
 
