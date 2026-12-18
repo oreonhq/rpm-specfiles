@@ -18,7 +18,6 @@ Patch:          https://sources.debian.org/data/main/m/mjpegtools/1%3A2.1.0%2Bde
 Patch:          mjpegtools-2.2.1-c++17-register-fix.patch
 Patch:          mjpegtools-2.2.1-c++17-no-auto_ptr-fix.patch
 Patch:          mjpegtools-2.2.1-lto.patch
-Patch:          mjpegtools-2.2.1-puts-c99-configure.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -99,14 +98,12 @@ for building applications that use mjpegtools lavpipe libraries.
 %prep
 %oreon_sha256
 %autosetup -p1
-autoreconf -fiv
 
 for f in docs/yuvfps.1 ; do
     iconv -f iso-8859-1 -t utf-8 $f > $f.utf8 ; mv $f.utf8 $f
 done
 
 %build
-export CFLAGS="%{optflags} -std=gnu17"
 %configure --disable-static
 %make_build
 
