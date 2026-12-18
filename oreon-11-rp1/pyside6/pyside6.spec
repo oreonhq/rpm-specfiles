@@ -92,6 +92,7 @@ Headers, typesystem files, pkg-config, and CMake config for PySide6.
   -DBUILD_SHIBOKEN=OFF \
   -DBUILD_PYSIDE=ON \
   -DBUILD_TESTS=ON \
+  -DNO_QT_TOOLS=yes \
   -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON \
   -DLIB_SUFFIX=%{pyside_lib_suffix} \
   -DPython_EXECUTABLE=%{__python3} \
