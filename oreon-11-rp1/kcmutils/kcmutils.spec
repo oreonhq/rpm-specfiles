@@ -60,8 +60,8 @@ Headers and CMake config files for kcmutils.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -69,21 +69,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6KCMUtils.so.6*
-%{_libdir}/libKF6KCMUtilsCore.so.6*
-%{_libdir}/libKF6KCMUtilsQuick.so.6*
-%{_qt6_archdatadir}/qml/org/kde/kcmutils/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6KCMUtils/
-%{_libdir}/cmake/KF6KCMUtilsQuick/
-%{_libdir}/cmake/KF6KCMUtilsCore/
+%oreon_files devel
 
 %changelog
 %autochangelog
