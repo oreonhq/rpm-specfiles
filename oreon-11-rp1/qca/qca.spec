@@ -60,27 +60,18 @@ Headers, pkg-config, and CMake config for QCA built with Qt 6.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc README
-%{_libdir}/libqca-qt6.so.2*
-%{_libdir}/qt6/plugins/crypto/
-%{_bindir}/qcatool-qt6
-%{_bindir}/mozcerts-qt6
-%{_mandir}/man1/qcatool-qt6.1*
 
-%files devel
-%{_includedir}/Qca-qt6/
-%{_libdir}/libqca-qt6.so
-%{_libdir}/pkgconfig/qca2-qt6.pc
-%{_libdir}/cmake/Qca-qt6/
-%{_libdir}/qt6/mkspecs/features/crypto.prf
+%oreon_files devel
 
 %changelog
 %autochangelog
