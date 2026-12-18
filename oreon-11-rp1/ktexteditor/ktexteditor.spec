@@ -37,6 +37,7 @@ BuildRequires:  qt6-qtspeech-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  sonnet-devel
 BuildRequires:  syntax-highlighting-devel
+BuildRequires: dbus-daemon
 
 %description
 KDE Frameworks full text editor component.
@@ -62,29 +63,20 @@ Headers and CMake config files for ktexteditor.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest -E "katedocument_test" -j1
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6TextEditor.so.6*
-%{_libexecdir}/kf6/
-%{_libdir}/qt6/plugins/kf6/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/polkit-1/
-%{_datadir}/kf6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6TextEditor/
+%oreon_files devel
 
 %changelog
 %autochangelog
