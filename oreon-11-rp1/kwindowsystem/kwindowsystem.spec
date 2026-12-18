@@ -34,6 +34,7 @@ BuildRequires:  pkgconfig(xrender)
 BuildRequires:  pkgconfig(xcb)
 BuildRequires:  pkgconfig(xcb-keysyms)
 BuildRequires:  pkgconfig(xcb-icccm)
+BuildRequires: pkgconfig(xfixes)
 
 %description
 KWindowSystem provides information about and allows interaction with the windowing system, with X11 and Wayland backends.
