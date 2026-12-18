@@ -46,7 +46,7 @@ BuildRequires:  layer-shell-qt-devel
 BuildRequires:  libxcb-devel
 BuildRequires:  libXrandr-devel
 BuildRequires:  opencv-devel
-BuildRequires:  plasma-wayland-protocols
+BuildRequires:  plasma-wayland-protocols-devel
 BuildRequires:  prison-devel
 BuildRequires:  purpose-devel
 BuildRequires:  qt6-qtbase-private-devel
