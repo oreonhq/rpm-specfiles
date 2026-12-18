@@ -42,6 +42,7 @@ BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwayland-devel
 BuildRequires:  wayland-protocols
 BuildRequires: dbus-daemon
+BuildRequires: python3-gobject
 Requires:       kiconthemes
 Requires:       plasma-workspace
 Requires:       xdg-desktop-portal
