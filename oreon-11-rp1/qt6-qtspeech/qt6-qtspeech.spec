@@ -122,47 +122,26 @@ for prl_file in libQt6*.prl ; do
   fi
 done
 popd
+%oreon_autosplit %{?with_flite:flite:%{_qt6_plugindir}/texttospeech/libqtexttospeech_flite.so} speechd:%{_qt6_plugindir}/texttospeech/libqtexttospeech_speechd.so %{?examples:examples:%{_qt6_examplesdir}}
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" >> "$devel" || true
+grep -Ev '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" > "$main.new"
+mv "$main.new" "$main"
 
-%files
+%oreon_files
 %license LICENSES/GPL* LICENSES/LGPL* LICENSES/BSD*
-%{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
-%{_qt6_libdir}/libQt6TextToSpeech.so.6{,.*}
-%dir %{_qt6_plugindir}/texttospeech
-%{_qt6_plugindir}/texttospeech/libqtexttospeech_mock.so
-%dir %{_qt6_qmldir}/QtTextToSpeech
-%{_qt6_qmldir}/QtTextToSpeech/*
-%dir %{_qt6_libdir}/cmake/Qt6TextToSpeech
 
 %if %{with flite}
-%files flite
-%{_qt6_plugindir}/texttospeech/libqtexttospeech_flite.so
-%{_qt6_libdir}/cmake/Qt6TextToSpeech/Qt6QTextToSpeechFlitePlugin*.cmake
+%oreon_files flite
 %endif
 
-%files speechd
-%{_qt6_plugindir}/texttospeech/libqtexttospeech_speechd.so
-%{_qt6_libdir}/cmake/Qt6TextToSpeech/Qt6QTextToSpeechSpeechdPlugin*.cmake
+%oreon_files speechd
 
-%files devel
-%dir %{_qt6_headerdir}/QtTextToSpeech
-%{_qt6_headerdir}/QtTextToSpeech/*
-%{_qt6_libdir}/libQt6TextToSpeech.so
-%{_qt6_libdir}/libQt6TextToSpeech.prl
-%{_qt6_libdir}/cmake/Qt6/*.cmake
-%{_qt6_libdir}/cmake/Qt6BuildInternals/StandaloneTests/*.cmake
-%{_qt6_libdir}/cmake/Qt6Qml/QmlPlugins/*.cmake
-%dir %{_qt6_libdir}/cmake/Qt6TextToSpeech
-%dir %{_qt6_libdir}/cmake/Qt6TextToSpeechPrivate
-%{_qt6_libdir}/cmake/Qt6TextToSpeech/*.cmake
-%{_qt6_libdir}/cmake/Qt6TextToSpeechPrivate/*.cmake
-%{_qt6_libdir}/pkgconfig/Qt6TextToSpeech.pc
-%{_qt6_archdatadir}/mkspecs/modules/qt_lib_texttospeech*.pri
-%{_qt6_libdir}/qt6/modules/*.json
-%{_qt6_libdir}/qt6/metatypes/*.json
+%oreon_files devel
 
 %if 0%{?examples}
-%files examples
-%{_qt6_examplesdir}/
+%oreon_files examples
 %endif
 
 %changelog
