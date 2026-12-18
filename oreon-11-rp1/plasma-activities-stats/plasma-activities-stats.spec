@@ -57,7 +57,7 @@ Headers and CMake config files for plasma-activities-stats.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- %ctest
+dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags}
 
 %ldconfig_scriptlets
 
