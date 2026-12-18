@@ -43,7 +43,7 @@ BuildRequires:  libcap-devel
 BuildRequires:  libkscreen-devel
 BuildRequires:  libplasma-devel
 BuildRequires:  plasma-activities-devel
-BuildRequires:  plasma-wayland-protocols
+BuildRequires:  plasma-wayland-protocols-devel
 BuildRequires:  plasma-workspace-devel
 BuildRequires:  qcoro-devel
 BuildRequires:  qt6-qtbase-private-devel
