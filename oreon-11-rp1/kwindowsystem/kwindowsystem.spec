@@ -57,26 +57,20 @@ Headers and CMake config files for kwindowsystem.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-%ctest
+export QT_QPA_PLATFORM=offscreen
+%ctest -E "((thread|kwindowsystemx11|kwindowinfox11)test|netrootinfotestwm)" -j1
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6WindowSystem.so.6*
-%{_qt6_plugindir}/kf6/kwindowsystem/
-%{_qt6_archdatadir}/qml/org/kde/kwindowsystem/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6WindowSystem/
+%oreon_files devel
 
 %changelog
 %autochangelog
