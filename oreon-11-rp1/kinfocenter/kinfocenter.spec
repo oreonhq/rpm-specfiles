@@ -52,26 +52,16 @@ A utility that shows information about the computer hardware and software.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/kinfocenter
-%{_libexecdir}/
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/kglobalaccel/
-%{_datadir}/kinfocenter/
-%{_datadir}/metainfo/
-%{_datadir}/plasma/
-%{_datadir}/qlogging-categories6/
 
 %changelog
 %autochangelog
