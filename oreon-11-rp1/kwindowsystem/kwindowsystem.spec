@@ -14,6 +14,7 @@ Summary:        Access to the windowing system
 License:        MIT AND (LGPL-2.1-only OR LGPL-3.0-only)
 URL:            https://invent.kde.org/frameworks/kwindowsystem
 Source0:        https://download.kde.org/stable/frameworks/6.32/%{name}-%{version}.tar.xz
+Patch0:         no-x11-tests.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
