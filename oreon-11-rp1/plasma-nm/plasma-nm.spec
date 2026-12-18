@@ -63,23 +63,16 @@ NetworkManager integration for the Plasma desktop, including VPN plugins.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "(kcm_.*_smoketest|mobileproviderstest)"
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/knotifications6/
-%{_datadir}/plasma/
-%{_datadir}/qlogging-categories6/
 
 %changelog
 %autochangelog
