@@ -46,6 +46,13 @@ tools, which provides a much higher level of performance than the traditional
 Linux NFS server used by most users, and the client-side utilities for
 mounting and managing NFS filesystems.
 
+%package devel
+Summary:        Development files for %{name}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+
+%description devel
+Development files for %{name}.
+
 %prep
 %oreon_sha256
 %autosetup -p1
@@ -70,6 +77,8 @@ chmod 4755 %{buildroot}%{_bindir}/mount.nfs
 %oreon_files
 %license COPYING
 %doc README NEWS
+
+%oreon_files devel
 
 %changelog
 %autochangelog
