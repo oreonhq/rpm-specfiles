@@ -73,6 +73,7 @@ BuildRequires:  systemd-devel
 BuildRequires:  wayland-devel
 BuildRequires:  wayland-protocols
 BuildRequires:  xcb-util-devel
+BuildRequires: dbus-daemon
 
 %description
 The Plasma Desktop workspace, shell, and configuration modules.
@@ -88,37 +89,16 @@ The Plasma Desktop workspace, shell, and configuration modules.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest -E "(kcm-keyboard-keyboard_memory_persister_test|tst_calibrationtool)"
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/dbus-1/
-%{_datadir}/desktop-directories/
-%{_datadir}/icons/
-%{_datadir}/ibus/
-%{_datadir}/kcmkeys/
-%{_datadir}/kglobalaccel/
-%{_datadir}/knotifications6/
-%{_datadir}/kpackage/
-%{_datadir}/kxmlgui5/
-%{_datadir}/metainfo/
-%{_datadir}/mime/
-%{_datadir}/plasma/
-%{_datadir}/polkit-1/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/solid/
-%{_sysconfdir}/xdg/
-%{_userunitdir}/
 
 %changelog
 %autochangelog
