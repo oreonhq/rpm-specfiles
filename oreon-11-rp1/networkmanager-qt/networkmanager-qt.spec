@@ -54,7 +54,7 @@ Headers and CMake config files for networkmanager-qt.
 %oreon_autosplit
 
 %check
-dbus-run-session -- %ctest -j1
+dbus-run-session -- \%ctest -j1
 
 %ldconfig_scriptlets
 
