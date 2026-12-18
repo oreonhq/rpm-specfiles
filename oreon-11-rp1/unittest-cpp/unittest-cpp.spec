@@ -10,7 +10,7 @@
 
 Name:           unittest-cpp
 Version:        2.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Lightweight unit testing framework for C++
 License:        MIT
 URL:            https://github.com/unittest-cpp/unittest-cpp

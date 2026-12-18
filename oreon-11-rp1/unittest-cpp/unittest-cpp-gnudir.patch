@@ -1,8 +1,10 @@
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -1,5 +1,6 @@
- cmake_minimum_required(VERSION 2.8.1)
- project(UnitTest++)
+-cmake_minimum_required(VERSION 2.8.1)
+-project(UnitTest++)
++cmake_minimum_required(VERSION 3.0)
++project(UnitTest++ VERSION 2.0.0)
 +include(GNUInstallDirs)
  
  option(UTPP_USE_PLUS_SIGN
@@ -20,7 +22,7 @@
  install(FILES ${headers_} DESTINATION ${UTPP_INSTALL_DESTINATION})
  install(FILES ${platformHeaders_} DESTINATION ${UTPP_INSTALL_DESTINATION}/${platformDir_})
  install(FILES cmake/UnitTest++Config.cmake DESTINATION "${config_install_dir_}")
-@@ -103,8 +104,8 @@
+@@ -103,8 +104,9 @@
  
  set(prefix      ${CMAKE_INSTALL_PREFIX})
  set(exec_prefix ${CMAKE_INSTALL_PREFIX}/bin)
@@ -28,6 +30,7 @@
 -set(includedir  ${CMAKE_INSTALL_PREFIX}/include/UnitTest++)
 +set(libdir      ${CMAKE_INSTALL_FULL_LIBDIR})
 +set(includedir  ${CMAKE_INSTALL_FULL_INCLUDEDIR}/UnitTest++)
++set(PACKAGE_VERSION ${CMAKE_PROJECT_VERSION})
  configure_file("UnitTest++.pc.in" "UnitTest++.pc" @ONLY)
  install(FILES       "${CMAKE_CURRENT_BINARY_DIR}/UnitTest++.pc"
 -        DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/pkgconfig")
