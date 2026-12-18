@@ -19,6 +19,7 @@ Source1: macros.pyqt6
 Patch:   py315.patch
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: qt6-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires: make
@@ -188,7 +189,7 @@ sed -i \
 %files -n python%{python3_pkgversion}-pyqt6-base
 %doc NEWS
 %license LICENSE
-%{python3_dbus_dir}/pyqt6.abi3.so
+%{python3_sitearch}/dbus/mainloop/pyqt6.abi3.so
 %dir %{python3_sitearch}/PyQt6/
 %{python3_sitearch}/pyqt6-%{version}%{?snap:.%{snap}}.dist-info
 %{python3_sitearch}/PyQt6/__pycache__/__init__.*
