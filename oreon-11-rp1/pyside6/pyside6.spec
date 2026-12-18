@@ -33,6 +33,7 @@ BuildRequires:  pkgconf
 BuildRequires:  python3-devel
 BuildRequires:  cmake(Shiboken6)
 BuildRequires:  cmake(Shiboken6Tools)
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6Widgets)
