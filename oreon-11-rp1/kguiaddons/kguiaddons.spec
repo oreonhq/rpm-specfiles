@@ -58,27 +58,19 @@ Headers and CMake config files for kguiaddons.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
+export QT_QPA_PLATFORM=offscreen
 %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6GuiAddons.so.6*
-%{_bindir}/kde-geo-uri-handler
-%{_datadir}/applications/*geo-handler.desktop
-%{_qt6_archdatadir}/qml/org/kde/guiaddons/
-%{_datadir}/qlogging-categories6/
 
-%{python3_sitearch}/KGuiAddons*
-
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6GuiAddons/
+%oreon_files devel
 
 %changelog
 %autochangelog
