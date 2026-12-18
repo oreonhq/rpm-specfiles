@@ -84,41 +84,16 @@ Headers and CMake config files for kio.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
-
-%check
-%if %{with check}
-export QT_QPA_PLATFORM=offscreen
-%ctest
-%endif
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/ktrash6
-%{_bindir}/ktelnetservice6
-%{_libexecdir}/kf6/
-%{_libdir}/libKF6KIO*.so.6*
-%{_libdir}/qt6/plugins/kf6/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/kf6/
-%{_datadir}/kio/
-%{_datadir}/kio6/
-%{_datadir}/applications/
-%{_datadir}/dbus-1/
-%{_userunitdir}/
-%{_mandir}/man1/
-%{_datadir}/knotifications6/
-%{_datadir}/polkit-1/
-%{_datadir}/templates/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6KIO/
+%oreon_files devel
 
 %changelog
 %autochangelog
