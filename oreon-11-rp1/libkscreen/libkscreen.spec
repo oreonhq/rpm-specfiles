@@ -28,8 +28,7 @@ BuildRequires:  qt6-qttools-devel
 BuildRequires:  qt6-qtwayland-devel
 BuildRequires: dbus-x11
 BuildRequires: hwdata
-BuildRequires: xorg-server
-
+BuildRequires: xwayland-run
 %description
 A library for screen management in KDE Plasma, including a command-line doctor tool.
 
@@ -55,7 +54,7 @@ Headers and CMake config files for libkscreen.
 %oreon_autosplit
 
 %check
-xvfb-run -a %ctest -E "test(backendloader|qscreenbackend|inprocess)" -j1
+xwfb-run -- %ctest -E "test(backendloader|qscreenbackend|inprocess)" -j1
 
 %ldconfig_scriptlets
 
