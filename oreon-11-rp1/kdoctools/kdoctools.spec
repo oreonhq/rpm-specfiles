@@ -56,30 +56,19 @@ Headers and CMake config files for kdoctools.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 %ctest
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/meinproc6
-%{_bindir}/checkXML6
-%{_libdir}/libKF6DocTools.so.6*
-%{_bindir}/docbookl10nhelper
-%{_datadir}/kf6/kdoctools/
-%{_datadir}/doc/HTML/*/kdoctools6-common/
-%{_mandir}/man1/checkXML6.1*
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6DocTools/
+%oreon_files devel
 
 %changelog
 %autochangelog
