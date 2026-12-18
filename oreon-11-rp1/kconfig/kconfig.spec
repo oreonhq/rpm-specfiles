@@ -54,7 +54,7 @@ Headers and CMake config files for kconfig.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- %ctest -E "kconfigcore-(kconfigtest|test_kconf_update)"
+dbus-run-session -- \%ctest -E "kconfigcore-(kconfigtest|test_kconf_update)"
 
 %ldconfig_scriptlets
 
