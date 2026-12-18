@@ -53,7 +53,7 @@ Headers and CMake config files for bluez-qt.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- %ctest -E "bluezqt-(managertest|adaptertest|mediatest|leadvertisingmanagertest|gattmanagertest|qmltests)"
+dbus-run-session -- \%ctest -E "bluezqt-(managertest|adaptertest|mediatest|leadvertisingmanagertest|gattmanagertest|qmltests)"
 
 %ldconfig_scriptlets
 
