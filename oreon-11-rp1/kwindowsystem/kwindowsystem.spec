@@ -36,6 +36,7 @@ BuildRequires:  pkgconfig(xcb-keysyms)
 BuildRequires:  pkgconfig(xcb-icccm)
 BuildRequires: pkgconfig(xfixes)
 BuildRequires: xorg-server
+BuildRequires: xwayland-run
 
 %description
 KWindowSystem provides information about and allows interaction with the windowing system, with X11 and Wayland backends.
@@ -63,7 +64,7 @@ Headers and CMake config files for kwindowsystem.
 
 
 %check
-xvfb-run -a %ctest -E "((thread|kwindowsystemx11|kwindowinfox11)test|netrootinfotestwm)" -j1
+wlheadless-run -- %ctest -E "((thread|kwindowsystemx11|kwindowinfox11)test|netrootinfotestwm)" -j1
 
 %ldconfig_scriptlets
 
