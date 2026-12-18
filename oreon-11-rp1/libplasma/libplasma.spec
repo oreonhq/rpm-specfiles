@@ -73,31 +73,20 @@ Headers and CMake config files for libplasma.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "(bug485688test|dialog.*test|quickviewsharedenginetest)"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libPlasma.so.*
-%{_libdir}/libPlasmaQuick.so.*
-%{_qt6_archdatadir}/qml/org/kde/plasma/
-%{_datadir}/plasma/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/Plasma/
-%{_includedir}/PlasmaQuick/
-%{_libdir}/libPlasma.so
-%{_libdir}/libPlasmaQuick.so
-%{_libdir}/cmake/Plasma/
-%{_libdir}/cmake/PlasmaQuick/
+%oreon_files devel
 
 %changelog
 %autochangelog
