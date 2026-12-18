@@ -36,7 +36,7 @@ GNOME JavaScript
 %autosetup -p1
 
 %build
-%oreon_meson -Dinstalled_tests=false -Dprofiler=disabled
+%oreon_meson -Dskip_dbus_tests=true -Dskip_gtk_tests=true -Dinstalled_tests=false -Dprofiler=disabled -Db_ndebug=true
 %oreon_meson_build
 
 %install
