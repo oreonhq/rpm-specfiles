@@ -77,7 +77,7 @@ BuildRequires:  networkmanager-qt-devel
 BuildRequires:  phonon-devel
 BuildRequires:  plasma-activities-devel
 BuildRequires:  plasma-activities-stats-devel
-BuildRequires:  plasma-wayland-protocols
+BuildRequires:  plasma-wayland-protocols-devel
 BuildRequires:  plasma5support-devel
 BuildRequires:  prison-devel
 BuildRequires:  qcoro-devel
