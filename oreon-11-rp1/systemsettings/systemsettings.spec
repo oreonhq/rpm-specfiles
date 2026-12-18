@@ -57,8 +57,8 @@ The System Settings application for configuring the Plasma desktop.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -66,19 +66,9 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/systemsettings
-%{_bindir}/kcmshell6
-%{_libdir}/libsystemsettingsview.so.*
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/kglobalaccel/
-%{_datadir}/metainfo/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/zsh/
 
 %changelog
 %autochangelog
