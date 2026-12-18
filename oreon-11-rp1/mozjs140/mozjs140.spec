@@ -173,20 +173,19 @@ ln -s libmozjs-%{major}.so.0 %{buildroot}%{_libdir}/libmozjs-%{major}.so
 
 chmod -x %{buildroot}%{_includedir}/mozjs-%{major}/js/ProfilingCategoryList.h
 chmod -x %{buildroot}%{_includedir}/mozjs-%{major}/js-config.h
+%oreon_autosplit
+grep -E "/bin/js%{major}$" %{_builddir}/%{name}.files >> %{_builddir}/%{name}-devel.files || true
+grep -Ev "/bin/js%{major}$" %{_builddir}/%{name}.files > %{_builddir}/%{name}.files.new
+mv %{_builddir}/%{name}.files.new %{_builddir}/%{name}.files
 
 %check
 objdir/dist/bin/jsapi-tests
 
-%files
+%oreon_files
 %doc js/src/README.html
 %license js/src/LICENSE
-%{_libdir}/libmozjs-%{major}.so.0*
 
-%files devel
-%{_bindir}/js%{major}
-%{_libdir}/libmozjs-%{major}.so
-%{_libdir}/pkgconfig/*.pc
-%{_includedir}/mozjs-%{major}/
+%oreon_files devel
 
 %changelog
 %autochangelog
