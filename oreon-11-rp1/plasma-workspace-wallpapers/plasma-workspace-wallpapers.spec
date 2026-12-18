@@ -47,7 +47,6 @@ export QT_QPA_PLATFORM=offscreen
 %ctest
 
 %oreon_files
-%license LICENSES/*
 %doc README.md
 
 %changelog
