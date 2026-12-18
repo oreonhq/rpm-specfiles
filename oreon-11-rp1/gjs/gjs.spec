@@ -23,6 +23,10 @@ BuildRequires: pkgconfig(cairo-gobject)
 BuildRequires: pkgconfig(libffi)
 BuildRequires: pkgconfig(mozjs-140)
 BuildRequires: pkgconfig(sysprof-capture-4)
+BuildRequires: readline-devel
+BuildRequires: pkgconfig(gobject-introspection-1.0)
+BuildRequires: pkgconfig(glib-2.0)
+BuildRequires: pkgconfig(dbus-1)
 
 %description
 GNOME JavaScript
@@ -32,7 +36,7 @@ GNOME JavaScript
 %autosetup -p1
 
 %build
-%oreon_meson
+%oreon_meson -Dinstalled_tests=false -Dprofiler=disabled
 %oreon_meson_build
 
 %install
