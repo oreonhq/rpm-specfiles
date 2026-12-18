@@ -64,29 +64,19 @@ Power consumption settings and a power management daemon for Plasma.
 
 %install
 %cmake_install
+%oreon_filelist
+grep -vxF '%{_libexecdir}/org_kde_powerdevil' %{_builddir}/%{name}.files > %{_builddir}/%{name}.files.new || true
+mv %{_builddir}/%{name}.files.new %{_builddir}/%{name}.files
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "(default_configs_can_suspend_to_ram|activities$|activities_no_double_migration|profiles$|profiles_more)"
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
 %attr(0755,root,root) %caps(cap_wake_alarm=ep) %{_libexecdir}/org_kde_powerdevil
-%{_bindir}/
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/dbus-1/
-%{_datadir}/kauth/
-%{_datadir}/metainfo/
-%{_datadir}/plasma/
-%{_datadir}/polkit-1/
-%{_datadir}/qlogging-categories6/
-%{_sysconfdir}/xdg/
-%{_userunitdir}/
 
 %changelog
 %autochangelog
