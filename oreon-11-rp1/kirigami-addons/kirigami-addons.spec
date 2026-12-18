@@ -35,6 +35,7 @@ BuildRequires:  kirigami-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  qt6-qtmultimedia-devel
+BuildRequires: sound-theme-freedesktop
 
 %description
 Additional visual and functional components for applications that use Kirigami.
