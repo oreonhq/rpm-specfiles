@@ -69,7 +69,7 @@ Headers and CMake config files for purpose.
 
 
 %check
-wlheadless-run -- %ctest -E "(menutest|alternativesmodeltest)"
+wlheadless-run -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags} -E "(menutest|alternativesmodeltest)"
 
 %ldconfig_scriptlets
 
