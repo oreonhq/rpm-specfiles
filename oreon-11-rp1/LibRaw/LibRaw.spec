@@ -11,7 +11,7 @@
 Summary: Library for reading RAW files obtained from digital photo cameras
 Name: LibRaw
 Version: 0.22.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: BSD-3-Clause and (CDDL-1.0 or LGPL-2.1-only)
 URL: https://www.libraw.org
 Source0: %{url}/data/%{name}-%{version}.tar.gz
@@ -71,7 +71,7 @@ autoreconf -if
     --enable-examples=yes \
     --enable-jpeg \
     --enable-lcms \
-    --enable-openmp \
+    --disable-openmp \
     --enable-zlib
 
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
