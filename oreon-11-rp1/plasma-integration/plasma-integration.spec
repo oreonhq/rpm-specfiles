@@ -41,6 +41,7 @@ BuildRequires:  libxcb-devel
 BuildRequires:  libX11-devel
 BuildRequires:  libXcursor-devel
 BuildRequires: dbus-daemon
+BuildRequires: breeze
 
 %description
 Qt platform theme integration plugins for the Plasma workspaces.
