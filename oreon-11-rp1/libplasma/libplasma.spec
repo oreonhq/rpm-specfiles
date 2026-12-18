@@ -45,8 +45,7 @@ BuildRequires:  qt6-qtsvg-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  qt6-qtwayland-devel
 BuildRequires:  wayland-protocols
-BuildRequires: xorg-server
-
+BuildRequires: xwayland-run
 %description
 Foundational libraries, components, and tools for Plasma workspaces.
 
@@ -78,7 +77,7 @@ Headers and CMake config files for libplasma.
 
 
 %check
-xvfb-run -a %ctest -E "(bug485688test|dialog.*test|quickviewsharedenginetest)"
+xwfb-run -- %ctest -E "(bug485688test|dialog.*test|quickviewsharedenginetest)"
 
 %ldconfig_scriptlets
 
