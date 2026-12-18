@@ -47,25 +47,20 @@ Headers and CMake config files for kitemviews.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
+export QT_QPA_PLATFORM=offscreen
 %ctest
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6ItemViews.so.6*
-%{_qt6_plugindir}/designer/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6ItemViews/
+%oreon_files devel
 
 %changelog
 %autochangelog
