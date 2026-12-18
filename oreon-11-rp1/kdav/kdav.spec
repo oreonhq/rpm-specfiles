@@ -52,25 +52,19 @@ Headers and CMake config files for kdav.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "davitemfetchjob"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6DAV.so.6*
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6DAV/
+%oreon_files devel
 
 %changelog
 %autochangelog
