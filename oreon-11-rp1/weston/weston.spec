@@ -1,16 +1,18 @@
-%global source0_hash 49dd87d18cb229384264d2f69cb5a51f14f61a111e9227bfedb91b3ca8c39643
+%global source0_hash b47216b3530da76d02a3a1acbf1846a9cd41d24caa86448f9c46f78f20b6e0ac
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           weston
-Version:        16.0.2
+Version:        14.0.2
 Release:        1%{?dist}
 Summary:        Reference implementation of a Wayland compositor
 License:        MIT
 URL:            https://wayland.freedesktop.org
 Source0:        https://gitlab.freedesktop.org/wayland/weston/-/releases/%{version}/downloads/%{name}-%{version}.tar.xz
+
+Patch0:         libdisplay-info-0.3.0.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  meson
@@ -46,11 +48,6 @@ BuildRequires:  pkgconfig(wayland-server)
 BuildRequires:  pkgconfig(xcb)
 BuildRequires:  pkgconfig(xcb-composite)
 BuildRequires:  pkgconfig(xcb-xfixes)
-BuildRequires:  pkgconfig(xcb-cursor)
-BuildRequires:  pkgconfig(x11)
-BuildRequires:  pkgconfig(cairo-xcb)
-BuildRequires:  pkgconfig(wayland-cursor)
-BuildRequires:  pkgconfig(wayland-egl)
 BuildRequires:  pkgconfig(xcursor)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  xwayland
@@ -77,12 +74,11 @@ Headers and development files for %{name}.
 %build
 %meson \
   -Dsystemd=false \
-  -Dbackend-pipewire=true \
-  -Ddeprecated-remoting=false \
+  -Dpipewire=true \
+  -Dremoting=false \
   -Dbackend-rdp=false \
   -Dbackend-vnc=false \
-  -Drenderer-vulkan=false \
-  -Dshell-lua=false \
+  -Dbackend-drm-screencast-vaapi=true \
   -Dcolor-management-lcms=true \
   -Dtest-junit-xml=false \
   -Ddefault_library=shared
