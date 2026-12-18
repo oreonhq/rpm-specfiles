@@ -49,24 +49,15 @@ Headers and CMake config files for kcrash.
 
 %install
 %cmake_install
-
-%check
-%if %{with check}
-%ctest
-%endif
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6Crash.so.6*
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Crash/
+%oreon_files devel
 
 %changelog
 %autochangelog
