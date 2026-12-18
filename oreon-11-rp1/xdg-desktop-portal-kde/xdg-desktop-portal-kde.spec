@@ -41,6 +41,7 @@ BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwayland-devel
 BuildRequires:  wayland-protocols
+BuildRequires: dbus-daemon
 Requires:       kiconthemes
 Requires:       plasma-workspace
 Requires:       xdg-desktop-portal
@@ -59,24 +60,16 @@ A backend implementation for xdg-desktop-portal using Qt and KDE Frameworks.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libexecdir}/
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/dbus-1/
-%{_datadir}/xdg-desktop-portal/
-%{_datadir}/qlogging-categories6/
-%{_userunitdir}/
 
 %changelog
 %autochangelog
