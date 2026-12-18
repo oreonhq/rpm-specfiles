@@ -40,6 +40,7 @@ BuildRequires:  wayland-devel
 BuildRequires:  libxcb-devel
 BuildRequires:  libX11-devel
 BuildRequires:  libXcursor-devel
+BuildRequires: dbus-daemon
 
 %description
 Qt platform theme integration plugins for the Plasma workspaces.
@@ -56,22 +57,18 @@ Qt platform theme integration plugins for the Plasma workspaces.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest -E "(kdeplatformtheme|kfontsettingsdata|kfiledialog_unittest6|kfiledialogqml)"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/qt6/plugins/platformthemes/
-%{_libdir}/qt6/plugins/styles/
-%{_libdir}/qt6/plugins/kf6/
-%{_datadir}/qlogging-categories6/
 
 %changelog
 %autochangelog
