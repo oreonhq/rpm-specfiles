@@ -32,7 +32,7 @@ BuildRequires:  kio-devel
 BuildRequires:  knotifications-devel
 BuildRequires:  kstatusnotifieritem-devel
 BuildRequires:  kxmlgui-devel
-BuildRequires:  plasma-wayland-protocols
+BuildRequires:  plasma-wayland-protocols-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwayland-devel
