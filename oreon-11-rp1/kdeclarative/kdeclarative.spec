@@ -56,8 +56,8 @@ Headers and CMake config files for kdeclarative.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -65,18 +65,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6*.so.6*
-%{_qt6_archdatadir}/qml/org/kde/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Declarative/
-%{_libdir}/cmake/CalendarEvents/
+%oreon_files devel
 
 %changelog
 %autochangelog
