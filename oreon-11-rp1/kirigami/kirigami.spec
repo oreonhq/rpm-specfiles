@@ -27,6 +27,7 @@ BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtsvg-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  libomp-devel
+BuildRequires: qt6-qtshadertools-devel
 
 %description
 KDE Frameworks QtQuick component set for building convergent applications.
@@ -54,6 +55,7 @@ Headers and CMake config files for kirigami.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -61,19 +63,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKirigami*.so.6*
-%{_qt6_archdatadir}/qml/org/kde/kirigami*
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKirigami*.so
-%{_libdir}/cmake/KF6Kirigami/
-%{_libdir}/cmake/KF6Kirigami2/
-%{_libdir}/cmake/KF6KirigamiPlatform/
+%oreon_files devel
 
 %changelog
 %autochangelog
