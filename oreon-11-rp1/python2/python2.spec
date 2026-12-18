@@ -255,8 +255,6 @@ export TMP="/tmp" TMPDIR="/tmp"
 %make_build
 
 %if %{with tests}
-rm -f %{buildroot}%{_mandir}/man1/python.1*
-
 %check
 export TMP="/tmp" TMPDIR="/tmp"
 
@@ -350,6 +348,8 @@ rm -rf \
 
 mv %{buildroot}%{_bindir}/pydoc %{buildroot}%{_bindir}/pydoc2
 mv %{buildroot}%{_bindir}/idle %{buildroot}%{_bindir}/idle2
+
+rm -f %{buildroot}%{_mandir}/man1/python.1*
 
 %files
 %{_rpmmacrodir}/macros.python2
