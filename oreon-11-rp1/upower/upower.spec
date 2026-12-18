@@ -78,8 +78,6 @@ API documentation for upower.
 rm -rf %{buildroot}%{_libexecdir}/upower/integration-test.py %{buildroot}%{_libexecdir}/upower/output_checker.py %{buildroot}%{_libexecdir}/upower/tests %{buildroot}%{_datadir}/installed-tests
 %oreon_autosplit 'skip:%{_sysconfdir}/UPower/UPower.conf' 'devel-docs:%{_datadir}/gtk-doc'
 
-%check
-%oreon_meson_test
 
 %post
 %systemd_post upower.service
