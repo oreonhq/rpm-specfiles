@@ -49,8 +49,8 @@ Headers and CMake config files for kdecoration.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -58,19 +58,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libkdecorations3.so.*
-%{_libdir}/libkdecorations3private.so.*
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KDecoration3/
-%{_includedir}/kdecoration3/
-%{_libdir}/libkdecorations3.so
-%{_libdir}/libkdecorations3private.so
-%{_libdir}/cmake/KDecoration3/
+%oreon_files devel
 
 %changelog
 %autochangelog
