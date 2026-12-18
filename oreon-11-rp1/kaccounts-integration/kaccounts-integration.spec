@@ -63,8 +63,8 @@ Headers and CMake config files for kaccounts-integration.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -72,21 +72,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libkaccounts6.so.*
-%{_qt6_archdatadir}/qml/org/kde/kaccounts/
-%{_qt6_plugindir}/kaccounts/
-%{_qt6_plugindir}/kf6/kded/
-%{_qt6_plugindir}/plasma/kcms/
-%{_datadir}/applications/kcm_kaccounts.desktop
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KAccounts6/
-%{_libdir}/libkaccounts6.so
-%{_libdir}/cmake/KAccounts6/
+%oreon_files devel
 
 %changelog
 %autochangelog
