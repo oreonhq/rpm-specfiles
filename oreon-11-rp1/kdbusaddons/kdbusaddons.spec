@@ -52,7 +52,7 @@ Headers and CMake config files for kdbusaddons.
 
 
 %check
-dbus-run-session -- %ctest
+dbus-run-session -- \%ctest
 
 %ldconfig_scriptlets
 
