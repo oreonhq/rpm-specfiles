@@ -39,6 +39,7 @@ BuildRequires:  python3-devel
 BuildRequires:  cmake(Shiboken6)
 BuildRequires:  cmake(PySide6)
 BuildRequires: dbus-daemon
+BuildRequires: breeze-icons
 
 %description
 KDE Frameworks library for managing menu and toolbar actions in applications.
