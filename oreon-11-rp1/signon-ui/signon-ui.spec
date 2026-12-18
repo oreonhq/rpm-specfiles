@@ -52,14 +52,11 @@ export PATH="%{_qt6_libexecdir}:%{_qt6_bindir}:$PATH"
 %install
 export PATH="%{_qt6_libexecdir}:%{_qt6_bindir}:$PATH"
 %make_install INSTALL_ROOT=%{buildroot}
+%oreon_filelist
 
-%files
+%oreon_files
 %license COPYING
 %doc README
-%{_bindir}/signon-ui
-%{_datadir}/applications/signon-ui.desktop
-%{_datadir}/dbus-1/services/com.canonical.indicators.webcredentials.service
-%{_datadir}/dbus-1/services/com.nokia.singlesignonui.service
 
 %changelog
 %autochangelog
