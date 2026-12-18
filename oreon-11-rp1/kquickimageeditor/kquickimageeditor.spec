@@ -41,21 +41,16 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
+export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files
+%oreon_files
 %license LICENSES/*
-%{_libdir}/libKQuickImageEditor.so.0*
-%dir %{_qt6_qmldir}/org/
-%dir %{_qt6_qmldir}/org/kde/
-%{_qt6_qmldir}/org/kde/kquickimageeditor/
 
-%files devel
-%{_includedir}/KQuickImageEditor/
-%{_libdir}/libKQuickImageEditor.so
-%{_libdir}/cmake/KQuickImageEditor/
+%oreon_files devel
 
 %changelog
 %autochangelog
