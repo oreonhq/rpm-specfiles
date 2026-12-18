@@ -28,6 +28,7 @@ BuildRequires:  ki18n-devel
 BuildRequires:  kio-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: xorg-server
 
 %description
 KDE Frameworks library for accessing DAV services.
@@ -56,7 +57,7 @@ Headers and CMake config files for kdav.
 
 
 %check
-%ctest -E "davitemfetchjob"
+xvfb-run -a %ctest -E "davitemfetchjob"
 
 %ldconfig_scriptlets
 
