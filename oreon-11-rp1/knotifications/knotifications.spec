@@ -52,6 +52,7 @@ Headers and CMake config files for knotifications.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -59,19 +60,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6Notifications.so.6*
-%{_qt6_archdatadir}/qml/org/kde/notification*
-%{_datadir}/qlogging-categories6/
 
-%{python3_sitearch}/KNotifications*
-
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Notifications/
+%oreon_files devel
 
 %changelog
 %autochangelog
