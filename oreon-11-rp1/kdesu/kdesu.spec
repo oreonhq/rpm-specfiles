@@ -52,8 +52,8 @@ Headers and CMake config files for kdesu.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -61,18 +61,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6Su.so.6*
-%{_libexecdir}/kf6/kdesu_stub
-%{_libexecdir}/kf6/kdesud
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Su/
+%oreon_files devel
 
 %changelog
 %autochangelog
