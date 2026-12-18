@@ -48,23 +48,18 @@ Headers and CMake config files for kglobalaccel.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6GlobalAccel.so.6*
-%{_datadir}/dbus-1/interfaces/kf6_org.kde.KGlobalAccel*.xml
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6GlobalAccel/
+%oreon_files devel
 
 %changelog
 %autochangelog
