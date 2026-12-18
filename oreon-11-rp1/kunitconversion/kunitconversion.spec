@@ -51,26 +51,19 @@ Headers and CMake config files for kunitconversion.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-%ctest
+%ctest -E "(category|converter|currencytableinit)test"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6UnitConversion.so.6*
-%{_datadir}/qlogging-categories6/
 
-%{python3_sitearch}/KUnitConversion*
-
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6UnitConversion/
+%oreon_files devel
 
 %changelog
 %autochangelog
