@@ -62,11 +62,11 @@ A display manager for KDE Plasma, with a greeter and a System Settings module.
 
 %install
 %cmake_install
-%oreon_filelist
 install -d %{buildroot}%{_prefix}/lib/pam.d
 install -m644 data/pam/fedora/plasmalogin %{buildroot}%{_prefix}/lib/pam.d/plasmalogin
 install -m644 data/pam/fedora/plasmalogin-autologin %{buildroot}%{_prefix}/lib/pam.d/plasmalogin-autologin
 install -m644 data/pam/fedora/plasmalogin-greeter %{buildroot}%{_prefix}/lib/pam.d/plasmalogin-greeter
+%oreon_filelist
 
 
 %check
