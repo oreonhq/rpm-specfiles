@@ -51,8 +51,8 @@ Headers and CMake config files for kdegraphics-mobipocket.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -60,18 +60,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/mobidump
-%{_libdir}/libQMobipocket6.so.*
 
-%files devel
-%{_includedir}/QMobipocket6/
-%{_includedir}/QMobipocket/
-%{_libdir}/libQMobipocket6.so
-%{_libdir}/cmake/QMobipocket/
-%{_libdir}/cmake/QMobipocket6/
+%oreon_files devel
 
 %changelog
 %autochangelog
