@@ -47,23 +47,19 @@ Headers and CMake config files for kitemmodels.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
+export QT_QPA_PLATFORM=offscreen
 %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6ItemModels.so.6*
-%{_qt6_archdatadir}/qml/org/kde/kitemmodels/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6ItemModels/
+%oreon_files devel
 
 %changelog
 %autochangelog
