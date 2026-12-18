@@ -38,6 +38,7 @@ BuildRequires:  qt6-qttools-devel
 BuildRequires:  python3-devel
 BuildRequires:  cmake(Shiboken6)
 BuildRequires:  cmake(PySide6)
+BuildRequires: dbus-daemon
 
 %description
 KDE Frameworks library for managing menu and toolbar actions in applications.
@@ -63,27 +64,20 @@ Headers and CMake config files for kxmlgui.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6XmlGui.so.6*
-%{_datadir}/qlogging-categories6/
-%{python3_sitearch}/PyKF6/
-%{python3_sitearch}/KXmlGui*
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6XmlGui/
+%oreon_files devel
 
 %changelog
 %autochangelog
