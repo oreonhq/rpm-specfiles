@@ -53,30 +53,21 @@ Headers and CMake config files for sonnet.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
+export LC_ALL=en_US.UTF-8
 %ctest
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6SonnetCore.so.6*
-%{_libdir}/libKF6SonnetUi.so.6*
-%{_libdir}/qt6/plugins/kf6/sonnet/
-%{_qt6_archdatadir}/qml/org/kde/sonnet/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Sonnet/
-%{_libdir}/qt6/mkspecs/modules/qt_Sonnet*.pri
-%{_libdir}/qt6/plugins/designer/sonnet*.so
+%oreon_files devel
 
 %changelog
 %autochangelog
