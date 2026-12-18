@@ -55,29 +55,16 @@ Headers and CMake config files for kcalendarcore.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
-
-%check
-%if %{with check}
-%ctest
-%endif
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6CalendarCore.so.6*
-%{_qt6_archdatadir}/qml/org/kde/calendarcore/
-%{_datadir}/qlogging-categories6/
 
-%{python3_sitearch}/KCalendarCore*
-
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6CalendarCore/
+%oreon_files devel
 
 %changelog
 %autochangelog
