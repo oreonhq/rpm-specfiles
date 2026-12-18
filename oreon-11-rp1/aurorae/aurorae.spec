@@ -57,8 +57,8 @@ Headers and CMake config files for aurorae.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -66,20 +66,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKWinAurorae.so.*
-%{_libdir}/qt6/plugins/org.kde.kdecoration3/
-%{_qt6_archdatadir}/qml/org/kde/kwin/decoration/
-%{_datadir}/aurorae/
-%{_datadir}/kwin/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KWinAurorae/
-%{_libdir}/libKWinAurorae.so
-%{_libdir}/cmake/Aurorae/
+%oreon_files devel
 
 %changelog
 %autochangelog
