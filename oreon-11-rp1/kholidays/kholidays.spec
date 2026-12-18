@@ -14,6 +14,7 @@ Summary:        Holiday calculation library
 License:        LGPL-2.0-or-later
 URL:            https://invent.kde.org/frameworks/kholidays
 Source0:        https://download.kde.org/stable/frameworks/6.32/%{name}-%{version}.tar.xz
+Patch0:         kholidays-6.32.0-flex-2.7.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
@@ -26,6 +27,7 @@ BuildRequires:  bison
 BuildRequires:  flex
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: libfl-devel
 
 %description
 KHolidays provides a C++ and QML library for calculating the dates of holidays and other special events.
@@ -49,25 +51,19 @@ Headers and CMake config files for kholidays.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 %ctest
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6Holidays.so.6*
-%{_qt6_archdatadir}/qml/org/kde/kholidays/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Holidays/
+%oreon_files devel
 
 %changelog
 %autochangelog
