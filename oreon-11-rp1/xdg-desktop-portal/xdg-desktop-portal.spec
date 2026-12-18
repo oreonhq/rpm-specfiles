@@ -37,6 +37,8 @@ BuildRequires: pkgconfig(gudev-1.0)
 BuildRequires: pkgconfig(flatpak)
 BuildRequires: pkgconfig(umockdev-1.0)
 BuildRequires: bubblewrap
+BuildRequires: dbus-daemon
+BuildRequires: python3-pytest
 Requires: bubblewrap
 
 %description
@@ -59,28 +61,16 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %meson_install
-%find_lang xdg-desktop-portal --all-name
+%oreon_autosplit
 
 %check
 %meson_test
 
-%files -f xdg-desktop-portal.lang
+%oreon_files
 %license COPYING
 %doc NEWS README.md
-%{_libexecdir}/xdg-desktop-portal
-%{_libexecdir}/xdg-desktop-portal-*
-%{_userunitdir}/xdg-desktop-portal.service
-%{_userunitdir}/xdg-desktop-portal-rewrite-launchers.service
-%{_datadir}/dbus-1/services/org.freedesktop.portal.Desktop.service
-%{_datadir}/dbus-1/interfaces/org.freedesktop.portal.*.xml
-%{_datadir}/xdg-desktop-portal/
-%{_datadir}/applications/*.desktop
-%{_mandir}/man5/portals.conf.5*
-%{_mandir}/man5/xdg-desktop-portal*.5*
 
-%files devel
-%{_includedir}/xdg-desktop-portal/
-%{_datadir}/pkgconfig/xdg-desktop-portal.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
