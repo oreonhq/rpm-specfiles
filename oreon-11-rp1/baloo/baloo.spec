@@ -35,6 +35,7 @@ BuildRequires:  lmdb-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires:  solid-devel
+BuildRequires: dbus-daemon
 
 %description
 KDE Frameworks library and services for file indexing, searching, and metadata.
@@ -62,37 +63,19 @@ Headers and CMake config files for baloo.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest -j1
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/balooctl6
-%{_bindir}/baloodb
-%{_bindir}/baloosearch6
-%{_bindir}/balooshow6
-%{_libexecdir}/kf6/
-%{_libdir}/libKF6Baloo.so.6*
-%{_libdir}/libKF6BalooEngine.so.6*
-%{_libdir}/qt6/plugins/kf6/
-%{_qt6_archdatadir}/qml/org/kde/baloo/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/dbus-1/
-%{_userunitdir}/
-%{_datadir}/knotifications6/
-%{_sysconfdir}/xdg/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Baloo/
+%oreon_files devel
 
 %changelog
 %autochangelog
