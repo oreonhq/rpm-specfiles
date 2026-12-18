@@ -62,35 +62,20 @@ A display manager for KDE Plasma, with a greeter and a System Settings module.
 
 %install
 %cmake_install
+%oreon_filelist
 install -d %{buildroot}%{_prefix}/lib/pam.d
 install -m644 data/pam/fedora/plasmalogin %{buildroot}%{_prefix}/lib/pam.d/plasmalogin
 install -m644 data/pam/fedora/plasmalogin-autologin %{buildroot}%{_prefix}/lib/pam.d/plasmalogin-autologin
 install -m644 data/pam/fedora/plasmalogin-greeter %{buildroot}%{_prefix}/lib/pam.d/plasmalogin-greeter
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/
-%{_libexecdir}/
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/dbus-1/
-%{_datadir}/plasma/
-%{_datadir}/plasmalogin/
-%{_prefix}/lib/pam.d/plasmalogin
-%{_prefix}/lib/pam.d/plasmalogin-autologin
-%{_prefix}/lib/pam.d/plasmalogin-greeter
-%{_sysusersdir}/
-%{_tmpfilesdir}/
-%{_unitdir}/
-%{_userunitdir}/
-%{_datadir}/qlogging-categories6/
 
 %changelog
 %autochangelog
