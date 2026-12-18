@@ -56,8 +56,8 @@ Headers and CMake config files for kparts.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -65,17 +65,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6Parts.so.6*
-%{_datadir}/qlogging-categories6/
-%{_datadir}/kf6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Parts/
+%oreon_files devel
 
 %changelog
 %autochangelog
