@@ -60,24 +60,16 @@ Screen management for KDE Plasma, including a configuration module and daemon.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/kglobalaccel/
-%{_datadir}/plasma/
-%{_datadir}/qlogging-categories6/
-%{_userunitdir}/
 
 %changelog
 %autochangelog
