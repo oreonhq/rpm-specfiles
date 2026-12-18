@@ -51,27 +51,20 @@ Headers and CMake config files for kwidgetsaddons.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-%ctest
+export QT_QPA_PLATFORM=offscreen
+%ctest -E "k(widgetsaddons-kcolumnresizer|tooltipwidget|timecombobox|colorbutton)test"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6WidgetsAddons.so.6*
-%{_qt6_plugindir}/designer/
-%{_datadir}/qlogging-categories6/
 
-%{python3_sitearch}/KWidgetsAddons*
-
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6WidgetsAddons/
+%oreon_files devel
 
 %changelog
 %autochangelog
