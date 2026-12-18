@@ -53,6 +53,7 @@ Headers and CMake config files for kjobwidgets.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -60,19 +61,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6JobWidgets.so.6*
-%{_datadir}/dbus-1/interfaces/kf6_org.kde.JobView*.xml
-%{_datadir}/qlogging-categories6/
 
-%{python3_sitearch}/KJobWidgets*
-
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6JobWidgets/
+%oreon_files devel
 
 %changelog
 %autochangelog
