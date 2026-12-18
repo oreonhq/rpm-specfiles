@@ -61,7 +61,7 @@ Headers and CMake config files for krunner.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- %ctest -E "(dbusrunner|threading|runnermanager(singlerunnermode|))test"
+dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags} -E "(dbusrunner|threading|runnermanager(singlerunnermode|))test"
 
 %ldconfig_scriptlets
 
