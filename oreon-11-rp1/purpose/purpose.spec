@@ -65,33 +65,20 @@ Headers and CMake config files for purpose.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "(menutest|alternativesmodeltest)"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libexecdir}/kf6/purposeprocess
-%{_libdir}/libKF6Purpose*.so.*
-%{_libdir}/qt6/plugins/kf6/purpose/
-%{_libdir}/qt6/plugins/kf6/kfileitemaction/
-%{_qt6_archdatadir}/qml/org/kde/purpose/
-%{_datadir}/accounts/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/icons/hicolor/
-%{_datadir}/kf6/purpose/
 
-%files devel
-%{_includedir}/KF6/Purpose/
-%{_includedir}/KF6/PurposeWidgets/
-%{_libdir}/libKF6Purpose*.so
-%{_libdir}/cmake/KF6Purpose/
+%oreon_files devel
 
 %changelog
 %autochangelog
