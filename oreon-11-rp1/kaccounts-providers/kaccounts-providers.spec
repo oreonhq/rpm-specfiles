@@ -53,20 +53,15 @@ KDE provider plugins for the Accounts-SSO and SignOn-SSO frameworks.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
-%{_qt6_plugindir}/kaccounts/ui/
-%{_datadir}/accounts/
-%config(noreplace) %{_sysconfdir}/signon-ui/webkit-options.d/
-%{_datadir}/kpackage/
-%{_datadir}/icons/hicolor/
 
 %changelog
 %autochangelog
