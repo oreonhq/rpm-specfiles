@@ -67,6 +67,7 @@ BuildRequires: pkgconfig(xscrnsaver)
 BuildRequires: pkgconfig(libdrm)
 BuildRequires: pkgconfig(gbm)
 BuildRequires: vulkan-headers
+BuildRequires: pkgconfig(wayland-scanner)
 
 %description
 mpv is a media player for the command line and a library for embedding
@@ -88,37 +89,56 @@ Summary: Library for %{name}
 %autosetup -n mpv-%{version} -p1
 
 %build
-%meson
+%meson \
+  -Dauto_features=auto \
+  -Dlibmpv=true \
+  -Dbuild-date=false \
+  -Dtests=true \
+  -Dcaca=enabled \
+  -Dcdda=enabled \
+  -Dcplugins=enabled \
+  -Ddrm=enabled \
+  -Degl=enabled \
+  -Ddvbin=enabled \
+  -Ddvdnav=enabled \
+  -Dgl=enabled \
+  -Djack=enabled \
+  -Dlcms2=enabled \
+  -Dlibarchive=enabled \
+  -Dlibbluray=enabled \
+  -Dmanpage-build=enabled \
+  -Dpipewire=enabled \
+  -Drubberband=enabled \
+  -Dsixel=enabled \
+  -Duchardet=enabled \
+  -Dvapoursynth=enabled \
+  -Dvaapi=enabled \
+  -Dvdpau=enabled \
+  -Dvulkan=enabled \
+  -Dwayland=enabled \
+  -Dx11=enabled \
+  -Dzimg=enabled \
+  -Dzlib=enabled \
+  -Djavascript=disabled \
+  -Dopensles=disabled
 %meson_build
 
 %install
 %meson_install
+%oreon_autosplit 'libs:%{_libdir}/libmpv.so.*'
 
 %check
 %meson_test
 
 %ldconfig_scriptlets libs
 
-%files
+%oreon_files
 %license LICENSE.GPL LICENSE.LGPL
 %doc README.md RELEASE_NOTES
-%{_bindir}/mpv
-%{_datadir}/applications/mpv.desktop
-%{_datadir}/icons/hicolor/*/apps/mpv.*
-%{_datadir}/metainfo/io.mpv.Mpv.metainfo.xml
-%{_datadir}/mpv/
-%{_datadir}/zsh/site-functions/_mpv
-%{_datadir}/bash-completion/completions/mpv
-%{_datadir}/fish/vendor_completions.d/mpv.fish
-%{_mandir}/man1/mpv.1*
 
-%files libs
-%{_libdir}/libmpv.so.2*
+%oreon_files libs
 
-%files devel
-%{_includedir}/mpv/
-%{_libdir}/libmpv.so
-%{_libdir}/pkgconfig/mpv.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
