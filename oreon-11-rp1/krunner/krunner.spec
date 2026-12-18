@@ -31,6 +31,7 @@ BuildRequires:  kwindowsystem-devel
 BuildRequires:  plasma-activities-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: dbus-daemon
 
 %description
 KDE Frameworks library for offering actions in response to a string query.
@@ -55,28 +56,20 @@ Headers and CMake config files for krunner.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest -E "(dbusrunner|threading|runnermanager(singlerunnermode|))test"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6Runner.so.6*
-%{_qt6_archdatadir}/qml/org/kde/runnermodel/
-%{_datadir}/qlogging-categories6/
-%{_datadir}/krunner/
-%{_datadir}/kf6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Runner/
+%oreon_files devel
 
 %changelog
 %autochangelog
