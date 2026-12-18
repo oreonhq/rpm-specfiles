@@ -92,6 +92,7 @@ BuildRequires:  union-devel
 BuildRequires:  wayland-protocols
 BuildRequires:  xcb-util-devel
 BuildRequires: dbus-daemon
+BuildRequires: dbus-x11
 
 %description
 The Plasma workspace, shell, and session components.
@@ -123,6 +124,7 @@ Headers and CMake config files for plasma-workspace.
 
 %check
 export QT_QPA_PLATFORM=offscreen
+export XDG_RUNTIME_DIR=/tmp
 dbus-run-session -- %ctest -E "(^tasksmodeltest$|shelltest|tst_triangleFilter|systemtraymodeltest|testimagefinder|testimagelistmodel|testpackageimagelistmodel|testimageproxymodel|testslidemodel|testrunnermodel|keystatetest|lockedtest|klipper*|dbusmethodcalltest|dbussignalwatchertest|servicerunnertest|lookandfeel-kcmTest|dbuspropertiestest|lookandfeelmanagertest|testimagebackend|locationsrunnertest|testimagefrontend)" -j1
 
 %ldconfig_scriptlets
