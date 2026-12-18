@@ -56,7 +56,7 @@ Headers and CMake config files for kcontacts.
 
 
 %check
-wlheadless-run -- %ctest -E "kcontacts-addresstest"
+wlheadless-run -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags} -E "kcontacts-addresstest"
 
 %ldconfig_scriptlets
 
