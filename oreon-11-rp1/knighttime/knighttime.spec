@@ -54,8 +54,8 @@ Headers and CMake config files for knighttime.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -63,20 +63,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libexecdir}/knighttimed
-%{_libexecdir}/kf6/knighttimed
-%{_libdir}/libKNightTime.so.*
-%{_datadir}/qlogging-categories6/
-%{_datadir}/dbus-1/
-%{_userunitdir}/
 
-%files devel
-%{_includedir}/KNightTime/
-%{_libdir}/libKNightTime.so
-%{_libdir}/cmake/KNightTime/
+%oreon_files devel
 
 %changelog
 %autochangelog
