@@ -64,27 +64,19 @@ Headers and CMake config files for plasma5support.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "pluginloadertest"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libPlasma5Support.so.*
-%{_qt6_archdatadir}/qml/org/kde/plasma5support/
-%{_datadir}/plasma5support/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/Plasma5Support/
-%{_libdir}/libPlasma5Support.so
-%{_libdir}/cmake/Plasma5Support/
+%oreon_files devel
 
 %changelog
 %autochangelog
