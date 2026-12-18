@@ -52,23 +52,19 @@ Headers and CMake config files for kidletime.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
+export QT_QPA_PLATFORM=offscreen
 %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6IdleTime.so.6*
-%{_qt6_plugindir}/kf6/org.kde.kidletime.platforms/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6IdleTime/
+%oreon_files devel
 
 %changelog
 %autochangelog
