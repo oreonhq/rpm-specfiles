@@ -52,22 +52,17 @@ Headers and CMake config files for kded.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/kded6
-%{_datadir}/qlogging-categories6/
-%{_datadir}/dbus-1/
-%{_userunitdir}/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/cmake/KF6KDED/
+%oreon_files devel
 
 %changelog
 %autochangelog
