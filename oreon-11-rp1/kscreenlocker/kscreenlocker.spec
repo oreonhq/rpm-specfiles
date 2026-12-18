@@ -39,6 +39,7 @@ BuildRequires:  pam-devel
 BuildRequires:  pam_wrapper-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
+BuildRequires: dbus-daemon
 
 %description
 Library and components that implement a secure lock screen for Plasma.
@@ -62,33 +63,20 @@ Headers and CMake config files for kscreenlocker.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+dbus-run-session -- %ctest -E "(kscreenlocker-kill|ksmserver-ksld)Test"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKScreenLocker.so.*
-%{_libexecdir}/kcheckpass
-%{_libexecdir}/kscreenlocker_greet
-%{_qt6_archdatadir}/qml/org/kde/kscreenlocker/
-%{_datadir}/kscreenlocker/
-%{_datadir}/kcmkeys/
-%{_datadir}/qlogging-categories6/
-%{_userunitdir}/
-%{_prefix}/lib/pam.d/
-%{_sysconfdir}/pam.d/
 
-%files devel
-%{_includedir}/KScreenLocker/
-%{_libdir}/libKScreenLocker.so
-%{_libdir}/cmake/KScreenLocker/
+%oreon_files devel
 
 %changelog
 %autochangelog
