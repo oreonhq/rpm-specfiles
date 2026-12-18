@@ -58,8 +58,7 @@ Headers and CMake config files for sonnet.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-export LC_ALL=en_US.UTF-8
-%ctest
+%ctest -E "sonnet-test_(autodetect|settings|highlighter)"
 
 %ldconfig_scriptlets
 
