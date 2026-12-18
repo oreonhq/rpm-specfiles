@@ -50,29 +50,17 @@ Headers, CMake config, and pkg-config files for polkit-qt-1.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
-%doc README.md
-%{_libdir}/libpolkit-qt6-core-1.so.1*
-%{_libdir}/libpolkit-qt6-agent-1.so.1*
-%{_libdir}/libpolkit-qt6-gui-1.so.1*
 
-%files devel
-%{_includedir}/polkit-qt6-1/
-%{_libdir}/libpolkit-qt6-core-1.so
-%{_libdir}/libpolkit-qt6-agent-1.so
-%{_libdir}/libpolkit-qt6-gui-1.so
-%{_libdir}/cmake/PolkitQt6-1/
-%{_libdir}/pkgconfig/polkit-qt6-1.pc
-%{_libdir}/pkgconfig/polkit-qt6-core-1.pc
-%{_libdir}/pkgconfig/polkit-qt6-agent-1.pc
-%{_libdir}/pkgconfig/polkit-qt6-gui-1.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
