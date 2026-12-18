@@ -67,7 +67,7 @@ Headers and CMake config files for kscreenlocker.
 
 
 %check
-dbus-run-session -- wlheadless-run -- %ctest -E "(kscreenlocker-kill|ksmserver-ksld)Test"
+dbus-run-session -- wlheadless-run -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags} -E "(kscreenlocker-kill|ksmserver-ksld)Test"
 
 %ldconfig_scriptlets
 
