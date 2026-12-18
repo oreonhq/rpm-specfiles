@@ -50,29 +50,19 @@ Headers and CMake config files for ki18n.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name}
 
 %check
 %ctest
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6I18n.so.6*
-%{_libdir}/libKF6I18nLocaleData.so.6*
-%{_libdir}/libKF6I18nQml.so.6*
-%{_qt6_plugindir}/kf6/ktranscript.so
-%{_qt6_archdatadir}/qml/org/kde/i18n/
-%{_qt6_archdatadir}/qml/org/kde/ki18n/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6I18n/
+%oreon_files devel
 
 %changelog
 %autochangelog
