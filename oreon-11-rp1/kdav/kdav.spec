@@ -56,7 +56,7 @@ Headers and CMake config files for kdav.
 
 
 %check
-wlheadless-run -- %ctest -E "davitemfetchjob"
+wlheadless-run -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags} -E "davitemfetchjob"
 
 %ldconfig_scriptlets
 
