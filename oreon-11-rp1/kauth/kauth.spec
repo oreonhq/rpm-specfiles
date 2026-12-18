@@ -27,6 +27,7 @@ BuildRequires:  kwindowsystem-devel
 BuildRequires:  polkit-qt-1-devel
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: dbus-daemon
 
 %description
 KDE Frameworks library for executing privileged actions through a helper and PolicyKit.
@@ -51,25 +52,19 @@ Headers and CMake config files for kauth.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
-%ctest
+export QT_QPA_PLATFORM=offscreen
+dbus-run-session -- %ctest
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKF6AuthCore.so.6*
-%{_libdir}/qt6/plugins/kf6/kauth/
-%{_libexecdir}/kf6/kauth/
-%{_datadir}/dbus-1/system.d/org.kde.kf6auth.conf
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_datadir}/kf6/kauth/
+%oreon_files devel
 
 %changelog
 %autochangelog
