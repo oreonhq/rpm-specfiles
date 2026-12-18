@@ -38,6 +38,7 @@ BuildRequires:  kservice-devel
 BuildRequires:  prison-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: xorg-server
 
 Requires:       accounts-qml-module
 Requires:       kcmutils
@@ -69,8 +70,7 @@ Headers and CMake config files for purpose.
 
 
 %check
-export QT_QPA_PLATFORM=offscreen
-%ctest -E "(menutest|alternativesmodeltest)"
+xvfb-run -a %ctest -E "(menutest|alternativesmodeltest)"
 
 %ldconfig_scriptlets
 
