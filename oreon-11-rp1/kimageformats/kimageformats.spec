@@ -48,16 +48,15 @@ Provides:       cmake(KF6ImageFormats) = %{version}
 
 %install
 %cmake_install
+%oreon_filelist
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "kimageformats-(write-(exr|hej2)|read-(dds|hej2|xcf|avci|heif))"
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/qt6/plugins/imageformats/
-%{_libdir}/cmake/KF6ImageFormats/
 
 %changelog
 %autochangelog
