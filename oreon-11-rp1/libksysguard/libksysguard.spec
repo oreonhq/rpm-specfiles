@@ -69,8 +69,8 @@ Headers and CMake config files for libksysguard.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
@@ -78,27 +78,11 @@ export QT_QPA_PLATFORM=offscreen
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/libKSysGuard*.so.*
-%{_libdir}/libksysguardformatter.so.*
-%{_libdir}/liblsofui.so.*
-%{_libdir}/libprocesscore.so.*
-%{_libdir}/libprocessui.so.*
-%{_qt6_archdatadir}/qml/org/kde/ksysguard/
-%{_datadir}/ksysguard/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KSysGuard/
-%{_includedir}/ksysguard/
-%{_libdir}/libKSysGuard*.so
-%{_libdir}/libksysguardformatter.so
-%{_libdir}/liblsofui.so
-%{_libdir}/libprocesscore.so
-%{_libdir}/libprocessui.so
-%{_libdir}/cmake/KSysGuard*/
+%oreon_files devel
 
 %changelog
 %autochangelog
