@@ -66,7 +66,7 @@ A backend implementation for xdg-desktop-portal using Qt and KDE Frameworks.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- %ctest
+dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags}
 
 %oreon_files
 %license LICENSES/*
