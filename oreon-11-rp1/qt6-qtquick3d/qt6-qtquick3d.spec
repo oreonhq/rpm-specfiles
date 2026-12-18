@@ -126,161 +126,22 @@ for prl_file in libQt6*.prl ; do
   fi
 done
 popd
+%oreon_autosplit %{?examples:examples:%{_qt6_examplesdir}}
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" >> "$devel" || true
+grep -Ev '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" > "$main.new"
+mv "$main.new" "$main"
 
 %ldconfig_scriptlets
 
-%files
-%license LICENSES/GPL*
-%{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
-%{_qt6_libdir}/libQt6Quick3D.so.6*
-%{_qt6_libdir}/libQt6Quick3DAssetImport.so.6*
-%{_qt6_libdir}/libQt6Quick3DRuntimeRender.so.6*
-%{_qt6_libdir}/libQt6Quick3DUtils.so.6*
-%{_qt6_libdir}/libQt6Quick3DIblBaker.so.6*
-%{_qt6_libdir}/libQt6Quick3DParticles.so.6*
-%{_qt6_libdir}/libQt6Quick3DAssetUtils.so.6*
-%{_qt6_libdir}/libQt6Quick3DEffects.so.6*
-%{_qt6_libdir}/libQt6Quick3DHelpers.so.6*
-%{_qt6_libdir}/libQt6Quick3DHelpersImpl.so.6{,.*}
-%{_qt6_libdir}/libQt6Quick3DParticleEffects.so.6*
-%{_qt6_libdir}/libQt6Quick3DGlslParser.so.6*
-%{_qt6_libdir}/libQt6Quick3DXr.so.6*
-%dir %{_qt6_qmldir}/QtQuick3D/
-%{_qt6_qmldir}/QtQuick3D/
-%dir %{_qt6_plugindir}/assetimporters
-%{_qt6_plugindir}/assetimporters/*.so
+%oreon_files
+%license LICENSES/*
 
-%files devel
-%{_bindir}/balsam-qt6
-%{_bindir}/meshdebug-qt6
-%{_bindir}/shadergen-qt6
-%{_bindir}/balsamui-qt6
-%{_bindir}/instancer-qt6
-%{_bindir}/materialeditor-qt6
-%{_bindir}/shapegen-qt6
-%{_bindir}/lightmapviewer-qt6
-%{_bindir}/particleshadergen-qt6
-%{_qt6_bindir}/balsam
-%{_qt6_bindir}/meshdebug
-%{_qt6_bindir}/shadergen
-%{_qt6_bindir}/balsamui
-%{_qt6_bindir}/instancer
-%{_qt6_bindir}/materialeditor
-%{_qt6_bindir}/shapegen
-%{_qt6_bindir}/lightmapviewer
-%{_qt6_bindir}/particleshadergen
-%{_qt6_archdatadir}/mkspecs/modules/*.pri
-%{_qt6_libdir}/qt6/modules/*.json
-%{_qt6_includedir}/QtQuick3D
-%{_qt6_includedir}/QtQuick3DAssetImport
-%{_qt6_includedir}/QtQuick3DIblBaker
-%{_qt6_includedir}/QtQuick3DParticles
-%{_qt6_includedir}/QtQuick3DRuntimeRender
-%{_qt6_includedir}/QtQuick3DUtils
-%{_qt6_includedir}/QtQuick3DAssetUtils
-%{_qt6_includedir}/QtQuick3DHelpers
-%{_qt6_includedir}/QtQuick3DHelpersImpl
-%{_qt6_includedir}/QtQuick3DGlslParser
-%{_qt6_includedir}/QtQuick3DXr
-%ifarch x86_64 aarch64
-%dir %{_qt6_libdir}/cmake/Qt6BundledEmbree/
-%{_qt6_libdir}/cmake/Qt6BundledEmbree/*.cmake
-%endif
-%if !0%{?system_openxr}
-%dir %{_qt6_libdir}/cmake/Qt6BundledOpenXR/
-%{_qt6_libdir}/cmake/Qt6BundledOpenXR/*.cmake
-%endif
-%dir %{_qt6_libdir}/cmake/Qt6Quick3D/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DAssetImport/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DAssetImportPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DAssetUtils/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DAssetUtilsPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DEffects/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DGlslParserPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DHelpers/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DHelpersPrivate/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DHelpersImpl/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DHelpersImplPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DIblBaker
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DIblBakerPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DParticleEffects
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DParticles
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DParticlesPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DRuntimeRender/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DRuntimeRenderPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DTools/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DUtils/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DUtilsPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DXr/
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DXrPrivate
-%{_qt6_libdir}/cmake/Qt6/*.cmake
-%{_qt6_libdir}/cmake/Qt6BuildInternals/StandaloneTests/*.cmake
-%{_qt6_libdir}/cmake/Qt6Qml/*.cmake
-%{_qt6_libdir}/cmake/Qt6Qml/QmlPlugins/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3D/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DAssetImport/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DAssetImportPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DAssetUtils/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DAssetUtilsPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DEffects/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DGlslParserPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DHelpers/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DHelpersPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DHelpersImpl/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DHelpersImplPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DIblBaker/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DIblBakerPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DParticleEffects/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DParticles/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DParticlesPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DRuntimeRender/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DRuntimeRenderPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DTools/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DUtils/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DUtilsPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DXr/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DXrPrivate/*.cmake
-%ifarch x86_64 aarch64
-%{_qt6_libdir}/libQt6BundledEmbree.a
-%endif
-%if !0%{?system_openxr}
-%{_qt6_libdir}/libQt6BundledOpenXR.a
-%endif
-%{_qt6_libdir}/libQt6Quick3DXr.prl
-%{_qt6_libdir}/libQt6Quick3DXr.so
-%{_qt6_libdir}/libQt6Quick3D.prl
-%{_qt6_libdir}/libQt6Quick3D.so
-%{_qt6_libdir}/libQt6Quick3DAssetImport.prl
-%{_qt6_libdir}/libQt6Quick3DAssetImport.so
-%{_qt6_libdir}/libQt6Quick3DRuntimeRender.prl
-%{_qt6_libdir}/libQt6Quick3DRuntimeRender.so
-%{_qt6_libdir}/libQt6Quick3DUtils.prl
-%{_qt6_libdir}/libQt6Quick3DUtils.so
-%{_qt6_libdir}/libQt6Quick3DIblBaker.prl
-%{_qt6_libdir}/libQt6Quick3DIblBaker.so
-%{_qt6_libdir}/libQt6Quick3DParticles.prl
-%{_qt6_libdir}/libQt6Quick3DParticles.so
-%{_qt6_libdir}/libQt6Quick3DAssetUtils.prl
-%{_qt6_libdir}/libQt6Quick3DAssetUtils.so
-%{_qt6_libdir}/libQt6Quick3DEffects.prl
-%{_qt6_libdir}/libQt6Quick3DEffects.so
-%{_qt6_libdir}/libQt6Quick3DHelpers.prl
-%{_qt6_libdir}/libQt6Quick3DHelpers.so
-%{_qt6_libdir}/libQt6Quick3DHelpersImpl.prl
-%{_qt6_libdir}/libQt6Quick3DHelpersImpl.so
-%{_qt6_libdir}/libQt6Quick3DGlslParser.prl
-%{_qt6_libdir}/libQt6Quick3DGlslParser.so
-%{_qt6_libdir}/libQt6Quick3DParticleEffects.prl
-%{_qt6_libdir}/libQt6Quick3DParticleEffects.so
-%{_qt6_libdir}/qt6/metatypes/qt6*_metatypes.json
-%{_qt6_plugindir}/qmltooling/libqmldbg_quick3dprofiler.so
-%{_qt6_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
 %if 0%{?examples}
-%files examples
-%{_qt6_examplesdir}/
+%oreon_files examples
 %endif
 
 %changelog
