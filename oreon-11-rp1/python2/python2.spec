@@ -372,7 +372,7 @@ mv %{buildroot}%{_bindir}/idle %{buildroot}%{_bindir}/idle2
 %{_libdir}/python%{dirver}/email
 %exclude %{_libdir}/python%{dirver}/email/test
 %{_libdir}/python%{dirver}/encodings
-%optional %{_libdir}/python%{dirver}/ensurepip
+%{_libdir}/python%{dirver}/ensurepip
 %{_libdir}/python%{dirver}/hotshot
 %{_libdir}/python%{dirver}/importlib
 %{_libdir}/python%{dirver}/json
