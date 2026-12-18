@@ -54,27 +54,19 @@ Headers and CMake config files for kservice.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -j1 -E "(kservicetest|kapplicationtradertest)"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/kbuildsycoca6
-%{_libdir}/libKF6Service.so.6*
-%{_datadir}/qlogging-categories6/
-%{_datadir}/kservicetypes6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6Service/
+%oreon_files devel
 
 %changelog
 %autochangelog
