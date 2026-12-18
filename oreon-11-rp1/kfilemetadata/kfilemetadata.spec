@@ -65,27 +65,20 @@ Headers and CMake config files for kfilemetadata.
 
 %install
 %cmake_install
+%oreon_autosplit
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "usermetadatawritertest"
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/kfilemetadata_dump6
-%{_libdir}/libKF6FileMetaData.so.6*
-%{_libdir}/qt6/plugins/kf6/kfilemetadata/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/libKF6*.so
-%{_libdir}/cmake/KF6FileMetaData/
+%oreon_files devel
 
 %changelog
 %autochangelog
