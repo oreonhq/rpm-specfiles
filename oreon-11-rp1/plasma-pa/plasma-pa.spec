@@ -57,23 +57,15 @@ PulseAudio volume control and a system tray applet for Plasma.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
-export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "applettest"
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_libdir}/qt6/plugins/
-%{_qt6_archdatadir}/qml/
-%{_datadir}/applications/
-%{_datadir}/kcmkeys/
-%{_datadir}/metainfo/
-%{_datadir}/plasma/
-%{_datadir}/qlogging-categories6/
 
 %changelog
 %autochangelog
