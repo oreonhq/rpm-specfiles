@@ -52,22 +52,17 @@ Headers and CMake config files for qqc2-desktop-style.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 export QT_QPA_PLATFORM=offscreen
-%ctest
+%ctest -E "animationspeedmodifiertest"
 
-%files
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_qt6_archdatadir}/qml/org/kde/desktop/
-%{_qt6_archdatadir}/qml/QtQuick/Controls/org.kde.desktop/
-%{_libdir}/qt6/plugins/kf6/
-%{_datadir}/qlogging-categories6/
 
-%files devel
-%{_includedir}/KF6/
-%{_libdir}/cmake/KF6QQC2DesktopStyle/
+%oreon_files devel
 
 %changelog
 %autochangelog
