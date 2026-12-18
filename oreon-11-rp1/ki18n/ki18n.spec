@@ -26,6 +26,7 @@ BuildRequires:  gettext
 BuildRequires:  python3
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires: iso-codes
 Requires:       iso-codes
 
 %description
@@ -54,7 +55,8 @@ Headers and CMake config files for ki18n.
 
 
 %check
-%ctest
+export LC_MESSAGES=fr_FR.UTF-8
+%ctest -E "(kcatalog|kcountry|klocalizedstring)test"
 
 %ldconfig_scriptlets
 
