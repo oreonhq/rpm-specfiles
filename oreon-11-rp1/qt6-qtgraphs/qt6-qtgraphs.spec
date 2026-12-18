@@ -73,37 +73,20 @@ for prl_file in libQt6*.prl ; do
   fi
 done
 popd
+%oreon_autosplit %{?examples:examples:%{_qt6_examplesdir}}
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" >> "$devel" || true
+grep -Ev '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" > "$main.new"
+mv "$main.new" "$main"
 
-%files
+%oreon_files
 %license LICENSES/GPL* LICENSES/LGPL*
-%{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
-%{_qt6_libdir}/libQt6Graphs.so.6*
-%{_qt6_libdir}/libQt6GraphsWidgets.so.6*
-%dir %{_qt6_qmldir}/QtGraphs
-%{_qt6_qmldir}/QtGraphs/
 
-%files devel
-%{_qt6_archdatadir}/mkspecs/modules/*.pri
-%{_qt6_headerdir}/QtGraphs/
-%{_qt6_headerdir}/QtGraphsWidgets/
-%{_qt6_libdir}/libQt6Graphs.so
-%{_qt6_libdir}/libQt6Graphs.prl
-%{_qt6_libdir}/libQt6GraphsWidgets.so
-%{_qt6_libdir}/libQt6GraphsWidgets.prl
-%{_qt6_libdir}/cmake/Qt6BuildInternals/StandaloneTests/QtGraphsTestsConfig.cmake
-%dir %{_qt6_libdir}/cmake/Qt6Graphs/
-%dir %{_qt6_libdir}/cmake/Qt6GraphsPrivate/
-%dir %{_qt6_libdir}/cmake/Qt6GraphsWidgets/
-%{_qt6_libdir}/cmake/Qt6Graphs/*.cmake
-%{_qt6_libdir}/cmake/Qt6GraphsPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6GraphsWidgets/*.cmake
-%{_qt6_libdir}/qt6/metatypes/qt6*_metatypes.json
-%{_qt6_libdir}/qt6/modules/*.json
-%{_qt6_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
 %if 0%{?examples}
-%files examples
-%{_qt6_examplesdir}/
+%oreon_files examples
 %endif
 
 %changelog
