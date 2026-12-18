@@ -50,22 +50,16 @@ Synchronizes KDE settings with GTK applications.
 
 %install
 %cmake_install
+%oreon_filelist
 
-%find_lang %{name} --all-name --with-qt
 
 %check
 export QT_QPA_PLATFORM=offscreen
 %ctest
 
-%files -f %{name}.lang
+%oreon_files
 %license LICENSES/*
 %doc README.md
-%{_bindir}/
-%{_libdir}/qt6/plugins/
-%{_libexecdir}/
-%{_datadir}/kconf_update/
-%{_datadir}/qlogging-categories6/
-%{_userunitdir}/
 
 %changelog
 %autochangelog
