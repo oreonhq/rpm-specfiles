@@ -30,7 +30,9 @@ BuildRequires:  kcoreaddons-devel
 BuildRequires:  kdoctools-devel
 BuildRequires:  ki18n-devel
 BuildRequires:  kio-devel
+BuildRequires:  kirigami-devel
 BuildRequires:  kirigami-addons-devel
+BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  libusb1-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtbase-devel
