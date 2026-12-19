@@ -9,7 +9,7 @@
 
 Name:           kconfig
 Version:        6.32.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        KDE Frameworks configuration system
 License:        LGPL-2.0-or-later AND LGPL-2.0-only AND LGPL-2.1-or-later
 URL:            https://invent.kde.org/frameworks/kconfig
@@ -33,6 +33,7 @@ KConfig provides an advanced configuration system for KDE applications, includin
 %package devel
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       qt6-qtdeclarative-devel
 Provides:       cmake(KF6Config) = %{version}
 
 %description devel
