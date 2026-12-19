@@ -31,7 +31,7 @@ BuildRequires:  kdbusaddons-devel
 BuildRequires:  ki18n-devel
 BuildRequires:  kio-devel
 BuildRequires:  kpackage-devel
-BuildRequires:  kscreen
+BuildRequires:  libkscreen-devel
 BuildRequires:  kwindowsystem-devel
 BuildRequires:  layer-shell-qt-devel
 BuildRequires:  libplasma-devel
@@ -43,6 +43,8 @@ BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtshadertools-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires:  libxcb-devel
+BuildRequires:  systemd
 BuildRequires:  systemd-devel
 Requires:       kwin
 Requires:       plasma-workspace
