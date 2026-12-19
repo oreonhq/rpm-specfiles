@@ -9,7 +9,7 @@
 
 Name:           kcolorscheme
 Version:        6.32.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Library to interact with KColorScheme
 License:        LGPL-2.0-or-later
 URL:            https://invent.kde.org/frameworks/kcolorscheme
@@ -37,6 +37,7 @@ KDE Frameworks library for reading and working with color schemes.
 %package devel
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       kconfig-devel
 Provides:       cmake(KF6ColorScheme) = %{version}
 
 %description devel
