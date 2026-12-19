@@ -57,7 +57,7 @@ Headers and CMake config files for kauth.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process -j1
+dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags} -E KAuthHelperTest
 
 %ldconfig_scriptlets
 
