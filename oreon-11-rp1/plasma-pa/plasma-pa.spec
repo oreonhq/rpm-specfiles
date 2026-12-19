@@ -68,7 +68,6 @@ PulseAudio volume control and a system tray applet for Plasma.
 
 %oreon_files
 %license LICENSES/*
-%doc README.md
 
 %changelog
 %autochangelog
