@@ -30,6 +30,7 @@ BuildRequires:  ki18n-devel
 BuildRequires:  kwidgetsaddons-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires:  cmake(Qt6ShaderTools)
 
 %description
 KDE Frameworks integration between QML and KDE workspace components.
