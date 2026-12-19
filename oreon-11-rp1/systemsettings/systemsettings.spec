@@ -40,6 +40,7 @@ BuildRequires:  krunner-devel
 BuildRequires:  kxmlgui-devel
 BuildRequires:  plasma-activities-devel
 BuildRequires:  plasma-workspace-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 Requires:       plasma-workspace
 
