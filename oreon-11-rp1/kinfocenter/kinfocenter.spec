@@ -32,6 +32,7 @@ BuildRequires:  ki18n-devel
 BuildRequires:  kio-devel
 BuildRequires:  kirigami-addons-devel
 BuildRequires:  libusb1-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtgraphs-devel
 Requires:       kdeclarative
