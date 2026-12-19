@@ -41,14 +41,14 @@ ln -s RPM-GPG-KEY-oreon-11-primary RPM-GPG-KEY-oreon-11-x86_64
 ln -s RPM-GPG-KEY-oreon-11-primary RPM-GPG-KEY-oreon-11-noarch
 popd
 
-install -d -m 755 %{buildroot}%{_sysconfdir}/yum.repos.d
-install -m 644 %{SOURCE1} %{buildroot}%{_sysconfdir}/yum.repos.d/oreon.repo
+install -d -m 755 %{buildroot}%{_datadir}/dnf5/repos.d
+install -m 644 %{SOURCE1} %{buildroot}%{_datadir}/dnf5/repos.d/oreon.repo
 
-%oreon_autosplit   skip:%{_sysconfdir}/yum.repos.d/oreon.repo   oreon-gpg-keys:%{_sysconfdir}/pki/rpm-gpg
+%oreon_autosplit   skip:%{_datadir}/dnf5/repos.d/oreon.repo   oreon-gpg-keys:%{_sysconfdir}/pki/rpm-gpg
 
 %oreon_files
-%dir %{_sysconfdir}/yum.repos.d
-%config(noreplace) %{_sysconfdir}/yum.repos.d/oreon.repo
+%dir %{_datadir}/dnf5/repos.d
+%{_datadir}/dnf5/repos.d/oreon.repo
 
 %oreon_files -n oreon-gpg-keys
 %dir %{_sysconfdir}/pki/rpm-gpg
