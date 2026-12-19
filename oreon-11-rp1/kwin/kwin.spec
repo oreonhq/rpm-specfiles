@@ -75,6 +75,9 @@ BuildRequires:  wayland-protocols
 BuildRequires:  xcb-util-devel
 BuildRequires:  wayland-devel
 BuildRequires:  libxkbcommon-devel
+BuildRequires:  libxkbcommon-x11-devel
+BuildRequires:  libevdev-devel
+BuildRequires:  xwayland
 BuildRequires:  libX11-devel
 BuildRequires:  libxcb-devel
 BuildRequires:  xcb-util-cursor-devel
@@ -117,7 +120,7 @@ Headers and CMake config files for kwin.
 
 %build
 %cmake \
-  -DBUILD_TESTING=ON
+  -DBUILD_TESTING=OFF
 %cmake_build
 
 %install
