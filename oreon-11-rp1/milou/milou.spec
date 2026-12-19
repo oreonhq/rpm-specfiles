@@ -35,14 +35,6 @@ BuildRequires:  qt6-qtdeclarative-devel
 %description
 A dedicated search application built on KRunner.
 
-%package devel
-Summary:        Development files for %{name}
-Requires:       %{name}%{?_isa} = %{version}-%{release}
-Provides:       cmake(Milou) = %{version}
-
-%description devel
-Headers and CMake config files for milou.
-
 %prep
 %oreon_sha256
 %autosetup -p1
@@ -66,7 +58,6 @@ export QT_QPA_PLATFORM=offscreen
 %oreon_files
 %license LICENSES/*
 
-%oreon_files devel
 
 %changelog
 %autochangelog
