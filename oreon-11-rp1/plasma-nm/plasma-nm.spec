@@ -44,6 +44,7 @@ BuildRequires:  openssl-devel
 BuildRequires:  prison-devel
 BuildRequires:  qca-devel
 BuildRequires:  qcoro-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwebengine-devel
 BuildRequires:  qtkeychain-devel
