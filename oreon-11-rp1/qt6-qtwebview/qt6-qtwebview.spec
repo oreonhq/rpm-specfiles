@@ -8,10 +8,10 @@
 %oreon_bootstrap
 
 %global qt_module qtwebview
-%global majmin %(echo %{version} | cut -d. -f1-2)
 
 Name:           qt6-%{qt_module}
 Version:        6.12.1
+%global majmin %(echo %{version} | cut -d. -f1-2)
 Release:        1%{?dist}
 Summary:        Qt6 WebView component
 License:        LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only WITH Qt-GPL-exception-1.0
