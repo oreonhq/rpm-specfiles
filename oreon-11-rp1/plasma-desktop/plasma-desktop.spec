@@ -67,6 +67,7 @@ BuildRequires:  qqc2-desktop-style-devel
 BuildRequires:  qt6-qt5compat-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
+BuildRequires:  qt6-qtshadertools-devel
 BuildRequires:  qt6-qtsvg-devel
 BuildRequires:  qt6-qtwayland-devel
 BuildRequires:  sdl2-compat-devel
