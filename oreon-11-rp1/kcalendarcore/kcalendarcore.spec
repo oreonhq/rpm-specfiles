@@ -30,6 +30,9 @@ BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 
 BuildRequires:  python3-devel
+BuildRequires:  python3-build
+BuildRequires:  python3-setuptools
+BuildRequires:  python3-wheel
 BuildRequires:  cmake(Shiboken6)
 BuildRequires:  cmake(PySide6)
 
