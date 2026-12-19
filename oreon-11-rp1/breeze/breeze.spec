@@ -53,7 +53,8 @@ Headers and CMake config files for breeze.
 
 %build
 %cmake \
-  -DBUILD_TESTING=ON
+  -DBUILD_TESTING=ON \
+  -DBUILD_QT5=OFF
 %cmake_build
 
 %install
