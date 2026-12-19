@@ -1,6 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+%global __meson_auto_features auto
+
 %global source0_hash bcfebbfa2b65a6d88dc97ea18117831072373e38b5785a2afb874ed4df5070dd
 
 Name: mpv
@@ -90,7 +92,6 @@ Summary: Library for %{name}
 
 %build
 %meson \
-  -Dauto_features=auto \
   -Dlibmpv=true \
   -Dbuild-date=false \
   -Dtests=true \
