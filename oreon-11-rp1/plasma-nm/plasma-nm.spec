@@ -39,7 +39,6 @@ BuildRequires:  kwallet-devel
 BuildRequires:  libplasma-devel
 BuildRequires:  modemmanager-qt-devel
 BuildRequires:  networkmanager-qt-devel
-BuildRequires:  openconnect-devel
 BuildRequires:  openssl-devel
 BuildRequires:  prison-devel
 BuildRequires:  qca-devel
