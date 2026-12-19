@@ -28,11 +28,13 @@ BuildRequires:  kconfigwidgets-devel
 BuildRequires:  kguiaddons-devel
 BuildRequires:  ki18n-devel
 BuildRequires:  kio-devel
+BuildRequires:  kirigami
 BuildRequires:  kxmlgui-devel
 BuildRequires:  plasma-activities-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+Requires:       kirigami
 
 %description
 KDE Frameworks utilities for writing and loading System Settings modules.
