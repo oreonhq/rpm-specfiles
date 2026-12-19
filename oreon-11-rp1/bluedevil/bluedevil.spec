@@ -61,7 +61,7 @@ Bluetooth integration for the Plasma desktop.
 
 %oreon_files
 %license LICENSES/*
-%doc README.md
+%doc README
 
 %changelog
 %autochangelog
