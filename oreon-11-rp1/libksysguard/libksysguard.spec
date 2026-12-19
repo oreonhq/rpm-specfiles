@@ -38,6 +38,7 @@ BuildRequires:  kservice-devel
 BuildRequires:  kwidgetsaddons-devel
 BuildRequires:  kwindowsystem-devel
 BuildRequires:  libcap-devel
+BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  libnl3-devel
 BuildRequires:  libpcap-devel
 BuildRequires:  lm_sensors-devel
