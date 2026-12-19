@@ -90,7 +90,16 @@ BuildRequires:  qt6-qtsvg-devel
 BuildRequires:  qt6-qtwayland-devel
 BuildRequires:  union-devel
 BuildRequires:  wayland-protocols
+BuildRequires:  dbus-devel
+BuildRequires:  libicu-devel
+BuildRequires:  libX11-devel
+BuildRequires:  libxcb-devel
+BuildRequires:  polkit-qt-1-devel
+BuildRequires:  systemd-devel
+BuildRequires:  wayland-devel
+BuildRequires:  xcb-util-cursor-devel
 BuildRequires:  xcb-util-devel
+BuildRequires:  xcb-util-image-devel
 BuildRequires: dbus-daemon
 BuildRequires: dbus-x11
 
