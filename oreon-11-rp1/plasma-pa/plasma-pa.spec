@@ -32,6 +32,8 @@ BuildRequires:  kdeclarative-devel
 BuildRequires:  kdoctools-devel
 BuildRequires:  kglobalaccel-devel
 BuildRequires:  ki18n-devel
+BuildRequires:  kirigami-devel
+BuildRequires:  kirigami-addons-devel
 BuildRequires:  kstatusnotifieritem-devel
 BuildRequires:  ksvg-devel
 BuildRequires:  kwindowsystem-devel
