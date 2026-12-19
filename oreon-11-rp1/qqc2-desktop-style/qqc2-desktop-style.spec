@@ -26,6 +26,7 @@ BuildRequires:  kcolorscheme-devel
 BuildRequires:  kconfig-devel
 BuildRequires:  kiconthemes-devel
 BuildRequires:  kirigami-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 
