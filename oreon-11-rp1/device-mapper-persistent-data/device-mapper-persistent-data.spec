@@ -49,7 +49,7 @@ tar -xf %{SOURCE1}
 %check
 %oreon_cargo_test
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md
 
