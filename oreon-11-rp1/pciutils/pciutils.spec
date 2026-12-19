@@ -8,7 +8,7 @@
 %oreon_bootstrap
 Name:		pciutils
 Version:        3.15.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:	PCI bus related utilities
 License:	GPL-2.0-or-later
 URL:		https://mj.ucw.cz/sw/pciutils/
@@ -27,6 +27,7 @@ Requires:	%{name}-libs = %{version}-%{release}
 BuildRequires:	gcc make sed kmod-devel
 Provides:	/sbin/lspci /sbin/setpci
 Provides:	/bin/lspci
+Provides:	lspci = %{version}-%{release}
 
 %description
 The pciutils package contains various utilities for inspecting and
