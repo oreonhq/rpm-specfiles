@@ -22,6 +22,8 @@ BuildRequires:  pkgconfig(xext)
 BuildRequires:  pkgconfig(xmu)
 BuildRequires:  pkgconfig(xtrans)
 
+Provides:       xorg-x11-xauth = %{version}-%{release}
+
 %description
 The xauth program is used to edit and display the authorization information
 used in connecting to the X server.
