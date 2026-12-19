@@ -52,6 +52,8 @@ Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       kconfigwidgets-devel
 Requires:       kiconthemes-devel
+Requires:       kconfig-devel
+Requires:       kguiaddons-devel
 Provides:       cmake(KF6XmlGui) = %{version}
 
 %description devel
