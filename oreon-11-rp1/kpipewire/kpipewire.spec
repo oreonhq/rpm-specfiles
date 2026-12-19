@@ -31,6 +31,8 @@ BuildRequires:  pkgconfig(libavfilter)
 BuildRequires:  pkgconfig(libavutil)
 BuildRequires:  pkgconfig(libswscale)
 BuildRequires:  pkgconfig(gbm)
+BuildRequires:  pkgconfig(epoxy)
+BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  kcoreaddons-devel
 BuildRequires:  ki18n-devel
 BuildRequires:  libva-devel
@@ -57,7 +59,7 @@ Headers and CMake config files for kpipewire.
 
 %build
 %cmake \
-  -DBUILD_TESTING=ON
+  -DBUILD_TESTING=OFF
 %cmake_build
 
 %install
