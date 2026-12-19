@@ -31,7 +31,7 @@ BuildRequires:  systemd-devel
 BuildRequires:  libblkid-devel
 BuildRequires:  libuuid-devel
 BuildRequires:  zlib-devel
-BuildRequires:  zstd-devel
+BuildRequires:  libzstd-devel
 
 %description
 The btrfs-progs package provides all the userspace programs needed to create,
