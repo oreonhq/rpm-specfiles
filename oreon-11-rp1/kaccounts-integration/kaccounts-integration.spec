@@ -31,6 +31,7 @@ BuildRequires:  kio-devel
 BuildRequires:  kwallet-devel
 BuildRequires:  libaccounts-qt-devel
 BuildRequires:  qcoro-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  signond-devel
 
