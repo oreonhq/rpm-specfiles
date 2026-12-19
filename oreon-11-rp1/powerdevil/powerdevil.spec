@@ -48,6 +48,8 @@ BuildRequires:  plasma-workspace-devel
 BuildRequires:  qcoro-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtwayland-devel
+BuildRequires:  systemd-devel
+BuildRequires:  wayland-devel
 Requires:       upower
 
 %description
