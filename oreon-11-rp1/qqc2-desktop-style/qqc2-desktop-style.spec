@@ -29,6 +29,8 @@ BuildRequires:  kirigami-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires:  sonnet
+Requires:       sonnet
 
 %description
 A Qt Quick Controls 2 style that follows the active KDE desktop theme.
