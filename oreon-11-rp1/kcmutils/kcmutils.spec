@@ -30,6 +30,7 @@ BuildRequires:  ki18n-devel
 BuildRequires:  kio-devel
 BuildRequires:  kxmlgui-devel
 BuildRequires:  plasma-activities-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 
@@ -42,6 +43,8 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       kconfigwidgets-devel
 Requires:       kio-devel
 Requires:       plasma-activities-devel
+Requires:       kcoreaddons-devel
+Requires:       qt6-qtdeclarative-devel
 Provides:       cmake(KF6KCMUtils) = %{version}
 Provides:       cmake(KF6KCMUtilsQuick) = %{version}
 Provides:       cmake(KF6KCMUtilsCore) = %{version}
