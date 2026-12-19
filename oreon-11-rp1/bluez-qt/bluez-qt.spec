@@ -9,7 +9,7 @@
 
 Name:           bluez-qt
 Version:        6.32.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Qt wrapper for BlueZ
 License:        LGPL-2.1-or-later
 URL:            https://invent.kde.org/frameworks/bluez-qt
@@ -33,6 +33,7 @@ BluezQt is a Qt wrapper for BlueZ, the Linux Bluetooth stack, including QML bind
 %package devel
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       qt6-qtdeclarative-devel
 Provides:       cmake(KF6BluezQt) = %{version}
 
 %description devel
