@@ -1,0 +1,47 @@
+From c3643f2d3db443b20dcf60f24c390081baff5153 Mon Sep 17 00:00:00 2001
+From: Fabian Vogt <fabian@ritter-vogt.de>
+Date: Wed, 9 Dec 2026 20:06:11 +0100
+Subject: [PATCH] Find pam_wrapper using CMake
+
+It has a native CMake config, use it.
+
+The previously used pkg_search_module only worked by accident if something
+else required PkgConfig before:
+
+    CMake Error at autotests/CMakeLists.txt:31 (pkg_search_module):
+    Unknown CMake command "pkg_search_module".
+---
+ autotests/CMakeLists.txt       | 3 +--
+ autotests/data/test_service.in | 8 ++++----
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/autotests/CMakeLists.txt b/autotests/CMakeLists.txt
+index 88d65c92..ba5c095e 100644
+--- a/autotests/CMakeLists.txt
++++ b/autotests/CMakeLists.txt
+@@ -28,8 +28,7 @@ ecm_mark_as_test(authenticatorsTest)
+ # PamTest
+ #######################################
+ 
+-pkg_search_module(PamWrapper REQUIRED pam_wrapper>=1.1.6)
+-pkg_get_variable(PamWrapperModuleDir pam_wrapper "modules")
++find_package(pam_wrapper 1.1.6 REQUIRED)
+ # We use a different target dir so we can QFINDTESTDATA the two dirs separately
+ configure_file(data/test_service.in services/test_service)
+ add_executable(pamTest pamtest.cpp)
+diff --git a/autotests/data/test_service.in b/autotests/data/test_service.in
+index 9d4eadd9..b4ab7c94 100644
+--- a/autotests/data/test_service.in
++++ b/autotests/data/test_service.in
+@@ -1,4 +1,4 @@
+-auth            required        @PamWrapperModuleDir@/pam_matrix.so verbose
+-account         required        @PamWrapperModuleDir@/pam_matrix.so verbose
+-password        required        @PamWrapperModuleDir@/pam_matrix.so verbose
+-session         required        @PamWrapperModuleDir@/pam_matrix.so verbose
++auth            required        @PAM_WRAPPER_MODULE_DIR@/pam_matrix.so verbose
++account         required        @PAM_WRAPPER_MODULE_DIR@/pam_matrix.so verbose
++password        required        @PAM_WRAPPER_MODULE_DIR@/pam_matrix.so verbose
++session         required        @PAM_WRAPPER_MODULE_DIR@/pam_matrix.so verbose
+-- 
+GitLab
+

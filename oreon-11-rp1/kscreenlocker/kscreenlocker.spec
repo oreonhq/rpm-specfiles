@@ -14,6 +14,7 @@ Summary:        Secure lock screen architecture for Plasma
 License:        GPL-2.0-or-later AND (GPL-2.0-only OR GPL-3.0-only)
 URL:            https://invent.kde.org/plasma/kscreenlocker
 Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Patch0:         kscreenlocker-pam-wrapper-cmake.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
