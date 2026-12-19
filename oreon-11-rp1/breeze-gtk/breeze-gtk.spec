@@ -26,6 +26,7 @@ BuildRequires:  gettext
 BuildRequires:  breeze-devel
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  sassc
+BuildRequires:  python3-pycairo
 BuildRequires:  breeze
 
 %description
