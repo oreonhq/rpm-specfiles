@@ -26,6 +26,7 @@ BuildRequires:  gettext
 BuildRequires:  kcontacts-devel
 BuildRequires:  kitemviews-devel
 BuildRequires:  kwidgetsaddons-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 
