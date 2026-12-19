@@ -42,6 +42,7 @@ BuildRequires:  plasma-activities-devel
 BuildRequires:  plasma-workspace-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
+Provides:       plasma-systemsettings = %{version}-%{release}
 Requires:       plasma-workspace
 
 %description
