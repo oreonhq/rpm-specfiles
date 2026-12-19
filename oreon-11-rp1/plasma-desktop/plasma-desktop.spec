@@ -52,6 +52,8 @@ BuildRequires:  kxmlgui-devel
 BuildRequires:  libcanberra-devel
 BuildRequires:  libksysguard-devel
 BuildRequires:  libplasma-devel
+BuildRequires:  libwacom-devel
+BuildRequires:  libxkbcommon-devel
 BuildRequires:  libxkbfile-devel
 BuildRequires:  libX11-devel
 BuildRequires:  libxcb-devel
