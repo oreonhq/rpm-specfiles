@@ -74,9 +74,11 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %install
-%oreon_filelist
+mkdir -p %{buildroot}%{_datadir}/backgrounds
+touch %{buildroot}%{_datadir}/backgrounds/default.png
+touch %{buildroot}%{_datadir}/backgrounds/default.jxl
 
-%oreon_files
+%files
 %ghost %{_datadir}/backgrounds/default.png
 %ghost %{_datadir}/backgrounds/default.jxl
 
