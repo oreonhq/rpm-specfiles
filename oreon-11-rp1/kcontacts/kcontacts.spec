@@ -9,7 +9,7 @@
 
 Name:           kcontacts
 Version:        6.32.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Address book API
 License:        LGPL-2.0-or-later
 URL:            https://invent.kde.org/frameworks/kcontacts
@@ -36,6 +36,10 @@ KDE Frameworks library implementing an address book API.
 %package devel
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       kcodecs-devel
+Requires:       kconfig-devel
+Requires:       kcoreaddons-devel
+Requires:       ki18n-devel
 Provides:       cmake(KF6Contacts) = %{version}
 
 %description devel
