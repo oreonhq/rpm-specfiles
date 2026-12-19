@@ -29,6 +29,7 @@ BuildRequires:  krunner-devel
 BuildRequires:  ksvg-devel
 BuildRequires:  kwindowsystem-devel
 BuildRequires:  libplasma-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 
 %description
