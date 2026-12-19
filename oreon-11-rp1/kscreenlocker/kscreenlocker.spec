@@ -73,7 +73,6 @@ dbus-run-session -- wlheadless-run -- ctest --test-dir %{__cmake_builddir} --out
 
 %oreon_files
 %license LICENSES/*
-%doc README.md
 
 %oreon_files devel
 
