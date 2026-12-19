@@ -39,6 +39,7 @@ BuildRequires:  libcanberra-devel
 BuildRequires:  libplasma-devel
 BuildRequires:  pulseaudio-libs-devel
 BuildRequires:  pulseaudio-qt-devel
+BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 Requires:       kirigami-addons
 Requires:       kitemmodels
