@@ -44,6 +44,7 @@ A collection of OpenGL and Mesa demos and test programs.
 %package core
 Summary:        Most useful utilities from %{name}
 Provides:       mesa-utils = %{version}-%{release}
+Provides:       glx-utils = %{version}-%{release}
 
 %description core
 The most useful utilities from the Mesa demos collection, such as glxinfo,
