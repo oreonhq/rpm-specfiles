@@ -40,6 +40,7 @@ BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
 BuildRequires: xwayland-run
+BuildRequires:  accounts-qml-module
 Requires:       accounts-qml-module
 Requires:       kcmutils
 Requires:       kitemmodels
