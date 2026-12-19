@@ -29,6 +29,7 @@ BuildRequires:  kdoctools-devel
 BuildRequires:  ki18n-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qttools-devel
+BuildRequires:  shared-mime-info
 
 %description
 KDE Frameworks library for querying and managing desktop service and plugin metadata.
