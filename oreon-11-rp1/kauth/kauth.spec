@@ -14,6 +14,7 @@ Summary:        Execute actions as a privileged user
 License:        LGPL-2.1-or-later
 URL:            https://invent.kde.org/frameworks/kauth
 Source0:        https://download.kde.org/stable/frameworks/6.32/%{name}-%{version}.tar.xz
+Patch0:         failing-test.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
@@ -56,7 +57,7 @@ Headers and CMake config files for kauth.
 
 %check
 export QT_QPA_PLATFORM=offscreen
-dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process %{?_smp_mflags}
+dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process -j1
 
 %ldconfig_scriptlets
 
