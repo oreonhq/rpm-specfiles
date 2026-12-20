@@ -477,7 +477,7 @@ autosplit_run() {
       *:*)
         name=${spec%%:*}
         pat=${spec#*:}
-        if [ -z "$name" ] || [ -z "$pat" ] || [ "$name" = "devel" ] || [ "$name" = "skip" ]; then
+        if [ -z "$name" ] || [ -z "$pat" ] || [ "$name" = "skip" ]; then
           echo "oreon-build: bad split $spec" >&2
           exit 2
         fi
@@ -494,7 +494,9 @@ autosplit_run() {
   : > "$out"
   : > "$devel_out"
   for name in "${!wanted[@]}"; do
-    : > "${out%.files}-$name.files"
+    if [ "$name" != "devel" ]; then
+      : > "${out%.files}-$name.files"
+    fi
   done
   while IFS= read -r -d '' path; do
     rel=${path#"$destdir"}
@@ -525,7 +527,11 @@ autosplit_run() {
       pat=${spec#*:}
       case "$rel" in
         $pat|$pat/*)
-          target="${out%.files}-$name.files"
+          if [ "$name" = "devel" ]; then
+            target=$devel_out
+          else
+            target="${out%.files}-$name.files"
+          fi
           matched=1
           break
           ;;
@@ -539,7 +545,11 @@ autosplit_run() {
   sort -u -o "$out" "$out"
   sort -u -o "$devel_out" "$devel_out"
   for name in "${!wanted[@]}"; do
-    target="${out%.files}-$name.files"
+    if [ "$name" = "devel" ]; then
+      target=$devel_out
+    else
+      target="${out%.files}-$name.files"
+    fi
     sort -u -o "$target" "$target"
     if [ ! -s "$target" ]; then
       echo "oreon-build: split $name matched nothing" >&2
