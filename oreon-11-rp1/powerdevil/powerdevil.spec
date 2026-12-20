@@ -66,7 +66,7 @@ Power consumption settings and a power management daemon for Plasma.
 
 %install
 %cmake_install
-%oreon_autosplit skip:%{_libdir}/libexec/org_kde_powerdevil
+%oreon_autosplit skip:%{_libdir}/libexec/org_kde_powerdevil skip:%{_libdir}/libpowerdevilcore.so
 
 
 %check
@@ -77,6 +77,7 @@ export QT_QPA_PLATFORM=offscreen
 %license LICENSES/*
 %doc README.md
 %attr(0755,root,root) %caps(cap_wake_alarm=ep) %{_libdir}/libexec/org_kde_powerdevil
+%{_libdir}/libpowerdevilcore.so
 
 %changelog
 %autochangelog
