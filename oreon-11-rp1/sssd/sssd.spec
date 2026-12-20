@@ -58,6 +58,7 @@ BuildRequires:  p11-kit-devel
 BuildRequires:  openssl-devel
 BuildRequires:  samba-devel
 BuildRequires:  libsmbclient-devel
+BuildRequires:  cifs-utils-devel
 BuildRequires:  pkgconfig(libnfsidmap)
 BuildRequires:  cyrus-sasl-devel
 BuildRequires:  bind
