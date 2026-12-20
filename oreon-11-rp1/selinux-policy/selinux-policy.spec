@@ -44,7 +44,7 @@ BuildRequires:  python3
 BuildRequires:  gawk
 BuildRequires:  checkpolicy >= %{CHECKPOLICYVER}
 BuildRequires:  m4
-BuildRequires:  policycoreutils >= %{POLICYCOREUTILSVER}
+BuildRequires:  policycoreutils-devel >= %{POLICYCOREUTILSVER}
 BuildRequires:  bzip2
 BuildRequires:  make
 BuildRequires:  systemd-rpm-macros
@@ -111,6 +111,7 @@ Requires:       selinux-policy = %{version}-%{release}
 Requires:       m4
 Requires:       checkpolicy >= %{CHECKPOLICYVER}
 Requires:       make
+Requires(post): policycoreutils-devel >= %{POLICYCOREUTILSVER}
 
 %description devel
 SELinux policy development package containing interfaces, macros, patterns,
@@ -126,6 +127,11 @@ examples, and the macro-expander utility.
 %{_datadir}/selinux/devel/Makefile
 %{_datadir}/selinux/devel/example.*
 %{_datadir}/selinux/devel/policy.*
+%ghost %verify(not md5 size mode mtime) %{_sharedstatedir}/sepolgen/interface_info
+
+%post devel
+selinuxenabled && sepolgen-ifgen 2> /dev/null
+exit 0
 
 %define common_params DISTRO=%{distro} UBAC=n DIRECT_INITRC=n MONOLITHIC=%{monolithic} MLS_CATS=1024 MCS_CATS=1024
 
