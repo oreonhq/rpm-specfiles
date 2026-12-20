@@ -25,6 +25,7 @@ BuildRequires:  pkgconf
 BuildRequires:  gettext
 BuildRequires:  libcap
 BuildRequires:  libcap-devel
+BuildRequires:  libdrm-devel
 BuildRequires:  systemd-devel
 BuildRequires:  kcoreaddons-devel
 BuildRequires:  kcrash-devel
