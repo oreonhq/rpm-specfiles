@@ -41,6 +41,7 @@ BuildRequires: hwdata
 BuildRequires: bubblewrap
 BuildRequires: itstool
 BuildRequires: yelp-tools
+BuildRequires: pkgconfig(xkbregistry)
 %endif
 
 %description
