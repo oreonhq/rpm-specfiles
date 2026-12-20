@@ -14,6 +14,7 @@ Summary:        KDE Plasma Workspace
 License:        MIT AND GPL-3.0-only AND LGPL-3.0-only
 URL:            https://invent.kde.org/plasma/plasma-workspace
 Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Patch0:         228a11fe-no-forced-asan-tests.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
