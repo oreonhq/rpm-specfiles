@@ -137,15 +137,14 @@ fi
   kcm:%{_unitdir}/sssd-kcm.* \
   kcm:%{_datadir}/sssd-kcm/* \
   kcm:%{_sysconfdir}/krb5.conf.d/kcm_default_ccache \
-  kcm:%{_mandir}/man8/sssd-kcm.* \
-  common:/*
+  kcm:%{_mandir}/man8/sssd-kcm.*
 
 %ldconfig_scriptlets common
 
 %files
 %license COPYING
 
-%oreon_files common
+%files common -f %{_builddir}/%{name}.files
 %license COPYING
 
 %oreon_files kcm
