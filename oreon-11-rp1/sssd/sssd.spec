@@ -57,6 +57,7 @@ BuildRequires:  libcurl-devel
 BuildRequires:  p11-kit-devel
 BuildRequires:  openssl-devel
 BuildRequires:  samba-devel
+BuildRequires:  samba-winbind
 BuildRequires:  libsmbclient-devel
 BuildRequires:  cifs-utils-devel
 BuildRequires:  pkgconfig(libnfsidmap)
@@ -117,6 +118,7 @@ Development files for %{name}.
   --with-sssd-user=sssd \
   --with-syslog=journald \
   --with-id-provider-idp=no \
+  --with-oidc-child=no \
   --without-passkey \
   --without-systemtap
 %make_build
