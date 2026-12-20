@@ -28,6 +28,9 @@ BuildRequires: pkgconfig(gobject-2.0) >= 2.13.0
 BuildRequires: pkgconfig(gtk+-3.0) >= 3.22.0
 BuildRequires: pkgconfig(x11)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
+BuildRequires: pkgconfig(libstartup-notification-1.0) >= 0.4
+BuildRequires: pkgconfig(xres) >= 1.2
+BuildRequires: pkgconfig(xi)
 %endif
 
 %description
@@ -45,7 +48,7 @@ Window Navigator Construction Kit library
 %autosetup -p1
 
 %build
-%oreon_meson -Dstartup_notification=disabled
+%oreon_meson
 %oreon_meson_build
 
 %install
