@@ -15,6 +15,8 @@ License: LGPL-3.0-or-later
 URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libpanel/1.10/libpanel-%{version}.tar.xz
 
+Requires: hicolor-icon-theme
+
 BuildRequires: oreon-rpm-macros
 %if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
