@@ -9,7 +9,7 @@
 
 Name:           libXvMC
 Version:        1.0.14
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        X.Org X11 libXvMC runtime library
 License:        MIT
 URL:            https://www.x.org
@@ -44,7 +44,6 @@ X.Org X11 libXvMC development package.
 
 %install
 %meson_install
-rm -f %{buildroot}%{_includedir}/X11/extensions/vldXvMC.h
 %oreon_autosplit
 
 %oreon_files
