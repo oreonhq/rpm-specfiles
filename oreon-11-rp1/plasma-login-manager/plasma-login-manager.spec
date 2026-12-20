@@ -9,7 +9,7 @@
 
 Name:           plasma-login-manager
 Version:        6.8.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Display manager for KDE Plasma
 License:        GPL-2.0-or-later AND MIT
 URL:            https://invent.kde.org/plasma/plasma-login-manager
@@ -47,7 +47,9 @@ BuildRequires:  libxcb-devel
 BuildRequires:  systemd
 BuildRequires:  systemd-devel
 Requires:       kwin
+Requires:       pam
 Requires:       plasma-workspace
+Requires:       qt6-qtwayland
 
 %description
 A display manager for KDE Plasma, with a greeter and a System Settings module.
