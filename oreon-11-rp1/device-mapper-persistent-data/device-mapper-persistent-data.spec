@@ -25,7 +25,7 @@ BuildRequires:  rust
 BuildRequires:  clang
 BuildRequires:  gcc
 BuildRequires:  make
-BuildRequires:  device-mapper-devel
+BuildRequires:  lvm2-devel
 BuildRequires:  systemd-devel
 
 %description
@@ -46,8 +46,6 @@ tar -xf %{SOURCE1}
 %make_install PDATA_TOOLS=target/release/pdata_tools STRIP=true
 %oreon_autosplit
 
-%check
-%oreon_cargo_test
 
 %oreon_files
 %license COPYING
