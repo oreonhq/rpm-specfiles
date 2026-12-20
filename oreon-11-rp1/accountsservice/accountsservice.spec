@@ -1,0 +1,75 @@
+# Copyright (C) 2026 Oreon HQ
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+%global source0_hash adda4cdeae24fa0992e7df3ffff9effa7090be3ac233a3edfdf69d5a9c9b924f
+%global oreon_bootstrap %{nil}
+%bcond bootstrap 0
+%oreon_bootstrap
+%global debug_package %{nil}
+
+Name: accountsservice
+Version: 23.13.9
+Release: 1%{?dist}
+Summary: D-Bus interfaces for querying and manipulating user account information
+License: GPL-3.0-or-later
+URL: https://www.freedesktop.org
+Source0: https://www.freedesktop.org/software/accountsservice/accountsservice-%{version}.tar.xz
+
+Requires: polkit
+Requires: shadow-utils
+
+BuildRequires: oreon-rpm-macros
+%if %{without bootstrap} && !0%{?bootstrap}
+BuildRequires: gcc
+BuildRequires: glibc-devel
+BuildRequires: meson
+BuildRequires: ninja-build
+BuildRequires: patchelf
+BuildRequires: gettext
+BuildRequires: vala
+BuildRequires: pkgconfig(gio-2.0)
+BuildRequires: pkgconfig(gio-unix-2.0)
+BuildRequires: pkgconfig(glib-2.0)
+BuildRequires: pkgconfig(polkit-gobject-1)
+BuildRequires: pkgconfig(libxcrypt)
+BuildRequires: pkgconfig(dbus-1)
+BuildRequires: pkgconfig(systemd)
+BuildRequires: pkgconfig(libsystemd)
+BuildRequires: pkgconfig(gobject-introspection-1.0)
+%endif
+
+%description
+D-Bus interfaces for querying and manipulating user account information
+
+%package devel
+Summary: D-Bus interfaces for querying and manipulating user account information
+Requires: accountsservice%{?_isa} = %{version}-%{release}
+
+%description devel
+D-Bus interfaces for querying and manipulating user account information
+
+%prep
+%oreon_sha256
+%autosetup -p1
+
+%build
+%oreon_meson -Dadmin_group=wheel
+%oreon_meson_build
+
+%install
+%oreon_meson_install
+rm -f %{buildroot}%{_libdir}/*.la
+find %{buildroot} -type f | while read -r f; do
+  file -b "$f" | grep -q '^ELF' || continue
+  r=$(patchelf --print-rpath "$f")
+  if [ -n "$r" ]; then
+    chmod u+w "$f"
+    patchelf --remove-rpath "$f"
+  fi
+done
+%oreon_filelist_devel
+
+%files -f %{_builddir}/%{name}.files
+%license COPYING
+
+%files devel -f %{_builddir}/%{name}-devel.files
