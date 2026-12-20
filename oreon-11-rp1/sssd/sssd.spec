@@ -98,6 +98,7 @@ Development files for %{name}.
 %prep
 %oreon_sha256
 %autosetup -p1
+sed -i -e 's:/usr/bin/python:/usr/bin/python3:' src/tools/sss_obfuscate
 
 %build
 %configure \
