@@ -71,7 +71,6 @@ make TOPDIR=.. -f ../Makefile \
   EFIDIR=%{efidir} \
   PKGNAME=shim \
   RELEASE=%{release} \
-  ENABLE_SHIM_HASH=true \
   VENDOR_CERT_FILE=%{SOURCE1} \
   DEFAULT_LOADER='\\grub%{efiarch}.efi' \
   %{?_smp_mflags} \
@@ -90,15 +89,10 @@ install -m 0644 %{SOURCE12} %{buildroot}/boot/efi/EFI/%{efidir}/BOOTX64.CSV
 %ifarch aarch64
 install -m 0644 %{SOURCE10} %{buildroot}/boot/efi/EFI/%{efidir}/BOOTAA64.CSV
 %endif
-%oreon_filelist
+%oreon_autosplit shim-%{efiarch}:/boot/efi
 
-%files -n shim-%{efiarch}
+%oreon_files -n shim-%{efiarch}
 %license COPYRIGHT
-/boot/efi/EFI/%{efidir}/shim%{efiarch}.efi
-/boot/efi/EFI/%{efidir}/mm%{efiarch}.efi
-/boot/efi/EFI/%{efidir}/BOOT%{efiarch_upper}.CSV
-/boot/efi/EFI/BOOT/BOOT%{efiarch_upper}.EFI
-/boot/efi/EFI/BOOT/fb%{efiarch}.efi
 
 %changelog
 %autochangelog
