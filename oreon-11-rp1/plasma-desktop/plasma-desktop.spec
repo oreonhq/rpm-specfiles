@@ -76,6 +76,7 @@ BuildRequires:  systemd-devel
 BuildRequires:  wayland-devel
 BuildRequires:  wayland-protocols
 BuildRequires:  xcb-util-devel
+BuildRequires:  xcb-util-wm-devel
 BuildRequires: dbus-daemon
 BuildRequires: iso-codes
 
