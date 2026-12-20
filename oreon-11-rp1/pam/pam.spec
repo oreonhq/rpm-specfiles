@@ -9,7 +9,7 @@
 
 Name: pam
 Version: 1.7.3
-Release: 4%{?dist}
+Release: 5%{?dist}
 Summary: Pluggable authentication modules
 License: BSD-3-Clause
 URL: https://github.com/linux-pam/linux-pam
