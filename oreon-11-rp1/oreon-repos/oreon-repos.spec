@@ -44,11 +44,10 @@ popd
 install -d -m 755 %{buildroot}%{_datadir}/dnf5/repos.d
 install -m 644 %{SOURCE1} %{buildroot}%{_datadir}/dnf5/repos.d/oreon.repo
 
-%oreon_autosplit   skip:%{_datadir}/dnf5/repos.d/oreon.repo   oreon-gpg-keys:%{_sysconfdir}/pki/rpm-gpg
+%oreon_autosplit oreon-gpg-keys:%{_sysconfdir}/pki/rpm-gpg
 
 %oreon_files
 %dir %{_datadir}/dnf5/repos.d
-%{_datadir}/dnf5/repos.d/oreon.repo
 
 %oreon_files -n oreon-gpg-keys
 %dir %{_sysconfdir}/pki/rpm-gpg
