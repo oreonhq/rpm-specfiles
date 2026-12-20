@@ -56,10 +56,10 @@ Development files for %{name}.
 %cmake_install
 rm -rf %{buildroot}%{_prefix}/tests
 %oreon_autosplit \
-  devel:%{_qt6_libdir}/*.prl \
-  devel:%{_qt6_archdatadir}/mkspecs/modules/* \
-  devel:%{_qt6_libdir}/qt6/modules/* \
-  devel:%{_qt6_libdir}/qt6/metatypes/*
+  'skip:%{_qt6_libdir}/*.prl' \
+  'skip:%{_qt6_archdatadir}/mkspecs/modules/*' \
+  'skip:%{_qt6_libdir}/qt6/modules/*' \
+  'skip:%{_qt6_libdir}/qt6/metatypes/*'
 
 %ldconfig_scriptlets
 
@@ -67,6 +67,10 @@ rm -rf %{buildroot}%{_prefix}/tests
 %license LICENSES/*
 
 %oreon_files devel
+%{_qt6_libdir}/*.prl
+%{_qt6_archdatadir}/mkspecs/modules/*
+%{_qt6_libdir}/qt6/modules/*
+%{_qt6_libdir}/qt6/metatypes/*
 
 %changelog
 %autochangelog
