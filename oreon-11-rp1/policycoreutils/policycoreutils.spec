@@ -115,7 +115,6 @@ install -p -m 0755 %{SOURCE5} %{buildroot}%{_prefix}/lib/systemd/system-generato
   python3-policycoreutils:%{python3_sitelib}/__pycache__ \
   python3-policycoreutils:%{python3_sitelib}/sepolgen \
   python3-policycoreutils:%{python3_sitelib}/sepolicy \
-  python3-policycoreutils:%{python3_sitelib}/sepolicy-* \
   python3-policycoreutils:%{_datadir}/locale/*/LC_MESSAGES/selinux-python.mo \
   python-utils:%{_sbindir}/semanage \
   python-utils:%{_bindir}/chcat \
@@ -137,7 +136,8 @@ install -p -m 0755 %{SOURCE5} %{buildroot}%{_prefix}/lib/systemd/system-generato
   'skip:%{_bindir}/sepolicy' \
   'skip:%{_mandir}/man8/sepolgen.8*' \
   'skip:%{_mandir}/man8/sepolicy*.8*' \
-  'skip:%{_datadir}/bash-completion/completions/sepolicy'
+  'skip:%{_datadir}/bash-completion/completions/sepolicy' \
+  'skip:%{python3_sitelib}/sepolicy-%{version}.dist-info'
 
 %package python-utils
 Summary:        SELinux policy core python utilities
@@ -192,6 +192,7 @@ The policycoreutils-devel package contains the management tools used to develop 
 %oreon_files python-utils
 
 %oreon_files -n python3-policycoreutils
+%{python3_sitelib}/sepolicy-%{version}.dist-info
 
 %oreon_files devel
 %{_bindir}/sepolgen
