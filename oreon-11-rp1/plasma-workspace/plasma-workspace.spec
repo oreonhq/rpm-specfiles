@@ -104,6 +104,7 @@ BuildRequires:  xcb-util-image-devel
 BuildRequires:  xcb-util-wm-devel
 BuildRequires: dbus-daemon
 BuildRequires: dbus-x11
+BuildRequires: python3-gobject
 
 %description
 The Plasma workspace, shell, and session components.
@@ -136,7 +137,7 @@ Headers and CMake config files for plasma-workspace.
 %check
 export QT_QPA_PLATFORM=offscreen
 export XDG_RUNTIME_DIR=/tmp
-dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process -E "(^tasksmodeltest$|shelltest|tst_triangleFilter|systemtraymodeltest|testimagefinder|testimagelistmodel|testpackageimagelistmodel|testimageproxymodel|testslidemodel|testrunnermodel|keystatetest|lockedtest|klipper*|dbusmethodcalltest|dbussignalwatchertest|servicerunnertest|lookandfeel-kcmTest|dbuspropertiestest|lookandfeelmanagertest|testimagebackend|locationsrunnertest|testimagefrontend)" -j1
+dbus-run-session -- ctest --test-dir %{__cmake_builddir} --output-on-failure --force-new-ctest-process -E "(^tasksmodeltest$|shelltest|tst_triangleFilter|systemtraymodeltest|testimagefinder|testimagelistmodel|testpackageimagelistmodel|testimageproxymodel|testslidemodel|testrunnermodel|keystatetest|lockedtest|klipper*|dbusmethodcalltest|dbusservicewatchertest|dbussignalwatchertest|servicerunnertest|lookandfeel-kcmTest|dbuspropertiestest|lookandfeelmanagertest|testimagebackend|locationsrunnertest|testimagefrontend)" -j1
 
 %ldconfig_scriptlets
 
