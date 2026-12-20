@@ -162,10 +162,7 @@ exit "$rc"
 XVFB
 chmod 0755 %{buildroot}%{_bindir}/xvfb-run
 %oreon_autosplit \
-  devel:%{_bindir}/xserver-sdk-abi-requires \
-  devel:%{_includedir}/xorg \
-  devel:%{_libdir}/pkgconfig/xorg-server.pc \
-  devel:%{_datadir}/aclocal/xorg-server.m4 \
+  skip:%{_bindir}/xserver-sdk-abi-requires \
   skip:%{_libexecdir}/Xorg.wrap \
   skip:%{_sysconfdir}/pam.d/xserver
 
@@ -180,6 +177,7 @@ chmod 0755 %{buildroot}%{_bindir}/xvfb-run
 
 %oreon_files devel
 %license COPYING
+%{_bindir}/xserver-sdk-abi-requires
 
 %changelog
 %autochangelog
