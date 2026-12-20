@@ -101,6 +101,7 @@ BuildRequires:  wayland-devel
 BuildRequires:  xcb-util-cursor-devel
 BuildRequires:  xcb-util-devel
 BuildRequires:  xcb-util-image-devel
+BuildRequires:  xcb-util-wm-devel
 BuildRequires: dbus-daemon
 BuildRequires: dbus-x11
 
