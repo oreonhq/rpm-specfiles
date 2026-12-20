@@ -15,6 +15,8 @@ License: LGPL-2.0-or-later
 URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libsoup/2.74/libsoup-%{version}.tar.xz
 
+Requires: glib-networking
+
 BuildRequires: oreon-rpm-macros
 %if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
