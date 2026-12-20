@@ -29,6 +29,7 @@ BuildRequires: pkgconfig(gtksourceview-5) >= 5.10.0
 BuildRequires: pkgconfig(enchant-2)
 BuildRequires: pkgconfig(icu-uc)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
+BuildRequires: gettext
 %endif
 
 %description
