@@ -103,7 +103,7 @@ packages: cosmic-icons, cosmic-wallpapers, cosmic-sound-theme, cosmic-randr
 [gnome-desktop]
 summary: the GNOME desktop environment
 maintainer: sk1lld
-packages: libsecret, gcr, adwaita-fonts, mozjs140, gjs, gnome-autoar, gnome-backgrounds, geocode-glib, gsound, gcr3, gweather-locations, libnma, evolution-data-server, libadwaita, gnome-desktop, libgweather, libgee, libgtop, libpeas, gexiv2, libdex, gtksourceview5, libpanel, libspelling, vte291, libgxps, glycin
+packages: libsecret, gcr, adwaita-fonts, mozjs140, gjs, gnome-autoar, gnome-backgrounds, geocode-glib, gsound, gcr3, gweather-locations, libnma, evolution-data-server, libadwaita, gnome-desktop, libgweather, libgee, libgtop, libpeas, gexiv2, libdex, gtksourceview5, libpanel, libspelling, vte291, libgxps, glycin, libsoup
 
 [plasma-desktop]
 summary: the Plasma desktop environment and its session
