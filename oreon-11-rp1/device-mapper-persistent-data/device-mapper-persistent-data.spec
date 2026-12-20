@@ -25,7 +25,7 @@ BuildRequires:  rust
 BuildRequires:  clang
 BuildRequires:  gcc
 BuildRequires:  make
-BuildRequires:  lvm2-devel
+BuildRequires:  pkgconfig(devmapper)
 BuildRequires:  systemd-devel
 
 %description
