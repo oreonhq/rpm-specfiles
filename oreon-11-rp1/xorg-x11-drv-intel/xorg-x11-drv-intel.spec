@@ -17,6 +17,7 @@ Summary:        Xorg X11 Intel video driver
 License:        MIT
 URL:            https://www.x.org
 Source0:        https://gitlab.freedesktop.org/xorg/driver/xf86-video-intel/-/archive/%{commit}/xf86-video-intel-%{commit}.tar.gz
+Patch0:         xorg-x11-drv-intel-meson-xv-dep.patch
 
 ExclusiveArch:  %{ix86} x86_64
 
