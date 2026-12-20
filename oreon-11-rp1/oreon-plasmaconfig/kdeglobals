@@ -1,2 +1,5 @@
 [KDE]
 LookAndFeelPackage=org.oreonproject.oreon.desktop
+
+[Sounds]
+Theme=ocean
