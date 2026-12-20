@@ -15,6 +15,9 @@ License: LGPL-2.1-or-later
 URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libpeas/2.2/libpeas-%{version}.tar.xz
 
+Requires: gjs
+Requires: python3-gobject-base
+
 BuildRequires: oreon-rpm-macros
 %if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
@@ -33,6 +36,8 @@ BuildRequires: pkgconfig(girepository-2.0) >= 2.86
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(gjs-1.0) >= 1.77.1
 BuildRequires: pkgconfig(python3-embed)
+BuildRequires: vala
+BuildRequires: pkgconfig(pygobject-3.0)
 %endif
 
 %description
@@ -43,7 +48,7 @@ libpeas
 %autosetup -p1
 
 %build
-%oreon_meson -Dlua51=false
+%oreon_meson -Dlua51=false -Dvapi=true
 %oreon_meson_build
 
 %install
