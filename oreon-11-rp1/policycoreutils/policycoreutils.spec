@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Oreon HQ
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 %global source0_hash 6b6d47ab0f35fe1c09bda0c62821c8d97a0cbe7f6e9404b338df7bde0182c4f4
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -127,17 +130,14 @@ install -p -m 0755 %{SOURCE5} %{buildroot}%{_prefix}/lib/systemd/system-generato
   python-utils:%{_mandir}/*/man8/chcat.8* \
   python-utils:%{_mandir}/*/man8/semanage*.8* \
   python-utils:%{_datadir}/bash-completion/completions/semanage \
-  devel:%{_bindir}/sepolgen \
-  devel:%{_bindir}/sepolgen-ifgen \
-  devel:%{_bindir}/sepolgen-ifgen-attr-helper \
-  devel:%{_sharedstatedir}/sepolgen \
-  devel:/var/lib/sepolgen \
-  devel:%{_bindir}/sepolicy \
-  devel:%{_mandir}/man8/sepolgen.8* \
-  devel:%{_mandir}/man8/sepolicy*.8* \
-  devel:%{_mandir}/*/man8/sepolgen.8* \
-  devel:%{_mandir}/*/man8/sepolicy*.8* \
-  devel:%{_datadir}/bash-completion/completions/sepolicy
+  'skip:%{_bindir}/sepolgen' \
+  'skip:%{_bindir}/sepolgen-ifgen' \
+  'skip:%{_bindir}/sepolgen-ifgen-attr-helper' \
+  'skip:%{_sharedstatedir}/sepolgen' \
+  'skip:%{_bindir}/sepolicy' \
+  'skip:%{_mandir}/man8/sepolgen.8*' \
+  'skip:%{_mandir}/man8/sepolicy*.8*' \
+  'skip:%{_datadir}/bash-completion/completions/sepolicy'
 
 %package python-utils
 Summary:        SELinux policy core python utilities
@@ -194,6 +194,14 @@ The policycoreutils-devel package contains the management tools used to develop 
 %oreon_files -n python3-policycoreutils
 
 %oreon_files devel
+%{_bindir}/sepolgen
+%{_bindir}/sepolgen-ifgen
+%{_bindir}/sepolgen-ifgen-attr-helper
+%{_sharedstatedir}/sepolgen
+%{_bindir}/sepolicy
+%{_mandir}/man8/sepolgen.8*
+%{_mandir}/man8/sepolicy*.8*
+%{_datadir}/bash-completion/completions/sepolicy
 
 %changelog
 %autochangelog

@@ -68,7 +68,7 @@ packages: dnf, dnf5, dnf-plugins-core, libdnf, libsolv, librepo, libcomps, libmo
 [selinux-and-caps]
 summary: policy, audit, capabilities
 maintainer: Brandon Lester
-packages: libselinux, libsepol, libsemanage, audit, ima-evm-utils, libcap, libcap-ng, libseccomp, fsverity-utils
+packages: libselinux, libsepol, libsemanage, audit, ima-evm-utils, libcap, libcap-ng, libseccomp, fsverity-utils, policycoreutils
 
 [libraries]
 summary: shared libraries that are not big enough to be their own group
