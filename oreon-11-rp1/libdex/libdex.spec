@@ -29,6 +29,7 @@ BuildRequires: pkgconfig(gio-unix-2.0)
 BuildRequires: pkgconfig(liburing) >= 0.7
 BuildRequires: pkgconfig(libsoup-3.0)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
+BuildRequires: pkgconfig(sysprof-capture-4)
 %endif
 
 %description
@@ -46,7 +47,7 @@ Dex provides Future-based programming for GLib-based applications
 %autosetup -p1
 
 %build
-%oreon_meson -Dexamples=false
+%oreon_meson -Dexamples=false -Dsysprof=true
 %oreon_meson_build
 
 %install
