@@ -64,6 +64,7 @@ BuildRequires:  pkgconfig(libnfsidmap)
 BuildRequires:  cyrus-sasl-devel
 BuildRequires:  bind
 BuildRequires:  python3-devel
+BuildRequires:  python3-setuptools
 BuildRequires:  libuuid-devel
 BuildRequires:  libcap-devel
 
