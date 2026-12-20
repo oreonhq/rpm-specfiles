@@ -52,6 +52,7 @@ Out-of-the-box first-boot wizard for systems using KDE Plasma.
 
 %install
 %cmake_install
+rm -f %{buildroot}%{_libdir}/libcomponentspluginplugin.a
 %oreon_autosplit skip:%{_sysconfdir}/xdg/plasmasetuprc
 
 %oreon_files
