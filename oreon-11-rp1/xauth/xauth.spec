@@ -6,7 +6,7 @@
 
 Name:           xauth
 Version:        1.1.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        X authentication utility
 License:        MIT
 URL:            https://xorg.freedesktop.org
@@ -23,6 +23,7 @@ BuildRequires:  pkgconfig(xmu)
 BuildRequires:  pkgconfig(xtrans)
 
 Provides:       xorg-x11-xauth = %{version}-%{release}
+Provides:       xorg-x11-xauth%{?_isa} = %{version}-%{release}
 
 %description
 The xauth program is used to edit and display the authorization information
