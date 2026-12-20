@@ -15,6 +15,8 @@ License: LGPL-2.1-or-later
 URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/gtksourceview/5.22/gtksourceview-%{version}.tar.xz
 
+Requires: hicolor-icon-theme
+
 BuildRequires: oreon-rpm-macros
 %if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
@@ -34,6 +36,8 @@ BuildRequires: pkgconfig(libxml-2.0) >= 2.6
 BuildRequires: pkgconfig(fontconfig)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: libxml2
+BuildRequires: pkgconfig(pangoft2)
+BuildRequires: pkgconfig(sysprof-capture-4)
 %endif
 
 %description
@@ -51,7 +55,7 @@ GtkSourceView
 %autosetup -n gtksourceview-%{version} -p1
 
 %build
-%oreon_meson
+%oreon_meson -Dsysprof=true
 %oreon_meson_build
 
 %install
