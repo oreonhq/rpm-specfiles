@@ -20,6 +20,7 @@ BuildRequires:  oreon-rpm-macros
 BuildRequires:  make
 BuildRequires:  python3-devel
 BuildRequires:  python3-build
+BuildRequires:  python3-installer
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-wheel
 BuildRequires:  python3-pip
@@ -66,7 +67,7 @@ install -m 644 examples/boom.conf %{buildroot}/boot/boom/boom.conf
 install -D -m 644 man/man8/boom.8 %{buildroot}%{_mandir}/man8/boom.8
 install -D -m 644 man/man5/boom.5 %{buildroot}%{_mandir}/man5/boom.5
 %oreon_autosplit \
-  python3-boom:%{python3_sitelib}/boom* \
+  'python3-boom:%{python3_sitelib}/boom*' \
   skip:/boot/boom/boom.conf
 
 %oreon_files
