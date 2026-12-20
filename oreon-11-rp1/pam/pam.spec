@@ -57,7 +57,7 @@ PAM is the pluggable authentication library.
 
 %install
 %oreon_meson_install
-ln -sf pam_sepermit.so %{buildroot}%{_pam_moduledir}/pam_selinux_permit.so
+ln -sf pam_sepermit.so %{buildroot}%{_libdir}/security/pam_selinux_permit.so
 rm -f %{buildroot}%{_sysconfdir}/environment
 find %{buildroot} -type f | while read -r f; do
   file -b "$f" | grep -q '^ELF' || continue
