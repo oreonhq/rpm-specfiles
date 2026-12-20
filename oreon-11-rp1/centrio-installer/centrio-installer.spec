@@ -27,6 +27,7 @@ Requires:       qt6-qtwayland
 Requires:       python3-gobject
 Requires:       python3-blockdev
 Requires:       libblockdev-lvm
+Requires:       python3-bytesize
 
 %description
 Centrio is the Oreon installer. It runs in the live session.
