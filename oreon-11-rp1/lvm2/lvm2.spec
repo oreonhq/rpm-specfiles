@@ -19,7 +19,6 @@
 %global enable_writecache 1
 %global enable_integrity 1
 
-%global system_release_version 23
 %global systemd_version 256~rc1
 %global dracut_version 002-18
 %global util_linux_version 2.24
@@ -42,7 +41,7 @@
 Summary: Userland logical volume management tools
 Name: lvm2
 Version:        2.03.44
-Release:        1%{?dist}
+Release:        2%{?dist}
 License: GPL-2.0-only
 URL: https://sourceware.org/lvm2
 Source0:        https://sourceware.org/pub/lvm2/releases/LVM2.%{version}.tgz
@@ -92,7 +91,6 @@ BuildRequires: device-mapper-persistent-data >= %{persistent_data_version}
 BuildRequires: sanlock-devel >= %{sanlock_version}
 %endif
 Requires: %{name}-libs = %{?epoch}:%{version}-%{release}
-Requires(post): (system-release >= %{system_release_version} if system-release)
 Requires: bash >= %{bash_version}
 Requires(post): systemd-units >= %{systemd_version}
 Requires(preun): systemd-units >= %{systemd_version}
