@@ -19,6 +19,7 @@ Source0:        https://github.com/snapshotmanager/boom-boot/archive/refs/tags/%
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  make
 BuildRequires:  python3-devel
+BuildRequires:  python3-build
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-wheel
 BuildRequires:  python3-pip
