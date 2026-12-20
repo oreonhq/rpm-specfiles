@@ -9,7 +9,7 @@
 
 Name:           kauth
 Version:        6.32.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Execute actions as a privileged user
 License:        LGPL-2.1-or-later
 URL:            https://invent.kde.org/frameworks/kauth
@@ -48,6 +48,7 @@ Headers and CMake config files for kauth.
 
 %build
 %cmake \
+  -DKDE_INSTALL_LIBEXECDIR:PATH=%{_libexecdir} \
   -DBUILD_TESTING=ON
 %cmake_build
 
