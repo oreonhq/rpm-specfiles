@@ -28,6 +28,7 @@ Requires:       python3-gobject
 Requires:       python3-blockdev
 Requires:       libblockdev-lvm
 Requires:       python3-bytesize
+Requires:       cryptsetup
 Requires:       xfsprogs
 Requires:       dosfstools
 
