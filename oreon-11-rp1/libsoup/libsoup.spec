@@ -37,6 +37,7 @@ BuildRequires: pkgconfig(libbrotlidec)
 BuildRequires: pkgconfig(zlib)
 BuildRequires: krb5-devel
 BuildRequires: pkgconfig(gobject-introspection-1.0)
+BuildRequires: pkgconfig(sysprof-capture-4)
 %endif
 
 %description
