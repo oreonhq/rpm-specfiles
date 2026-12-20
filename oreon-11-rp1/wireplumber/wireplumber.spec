@@ -8,7 +8,7 @@
 
 Name:           wireplumber
 Version:        0.5.19
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Session and policy manager implementation for PipeWire
 License:        MIT
 URL:            https://pipewire.pages.freedesktop.org/wireplumber
@@ -61,6 +61,12 @@ Headers and libraries for developing applications that use WirePlumber.
 %oreon_autosplit
 
 %ldconfig_scriptlets
+
+%posttrans
+%systemd_user_post %{name}.service
+
+%preun
+%systemd_user_preun %{name}.service
 
 %oreon_files
 %license LICENSE
