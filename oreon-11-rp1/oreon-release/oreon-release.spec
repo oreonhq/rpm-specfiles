@@ -10,14 +10,16 @@
 
 Name: oreon-release
 Version: %{major}
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: %{distro} release files
 License: GPL-2.0-or-later
 URL: https://oreonhq.com/
 BuildArch: noarch
 Source0: LICENSE
+Source1: 85-oreon.preset
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: systemd-rpm-macros
 
 Provides: system-release = %{version}-%{release}
 Provides: system-release(releasever) = %{major}
@@ -48,7 +50,8 @@ cp -p %{SOURCE0} .
 %build
 
 %install
-install -d -m 0755 %{buildroot}%{_sysconfdir} %{buildroot}%{_prefix}/lib %{buildroot}%{_rpmmacrodir} %{buildroot}%{_sysconfdir}/issue.d
+install -d -m 0755 %{buildroot}%{_sysconfdir} %{buildroot}%{_prefix}/lib %{buildroot}%{_rpmmacrodir} %{buildroot}%{_sysconfdir}/issue.d %{buildroot}%{_presetdir}
+install -p -m 0644 %{SOURCE1} %{buildroot}%{_presetdir}/85-oreon.preset
 echo "%{distro} release %{major} (%{release_name})" > %{buildroot}%{_sysconfdir}/oreon-release
 ln -s oreon-release %{buildroot}%{_sysconfdir}/system-release
 echo "cpe:/o:oreon:oreon:%{major}" > %{buildroot}%{_sysconfdir}/system-release-cpe
@@ -99,6 +102,7 @@ EOT
 %config(noreplace) %{_sysconfdir}/issue.net
 %dir %{_sysconfdir}/issue.d
 %{_rpmmacrodir}/macros.dist
+%{_presetdir}/85-oreon.preset
 
 %changelog
 %autochangelog
