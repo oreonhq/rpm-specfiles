@@ -15,7 +15,7 @@
 
 Name:           alsa-lib
 Version:        %{version_alsa_lib}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        The Advanced Linux Sound Architecture (ALSA) library
 License:        LGPL-2.1-or-later
 URL:            https://www.alsa-project.org/
@@ -41,6 +41,9 @@ BuildRequires:  doxygen
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
+
+Requires:       alsa-ucm
+Requires:       alsa-topology
 
 %description
 The Advanced Linux Sound Architecture (ALSA) provides audio and MIDI
