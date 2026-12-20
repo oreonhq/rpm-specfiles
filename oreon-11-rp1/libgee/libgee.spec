@@ -25,6 +25,7 @@ BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: pkgconfig(gobject-2.0)
 BuildRequires: pkgconfig(gio-2.0)
+BuildRequires: vala
 %endif
 
 %description
@@ -43,7 +44,8 @@ GObject collection library
 
 %build
 %oreon_configure \
-  --disable-static
+  --disable-static \
+  --enable-vala
 %oreon_make
 
 %install
