@@ -162,9 +162,14 @@ exit "$rc"
 XVFB
 chmod 0755 %{buildroot}%{_bindir}/xvfb-run
 %oreon_autosplit \
-  skip:%{_bindir}/xserver-sdk-abi-requires \
   skip:%{_libexecdir}/Xorg.wrap \
   skip:%{_sysconfdir}/pam.d/xserver
+
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/xserver-sdk-abi-requires$' "$main" >> "$devel" || true
+grep -Ev '/xserver-sdk-abi-requires$' "$main" > "$main.new"
+mv "$main.new" "$main"
 
 %check
 %meson_test
@@ -177,7 +182,6 @@ chmod 0755 %{buildroot}%{_bindir}/xvfb-run
 
 %oreon_files devel
 %license COPYING
-%{_bindir}/xserver-sdk-abi-requires
 
 %changelog
 %autochangelog
