@@ -6,7 +6,7 @@
 %bcond_with check
 Name: vulkan-loader
 Version: 1.4.350.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Vulkan ICD loader
 License: Apache-2.0
 URL: https://github.com/KhronosGroup/Vulkan-Loader
@@ -24,6 +24,7 @@ BuildRequires: pkgconfig(xrandr)
 BuildRequires: vulkan-headers = %{version}
 
 Provides: vulkan = %{version}-%{release}
+Provides: vulkan%{?_isa} = %{version}-%{release}
 
 %description
 The Vulkan loader discovers and loads Vulkan drivers on the system.
