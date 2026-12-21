@@ -9,7 +9,7 @@
 
 Name:           plasma-discover
 Version:        6.8.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        KDE Plasma application manager
 License:        (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)
 URL:            https://apps.kde.org/discover
@@ -47,12 +47,14 @@ BuildRequires:  knotifications-devel
 BuildRequires:  kstatusnotifieritem-devel
 BuildRequires:  kuserfeedback-devel
 BuildRequires:  kxmlgui-devel
+BuildRequires:  PackageKit-Qt-devel
 BuildRequires:  purpose-devel
 BuildRequires:  qcoro-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtwebview-devel
 Requires:       kirigami-addons
 Requires:       purpose
+Requires:       PackageKit
 
 %description
 Discover helps users find and install applications, games, and tools in KDE Plasma.
@@ -63,7 +65,8 @@ Discover helps users find and install applications, games, and tools in KDE Plas
 
 %build
 %cmake \
-  -DBUILD_TESTING=OFF
+  -DBUILD_TESTING=OFF \
+  -DBUILD_PackageKitBackend=ON
 %cmake_build
 
 %install
