@@ -9,7 +9,7 @@
 
 Name: pam
 Version: 1.7.3
-Release: 5%{?dist}
+Release: 6%{?dist}
 Summary: Pluggable authentication modules
 License: BSD-3-Clause
 URL: https://github.com/linux-pam/linux-pam
@@ -67,6 +67,7 @@ find %{buildroot} -type f | while read -r f; do
     patchelf --remove-rpath "$f"
   fi
 done
+chmod 4755 %{buildroot}%{_bindir}/unix_chkpwd
 %oreon_filelist_devel
 
 %files -f %{_builddir}/%{name}.files
