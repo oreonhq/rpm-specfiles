@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 589eca89b437006edf3755478df037c740a2a84cfa5d202dbad6095e828e2488
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -19,7 +19,6 @@ Requires: gjs
 Requires: python3-gobject-base
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -38,7 +37,6 @@ BuildRequires: pkgconfig(gjs-1.0) >= 1.77.1
 BuildRequires: pkgconfig(python3-embed)
 BuildRequires: vala
 BuildRequires: pkgconfig(pygobject-3.0)
-%endif
 
 %description
 libpeas
@@ -57,3 +55,6 @@ libpeas
 
 %files -f %{_builddir}/%{name}.files
 %license COPYING
+
+%changelog
+%autochangelog
