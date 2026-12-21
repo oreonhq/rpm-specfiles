@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash dddcb43c58acb334b529387da8f3abfee57346099dce8f438a167f5ebc34a9da
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://gitlab.freedesktop.org/hadess/switcheroo-control
 Source0: https://gitlab.freedesktop.org/-/project/4339/uploads/14da8baf1bd4ab2b767a56f3921470f1/switcheroo-control-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -30,7 +29,6 @@ BuildRequires: pkgconfig(libdrm_nouveau) >= 2.4.97
 BuildRequires: pkgconfig(libdrm_amdgpu) >= 2.4.97
 BuildRequires: pkgconfig(systemd)
 BuildRequires: pkgconfig(udev)
-%endif
 
 %description
 D-Bus service to check the availability of dual-GPU
@@ -67,3 +65,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
