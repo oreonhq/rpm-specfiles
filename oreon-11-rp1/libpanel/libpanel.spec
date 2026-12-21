@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 593888a7691f0af8aaa6e193c9e14afa86a810c0c2f27515c6d813f18733b1cd
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -18,7 +18,6 @@ Source0: https://download.gnome.org/sources/libpanel/1.10/libpanel-%{version}.ta
 Requires: hicolor-icon-theme
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -30,7 +29,6 @@ BuildRequires: pkgconfig(gtk4)
 BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(gtksourceview-5) >= 5.3
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-%endif
 
 %description
 Libpanel helps you create IDE-like applications using GTK 4 and libadwaita
@@ -67,3 +65,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
