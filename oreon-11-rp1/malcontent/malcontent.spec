@@ -6,7 +6,7 @@
 %global source2_hash bae41e65e2216c93618cd48cad97c1ac682ac0c5ebed75137e5170b630a0a378
 %global source3_hash 06dc0f8533fdfd6fa6acd96c76e2782a97ebbea9bb55fb7b82356dc065a21dcb
 %global source4_hash d156e4aaf95008f1a7a86f1f14130c1c7e1a8aa772d4e4924715edd9e521e67c
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -32,7 +32,6 @@ Requires: accountsservice
 Requires(post): systemd
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -61,7 +60,6 @@ BuildRequires: pkgconfig(libadwaita-1) >= 1.6
 BuildRequires: pkgconfig(libsoup-3.0)
 BuildRequires: pkgconfig(polkit-gobject-1) >= 124
 BuildRequires: pkgconfig(systemd)
-%endif
 
 %description
 Parental controls and app filtering for GNOME
@@ -111,3 +109,6 @@ systemd-sysusers %{_sysusersdir}/malcontent-timerd.conf %{_sysusersdir}/malconte
 %license COPYING COPYING-DOCS
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
