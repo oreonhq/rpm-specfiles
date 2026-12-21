@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 90f2c95024861d9f4062abedd514084939224e7a49edd468f001af7260ec8e6c
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://gitlab.freedesktop.org/upower/power-profiles-daemon
 Source0: https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/archive/%{version}/power-profiles-daemon-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -32,7 +31,6 @@ BuildRequires: pkgconfig(upower-glib)
 BuildRequires: pkgconfig(polkit-gobject-1) >= 0.99
 BuildRequires: pkgconfig(systemd)
 BuildRequires: pkgconfig(bash-completion)
-%endif
 
 Requires: python3-gobject
 
@@ -71,3 +69,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
