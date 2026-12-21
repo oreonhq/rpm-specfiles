@@ -16,6 +16,7 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libsoup/2.74/libsoup-%{version}.tar.xz
 
 Requires: glib-networking
+Recommends: samba-winbind-clients
 
 BuildRequires: oreon-rpm-macros
 %if %{without bootstrap} && !0%{?bootstrap}
@@ -39,6 +40,7 @@ BuildRequires: krb5-devel
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(sysprof-capture-4)
 BuildRequires: gtk-doc
+BuildRequires: samba-winbind-clients
 %endif
 
 %description
@@ -65,7 +67,7 @@ This package contains developer documentation for libsoup.
 %autosetup -p1
 
 %build
-%oreon_meson -Dgtk_doc=true -Dntlm=disabled -Dtests=false
+%oreon_meson -Dgtk_doc=true -Dntlm=enabled -Dntlm_auth=/usr/bin/ntlm_auth -Dtests=false
 %oreon_meson_build
 
 %install
