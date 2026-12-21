@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 3c391f7e930c583095045cd2d10eb73a64f085c7fde9d260f2652c7cb3cfbe4a
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: http://www.freedesktop.org/Software/startup-notification
 Source0: https://www.freedesktop.org/software/startup-notification/releases/startup-notification-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: make
@@ -27,7 +26,6 @@ BuildRequires: pkgconfig(xcb)
 BuildRequires: pkgconfig(xcb-aux)
 BuildRequires: pkgconfig(xcb-event)
 BuildRequires: pkgconfig(x11-xcb)
-%endif
 
 %description
 This package contains libstartup-notification which implements a
@@ -69,3 +67,6 @@ done
 %doc AUTHORS NEWS
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
