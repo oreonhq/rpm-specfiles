@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash e4b77c41cfc4c8c5a035fcdc320c7bc6cfb75ef7c5a034153df1413fa1d92f13
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -18,7 +18,6 @@ Source0: https://download.gnome.org/sources/libsoup/2.74/libsoup-%{version}.tar.
 Requires: glib-networking
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -38,7 +37,6 @@ BuildRequires: pkgconfig(zlib)
 BuildRequires: krb5-devel
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(sysprof-capture-4)
-%endif
 
 %description
 HTTP client/server library for GNOME
@@ -75,3 +73,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
