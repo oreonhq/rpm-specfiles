@@ -42,6 +42,7 @@ BuildRequires:  lvm2-devel
 BuildRequires:  parted-devel
 BuildRequires:  pcre2-devel
 BuildRequires:  libfdisk-devel
+BuildRequires:  libatasmart-devel
 
 %description
 A library for low-level manipulation of block devices and storage technologies.
@@ -62,7 +63,7 @@ export CFLAGS="%{?build_cflags} -Wno-error=typedef-redefinition -Wno-error=unuse
 %configure \
   --disable-static \
   --without-escrow \
-  --without-smart \
+  --with-smart \
   --without-nvdimm \
   --without-gtk-doc
 %make_build
