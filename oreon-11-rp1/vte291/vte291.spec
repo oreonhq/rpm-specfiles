@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980a660deb70f985d
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/vte/0.84/vte-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: glibc-devel
@@ -42,7 +41,6 @@ BuildRequires: pkgconfig(liblz4) >= 1.9
 BuildRequires: pkgconfig(libsystemd) >= 220
 BuildRequires: pkgconfig(fmt) >= 11.0.0
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-%endif
 
 %description
 Virtual TErminal
@@ -79,3 +77,6 @@ done
 %license COPYING.CC-BY-4-0 COPYING.GPL3 COPYING.LGPL3 COPYING.README
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
