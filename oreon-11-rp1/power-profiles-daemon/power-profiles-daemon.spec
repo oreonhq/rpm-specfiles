@@ -61,7 +61,7 @@ This package contains developer documentation for power-profiles-daemon.
 %autosetup -p1
 
 %build
-%oreon_meson -Dgtk_doc=true -Dtests=false
+%oreon_meson -Dgtk_doc=true -Dtests=false -Dzshcomp=%{_datadir}/zsh/site-functions
 %oreon_meson_build
 
 %install
