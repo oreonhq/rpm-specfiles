@@ -43,6 +43,7 @@ Header files and development files for libstartup-notification.
 %prep
 %oreon_sha256
 %autosetup -p1
+cp -f %{_rpmconfigdir}/oreon/config.guess %{_rpmconfigdir}/oreon/config.sub .
 
 %build
 %oreon_configure \
