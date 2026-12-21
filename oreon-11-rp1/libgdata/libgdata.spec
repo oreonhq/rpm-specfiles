@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash dd8592eeb6512ad0a8cf5c8be8c72e76f74bfe6b23e4dd93f0756ee0716804c7
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libgdata/0.18/libgdata-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -37,7 +36,6 @@ BuildRequires: pkgconfig(goa-1.0) >= 3.8
 BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(libsoup-2.4) >= 2.42.0
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-%endif
 
 %description
 GLib-based library for accessing online service APIs
@@ -74,3 +72,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
