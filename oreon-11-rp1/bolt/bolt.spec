@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash cde4fc6d4a188e37d088cf59a5b2d174ac4b03d57bf9d084d711ba92105c33c0
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://gitlab.freedesktop.org/bolt/bolt
 Source0: https://gitlab.freedesktop.org/bolt/bolt/-/archive/%{version}/bolt-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -29,7 +28,6 @@ BuildRequires: pkgconfig(libudev)
 BuildRequires: pkgconfig(udev)
 BuildRequires: pkgconfig(polkit-gobject-1)
 BuildRequires: pkgconfig(systemd)
-%endif
 
 %description
 Thunderbolt device manager
@@ -66,3 +64,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
