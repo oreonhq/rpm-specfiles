@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash aad9e240fdffbe85e390f46ee0a567e251baea5c29c3d8690260388683dc8d0a
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/gexiv2/0.16/gexiv2-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: glibc-devel
@@ -30,7 +29,6 @@ BuildRequires: pkgconfig(exiv2) >= 0.28
 BuildRequires: pkgconfig(gio-2.0) >= 2.46.0
 BuildRequires: pkgconfig(gobject-2.0) >= 2.46.0
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-%endif
 
 %description
 A GObject-based Exiv2 wrapper
@@ -67,3 +65,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
