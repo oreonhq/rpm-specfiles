@@ -30,12 +30,6 @@ BuildRequires: pkgconfig(systemd)
 %description
 IIO sensors to D-Bus proxy
 
-%package devel
-Summary: IIO sensors to D-Bus proxy
-Requires: iio-sensor-proxy%{?_isa} = %{version}-%{release}
-
-%description devel
-IIO sensors to D-Bus proxy
 
 %prep
 %oreon_sha256
@@ -56,12 +50,11 @@ find %{buildroot} -type f | while read -r f; do
     patchelf --remove-rpath "$f"
   fi
 done
-%oreon_filelist_devel
+%oreon_filelist
 
-%files -f %{_builddir}/%{name}.files
+%oreon_files
 %license COPYING
 
-%files devel -f %{_builddir}/%{name}-devel.files
 
 %changelog
 %autochangelog
