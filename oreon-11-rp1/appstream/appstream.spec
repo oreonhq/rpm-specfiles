@@ -9,7 +9,7 @@
 Summary: Utilities to generate, maintain and access the AppStream database
 Name: appstream
 Version: 1.1.3
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
 URL: https://github.com/ximion/appstream
 Source0: https://www.freedesktop.org/software/appstream/releases/AppStream-%{version}.tar.xz
@@ -51,7 +51,6 @@ BuildRequires: pkgconfig(libzstd)
 BuildRequires: pkgconfig(xmlb) >= 0.3.14
 BuildRequires: pkgconfig(yaml-0.1)
 
-Requires: (appstream-data if (PackageKit or libdnf5-plugin-appstream))
 
 %description
 AppStream makes it easy to access application information from the
