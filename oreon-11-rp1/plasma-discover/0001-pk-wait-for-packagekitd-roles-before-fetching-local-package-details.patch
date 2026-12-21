@@ -1,0 +1,37 @@
+From 60e7815db85e568d1f07e6c56516a31ee1e6b893 Mon Sep 17 00:00:00 2001
+From: Taras Oleksyn <taras.oleksyn@gmail.com>
+Date: Tue, 3 Nov 2026 14:15:51 +0200
+Subject: [PATCH] pk: Wait for packagekitd roles before fetching local package
+ details
+
+BUG: 528037
+(cherry picked from commit a01aa8bc89cf6c1100f8e765a13b58e274c55195)
+---
+ .../PackageKitBackend/LocalFilePKResource.cpp         | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/libdiscover/backends/PackageKitBackend/LocalFilePKResource.cpp b/libdiscover/backends/PackageKitBackend/LocalFilePKResource.cpp
+index 428f87fc5..e518c3932 100644
+--- a/libdiscover/backends/PackageKitBackend/LocalFilePKResource.cpp
++++ b/libdiscover/backends/PackageKitBackend/LocalFilePKResource.cpp
+@@ -47,6 +47,17 @@ void LocalFilePKResource::fetchDetails()
+     if (!m_details.isEmpty()) {
+         return;
+     }
++
++    // wait until we have packagekitd's roles
++    if (PackageKit::Daemon::roles() == PackageKit::Transaction::Roles()) {
++        connect(PackageKit::Daemon::global(),
++                &PackageKit::Daemon::changed,
++                this,
++                &LocalFilePKResource::fetchDetails,
++                static_cast<Qt::ConnectionType>(Qt::UniqueConnection | Qt::SingleShotConnection));
++        return;
++    }
++
+     m_details.insert(QStringLiteral("fetching"), true); // we add an entry so it's not re-fetched.
+ 
+     if (PackageKit::Daemon::roles() & PackageKit::Transaction::RoleGetDetailsLocal) {
+-- 
+GitLab
+
