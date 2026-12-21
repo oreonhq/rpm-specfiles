@@ -31,6 +31,9 @@ BuildRequires: pkgconfig(upower-glib)
 BuildRequires: pkgconfig(polkit-gobject-1) >= 0.99
 BuildRequires: pkgconfig(systemd)
 BuildRequires: pkgconfig(bash-completion)
+BuildRequires: python3dist(shtab)
+BuildRequires: argparse-manpage
+BuildRequires: python3-gobject
 
 Requires: python3-gobject
 
@@ -43,7 +46,7 @@ Power profiles handling over D-Bus
 %autosetup -p1
 
 %build
-%oreon_meson -Dtests=false -Dpylint=disabled -Dmanpage=disabled
+%oreon_meson -Dtests=false -Dpylint=disabled
 %oreon_meson_build
 
 %install
