@@ -14,6 +14,7 @@ Summary:        KDE Plasma application manager
 License:        (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)
 URL:            https://apps.kde.org/discover
 Source0:        https://download.kde.org/stable/plasma/6.8.3/discover-%{version}.tar.xz
+Patch0:         0001-pk-wait-for-packagekitd-roles-before-fetching-local-package-details.patch
 
 Provides:       discover = %{version}-%{release}
 
