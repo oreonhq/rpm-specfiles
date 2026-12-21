@@ -276,6 +276,7 @@ popd
 
 %build
 %define _lto_cflags %{nil}
+%global build_ldflags %{build_ldflags} -Wl,--undefined-version
 
 %if %{with leancrypto}
 echo "%{source300_hash}  %{SOURCE300}" | sha256sum -c -
