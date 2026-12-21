@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash a026ef34c31b25975275cc29a5e4eba2b54524769672095a5228098a08acd82c
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -19,7 +19,6 @@ Requires: polkit
 Requires: dbus
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -37,7 +36,6 @@ BuildRequires: pkgconfig(systemd) >= 235
 BuildRequires: pam-devel
 BuildRequires: gettext
 BuildRequires: python3
-%endif
 
 %description
 D-Bus service for fingerprint reader access
@@ -74,3 +72,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
