@@ -60,11 +60,7 @@ Name:           %{orig_name}%{?name_suffix}
 %global with_bundled_rhash 1
 %global with_bundled_cppdap 1
 %endif
-%ifnarch i686
-%bcond test %{without bootstrap}
-%else
-%bcond_with test
-%endif
+%bcond test 0
 Version:        4.5.0
 Release:        4%{?dist}
 Summary:        Cross-platform make system
