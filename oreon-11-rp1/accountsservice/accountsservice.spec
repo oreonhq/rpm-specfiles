@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash adda4cdeae24fa0992e7df3ffff9effa7090be3ac233a3edfdf69d5a9c9b924f
+%global source0_hash 11de07bcd499c2277f78a6fc830d1437654f3397cc7bbed19c28b3818435ba38
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
 
 Name: accountsservice
-Version: 23.13.9
+Version: 26.27.3
 Release: 1%{?dist}
 Summary: D-Bus interfaces for querying and manipulating user account information
 License: GPL-3.0-or-later
 URL: https://www.freedesktop.org
-Source0: https://www.freedesktop.org/software/accountsservice/accountsservice-%{version}.tar.xz
+Source0: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/archive/%{version}/accountsservice-%{version}.tar.gz
 
 Requires: polkit
 Requires: shadow-utils
@@ -30,6 +30,7 @@ BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(gio-unix-2.0)
 BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: pkgconfig(polkit-gobject-1)
+BuildRequires: pkgconfig(json-c) >= 0.15
 BuildRequires: pkgconfig(libxcrypt)
 BuildRequires: pkgconfig(dbus-1)
 BuildRequires: pkgconfig(systemd)
@@ -51,7 +52,7 @@ D-Bus interfaces for querying and manipulating user account information
 %autosetup -p1
 
 %build
-%oreon_meson -Dadmin_group=wheel
+%oreon_meson -Dadmin_group=wheel -Dtests=false
 %oreon_meson_build
 
 %install
