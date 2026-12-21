@@ -53,6 +53,11 @@ BuildRequires: pkgconfig(cairo)
 BuildRequires: pkgconfig(krb5)
 BuildRequires: pkgconfig(fdk-aac)
 BuildRequires: pkgconfig(fuse3)
+BuildRequires: cmake(SDL3)
+BuildRequires: cmake(SDL3_image)
+BuildRequires: cmake(SDL3_ttf)
+BuildRequires: uriparser-devel
+BuildRequires: pkgconfig(sso-mib)
 BuildRequires: pkgconfig(libcbor)
 BuildRequires: pkgconfig(libfido2)
 BuildRequires: pkgconfig(libpcsclite)
@@ -150,8 +155,8 @@ developing applications that use %{name}-libwinpr.
   -DWITH_CUPS=ON \
   -DWITH_CHANNELS=ON \
   -DWITH_CLIENT=ON \
-  -DWITH_CLIENT_SDL=OFF \
-  -DWITH_SDL_IMAGE_DIALOGS=OFF \
+  -DWITH_CLIENT_SDL=ON \
+  -DWITH_SDL_IMAGE_DIALOGS=ON \
   -DWITH_FDK_AAC=ON \
   -DWITH_FFMPEG=OFF \
   -DWITH_FUSE=ON \
@@ -175,11 +180,11 @@ developing applications that use %{name}-libwinpr.
   -DWITH_SHADOW_X11=ON \
   -DWITH_SHADOW_MAC=ON \
   -DWITH_SOXR=ON \
-  -DWITH_SSO_MIB=OFF \
+  -DWITH_SSO_MIB=ON \
   -DWITH_SWSCALE=OFF \
   -DWITH_TIMEZONE_COMPILED=OFF \
   -DWITH_TIMEZONE_FROM_FILE=ON \
-  -DWITH_URIPARSER=OFF \
+  -DWITH_URIPARSER=ON \
   -DWITH_VERBOSE_WINPR_ASSERT=OFF \
   -DWITH_VIDEO_FFMPEG=OFF \
   -DWITH_WAYLAND=ON \
@@ -206,12 +211,14 @@ find %{buildroot} -name "*.a" -delete
 
 %files
 %{_bindir}/winpr-hash
+%{_bindir}/sdl-freerdp
 %{_bindir}/winpr-makecert
 %{_bindir}/wlfreerdp
 %{_bindir}/xfreerdp
 %{_libexecdir}/freerdp-aad-handler
 %{_libexecdir}/freerdp-xdg-aad-helper
 %{_mandir}/man1/winpr-hash.1*
+%{_mandir}/man1/sdl-freerdp.1*
 %{_mandir}/man1/winpr-makecert.1*
 %{_mandir}/man1/wlfreerdp.1*
 %{_mandir}/man1/xfreerdp.1*
