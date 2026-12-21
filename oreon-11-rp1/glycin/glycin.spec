@@ -3,7 +3,7 @@
 
 %global source0_hash 6a114aa1117ec2d7bd578c8cefd235d993304dedfd1a62575dc31be9a146b791
 %global source1_hash a0c6e29d120373093bf7500c9d1b2eaf11ec477b20ef597beb8e3f7efa69a934
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -18,7 +18,6 @@ Source0: https://download.gnome.org/sources/glycin/2.2/glycin-%{version}.tar.xz
 Source1: glycin-%{version}-vendor.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: meson
 BuildRequires: ninja-build
 BuildRequires: gcc
@@ -39,7 +38,6 @@ BuildRequires: pkgconfig(libjxl) >= 0.11.1
 BuildRequires: pkgconfig(librsvg-2.0) >= 2.52.0
 BuildRequires: pkgconfig(libseccomp)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-%endif
 
 Requires: bubblewrap
 
@@ -81,3 +79,6 @@ done
 %license LICENSE LICENSE-LGPL-2.1 LICENSE-MPL-2.0
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
