@@ -37,19 +37,13 @@ Requires: python3-gobject
 %description
 Power profiles handling over D-Bus
 
-%package devel
-Summary: Power profiles handling over D-Bus
-Requires: power-profiles-daemon%{?_isa} = %{version}-%{release}
-
-%description devel
-Power profiles handling over D-Bus
 
 %prep
 %oreon_sha256
 %autosetup -p1
 
 %build
-%oreon_meson -Dtests=false
+%oreon_meson -Dtests=false -Dpylint=disabled -Dmanpage=disabled
 %oreon_meson_build
 
 %install
@@ -63,12 +57,11 @@ find %{buildroot} -type f | while read -r f; do
     patchelf --remove-rpath "$f"
   fi
 done
-%oreon_filelist_devel
+%oreon_filelist
 
-%files -f %{_builddir}/%{name}.files
+%oreon_files
 %license COPYING
 
-%files devel -f %{_builddir}/%{name}-devel.files
 
 %changelog
 %autochangelog
