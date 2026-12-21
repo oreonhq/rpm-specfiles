@@ -16,6 +16,9 @@ URL: https://wiki.gnome.org/Projects/GDM
 Source0: https://download.gnome.org/sources/gdm/51/gdm-%{version}.tar.xz
 Source1: org.gnome.login-screen.gschema.override
 Source2: gdm.sysusers
+Patch0: 0001-Honor-initial-setup-being-disabled-by-distro-install.patch
+Patch1: 0001-data-add-system-dconf-databases-to-gdm-profile.patch
+Patch2: 0001-Add-headless-session-files.patch
 
 %{?sysusers_requires_compat}
 Requires: accountsservice
