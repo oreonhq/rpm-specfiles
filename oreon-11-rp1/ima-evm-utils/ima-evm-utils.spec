@@ -6,17 +6,14 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-# If the soname gets bumped we need to ship a compat library to be able
-# to bootstrap and rebuild rpm else we end up with chicken and egg problem.
-%global bootstrap 0
-
-%if 0%{bootstrap}
-%global compat_soversion 4
+%if %{with bootstrap}
+%global compat_version 1.6.2
+%global source10_hash 9346a5ccd5ca77caf6a9d2ac0d83873c04d0372414a632126df4e7a88bedff4a
 %endif
 
 Name:    ima-evm-utils
 Version:        1.7
-Release:        1%{?dist}
+Release:        %[3 - %{with bootstrap}]%{?dist}
 Summary: IMA/EVM support utilities
 License: GPL-2.0-or-later
 Url:     https://github.com/linux-integrity/
@@ -30,10 +27,8 @@ Source100: policy-01-appraise-executable-and-lib-signatures
 Source101: policy-02-keylime-remote-attestation
 Source200: policy_list
 
-%if 0%{bootstrap}
-# compat source and patches
-Source10: ima-evm-utils-1.5.tar.gz
-BuildRequires: openssl-devel-engine
+%if %{with bootstrap}
+Source10: https://github.com/linux-integrity/ima-evm-utils/releases/download/v%{compat_version}/ima-evm-utils-%{compat_version}.tar.gz
 %endif
 
 BuildRequires: asciidoc
@@ -82,13 +77,11 @@ This package provides the header files for %{name}
 %prep
 %oreon_sha256
 
+%if %{with bootstrap}
+echo '%{source10_hash}  %{SOURCE10}' | sha256sum -c -
+%autosetup -p1 -a 10
+%else
 %autosetup -p1
-
-%if 0%{bootstrap}
-mkdir compat/
-pushd compat/
-tar -zxf %{SOURCE10} --strip-components=1
-popd
 %endif
 
 %build
@@ -96,11 +89,11 @@ autoreconf -vif
 %configure --disable-static --disable-engine --disable-debug
 %make_build
 
-%if 0%{bootstrap}
-pushd compat/
+%if %{with bootstrap}
+pushd %{name}-%{compat_version}
 autoreconf -vif
 %configure --disable-static --disable-engine --disable-debug
-%make_build
+%make_build -C src
 popd
 %endif
 
@@ -108,11 +101,9 @@ popd
 %make_install
 find %{buildroot} -type f -name "*.la" -delete
 
-%if 0%{bootstrap}
-pushd compat/src/.libs/
-install -p libimaevm.so.%{compat_soversion}.0.0 %{buildroot}%{_libdir}/libimaevm.so.%{compat_soversion}.0.0
-ln -s -f %{buildroot}%{_libdir}/libimaevm.so.%{compat_soversion}.0.0 %{buildroot}%{_libdir}/libimaevm.so.%{compat_soversion}
-popd
+%if %{with bootstrap}
+install -pm 755 %{name}-%{compat_version}/src/.libs/libimaevm.so.5.0.0 %{buildroot}%{_libdir}/
+ln -s libimaevm.so.5.0.0 %{buildroot}%{_libdir}/libimaevm.so.5
 %endif
 
 install -D -m 644 %{SOURCE2} $RPM_BUILD_ROOT%{_datadir}/ima/dracut-98-integrity.conf
@@ -142,11 +133,10 @@ install -D %{SOURCE4} $RPM_BUILD_ROOT%{_bindir}/ima-setup
 
 %files libs
 %license LICENSES.txt COPYING.LGPL
-# if you need to bump the soname version, coordinate with dependent packages
-%{_libdir}/libimaevm.so.6*
-%if 0%{bootstrap}
-%{_libdir}/libimaevm.so.%{compat_soversion}*
+%if %{with bootstrap}
+%{_libdir}/libimaevm.so.5*
 %endif
+%{_libdir}/libimaevm.so.6*
 
 %files devel
 %{_pkgdocdir}/*.sh
