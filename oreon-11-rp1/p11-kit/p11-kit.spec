@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 5fda95dc89964af32dbd8e01b139c166717cf96c4fee3d601bcd60bdb23d23c6
+%global build_ldflags %{build_ldflags} -Wl,--undefined-version
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -11,7 +12,7 @@
 
 
 Version:        0.26.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Name:           p11-kit
 Summary:        Library for loading and sharing PKCS#11 modules
 
@@ -23,7 +24,9 @@ Source2:        p11-kit-release-keyring.gpg
 Source3:        trust-extract-compat
 Source4:        p11-kit-client.service
 
-BuildRequires:  gcc
+BuildRequires:  binutils
+BuildRequires:  clang
+BuildRequires:  lld
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  libtasn1-devel >= 2.3
 BuildRequires:  libffi-devel
@@ -175,6 +178,7 @@ install -p -m 644 %{SOURCE4} $RPM_BUILD_ROOT%{_userunitdir}
 %endif
 
 %check
+readelf --wide --dyn-syms %{buildroot}%{_libdir}/libp11-kit.so.0 | grep -F 'p11_kit_initialize_module@@LIBP11_KIT_1.0'
 %meson_test
 
 
