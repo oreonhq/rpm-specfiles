@@ -9,7 +9,7 @@
 
 Name:           unbound
 Version:        1.26.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Validating, recursive, and caching DNS(SEC) resolver
 License:        BSD-3-Clause
 URL:            https://nlnetlabs.nl/projects/unbound/
