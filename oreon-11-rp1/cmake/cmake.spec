@@ -123,7 +123,7 @@ BuildRequires:  %{_bindir}/sphinx-build
 %endif
 %if %{without bootstrap}
 BuildRequires:  bzip2-devel
-BuildRequires:  curl-devel
+BuildRequires:  libcurl-devel
 %if %{with bundled_cppdap}
 Provides: bundled(cppdap)
 %else
