@@ -1,0 +1,15 @@
+--- a/modules/prepareutil/prepareutil.cpp	2026-11-09 23:29:50.000000000 -0800
++++ b/modules/prepareutil/prepareutil.cpp	2026-12-21 00:04:42.322917580 -0800
+@@ -92,10 +92,9 @@
+ void PrepareUtil::setUsingDarkTheme(bool usingDarkTheme)
+ {
+     // use plasma-apply-lookandfeel since it has logic for notifying the shell of changes
++    QProcess::execute(u"plasma-apply-lookandfeel"_s, {QStringLiteral("--apply"), QStringLiteral("org.oreonproject.oreon.desktop")});
+     if (usingDarkTheme) {
+-        QProcess::execute(u"plasma-apply-lookandfeel"_s, {QStringLiteral("--apply"), QStringLiteral("org.kde.breezedark.desktop")});
+-    } else {
+-        QProcess::execute(u"plasma-apply-lookandfeel"_s, {QStringLiteral("--apply"), QStringLiteral("org.kde.breeze.desktop")});
++        QProcess::execute(u"plasma-apply-colorscheme"_s, {QStringLiteral("BreezeDark")});
+     }
+ 
+     m_usingDarkTheme = usingDarkTheme;
