@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash af5edd307dcfa52dc3a242d13b7cc756e90a71640caf332efbad960e21649ae4
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://gitlab.freedesktop.org/hadess/iio-sensor-proxy
 Source0: https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/archive/%{version}/iio-sensor-proxy-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -27,7 +26,6 @@ BuildRequires: pkgconfig(gudev-1.0) >= 237
 BuildRequires: pkgconfig(polkit-gobject-1) >= 0.91
 BuildRequires: pkgconfig(udev)
 BuildRequires: pkgconfig(systemd)
-%endif
 
 %description
 IIO sensors to D-Bus proxy
@@ -64,3 +62,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
