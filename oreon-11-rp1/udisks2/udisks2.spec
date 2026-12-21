@@ -59,6 +59,8 @@ BuildRequires: gtk-doc
 BuildRequires: systemd-rpm-macros
 BuildRequires: libatasmart-devel
 BuildRequires: lvm2-devel
+BuildRequires: iscsi-initiator-utils-devel
+BuildRequires: libstoragemgmt-devel
 BuildRequires: btrfs-progs-devel
 %endif
 
@@ -92,6 +94,28 @@ Requires: libblockdev
 %description -n udisks2-btrfs
 This package contains module for BTRFS configuration.
 
+%package -n udisks2-iscsi
+Summary: Module for iSCSI
+License: LGPL-2.0-or-later
+Requires: udisks2%{?_isa} = %{version}-%{release}
+Requires: iscsi-initiator-utils
+Provides: storaged-iscsi = %{version}-%{release}
+Obsoletes: storaged-iscsi < %{version}-%{release}
+
+%description -n udisks2-iscsi
+This package contains module for iSCSI configuration.
+
+%package -n udisks2-lsm
+Summary: Module for LibStorageMgmt
+License: LGPL-2.0-or-later
+Requires: udisks2%{?_isa} = %{version}-%{release}
+Requires: libstoragemgmt
+Provides: storaged-lsm = %{version}-%{release}
+Obsoletes: storaged-lsm < %{version}-%{release}
+
+%description -n udisks2-lsm
+This package contains module for LibStorageMgmt configuration.
+
 %package -n libudisks2-devel
 Summary: Development files for libudisks2
 License: LGPL-2.0-or-later
@@ -122,7 +146,9 @@ sed -i data/builtin_mount_options.conf -e 's/exfat_defaults=uid=\$UID,gid=\$GID,
   --enable-gtk-doc \
   --enable-smart \
   --enable-btrfs \
-  --enable-lvm2
+  --enable-lvm2 \
+  --enable-iscsi \
+  --enable-lsm
 %oreon_make
 
 %install
@@ -145,10 +171,12 @@ rules = {
     "libudisks2": ["/libudisks2.so.", "UDisks-2.0.typelib"],
     "udisks2-lvm2": ["libudisks2_lvm2.so", "UDisks2.lvm2.policy"],
     "udisks2-btrfs": ["libudisks2_btrfs.so", "UDisks2.btrfs.policy"],
+    "udisks2-iscsi": ["libudisks2_iscsi.so", "UDisks2.iscsi.policy"],
+    "udisks2-lsm": ["libudisks2_lsm.so", "UDisks2.lsm.policy", "udisks2_lsm.conf", "udisks2_lsm.conf.5"],
 }
 main = b / "%{name}.files"
 dev = b / "%{name}-devel.files"
-out = {k: [] for k in ["libudisks2", "udisks2-lvm2", "udisks2-btrfs", "libudisks2-doc"]}
+out = {k: [] for k in ["libudisks2", "udisks2-lvm2", "udisks2-btrfs", "udisks2-iscsi", "udisks2-lsm", "libudisks2-doc"]}
 keep = []
 for line in main.read_text().splitlines():
     p = line.split()[-1]
@@ -200,6 +228,10 @@ fi
 %files -n udisks2-lvm2 -f %{_builddir}/udisks2-lvm2.files
 
 %files -n udisks2-btrfs -f %{_builddir}/udisks2-btrfs.files
+
+%files -n udisks2-iscsi -f %{_builddir}/udisks2-iscsi.files
+
+%files -n udisks2-lsm -f %{_builddir}/udisks2-lsm.files
 
 %files -n libudisks2-devel -f %{_builddir}/%{name}-devel.files
 
