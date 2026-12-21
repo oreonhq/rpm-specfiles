@@ -16,7 +16,7 @@ URL: https://apps.gnome.org/Software/
 Source0: https://download.gnome.org/sources/gnome-software/51/gnome-software-%{version}.tar.xz
 
 Requires: appstream
-Requires: epiphany
+Requires: epiphany-runtime
 Requires: flatpak
 Requires: fwupd
 Requires: glib2
