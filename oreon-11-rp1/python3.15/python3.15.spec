@@ -61,7 +61,7 @@ URL: https://www.python.org/
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version:        3.15.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 License: Python-2.0.1
 
 # The PYC magic number, see Include/internal/pycore_magic_number.h
@@ -456,6 +456,7 @@ Patch466:        00466-downstream-only-lower-xml_combined_version-threshold-for-
 # 00486 # 1a2c71465a24c72fd06c7839e7cbd2d17ddf4ebc
 # gh-148646: Add --enable-prebuilt-jit-stencils configure flag
 Patch486:        00486-gh-148646-add---enable-prebuilt-jit-stencils-configure-flag.patch
+Patch487:        00487-gh-154643-only-use-_Py_STDC_VERSION-when-defined.patch
 
 # (New patches go here ^^^)
 #
