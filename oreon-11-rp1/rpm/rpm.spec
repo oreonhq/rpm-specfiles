@@ -39,7 +39,7 @@
 Summary: The RPM package management system
 Name: rpm
 Version:        6.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Url: https://rpm.org/
 License: GPL-2.0-or-later
 Source0:        http://ftp.rpm.org/releases/rpm-6.1.x/rpm-%{version}.tar.bz2
@@ -79,7 +79,7 @@ BuildRequires: bzip2-devel >= 0.9.0c-2
 BuildRequires: lua-devel >= 5.1
 BuildRequires: lua-rpm-macros
 BuildRequires: libcap-devel
-BuildRequires: libacl-devel
+BuildRequires: libacl-devel%{?_isa}
 %if %{with xz}
 BuildRequires: xz-devel >= 4.999.8
 %endif
