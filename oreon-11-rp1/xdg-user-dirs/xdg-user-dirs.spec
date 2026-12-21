@@ -22,6 +22,8 @@ BuildRequires: glibc-devel
 BuildRequires: meson
 BuildRequires: ninja-build
 BuildRequires: gettext
+BuildRequires: docbook-style-xsl
+BuildRequires: libxslt
 BuildRequires: pkgconfig(systemd)
 %endif
 
@@ -33,7 +35,7 @@ Manage well known user directories like the desktop and documents folders
 %autosetup -p1
 
 %build
-%oreon_meson -Ddocs=false
+%oreon_meson
 %oreon_meson_build
 
 %install
