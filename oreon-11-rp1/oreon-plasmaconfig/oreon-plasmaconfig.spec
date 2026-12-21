@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9842094bd1addfab18399383a61f696ca8e2b47ee76f5313a9397bd035c14b54
+%global source0_hash 54f2de3e8d44b28fb1cf37fb049e3997c5564420e0292b4933b3ed8e8f2f1d77
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           oreon-plasmaconfig
 Version:        11
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Oreon Plasma look-and-feel package
 
 License:        GPL-2.0-or-later
