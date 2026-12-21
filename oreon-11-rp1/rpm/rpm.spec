@@ -39,7 +39,7 @@
 Summary: The RPM package management system
 Name: rpm
 Version:        6.1.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Url: https://rpm.org/
 License: GPL-2.0-or-later
 Source0:        http://ftp.rpm.org/releases/rpm-6.1.x/rpm-%{version}.tar.bz2
@@ -104,7 +104,8 @@ BuildRequires: audit-libs-devel
 %endif
 
 %if %{with libimaevm}
-BuildRequires: ima-evm-utils-devel >= 1.0
+BuildRequires: ima-evm-utils-devel%{?_isa}
+BuildRequires: libimaevm.so.6()(64bit)
 %endif
 
 %if %{with fsverity}
