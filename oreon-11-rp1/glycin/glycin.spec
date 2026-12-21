@@ -42,6 +42,10 @@ BuildRequires: pkgconfig(gobject-introspection-1.0)
 %endif
 
 Requires: bubblewrap
+Provides: glycin-loaders = %{version}-%{release}
+Provides: glycin-libs = %{version}-%{release}
+Provides: glycin-gtk4-libs = %{version}-%{release}
+Provides: glycin-thumbnailer = %{version}-%{release}
 
 %description
 Glycin allows to decode, edit, and create images and read metadata in a sandbox.
@@ -49,6 +53,7 @@ Glycin allows to decode, edit, and create images and read metadata in a sandbox.
 %package devel
 Summary: Development files for glycin
 Requires: glycin%{?_isa} = %{version}-%{release}
+Provides: glycin-gtk4-devel = %{version}-%{release}
 
 %description devel
 Headers, the pkg-config files and the introspection data for glycin.
