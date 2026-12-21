@@ -116,6 +116,7 @@ BuildRequires: fsverity-utils-devel
 rpm-4.17.x-rpm_dbpath.patch
 # Disable autoconf config.site processing (#962837)
 rpm-6.1.x-siteconfig.patch
+rpm-6.1-doxygen-output.patch
 rpm-4.9.90-no-man-dirs.patch
 
 # Use systemd-sysusers due to https://github.com/shadow-maint/shadow/issues/940
