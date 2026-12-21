@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash b06b636c44e6bd6381ba7f9f737953492b1ef493ab2b18985426192001bcc2b3
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -18,7 +18,6 @@ Source0: https://download.gnome.org/sources/gtksourceview/5.22/gtksourceview-%{v
 Requires: hicolor-icon-theme
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -38,7 +37,6 @@ BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: libxml2
 BuildRequires: pkgconfig(pangoft2)
 BuildRequires: pkgconfig(sysprof-capture-4)
-%endif
 
 %description
 GtkSourceView
@@ -75,3 +73,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
