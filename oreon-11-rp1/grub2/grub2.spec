@@ -21,7 +21,7 @@
 Name:		grub2
 Epoch:		1
 Version:	2.14
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Bootloader with support for Linux, Multiboot and more
 License:	GPL-3.0-or-later
 URL:		http://www.gnu.org/software/grub/
@@ -1182,6 +1182,7 @@ Patch0247: 0247-configure-check-soft-float-options-for-all-utils-fla.patch
 Summary:	grub2 common layout
 BuildArch:	noarch
 Conflicts:	grubby < 8.40-18
+Requires:	grubby
 Requires(posttrans): util-linux-core
 Requires(posttrans): coreutils
 Requires(posttrans): grep
