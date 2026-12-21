@@ -42,6 +42,7 @@ BuildRequires: itstool
 BuildRequires: yelp-tools
 BuildRequires: desktop-file-utils
 BuildRequires: gi-docgen
+BuildRequires: gtk-doc
 BuildRequires: glib2-devel
 BuildRequires: pam-devel
 BuildRequires: pkgconfig(accountsservice)
