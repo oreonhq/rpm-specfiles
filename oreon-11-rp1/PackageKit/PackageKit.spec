@@ -38,6 +38,7 @@ BuildRequires: pkgconfig(polkit-gobject-1) >= 0.114
 BuildRequires: pkgconfig(libsystemd) >= 213
 BuildRequires: pkgconfig(systemd)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
+BuildRequires: pkgconfig(vapigen)
 
 %description
 Package management service
