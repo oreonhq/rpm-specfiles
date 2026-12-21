@@ -11,11 +11,12 @@
 
 Name:       oreon-logos
 Version:    11
-Release:    2%{?dist}
+Release:    3%{?dist}
 Summary:    Oreon-related icons and pictures
 
 URL:        https://oreonhq.com
 Source0:    %{name}-%{version}.tar.xz
+Source1:    kcm-about-distrorc
 License:    Licensed only for approved usage, see COPYING for details.
 
 Obsoletes:  oreon-logos < 90.4-1
@@ -117,6 +118,9 @@ pushd $RPM_BUILD_ROOT%{_sysconfdir}
 ln -s %{_datadir}/icons/hicolor/16x16/apps/fedora-logo-icon.png favicon.png
 popd
 
+mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/xdg
+install -p -m 644 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/xdg/kcm-about-distrorc
+
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/icons/hicolor/scalable/apps
 install -p -m 644 icons/hicolor/scalable/apps/xfce4_xicon1.svg $RPM_BUILD_ROOT%{_datadir}/icons/hicolor/scalable/apps
 install -p -m 644 icons/hicolor/scalable/apps/fedora-logo-icon.svg $RPM_BUILD_ROOT%{_datadir}/icons/hicolor/scalable/apps
@@ -160,6 +164,7 @@ gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 %files
 %license COPYING
 %config(noreplace) %{_sysconfdir}/favicon.png
+%{_sysconfdir}/xdg/kcm-about-distrorc
 %{_datadir}/glib-2.0/schemas/*.override
 %{_datadir}/firstboot/themes/oreon-%{codename}/
 %{_datadir}/plymouth/themes/charge/
