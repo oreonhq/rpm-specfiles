@@ -48,7 +48,7 @@ developing applications that use libmanette.
 %autosetup -p1
 
 %build
-%oreon_meson -Ddemos=false -Dbuild-tests=false -Dinstall-tests=false -Ddoc=false
+%oreon_meson -Dbuild-tests=false -Dinstall-tests=false -Ddoc=false
 %oreon_meson_build
 
 %install
