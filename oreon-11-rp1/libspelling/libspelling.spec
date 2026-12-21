@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 52e53ec3fba0f604cfd0931e26af7f7241a0d4f0208dd5574f43b3589f6d28b2
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libspelling/0.4/libspelling-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -30,7 +29,6 @@ BuildRequires: pkgconfig(enchant-2)
 BuildRequires: pkgconfig(icu-uc)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: gettext
-%endif
 
 %description
 A spellcheck library for GTK 4
@@ -67,3 +65,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
