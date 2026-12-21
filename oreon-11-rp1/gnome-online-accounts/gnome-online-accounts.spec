@@ -47,6 +47,7 @@ GNOME Online Accounts
 %package devel
 Summary: GNOME Online Accounts
 Requires: gnome-online-accounts%{?_isa} = %{version}-%{release}
+Provides: pkgconfig(goa-1.0) = %{version}
 
 %description devel
 GNOME Online Accounts
