@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash b1bf56239269d101a6391ad4553c910eff9cc6170b803916405477ef60a66c84
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libadwaita/1.10/libadwaita-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -32,7 +31,6 @@ BuildRequires: pkgconfig(gio-2.0) >= 2.89.3
 BuildRequires: pkgconfig(gtk4) >= 4.23.1
 BuildRequires: pkgconfig(fribidi)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-%endif
 
 %description
 Building blocks for modern GNOME applications
@@ -69,3 +67,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
