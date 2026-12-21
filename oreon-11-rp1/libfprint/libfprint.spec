@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 8d5b202e836f69076c90ead0a654b0ee275788922359ebc9d7706bb5cde7ca54
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://gitlab.freedesktop.org/libfprint/libfprint
 Source0: https://gitlab.freedesktop.org/libfprint/libfprint/-/archive/v%{version}/libfprint-v%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -31,7 +30,6 @@ BuildRequires: pkgconfig(pixman-1)
 BuildRequires: pkgconfig(openssl) >= 3.0
 BuildRequires: pkgconfig(udev)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-%endif
 
 %description
 Fingerprint reader library
@@ -68,3 +66,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
