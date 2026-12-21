@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 0bf30151fe8d9d2fb59b57f6630739dfbbd16417dee69ec57d43b37335bd649a
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -21,7 +21,6 @@ Requires: dbus
 Requires: util-linux
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: make
@@ -44,7 +43,6 @@ BuildRequires: pkgconfig(uuid)
 BuildRequires: pkgconfig(libsystemd) >= 209
 BuildRequires: pkgconfig(libacl)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-%endif
 
 %description
 Disk management daemon and D-Bus interface
@@ -84,3 +82,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
