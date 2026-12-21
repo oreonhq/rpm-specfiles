@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 88c3a3e0a5300532f3d368d5df64838a87f1fb85273f22d41df0a6b8d0ec59c6
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://github.com/wmww/gtk-layer-shell
 Source0: https://github.com/wmww/gtk-layer-shell/archive/refs/tags/v%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -29,7 +28,6 @@ BuildRequires: pkgconfig(wayland-server) >= 1.10.0
 BuildRequires: pkgconfig(wayland-scanner) >= 1.10.0
 BuildRequires: pkgconfig(wayland-protocols) >= 1.16
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-%endif
 
 %description
 GTK Layer Shell (GTK3 version)
@@ -66,3 +64,6 @@ done
 %license LICENSE_GPL.txt LICENSE_LGPL.txt LICENSE_MIT.txt
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
