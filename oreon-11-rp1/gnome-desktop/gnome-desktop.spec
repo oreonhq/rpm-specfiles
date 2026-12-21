@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 9ebeb9f1769d3c310caeadd921ab34c8f264b92937740518b3bc859a579a6912
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/gnome-desktop/51/gnome-desktop-51.0.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: meson
@@ -42,7 +41,6 @@ BuildRequires: bubblewrap
 BuildRequires: itstool
 BuildRequires: yelp-tools
 BuildRequires: pkgconfig(xkbregistry)
-%endif
 
 %description
 gnome-desktop
@@ -143,3 +141,6 @@ PY
 %files -n libgnome-qr-4 -f %{_builddir}/libgnome-qr-4.files
 
 %files -n libgnome-qr-gtk-4 -f %{_builddir}/libgnome-qr-gtk-4.files
+
+%changelog
+%autochangelog
