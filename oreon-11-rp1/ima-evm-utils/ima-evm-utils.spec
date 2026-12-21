@@ -6,10 +6,8 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%if %{with bootstrap}
 %global compat_version 1.6.2
 %global source10_hash 9346a5ccd5ca77caf6a9d2ac0d83873c04d0372414a632126df4e7a88bedff4a
-%endif
 
 Name:    ima-evm-utils
 Version:        1.7
@@ -27,9 +25,7 @@ Source100: policy-01-appraise-executable-and-lib-signatures
 Source101: policy-02-keylime-remote-attestation
 Source200: policy_list
 
-%if %{with bootstrap}
 Source10: https://github.com/linux-integrity/ima-evm-utils/releases/download/v%{compat_version}/ima-evm-utils-%{compat_version}.tar.gz
-%endif
 
 BuildRequires: asciidoc
 BuildRequires: autoconf
