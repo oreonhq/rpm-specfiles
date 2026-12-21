@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash adda4cdeae24fa0992e7df3ffff9effa7090be3ac233a3edfdf69d5a9c9b924f
+%global source0_hash 77e26080fd644df3e339fef561bb77f901e43557dc73e620afb6c10789b9a9e8
 %global oreon_bootstrap %{nil}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
 
 Name: accountsservice
-Version: 23.13.9
+Version: 26.27.3
 Release: 1%{?dist}
 Summary: D-Bus interfaces for querying and manipulating user account information
 License: GPL-3.0-or-later
-URL: https://www.freedesktop.org
-Source0: https://www.freedesktop.org/software/accountsservice/accountsservice-%{version}.tar.xz
+URL: https://www.freedesktop.org/wiki/Software/AccountsService/
+Source0: https://gitlab.freedesktop.org/accountsservice/accountsservice/-/archive/%{version}/accountsservice-%{version}.tar.bz2
 
 Requires: polkit
 Requires: shadow-utils
@@ -26,6 +26,8 @@ BuildRequires: meson
 BuildRequires: ninja-build
 BuildRequires: patchelf
 BuildRequires: gettext
+BuildRequires: libxslt
+BuildRequires: xmlto
 BuildRequires: vala
 BuildRequires: pkgconfig(gio-2.0)
 BuildRequires: pkgconfig(gio-unix-2.0)
@@ -33,6 +35,7 @@ BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: pkgconfig(polkit-gobject-1)
 BuildRequires: pkgconfig(libxcrypt)
 BuildRequires: pkgconfig(dbus-1)
+BuildRequires: pkgconfig(json-c) >= 0.15
 BuildRequires: pkgconfig(systemd)
 BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
