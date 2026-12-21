@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash e23e58345c8cd4db99138ca4fd68ea9030f8f68f74cca9d5a88dd480e5d42482
-%global oreon_bootstrap %{nil}
+%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
@@ -16,7 +16,6 @@ URL: https://download.gnome.org
 Source0: https://download.gnome.org/sources/libgtop/2.41/libgtop-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
-%if %{without bootstrap} && !0%{?bootstrap}
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: make
@@ -26,7 +25,6 @@ BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: pkgconfig(gobject-2.0)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: gtk-doc
-%endif
 
 %description
 libgtop
@@ -63,3 +61,6 @@ done
 %license COPYING
 
 %files devel -f %{_builddir}/%{name}-devel.files
+
+%changelog
+%autochangelog
