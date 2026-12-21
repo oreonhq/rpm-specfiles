@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash dcea5167414f7c805557de2d7a47a9b3147bcbf617b91f5f0f4afe5e6543026b
-%global source1_hash df0ad8413f1e4bc0b6e5f964192879b0dc66d7be521f9666357ac30bad4c7a32
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -17,21 +16,16 @@
 %global perl 1
 %endif
 
-%global urw_font_bundle 1
-
-%global multilib_archs x86_64 %{ix86} ppc64 ppc64le ppc s390x s390 sparc64 sparcv9
-
 %global __provides_exclude_from ^%{_libdir}/GraphicsMagick-%{version}/.*\\.(la|so)$
 
 Name: GraphicsMagick
 Version: 1.3.45
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: An ImageMagick fork, offering faster image generation and better quality
 Url: http://www.graphicsmagick.org/
 License: MIT
 
 Source0: http://downloads.sourceforge.net/sourceforge/graphicsmagick/GraphicsMagick-%{version}.tar.xz
-Source1: urw-fonts-1.0.7pre44.tar.bz2
 
 Patch100: GraphicsMagick-1.3.42-multilib.patch
 
@@ -72,13 +66,6 @@ BuildRequires: xz-devel
 BuildRequires: zlib-devel
 BuildRequires: time
 
-%if 0%{?urw_font_bundle}
-%global urw_font_path %{_datadir}/GraphicsMagick-%{version}/urw-fonts
-%else
-%global urw_font_path %{_datadir}/X11/fonts/urw-fonts
-BuildRequires: urw-base35-fonts-legacy
-Requires: urw-base35-fonts-legacy
-%endif
 
 %description
 GraphicsMagick is a comprehensive image processing package which is initially
@@ -149,14 +136,7 @@ however.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1
-
-%if 0%{?urw_font_bundle}
-mkdir -p urw-fonts
-tar --directory=urw-fonts/ -xf %{SOURCE1}
-rm -f urw-fonts/ChangeLog urw-fonts/README* urw-fonts/fonts*
-%endif
 
 for f in ChangeLog.{2006,2008,2009,2012} NEWS.txt ; do
     iconv -f iso-8859-2 -t utf8 < $f > $f.utf8
@@ -174,6 +154,7 @@ sed -i.rpath -e 's|"/lib /usr/lib|"/%{_lib} %{_libdir}|' configure
            --with-lcms2 \
            --with-magick_plus_plus \
            --with-modules \
+           --with-gs-font-dir=%{_datadir}/fonts/Type1 \
 %if 0%{?flatpak}
            --without-perl \
 %else
@@ -187,8 +168,7 @@ sed -i.rpath -e 's|"/lib /usr/lib|"/%{_lib} %{_libdir}|' configure
            --with-x \
            --with-xml \
            --without-dps \
-           --without-gslib \
-           --with-gs-font-dir=%{urw_font_path}
+           --without-gslib
 
 %make_build
 %if 0%{?perl}
@@ -226,33 +206,12 @@ rm -rfv %{buildroot}%{_datadir}/GraphicsMagick
 rm -rfv %{buildroot}%{_datadir}/%{name}-%{version}/[a-b,d-z,A-Z]*
 rm -fv  %{buildroot}%{_libdir}/lib*.la
 
-%if 0%{?urw_font_bundle}
-mkdir -p %{buildroot}%{urw_font_path}/
-install -p -m644 urw-fonts/* \
-  %{buildroot}%{urw_font_path}/
-%endif
-
-%ifarch %{multilib_archs}
-mv %{buildroot}%{_includedir}/GraphicsMagick/magick/magick_types.h \
-   %{buildroot}%{_includedir}/GraphicsMagick/magick/magick_types-%{__isa_bits}.h
-
-cat >%{buildroot}%{_includedir}/GraphicsMagick/magick/magick_types.h <<EOF
-
-EOF
-%endif
-
 %check
 %if 0%{?perl}
 make test -C PerlMagick ||:
 %endif
 time \
 %make_build check ||:
-%ifarch %{multilib_archs}
-%if ! (%{__isa_bits} == 32 || %{__isa_bits} == 64)
-echo "multilib hack currently only supports 64/32 bits, not %{__isa_bits} (yet)"
-exit 1
-%endif
-%endif
 
 %ldconfig_scriptlets
 

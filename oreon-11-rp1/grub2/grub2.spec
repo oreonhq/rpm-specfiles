@@ -10,7 +10,6 @@
 
 %global _lto_cflags %{nil}
 
-%undefine _hardened_build
 %undefine _package_note_file
 
 %global tarversion 2.14
@@ -34,7 +33,6 @@ Source4:	https://unifoundry.com/pub/unifont/unifont-13.0.06/font-builds/unifont-
 Source6:	gitignore
 Source7:	bootstrap
 Source8:	bootstrap.conf
-Source9:	strtoull_test.c
 Source10:	20-grub.install
 Source12:	sbat.csv.in
 Source13:	gen_grub_cfgstub
@@ -58,81 +56,24 @@ Source14:	95-set-boot-entry.install
 %global ccpath %{__cc}
 %endif
 
-%ifarch aarch64
-%global cc_equals "CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments -fPIE -Wl,-z,noexecstack -Wl,--no-warn-rwx-segments -mbranch-protection=standard"
-%else
-%global cc_equals "CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments -fPIE -Wl,-z,noexecstack -Wl,--no-warn-rwx-segments"
+%global cc_equals "CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments"
+%global cc_equals_target "TARGET_CC=%{ccpath} --start-no-unused-arguments -fuse-ld=bfd --end-no-unused-arguments"
+%global cc_equals_build "BUILD_CC=%{ccpath}"
+%global tools_equals TARGET_OBJCOPY=llvm-objcopy TARGET_RANLIB=llvm-ranlib TARGET_STRIP=llvm-strip TARGET_NM=llvm-nm LD=ld.bfd MAKE=make
+
+%global platform_cflags -fno-stack-protector
+%global platform_ldflags -fuse-ld=bfd
+%ifarch ppc ppc64 ppc64le
+%global platform_cflags -fno-stack-protector -mno-altivec
 %endif
-
-%global cflags_sed						\\\
-	sed							\\\
-		-e 's/-O. //g'					\\\
-		-e 's/-fplugin=annobin//g'			\\\
-		-e 's,-specs=[[:alnum:]/_-]*annobin[[:alnum:]_-]*,,g' \\\
-		-e 's/-fstack-protector[[:alpha:]-]\\+//g'	\\\
-		-e 's/-[^ ]*D_FORTIFY_SOURCE=[[:digit:]][^ ]*\\+//g'	\\\
-		-e 's/--param=ssp-buffer-size=4//g'		\\\
-		-e 's/-mregparm=3/-mregparm=4/g'		\\\
-		-e 's/-fexceptions//g'				\\\
-		-e 's/-fcf-protection//g'			\\\
-		-e 's/-fasynchronous-unwind-tables//g'		\\\
-		-e 's,--config=[^ ]*oreon-hardened-clang.cfg,,g'	\\\
-		-e 's/-mprefer-vector-width=[[:digit:]]*//g'	\\\
-		-e 's/^/ -fno-strict-aliasing /'		\\\
-		%{nil}
-
-%global host_cflags_ %{expand:%%(echo %{build_cflags} %{?_hardening_cflags} | %{cflags_sed})} -fPIE -fstack-protector-strong
-%ifarch x86_64
-%global host_cflags %{host_cflags_} -fcf-protection
-%else
-%global host_cflags %{host_cflags_}
+%ifarch riscv64
+%global platform_cflags -fno-stack-protector -mno-relax
+%global platform_ldflags -mno-relax -fuse-ld=bfd
+%global platform_equals grub_cv_cc_mcmodel=no
 %endif
-%global legacy_host_cflags					\\\
-	%{expand:%%(echo %{host_cflags} |			\\\
-	sed							\\\
-		-e 's/-m64//g'					\\\
-		-e 's/-mcpu=power[[:alnum:]]\\+/-mcpu=power6/g'	\\\
-	)}
-%global efi_host_cflags %{expand:%%(echo %{host_cflags})}
-%global xen_host_cflags %{expand:%%(echo %{host_cflags})}
-%global xen_pvh_host_cflags %{expand:%%(echo %{host_cflags})}
-
-%global target_cflags %{expand:%%(echo %{build_cflags} | %{cflags_sed})}
-%global legacy_target_cflags					\\\
-	%{expand:%%(echo %{target_cflags} | 			\\\
-	%{cflags_sed}						\\\
-		-e 's/-m64//g'					\\\
-		-e 's/-mcpu=power[[:alnum:]]\\+/-mcpu=power6/g'	\\\
-	)}
-%global efi_target_cflags %{expand:%%(echo %{target_cflags})}
-%global xen_target_cflags %{expand:%%(echo %{target_cflags})}
-%global xen_pvh_target_cflags %{expand:%%(echo %{target_cflags})}
-
-%global ldflags_sed						\\\
-	sed							\\\
-		-e 's,-specs=[[:alnum:]/_-]*annobin[[:alnum:]_-]*,,g' \\\
-		-e 's,--config=[^ ]*oreon-hardened-clang-ld.cfg,,g' \\\
-		-e 's/-fuse-ld=[[:alnum:]]*//g'		\\\
-		-e 's/^$//'					\\\
-		%{nil}
-
-%global host_ldflags %{expand:%%(echo %{build_ldflags} %{?_hardening_ldflags} | %{ldflags_sed}) -pie}
-%global legacy_host_ldflags					\\\
-	%{expand:%%(echo %{host_ldflags} |			\\\
-	%{ldflags_sed}						\\\
-	)}
-%global efi_host_ldflags %{expand:%%(echo %{host_ldflags})}
-%global xen_host_ldflags %{expand:%%(echo %{host_ldflags})}
-%global xen_pvh_host_ldflags %{expand:%%(echo %{host_ldflags})}
-
-%global target_ldflags %{expand:%%(echo %{build_ldflags} -Wl,--no-warn-rwx-segments -static | %{ldflags_sed})}
-%global legacy_target_ldflags					\\\
-	%{expand:%%(echo %{target_ldflags} | 			\\\
-	%{ldflags_sed}						\\\
-	)}
-%global efi_target_ldflags %{expand:%%(echo %{target_ldflags})}
-%global xen_target_ldflags %{expand:%%(echo %{target_ldflags})}
-%global xen_pvh_target_ldflags %{expand:%%(echo %{target_ldflags})}
+%global configure_args --disable-werror --enable-device-mapper --enable-cache-stats --enable-nls --enable-grub-mkfont --enable-grub-mount AWK=gawk
+%global host_tools_equals OBJCOPY=objcopy STRIP=strip AR=ar RANLIB=ranlib NM=nm LD=ld.bfd HOST_CFLAGS="$CFLAGS" HOST_LDFLAGS="$LDFLAGS"
+%global flags_equals "CFLAGS=%{platform_cflags}" "BUILD_CFLAGS=%{platform_cflags}" "LDFLAGS=%{platform_ldflags}" "BUILD_LDFLAGS=%{platform_ldflags}"
 
 %global with_efi_arch 0
 %global with_alt_efi_arch 0
@@ -262,12 +203,6 @@ Source14:	95-set-boot-entry.install
 %global alt_platform efi
 %global alt_package_arch efi-ia32
 
-%global alt_efi_host_cflags %{expand:%%(echo %{efi_host_cflags})}
-%global alt_efi_target_cflags					\\\
-	%{expand:%%(echo %{target_cflags} |			\\\
-	%{cflags_sed}						\\\
-		-e 's/-m64//g'					\\\
-	)}
 %endif
 
 %ifarch aarch64
@@ -291,13 +226,6 @@ Source14:	95-set-boot-entry.install
 %global target_cpu_name arm
 %global grub_target_name arm-efi
 %global package_arch efi-arm
-%global efi_target_cflags						\\\
-	%{expand:%%(echo %{optflags} |					\\\
-	%{cflags_sed}							\\\
-		-e 's/-march=armv7-a[[:alnum:]+-]*/&+nofp/g'		\\\
-		-e 's/-mfpu=[[:alnum:]-]\\+//g'				\\\
-		-e 's/-mfloat-abi=[[:alpha:]]\\+/-mfloat-abi=soft/g'	\\\
-	)}
 %endif
 
 %global _target_platform %{target_cpu_name}-%{_vendor}-%{_target_os}%{?_gnu}
@@ -451,7 +379,6 @@ rm -fv docs/*.info						\
 cp %{SOURCE6} .gitignore					\
 cp %{SOURCE7} bootstrap						\
 cp %{SOURCE8} bootstrap.conf					\
-cp %{SOURCE9} ./grub-core/tests/strtoull_test.c			\
 cp %{SOURCE2} gnulib-%{gnulibversion}.tar.gz			\
 tar -zxf gnulib-%{gnulibversion}.tar.gz				\
 mv gnulib-%{gnulibversion} gnulib				\
@@ -467,25 +394,25 @@ git add .							\
 git commit -a -q -m "%{tarversion} baseline."			\
 git am --whitespace=nowarn %%{patches} </dev/null		\
 rm -r build-aux m4						\
-./bootstrap							\
+./bootstrap --no-git --skip-po --gnulib-srcdir=gnulib	\
 %{nil}
 
 %define do_efi_configure()					\
 %configure							\\\
 	%{cc_equals}						\\\
-	HOST_CFLAGS="%{3}"					\\\
-	HOST_CPPFLAGS="-I$(pwd)"				\\\
-	HOST_LDFLAGS="%{efi_host_ldflags}"			\\\
-	TARGET_CFLAGS="%{2}"					\\\
-	TARGET_CPPFLAGS="-I$(pwd)"				\\\
-	TARGET_LDFLAGS="%{efi_target_ldflags}"			\\\
+	%{cc_equals_target}					\\\
+	%{cc_equals_build}					\\\
+	%{tools_equals}						\\\
+	%{?platform_equals}					\\\
+	%{flags_equals}						\\\
 	--with-rpm-version=%{version}-%{release}		\\\
 	--with-platform=efi					\\\
+	--disable-efiemu					\\\
 	--with-utils=host					\\\
 	--target=%{1}						\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
-	--disable-werror || ( cat config.log ; exit 1 )		\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After efi configure"				\
 %{nil}
@@ -493,19 +420,19 @@ git commit -m "After efi configure"				\
 %define do_xen_configure()					\
 %configure							\\\
 	%{cc_equals}						\\\
-	HOST_CFLAGS="%{3}"					\\\
-	HOST_CPPFLAGS="-I$(pwd)"				\\\
-	HOST_LDFLAGS="%{xen_host_ldflags}"			\\\
-	TARGET_CFLAGS="%{2}"					\\\
-	TARGET_CPPFLAGS="-I$(pwd)"				\\\
-	TARGET_LDFLAGS="%{xen_target_ldflags}"			\\\
+	%{cc_equals_target}					\\\
+	%{cc_equals_build}					\\\
+	%{tools_equals}						\\\
+	%{?platform_equals}					\\\
+	%{flags_equals}						\\\
 	--with-rpm-version=%{version}-%{release}		\\\
 	--with-platform=xen					\\\
+	--disable-efiemu					\\\
 	--with-utils=host					\\\
 	--target=%{1}						\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
-	--disable-werror || ( cat config.log ; exit 1 )		\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After xen configure"				\
 %{nil}
@@ -513,21 +440,43 @@ git commit -m "After xen configure"				\
 %define do_xen_pvh_configure()					\
 %configure							\\\
 	%{cc_equals}						\\\
-	HOST_CFLAGS="%{3}"					\\\
-	HOST_CPPFLAGS="-I$(pwd)"				\\\
-	HOST_LDFLAGS="%{xen_pvh_host_ldflags}"			\\\
-	TARGET_CFLAGS="%{2}"					\\\
-	TARGET_CPPFLAGS="-I$(pwd)"				\\\
-	TARGET_LDFLAGS="%{xen_pvh_target_ldflags}"			\\\
+	%{cc_equals_target}					\\\
+	%{cc_equals_build}					\\\
+	%{tools_equals}						\\\
+	%{?platform_equals}					\\\
+	%{flags_equals}						\\\
 	--with-rpm-version=%{version}-%{release}		\\\
 	--with-platform=xen_pvh					\\\
+	--disable-efiemu					\\\
 	--with-utils=host					\\\
 	--target=%{1}						\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
-	--disable-werror || ( cat config.log ; exit 1 )		\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After xen_pvh configure"				\
+%{nil}
+
+%define do_tools_configure()					\
+%configure							\\\
+	%{cc_equals}						\\\
+	%{cc_equals_target}					\\\
+	%{cc_equals_build}					\\\
+	%{host_tools_equals}					\\\
+	--with-rpm-version=%{version}-%{release}		\\\
+	--with-platform=none					\\\
+	--with-grubdir=grub2					\\\
+	--program-transform-name=s,grub,grub2,		\\\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
+git add .							\
+git commit -m "After tools configure"			\
+%{nil}
+
+%define do_tools_build()					\
+cd grub-tools-%{tarversion}					\
+%do_tools_configure						\
+make %{?_smp_mflags}						\
+cd ..								\
 %{nil}
 
 %define do_efi_build_modules()					\
@@ -563,7 +512,7 @@ install -m 644 %{1}.conf ${RPM_BUILD_ROOT}/etc/dnf/protected.d/ \
 rm -f %{1}.conf							\
 %{nil}
 
-%global grub_modules  " all_video boot blscfg btrfs blsuki	\\\
+%global grub_modules  " all_video boot btrfs blsuki	\\\
 			cat configfile cryptodisk		\\\
 			echo ext2 f2fs fat font			\\\
 			gcry_rijndael gcry_rsa gcry_serpent	\\\
@@ -587,25 +536,18 @@ rm -f %{1}.conf							\
 mkdir -p memdisk/fonts						\
 cp %{4}/unicode.pf2 memdisk/fonts				\
 mksquashfs memdisk memdisk.squashfs -comp lzo			\
-%{4}./grub-mkimage -O %{1} -o %{2}.orig				\\\
+%{4}./grub-mkimage -O %{1} -o %{2}				\\\
 	-d grub-core						\\\
 	--sbat %{4}./sbat.csv					\\\
 	-m memdisk.squashfs					\\\
 	-p /EFI/%{efi_vendor}					\\\
 	${GRUB_MODULES}						\
-%{4}./grub-mkimage -O %{1} -o %{3}.orig				\\\
+%{4}./grub-mkimage -O %{1} -o %{3}				\\\
 	-d grub-core						\\\
 	--sbat %{4}./sbat.csv					\\\
 	-m memdisk.squashfs					\\\
 	-p /EFI/BOOT						\\\
 	${GRUB_MODULES}						\
-%{expand:%%define ___pesign_client_cert %{?___pesign_client_cert}%{!?___pesign_client_cert:%{__pesign_client_cert}}} \
-%{?__pesign_client_cert:%{expand:%%define __pesign_client_cert %{___pesign_client_cert}}} \
-%{expand:%%{pesign -s -i %%{2}.orig -o %%{2}.onesig -a %%{5} -c %%{6} -n %%{7}}}	\
-%{expand:%%{pesign -s -i %%{3}.orig -o %%{3}.onesig -a %%{5} -c %%{6} -n %%{7}}}	\
-%{expand:%%define __pesign_client_cert grub2-signer} \
-%{expand:%%{pesign -s -i %%{2}.onesig -o %%{2} -a %%{5} -c %%{6} -n %%{7}}}	\
-%{expand:%%{pesign -s -i %%{3}.onesig -o %%{3} -a %%{5} -c %%{6} -n %%{7}}}	\
 %{nil}
 %endif
 
@@ -622,7 +564,7 @@ mksquashfs memdisk memdisk.squashfs -comp lzo			\
 GRUB_MODULES+=%{grub_modules}					\
 GRUB_MODULES+=%{efi_modules}					\
 GRUB_MODULES+=%{platform_modules}				\
-%{expand:%%{efi_mkimage %{1} %{2} %{3} %{4} %%{5} %%{6} %%{7}}}			\
+%{efi_mkimage %{1} %{2} %{3} %{4}}			\
 %{nil}
 
 %define do_ieee1275_build_images()			\
@@ -635,18 +577,18 @@ cd ..							\
 
 %define do_primary_efi_build()					\
 cd grub-%{1}-%{tarversion}					\
-%{expand:%%do_efi_configure %%{4} %%{5} %%{6}}			\
+%{expand:%%do_efi_configure %%{4}}			\
 %do_efi_build_all						\
-%{expand:%%do_efi_build_images %{grub_target_name} %{2} %{3} ./ %%{7} %%{8} %%{9}} \
+%{expand:%%do_efi_build_images %{grub_target_name} %{2} %{3} ./} \
 cd ..								\
 %{nil}
 
 %define do_alt_efi_build()					\
 cd grub-%{1}-%{tarversion}					\
-%{expand:%%do_efi_configure %%{4} %%{5} %%{6}}			\
+%{expand:%%do_efi_configure %%{4}}			\
 %do_efi_build_modules						\
 %{expand:%%do_efi_link_utils %{grubefiarch}}			\
-%{expand:%%do_efi_build_images %{alt_grub_target_name} %{2} %{3} ../grub-%{grubefiarch}-%{tarversion}/ %%{7} %%{8} %%{9}} \
+%{expand:%%do_efi_build_images %{alt_grub_target_name} %{2} %{3} ../grub-%{grubefiarch}-%{tarversion}/} \
 cd ..								\
 %{nil}
 
@@ -654,18 +596,18 @@ cd ..								\
 cd grub-%{1}-%{tarversion}					\
 %configure							\\\
 	%{cc_equals}						\\\
-	HOST_CFLAGS="%{legacy_host_cflags}"			\\\
-	HOST_CPPFLAGS="-I$(pwd)"				\\\
-	HOST_LDFLAGS="%{legacy_host_ldflags}"			\\\
-	TARGET_CFLAGS="%{legacy_target_cflags}"			\\\
-	TARGET_CPPFLAGS="-I$(pwd)"				\\\
-	TARGET_LDFLAGS="%{legacy_target_ldflags}"		\\\
+	%{cc_equals_target}					\\\
+	%{cc_equals_build}					\\\
+	%{tools_equals}						\\\
+	%{?platform_equals}					\\\
+	%{flags_equals}						\\\
 	--with-platform=%{platform}				\\\
+	--disable-efiemu					\\\
 	--with-utils=host					\\\
 	--target=%{_target_platform}				\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
-	--disable-werror || ( cat config.log ; exit 1 )		\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After legacy configure"				\
 make %{?_smp_mflags}						\
@@ -676,13 +618,12 @@ cd ..								\
 cd grub-emu-%{tarversion}					\
 %configure							\\\
 	%{cc_equals}						\\\
-	HOST_CFLAGS="%{legacy_host_cflags}"			\\\
-	HOST_CPPFLAGS="-I$(pwd)"				\\\
-	HOST_LDFLAGS="%{legacy_host_ldflags}"			\\\
+	%{cc_equals_build}					\\\
+	%{flags_equals}						\\\
 	--with-platform=emu					\\\
 	--with-grubdir=grub2					\\\
 	--program-transform-name=s,grub,grub2,		\\\
-	--disable-werror || ( cat config.log ; exit 1 )		\
+	%{configure_args} || ( cat config.log ; exit 1 )		\
 git add .							\
 git commit -m "After emu configure"				\
 make %{?_smp_mflags} ascii.h widthspec.h			\
@@ -693,14 +634,14 @@ cd ..								\
 
 %define do_xen_build()					\
 cd grub-%{1}-%{tarversion}					\
-%{expand:%%do_xen_configure %%{2} %%{3} %%{4}}			\
+%{expand:%%do_xen_configure %%{2}}			\
 %do_xen_build_modules						\
 cd ..								\
 %{nil}
 
 %define do_xen_pvh_build()					\
 cd grub-%{1}-%{tarversion}					\
-%{expand:%%do_xen_pvh_configure %%{2} %%{3} %%{4}}			\
+%{expand:%%do_xen_pvh_configure %%{2}}			\
 %do_xen_pvh_build_modules						\
 cd ..								\
 %{nil}
@@ -732,13 +673,6 @@ cd ..								\
 
 %define do_efi_install()					\
 cd grub-%{1}-%{tarversion}					\
-make DESTDIR=$RPM_BUILD_ROOT install				\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub.info ]; then		\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub.info		\
-fi								\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info ]; then	\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info		\
-fi								\
 find $RPM_BUILD_ROOT -iname "*.module" -exec chmod a-x {} '\;'	\
 ln -s ../boot/grub2/grub.cfg					\\\
 	$RPM_BUILD_ROOT%{_sysconfdir}/grub2-efi.cfg		\
@@ -764,13 +698,6 @@ cd ..								\
 
 %define do_legacy_install()					\
 cd grub-%{1}-%{tarversion}					\
-make DESTDIR=$RPM_BUILD_ROOT install				\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub.info ]; then		\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub.info		\
-fi								\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info ]; then	\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info		\
-fi								\
 %{expand:%ifarch ppc64le					\
 	install -m 700 %{grubelfname} $RPM_BUILD_ROOT/%{_libdir}/grub/%{1} \
 %endif}								\
@@ -816,19 +743,27 @@ cd ..								\
 
 %define do_xen_install()					\
 cd grub-%{1}-%{tarversion}					\
-make DESTDIR=$RPM_BUILD_ROOT install				\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub.info ]; then		\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub.info		\
-fi								\
-if [ -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info ]; then	\
-	rm -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info		\
-fi								\
 find $RPM_BUILD_ROOT -iname "*.module" -exec chmod a-x {} '\;'	\
 cd ..								\
 %{nil}
 
 %define do_xen_pvh_install()					\
 cd grub-%{1}-%{tarversion}					\
+find $RPM_BUILD_ROOT -iname "*.module" -exec chmod a-x {} '\;'	\
+cd ..								\
+%{nil}
+
+%define do_platform_install()					\
+cd grub-%{1}-%{tarversion}					\
+make DESTDIR=$RPM_BUILD_ROOT install				\
+rm -rf $RPM_BUILD_ROOT%{_sysconfdir}				\
+rm -rf $RPM_BUILD_ROOT%{_datadir}				\
+rm -rf $RPM_BUILD_ROOT%{_bindir}				\
+cd ..								\
+%{nil}
+
+%define do_tools_install()					\
+cd grub-tools-%{tarversion}					\
 make DESTDIR=$RPM_BUILD_ROOT install				\
 if [ -f $RPM_BUILD_ROOT%{_infodir}/grub.info ]; then		\
 	rm -f $RPM_BUILD_ROOT%{_infodir}/grub.info		\
@@ -836,7 +771,7 @@ fi								\
 if [ -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info ]; then	\
 	rm -f $RPM_BUILD_ROOT%{_infodir}/grub-dev.info		\
 fi								\
-find $RPM_BUILD_ROOT -iname "*.module" -exec chmod a-x {} '\;'	\
+rm -rf $RPM_BUILD_ROOT%{_libdir}/grub/*-none					\
 cd ..								\
 %{nil}
 
@@ -949,15 +884,14 @@ ln -s ../boot/grub2/grub.cfg					\\\
 %exclude %{_libdir}/grub/%{2}/*.module				\
 %{nil}
 
-%define sb_ca	 %{nil}
-%define sb_cer	 %{nil}
-%define sb_key	 %{nil}
-
 BuildRequires: oreon-rpm-macros
 BuildRequires:	autoconf
+BuildRequires:	autoconf-archive
 BuildRequires:	automake
 BuildRequires:	binutils
+BuildRequires:	llvm
 BuildRequires:	bison
+BuildRequires:	make
 BuildRequires:	bzip2-devel
 BuildRequires:	dejavu-sans-fonts
 BuildRequires:	device-mapper-devel
@@ -965,12 +899,15 @@ BuildRequires:	efi-srpm-macros
 BuildRequires:	flex
 BuildRequires:	freetype-devel
 BuildRequires:	fuse3-devel
+BuildRequires:	gawk
 BuildRequires:	clang
 BuildRequires:	gettext-devel
+BuildRequires:	libtasn1-devel
 BuildRequires:	git
 BuildRequires:	help2man
 BuildRequires:	ncurses-devel
 BuildRequires:	python3
+BuildRequires:	pkgconf
 BuildRequires:	rpm-devel
 BuildRequires:	rpm-libs
 BuildRequires:	squashfs-tools
@@ -978,10 +915,6 @@ BuildRequires:	texinfo
 BuildRequires:	xz-devel
 
 BuildRequires:	systemd-rpm-macros
-
-%ifarch %{efi_arch}
-BuildRequires:	pesign >= 0.99-8
-%endif
 
 %if %{?_with_ccache: 1}%{?!_with_ccache: 0}
 BuildRequires:	ccache
@@ -1008,357 +941,239 @@ Patch0002: 0002-Revert-templates-Properly-disable-the-os-prober-by-d.patch
 Patch0003: 0003-Revert-templates-Disable-the-os-prober-by-default.patch
 Patch0004: 0004-Rework-linux-command.patch
 Patch0005: 0005-Rework-linux16-command.patch
-Patch0006: 0006-IBM-client-architecture-CAS-reboot-support.patch
-Patch0007: 0007-for-ppc-reset-console-display-attr-when-clear-screen.patch
-Patch0008: 0008-Disable-GRUB-video-support-for-IBM-power-machines.patch
-Patch0009: 0009-Move-bash-completion-script-922997.patch
-Patch0010: 0010-Allow-fallback-to-include-entries-by-title-not-just-.patch
-Patch0011: 0011-Make-exit-take-a-return-code.patch
-Patch0012: 0012-Make-efi-machines-load-an-env-block-from-a-variable.patch
-Patch0013: 0013-Migrate-PPC-from-Yaboot-to-Grub2.patch
-Patch0014: 0014-Add-fw_path-variable-revised.patch
-Patch0015: 0015-Pass-x-hex-hex-straight-through-unmolested.patch
-Patch0016: 0016-blscfg-add-blscfg-module-to-parse-Boot-Loader-Specif.patch
+Patch0006: 0006-re-write-.gitignore.patch
+Patch0007: 0007-IBM-client-architecture-CAS-reboot-support.patch
+Patch0008: 0008-for-ppc-reset-console-display-attr-when-clear-screen.patch
+Patch0009: 0009-Disable-GRUB-video-support-for-IBM-power-machines.patch
+Patch0010: 0010-Move-bash-completion-script-922997.patch
+Patch0011: 0011-Allow-fallback-to-include-entries-by-title-not-just-.patch
+Patch0012: 0012-Make-exit-take-a-return-code.patch
+Patch0013: 0013-Make-efi-machines-load-an-env-block-from-a-variable.patch
+Patch0014: 0014-Migrate-PPC-from-Yaboot-to-Grub2.patch
+Patch0015: 0015-Add-fw_path-variable-revised.patch
+Patch0016: 0016-Pass-x-hex-hex-straight-through-unmolested.patch
 Patch0017: 0017-Add-devicetree-loading.patch
 Patch0018: 0018-Enable-pager-by-default.-985860.patch
 Patch0019: 0019-Don-t-say-GNU-Linux-in-generated-menus.patch
 Patch0020: 0020-Add-.eh_frame-to-list-of-relocations-stripped.patch
 Patch0021: 0021-Don-t-require-a-password-to-boot-entries-generated-b.patch
 Patch0022: 0022-use-fw_path-prefix-when-fallback-searching-for-grub-.patch
-Patch0023: 0023-Generate-OS-and-CLASS-in-10_linux-from-etc-os-releas.patch
-Patch0024: 0024-Try-prefix-if-fw_path-doesn-t-work.patch
-Patch0025: 0025-Make-grub2-mkconfig-construct-titles-that-look-like-.patch
-Patch0026: 0026-Add-friendly-grub2-password-config-tool-985962.patch
-Patch0027: 0027-tcp-add-window-scaling-support.patch
-Patch0028: 0028-efinet-and-bootp-add-support-for-dhcpv6.patch
-Patch0029: 0029-bootp-New-net_bootp6-command.patch
-Patch0030: 0030-Add-grub-get-kernel-settings-and-use-it-in-10_linux.patch
-Patch0031: 0031-Make-grub_fatal-also-backtrace.patch
-Patch0032: 0032-Make-our-info-pages-say-grub2-where-appropriate.patch
-Patch0033: 0033-macos-just-build-chainloader-entries-don-t-try-any-x.patch
-Patch0034: 0034-grub2-btrfs-Add-ability-to-boot-from-subvolumes.patch
-Patch0035: 0035-btrfs-fix-a-bad-null-check.patch
-Patch0036: 0036-export-btrfs_subvol-and-btrfs_subvolid.patch
-Patch0037: 0037-grub2-btrfs-03-follow_default.patch
-Patch0038: 0038-grub2-btrfs-04-grub2-install.patch
-Patch0039: 0039-grub2-btrfs-05-grub2-mkconfig.patch
-Patch0040: 0040-grub2-btrfs-06-subvol-mount.patch
-Patch0041: 0041-Fallback-to-old-subvol-name-scheme-to-support-old-sn.patch
-Patch0042: 0042-Grub-not-working-correctly-with-btrfs-snapshots-bsc-.patch
-Patch0043: 0043-Add-grub_efi_allocate_pool-and-grub_efi_free_pool-wr.patch
-Patch0044: 0044-Use-grub_efi_.-memory-helpers-where-reasonable.patch
-Patch0045: 0045-Add-PRIxGRUB_EFI_STATUS-and-use-it.patch
-Patch0046: 0046-don-t-use-int-for-efi-status.patch
-Patch0047: 0047-make-GRUB_MOD_INIT-declare-its-function-prototypes.patch
-Patch0048: 0048-Don-t-guess-boot-efi-as-HFS-on-ppc-machines-in-grub-.patch
-Patch0049: 0049-20_linux_xen-load-xen-or-multiboot-2-modules-as-need.patch
-Patch0050: 0050-align-struct-efi_variable-better.patch
-Patch0051: 0051-Add-BLS-support-to-grub-mkconfig.patch
-Patch0052: 0052-Don-t-attempt-to-backtrace-on-grub_abort-for-grub-em.patch
-Patch0053: 0053-Add-grub2-switch-to-blscfg.patch
-Patch0054: 0054-normal-don-t-draw-our-startup-message-if-debug-is-se.patch
-Patch0055: 0055-Work-around-some-minor-include-path-weirdnesses.patch
-Patch0056: 0056-Make-it-possible-to-enabled-build-id-sha1.patch
-Patch0057: 0057-make-better-backtraces.patch
-Patch0058: 0058-Fixup-for-newer-compiler.patch
-Patch0059: 0059-Don-t-attempt-to-export-the-start-and-_start-symbols.patch
-Patch0060: 0060-Fixup-for-newer-compiler.patch
-Patch0061: 0061-Add-support-for-non-Ethernet-network-cards.patch
-Patch0062: 0062-efinet-UEFI-IPv6-PXE-support.patch
-Patch0063: 0063-grub.texi-Add-net_bootp6-doument.patch
-Patch0064: 0064-bootp-Add-processing-DHCPACK-packet-from-HTTP-Boot.patch
-Patch0065: 0065-Fix-const-char-pointers-in-grub-core-net-bootp.c.patch
-Patch0066: 0066-efinet-Setting-network-from-UEFI-device-path.patch
-Patch0067: 0067-efinet-Setting-DNS-server-from-UEFI-protocol.patch
-Patch0068: 0068-Support-UEFI-networking-protocols.patch
-Patch0069: 0069-AUDIT-0-http-boot-tracker-bug.patch
-Patch0070: 0070-grub-editenv-Add-incr-command-to-increment-integer-v.patch
-Patch0071: 0071-Add-auto-hide-menu-support.patch
-Patch0072: 0072-Add-grub-set-bootflag-utility.patch
-Patch0073: 0073-docs-Add-grub-boot-indeterminate.service-example.patch
-Patch0074: 0074-gentpl-add-disable-support.patch
-Patch0075: 0075-gentpl-add-pc-firmware-type.patch
-Patch0076: 0076-efinet-also-use-the-firmware-acceleration-for-http.patch
-Patch0077: 0077-efi-http-Make-root_url-reflect-the-protocol-hostname.patch
-Patch0078: 0078-Make-it-so-we-can-tell-configure-which-cflags-utils-.patch
-Patch0079: 0079-Rework-how-the-fdt-command-builds.patch
-Patch0080: 0080-Disable-non-wordsize-allocations-on-arm.patch
-Patch0081: 0081-Prepend-prefix-when-HTTP-path-is-relative.patch
-Patch0082: 0082-Make-reset-an-alias-for-the-reboot-command.patch
-Patch0083: 0083-Add-a-version-command.patch
-Patch0084: 0084-Add-more-dprintf-and-nerf-dprintf-in-script.c.patch
-Patch0085: 0085-Attempt-to-fix-up-all-the-places-Wsign-compare-error.patch
-Patch0086: 0086-Don-t-use-Wno-sign-compare-Wno-conversion-Wno-error-.patch
-Patch0087: 0087-Fix-getroot.c-s-trampolines.patch
-Patch0088: 0088-Do-not-allow-stack-trampolines-anywhere.patch
-Patch0089: 0089-Reimplement-boot_counter.patch
-Patch0090: 0090-Fix-menu-entry-selection-based-on-ID-and-title.patch
-Patch0091: 0091-Make-the-menu-entry-users-option-argument-to-be-opti.patch
-Patch0092: 0092-Add-efi-export-env-and-efi-load-env-commands.patch
-Patch0093: 0093-Export-all-variables-from-the-initial-context-when-c.patch
-Patch0094: 0094-grub.d-Split-out-boot-success-reset-from-menu-auto-h.patch
-Patch0095: 0095-Don-t-assume-that-boot-commands-will-only-return-on-.patch
-Patch0096: 0096-grub-set-bootflag-Update-comment-about-running-as-ro.patch
-Patch0097: 0097-grub-set-bootflag-Write-new-env-to-tmpfile-and-then-.patch
-Patch0098: 0098-grub.d-Fix-boot_indeterminate-getting-set-on-boot_su.patch
-Patch0099: 0099-Add-start-symbol-for-RISC-V.patch
-Patch0100: 0100-efi-http-Export-fw-http-_path-variables-to-make-them.patch
-Patch0101: 0101-efi-http-Enclose-literal-IPv6-addresses-in-square-br.patch
-Patch0102: 0102-efi-net-Allow-to-specify-a-port-number-in-addresses.patch
-Patch0103: 0103-efi-ip4_config-Improve-check-to-detect-literal-IPv6-.patch
-Patch0104: 0104-efi-net-Print-a-debug-message-if-parsing-the-address.patch
-Patch0105: 0105-kern-term-Also-accept-F8-as-a-user-interrupt-key.patch
-Patch0106: 0106-http-Prepend-prefix-when-the-HTTP-path-is-relative-a.patch
-Patch0107: 0107-Fix-a-missing-return-in-efi-export-env-and-efi-load-.patch
-Patch0108: 0108-efi-dhcp-fix-some-allocation-error-checking.patch
-Patch0109: 0109-efi-http-fix-some-allocation-error-checking.patch
-Patch0110: 0110-efi-ip-46-_config.c-fix-some-potential-allocation-ov.patch
-Patch0111: 0111-Fix-const-char-pointers-in-grub-core-net-efi-ip4_con.patch
-Patch0112: 0112-Fix-const-char-pointers-in-grub-core-net-efi-ip6_con.patch
-Patch0113: 0113-Fix-const-char-pointers-in-grub-core-net-efi-net.c.patch
-Patch0114: 0114-Fix-const-char-pointers-in-grub-core-net-efi-pxe.c.patch
-Patch0115: 0115-Add-systemd-integration-scripts-to-make-systemctl-re.patch
-Patch0116: 0116-systemd-integration.sh-Also-set-old-menu_show_once-g.patch
-Patch0117: 0117-at_keyboard-use-set-1-when-keyboard-is-in-Translate-.patch
-Patch0118: 0118-grub-install-disable-support-for-EFI-platforms.patch
-Patch0119: 0119-New-with-debug-timestamps-configure-flag-to-prepend-.patch
-Patch0120: 0120-Added-debug-statements-to-grub_disk_open-and-grub_di.patch
-Patch0121: 0121-Introduce-function-grub_debug_is_enabled-void-return.patch
-Patch0122: 0122-Don-t-clear-screen-when-debugging-is-enabled.patch
-Patch0123: 0123-grub_file_-instrumentation-new-file-debug-tag.patch
-Patch0124: 0124-ieee1275-Avoiding-many-unecessary-open-close.patch
-Patch0125: 0125-ieee1275-powerpc-implements-fibre-channel-discovery-.patch
-Patch0126: 0126-ieee1275-powerpc-enables-device-mapper-discovery.patch
-Patch0127: 0127-Add-at_keyboard_fallback_set-var-to-force-the-set-ma.patch
-Patch0128: 0128-Add-suport-for-signing-grub-with-an-appended-signatu.patch
-Patch0129: 0129-docs-grub-Document-signing-grub-under-UEFI.patch
-Patch0130: 0130-docs-grub-Document-signing-grub-with-an-appended-sig.patch
-Patch0131: 0131-dl-provide-a-fake-grub_dl_set_persistent-for-the-emu.patch
-Patch0132: 0132-pgp-factor-out-rsa_pad.patch
-Patch0133: 0133-crypto-move-storage-for-grub_crypto_pk_-to-crypto.c.patch
-Patch0134: 0134-libtasn1-disable-code-not-needed-in-grub.patch
-Patch0135: 0135-libtasn1-changes-for-grub-compatibility.patch
-Patch0136: 0136-grub-install-support-embedding-x509-certificates.patch
-Patch0137: 0137-appended-signatures-support-verifying-appended-signa.patch
-Patch0138: 0138-appended-signatures-verification-tests.patch
-Patch0139: 0139-appended-signatures-documentation.patch
-Patch0140: 0140-ieee1275-enter-lockdown-based-on-ibm-secure-boot.patch
-Patch0141: 0141-ieee1275-drop-HEAP_MAX_ADDR-HEAP_MIN_SIZE.patch
-Patch0142: 0142-appendedsig-x509-Also-handle-the-Extended-Key-Usage-.patch
-Patch0143: 0143-ieee1275-ofdisk-retry-on-open-failure.patch
-Patch0144: 0144-efinet-Add-DHCP-proxy-support.patch
-Patch0145: 0145-Don-t-update-the-cmdline-when-generating-legacy-menu.patch
-Patch0146: 0146-Suppress-gettext-error-message.patch
-Patch0147: 0147-grub-set-password-Always-use-boot-grub2-user.cfg-as-.patch
-Patch0148: 0148-normal-main-Discover-the-device-to-read-the-config-f.patch
-Patch0149: 0149-powerpc-adjust-setting-of-prefix-for-signed-binary-c.patch
-Patch0150: 0150-powerpc-ieee1275-load-grub-at-4MB-not-2MB.patch
-Patch0151: 0151-Add-Fedora-location-of-DejaVu-SANS-font.patch
-Patch0152: 0152-efi-new-connectefi-command.patch
-Patch0153: 0153-powerpc-prefix-detection-support-device-names-with-c.patch
-Patch0154: 0154-make-ofdisk_retries-optional.patch
-Patch0155: 0155-misc-Make-grub_min-and-grub_max-more-resilient.patch
-Patch0156: 0156-ReiserFS-switch-to-using-grub_min-grub_max.patch
-Patch0157: 0157-misc-make-grub_boot_time-also-call-grub_dprintf-boot.patch
-Patch0158: 0158-modules-Don-t-allocate-space-for-non-allocable-secti.patch
-Patch0159: 0159-modules-load-module-sections-at-page-aligned-address.patch
-Patch0160: 0160-nx-add-memory-attribute-get-set-API.patch
-Patch0161: 0161-nx-set-page-permissions-for-loaded-modules.patch
-Patch0162: 0162-grub_fs_probe-dprint-errors-from-filesystems.patch
-Patch0163: 0163-Make-debug-file-show-which-file-filters-get-run.patch
-Patch0164: 0164-BLS-create-etc-kernel-cmdline-during-mkconfig.patch
-Patch0165: 0165-squish-don-t-dup-rhgb-quiet-check-mtimes.patch
-Patch0166: 0166-squish-give-up-on-rhgb-quiet.patch
-Patch0167: 0167-squish-BLS-only-write-etc-kernel-cmdline-if-writable.patch
-Patch0168: 0168-blscfg-Don-t-root-device-in-emu-builds.patch
-Patch0169: 0169-ppc64le-signed-boot-media-changes.patch
-Patch0170: 0170-core-Fix-several-implicit-function-declarations.patch
-Patch0171: 0171-ieee1275-request-memory-with-ibm-client-architecture.patch
-Patch0172: 0172-hostdisk-work-around-proc-not-reporting-size.patch
-Patch0173: 0173-blscfg-check-for-mounted-boot-in-emu.patch
-Patch0174: 0174-grub_dl_set_mem_attrs-fix-format-string.patch
-Patch0175: 0175-grub_dl_set_mem_attrs-add-self-check-for-the-tramp-G.patch
-Patch0176: 0176-grub_dl_load_segments-page-align-the-tramp-GOT-areas.patch
-Patch0177: 0177-emu-Add-switch-root-to-grub-emu.patch
-Patch0178: 0178-util-Enable-default-kernel-for-updates.patch
-Patch0179: 0179-efi-http-change-uint32_t-to-uintn_t.patch
-Patch0180: 0180-Add-Install-section-to-aux-systemd-units.patch
-Patch0181: 0181-Fix-missing-include-in-ofdisk.c.patch
-Patch0182: 0182-add-flag-to-only-search-root-dev.patch
-Patch0183: 0183-cryptdisk-fix-incorrect-sign-comparison.patch
-Patch0184: 0184-grub-install-fix-a-sign-comparison-error.patch
-Patch0185: 0185-grub-mount-work-around-bad-integer-comparison.patch
-Patch0186: 0186-power-Fix-use-after-free-in-get_slave_from_dm.patch
-Patch0187: 0187-Fix-some-sign-comparison-errors.patch
-Patch0188: 0188-normal-Fix-a-discarded-const.patch
-Patch0189: 0189-at_keyboard-mark-grub_keyboard_controller_write-unus.patch
-Patch0190: 0190-Fix-another-minor-sign-comparison-error.patch
-Patch0191: 0191-Revert-mm-Assert-that-we-preserve-header-vs-region-a.patch
-Patch0192: 0192-make-use-the-_CPU-variety-of-build-flags-for-PROGRAM.patch
-Patch0193: 0193-include-proper-attribute-for-an-EFI-API-call-definit.patch
-Patch0194: 0194-cast-grub_error-status-parameter.patch
-Patch0195: 0195-remove-unused-varible.patch
-Patch0196: 0196-cast-grub_net_bootp_packet-pointer.patch
-Patch0197: 0197-Add-support-for-Linux-EFI-stub-loading.patch
-Patch0198: 0198-fix-i386_pc-on-legacycfg-module.patch
-Patch0199: 0199-Add-secureboot-support-on-efi-chainloader.patch
-Patch0200: 0200-Make-any-of-the-loaders-that-link-in-efi-mode-honor-.patch
-Patch0201: 0201-Minimize-the-sort-ordering-for-.debug-and-rescue-ker.patch
-Patch0202: 0202-Add-grub_qdprintf-grub_dprintf-without-the-file-line.patch
-Patch0203: 0203-Make-a-gdb-dprintf-that-tells-us-load-addresses.patch
-Patch0204: 0204-Handle-multi-arch-64-on-32-boot-in-linuxefi-loader.patch
-Patch0205: 0205-Try-to-pick-better-locations-for-kernel-and-initrd.patch
-Patch0206: 0206-x86-efi-Use-bounce-buffers-for-reading-to-addresses-.patch
-Patch0207: 0207-x86-efi-Re-arrange-grub_cmd_linux-a-little-bit.patch
-Patch0208: 0208-x86-efi-Make-our-own-allocator-for-kernel-stuff.patch
-Patch0209: 0209-x86-efi-Allow-initrd-params-cmdline-allocations-abov.patch
-Patch0210: 0210-efi-Set-image-base-address-before-jumping-to-the-PE-.patch
-Patch0211: 0211-x86-efi-Reduce-maximum-bounce-buffer-size-to-16-MiB.patch
-Patch0212: 0212-efilinux-Fix-integer-overflows-in-grub_cmd_initrd.patch
-Patch0213: 0213-linuxefi-fail-kernel-validation-without-shim-protoco.patch
-Patch0214: 0214-Allow-chainloading-EFI-apps-from-loop-mounts.patch
-Patch0215: 0215-grub-core-loader-i386-efi-linux.c-do-not-validate-ke.patch
-Patch0216: 0216-grub-core-loader-efi-chainloader.c-do-not-validate-c.patch
-Patch0217: 0217-grub-core-loader-efi-linux.c-drop-now-unused-grub_li.patch
-Patch0218: 0218-loader-efi-chainloader-grub_load_and_start_image-doe.patch
-Patch0219: 0219-loader-efi-chainloader-simplify-the-loader-state.patch
-Patch0220: 0220-loader-i386-efi-linux-Avoid-a-use-after-free-in-the-.patch
-Patch0221: 0221-loader-i386-efi-linux-Use-grub_loader_set_ex.patch
-Patch0222: 0222-loader-i386-efi-linux-Fix-a-memory-leak-in-the-initr.patch
-Patch0223: 0223-EFI-allocate-kernel-in-EFI_RUNTIME_SERVICES_CODE-ins.patch
-Patch0224: 0224-efi-use-enumerated-array-positions-for-our-allocatio.patch
-Patch0225: 0225-efi-split-allocation-policy-for-kernel-vs-initrd-mem.patch
-Patch0226: 0226-efi-allocate-the-initrd-within-the-bounds-expressed-.patch
-Patch0227: 0227-efi-use-EFI_LOADER_-CODE-DATA-for-kernel-and-initrd-.patch
-Patch0228: 0228-x86-efi-Fix-an-incorrect-array-size-in-kernel-alloca.patch
-Patch0229: 0229-grub-install-on-EFI-if-forced.patch
-Patch0230: 0230-Remove-Install-section-from-aux-systemd-units.patch
-Patch0231: 0231-grub-set-bootflag-Conservative-partial-fix-for-CVE-2.patch
-Patch0232: 0232-grub-set-bootflag-More-complete-fix-for-CVE-2024-104.patch
-Patch0233: 0233-grub-set-bootflag-Exit-calmly-when-not-running-as-ro.patch
-Patch0234: 0234-Makefile.core.def-fix-linux-module.patch
-Patch0235: 0235-Add-support-for-Linux-EFI-stub-loading-on-arm-archit.patch
-Patch0236: 0236-arm-arm64-loader-Better-memory-allocation-and-error-.patch
-Patch0237: 0237-arm64-Fix-EFI-loader-kernel-image-allocation.patch
-Patch0238: 0238-pe-add-the-DOS-header-struct-and-fix-some-bad-naming.patch
-Patch0239: 0239-Correct-BSS-zeroing-on-aarch64.patch
-Patch0240: 0240-arm64-Use-proper-memory-type-for-kernel-allocation.patch
-Patch0241: 0241-normal-Remove-grub_env_set-prefix-in-grub_try_normal.patch
-Patch0242: 0242-Ignore-warnings-for-incompatible-types.patch
-Patch0243: 0243-cmd-search-Rework-of-CVE-2023-4001-fix.patch
-Patch0244: 0244-loader-efi-linux.c-read-the-kernel-image-before-head.patch
-Patch0245: 0245-nx-set-attrs-in-our-kernel-loaders.patch
-Patch0246: 0246-efi-Provide-wrappers-for-load_image-start_image.patch
-Patch0247: 0247-efi-Disallow-fallback-to-legacy-Linux-loader-when-sh.patch
-Patch0248: 0248-Set-non-executable-stack-sections-on-EFI-assembly-fi.patch
-Patch0249: 0249-grub-mkconfig.in-turn-off-executable-owner-bit.patch
-Patch0250: 0250-grub2-mkconfig-Ensure-grub-cfg-stub-is-not-overwritt.patch
-Patch0251: 0251-grub2-mkconfig-Simplify-os_name-detection.patch
-Patch0252: 0252-grub-mkconfig-Remove-check-for-mount-point-for-grub-.patch
-Patch0253: 0253-efi-api.h-include-missing-__grub_efi_api-macros-on-E.patch
-Patch0254: 0254-grub-core-net-arp.c-fix-variable-name.patch
-Patch0255: 0255-load-EFI-commands-inside-test-expressions.patch
-Patch0256: 0256-efi-loader-Check-if-NX-is-required-in-grub_efi_linux.patch
-Patch0257: 0257-Stop-grub.efi-from-always-printing-dynamic_load_symb.patch
-Patch0258: 0258-cmd-search-Fix-a-possible-NULL-ptr-dereference.patch
-Patch0259: 0259-Enable-building-blscfg-module-on-xen-and-xen_pvh.patch
-Patch0260: 0260-loader-efi-Fix-RISC-V-build.patch
-Patch0261: 0261-Use-medany-instead-of-large-model-for-RISCV.patch
-Patch0262: 0262-fs-xfs-fix-large-extent-counters-incompat-feature-su.patch
-Patch0263: 0263-term-nns8250-spcr-return-if-redirection-is-disabled.patch
-Patch0264: 0264-commands-bli-Fix-crash-in-get_part_uuid.patch
-Patch0265: 0265-misc-Implement-grub_strlcpy.patch
-Patch0266: 0266-fs-tar-Integer-overflow-leads-to-heap-OOB-write.patch
-Patch0267: 0267-fs-jfs-Fix-OOB-read-in-jfs_getent.patch
-Patch0268: 0268-fs-jfs-Fix-OOB-read-caused-by-invalid-dir-slot-index.patch
-Patch0269: 0269-fs-ext2-Fix-out-of-bounds-read-for-inline-extents.patch
-Patch0270: 0270-fs-ntfs-Fix-out-of-bounds-read.patch
-Patch0271: 0271-fs-ntfs-Use-a-helper-function-to-access-attributes.patch
-Patch0272: 0272-kern-file-Ensure-file-data-is-set.patch
-Patch0273: 0273-kern-file-Implement-filesystem-reference-counting.patch
-Patch0274: 0274-cli_lock-Add-build-option-to-block-command-line-inte.patch
-Patch0275: 0275-disk-cryptodisk-Require-authentication-after-TPM-unl.patch
-Patch0276: 0276-disk-loopback-Reference-tracking-for-the-loopback.patch
-Patch0277: 0277-net-Remove-variables-hooks-when-interface-is-unregis.patch
-Patch0278: 0278-kern-dl-Fix-for-an-integer-overflow-in-grub_dl_ref.patch
-Patch0279: 0279-kern-dl-Check-for-the-SHF_INFO_LINK-flag-in-grub_dl_.patch
-Patch0280: 0280-commands-ls-Fix-NULL-dereference.patch
-Patch0281: 0281-gettext-Remove-variables-hooks-on-module-unload.patch
-Patch0282: 0282-commands-test-Stack-overflow-due-to-unlimited-recurs.patch
-Patch0283: 0283-fs-bfs-Disable-under-lockdown.patch
-Patch0284: 0284-fs-Disable-many-filesystems-under-lockdown.patch
-Patch0285: 0285-disk-Use-safe-math-macros-to-prevent-overflows.patch
-Patch0286: 0286-disk-Check-if-returned-pointer-for-allocated-memory-.patch
-Patch0287: 0287-fs-Use-safe-math-macros-to-prevent-overflows.patch
-Patch0288: 0288-fs-Prevent-overflows-when-assigning-returned-values-.patch
-Patch0289: 0289-net-Use-safe-math-macros-to-prevent-overflows.patch
-Patch0290: 0290-fs-ext2-Rework-out-of-bounds-read-for-inline-and-ext.patch
-Patch0291: 0291-normal-menu-Check-return-code-of-the-script-when-exe.patch
-Patch0292: 0292-ieee1275-ofnet-Fix-grub_malloc-removed-after-added-s.patch
-Patch0293: 0293-grub-mkimage-Create-new-ELF-note-for-SBAT.patch
-Patch0294: 0294-grub-mkimage-Add-SBAT-metadata-into-ELF-note-for-Pow.patch
-Patch0295: 0295-10_linux.in-escape-kernel-option-characters-properly.patch
-Patch0296: 0296-blscfg-check-if-variable-is-escaped-before-consideri.patch
-Patch0297: 0297-kern-rescue_reader-Block-the-rescue-mode-until-the-C.patch
-Patch0298: 0298-commands-search-Introduce-the-cryptodisk-only-argume.patch
-Patch0299: 0299-commands-search-Add-the-diskfilter-support.patch
-Patch0300: 0300-disk-cryptodisk-Add-the-erase-secrets-function.patch
-Patch0301: 0301-cryptocheck-Add-quiet-option.patch
-Patch0302: 0302-loader-efi-chainloader-Fix-double-free.patch
-Patch0303: 0303-loader-efi-chainloader-Fix-null-pointer-dereference.patch
-Patch0304: 0304-Set-correctly-the-memory-attributes-for-the-kernel-P.patch
-Patch0305: 0305-util-grub-editenv-add-fs_envblk-open-helper.patch
-Patch0306: 0306-util-grub-editenv-add-fs_envblk-write-helper.patch
-Patch0307: 0307-util-grub-editenv-add-probe-call-for-external-envblk.patch
-Patch0308: 0308-btrfs-add-environment-block-to-reserved-header-area.patch
-Patch0309: 0309-docs-add-Btrfs-env-block-and-special-env-vars.patch
-Patch0310: 0310-util-grub.d-00_header.in-Prefer-dev-instead-of-root-.patch
-Patch0311: 0311-grub.d-Support-the-external-environment-block-for-au.patch
-Patch0312: 0312-grub-editenv-Make-automatic-hidden-menu-and-boot-cou.patch
-Patch0313: 0313-ieee1275-ofnet-Fix-hw_addr-variable-initialization.patch
-Patch0314: 0314-Revert-loader-efi-Fix-RISC-V-build.patch
-Patch0315: 0315-Revert-efi-Disallow-fallback-to-legacy-Linux-loader-.patch
-Patch0316: 0316-Partial-revert-nx-set-attrs-in-our-kernel-loaders.patch
-Patch0317: 0317-Revert-loader-efi-linux.c-read-the-kernel-image-befo.patch
-Patch0318: 0318-Revert-arm64-Use-proper-memory-type-for-kernel-alloc.patch
-Patch0319: 0319-Revert-Correct-BSS-zeroing-on-aarch64.patch
-Patch0320: 0320-Revert-arm64-Fix-EFI-loader-kernel-image-allocation.patch
-Patch0321: 0321-Revert-Add-support-for-Linux-EFI-stub-loading-on-arm.patch
-Patch0322: 0322-loader-efi-linux.c-Free-mempath-after-use.patch
-Patch0323: 0323-loader-efi-linux.c-Unload-image-on-errors.patch
-Patch0324: 0324-loader-efi-linux.c-Disable-code-not-used-on-x86-when.patch
-Patch0325: 0325-commands-test-Fix-error-in-recursion-depth-calculati.patch
-Patch0326: 0326-kern-file-Call-grub_dl_unref-after-fs-fs_close.patch
-Patch0327: 0327-term-serial.c-default-efi0-as-serial-port-if-present.patch
-Patch0328: 0328-util-grub-editenv-remove-stale-env_block-on-unsuppor.patch
-Patch0329: 0329-Change-login-error-message.patch
-Patch0330: 0330-mdraid-fix-metadata-1.0-detection-in-userspace-utili.patch
-Patch0331: 0331-grub-install-use-search.fs_uuid-for-RAID1-on-IEEE127.patch
-Patch0332: 0332-ieee1275-powerpc-implements-fibre-channel-discovery-.patch
-Patch0333: 0333-ieee1275-implement-FCP-methods-for-WWPN-and-LUNs.patch
-Patch0334: 0334-ieee1275-change-the-logic-of-ieee1275_get_devargs.patch
-Patch0335: 0335-ieee1275-ofpath-enable-NVMeoF-logical-device-transla.patch
-Patch0336: 0336-ieee1275-support-added-for-multiple-nvme-bootpaths.patch
-Patch0337: 0337-ieee1275-add-support-for-NVMeoFC.patch
-Patch0338: 0338-grub-get-kernel-settings-Treate-kernel-uki-dtbloader.patch
-Patch0339: 0339-mm-try-allocating-regions-above-defined-limit-as-las.patch
-Patch0340: 0340-tpm-Only-skip-TPM-string-PCR-measurements-with-expli.patch
-Patch0341: 0341-bli-Allow-overriding-PACKAGE_STRING-via-grub-mkimage.patch
-Patch0342: 0342-Revert-Use-medany-instead-of-large-model-for-RISCV.patch
-Patch0343: 0343-configure-Add-mno-relax-on-riscv.patch
-Patch0344: 0344-platform-Return-i386-pc-when-proc-device-tree-is-pre.patch
-Patch0345: 0345-term-serial-Reject-caller-supplied-port-addresses-un.patch
-Patch0346: 0346-kern-efi-mm-try-allocating-in-the-lower-4GB-first.patch
-Patch0347: 0347-ieee1275-use-namespace-instead-of-disk-for-PCIe-NVMe.patch
-Patch0348: 0348-work-around-clang-miscompilation-w-grub-2.12.patch
-Patch0349: 0349-build-force-no-pie.patch
-Patch0350: 0350-disable-falign-loops-which-is-not-supported-on-clang.patch
-Patch0351: 0351-workaround-enable-R_X86_64_32.patch
-Patch0352: 0352-arm64-add-missing-relocations-for-clang.patch
-Patch0353: 0353-freestanding-do-not-emit-.interp.patch
-Patch0354: 0354-fix-leftover-rebase-conflict-markers.patch
-Patch0355: 0355-apply-leftover-reject-hunks-that-apply-cleanly-to-2..patch
-Patch0356: 0356-restore-mkconfig-BLS-DTB-btrfs-exports-and-minicmd-e.patch
+Patch0023: 0023-Try-mac-guid-etc-before-grub.cfg-on-tftp-config-file.patch
+Patch0024: 0024-Generate-OS-and-CLASS-in-10_linux-from-etc-os-releas.patch
+Patch0025: 0025-Try-prefix-if-fw_path-doesn-t-work.patch
+Patch0026: 0026-Make-grub2-mkconfig-construct-titles-that-look-like-.patch
+Patch0027: 0027-Add-friendly-grub2-password-config-tool-985962.patch
+Patch0028: 0028-tcp-add-window-scaling-support.patch
+Patch0029: 0029-efinet-and-bootp-add-support-for-dhcpv6.patch
+Patch0030: 0030-bootp-New-net_bootp6-command.patch
+Patch0031: 0031-Add-grub-get-kernel-settings-and-use-it-in-10_linux.patch
+Patch0033: 0033-Make-our-info-pages-say-grub2-where-appropriate.patch
+Patch0034: 0034-macos-just-build-chainloader-entries-don-t-try-any-x.patch
+Patch0035: 0035-grub2-btrfs-Add-ability-to-boot-from-subvolumes.patch
+Patch0036: 0036-btrfs-fix-a-bad-null-check.patch
+Patch0037: 0037-export-btrfs_subvol-and-btrfs_subvolid.patch
+Patch0038: 0038-grub2-btrfs-03-follow_default.patch
+Patch0039: 0039-grub2-btrfs-04-grub2-install.patch
+Patch0040: 0040-grub2-btrfs-05-grub2-mkconfig.patch
+Patch0041: 0041-grub2-btrfs-06-subvol-mount.patch
+Patch0042: 0042-Fallback-to-old-subvol-name-scheme-to-support-old-sn.patch
+Patch0043: 0043-Grub-not-working-correctly-with-btrfs-snapshots-bsc-.patch
+Patch0044: 0044-Add-grub_efi_allocate_pool-and-grub_efi_free_pool-wr.patch
+Patch0045: 0045-Use-grub_efi_.-memory-helpers-where-reasonable.patch
+Patch0046: 0046-Add-PRIxGRUB_EFI_STATUS-and-use-it.patch
+Patch0047: 0047-don-t-use-int-for-efi-status.patch
+Patch0048: 0048-make-GRUB_MOD_INIT-declare-its-function-prototypes.patch
+Patch0049: 0049-Don-t-guess-boot-efi-as-HFS-on-ppc-machines-in-grub-.patch
+Patch0050: 0050-20_linux_xen-load-xen-or-multiboot-2-modules-as-need.patch
+Patch0051: 0051-align-struct-efi_variable-better.patch
+Patch0052: 0052-Add-BLS-support-to-grub-mkconfig.patch
+Patch0054: 0054-Add-grub2-switch-to-blscfg.patch
+Patch0055: 0055-normal-don-t-draw-our-startup-message-if-debug-is-se.patch
+Patch0056: 0056-Work-around-some-minor-include-path-weirdnesses.patch
+Patch0057: 0057-Make-it-possible-to-enabled-build-id-sha1.patch
+Patch0059: 0059-Fixup-for-newer-compiler.patch
+Patch0061: 0061-Fixup-for-newer-compiler.patch
+Patch0062: 0062-Add-support-for-non-Ethernet-network-cards.patch
+Patch0063: 0063-efinet-UEFI-IPv6-PXE-support.patch
+Patch0064: 0064-grub.texi-Add-net_bootp6-doument.patch
+Patch0065: 0065-bootp-Add-processing-DHCPACK-packet-from-HTTP-Boot.patch
+Patch0066: 0066-Fix-const-char-pointers-in-grub-core-net-bootp.c.patch
+Patch0067: 0067-efinet-Setting-network-from-UEFI-device-path.patch
+Patch0068: 0068-efinet-Setting-DNS-server-from-UEFI-protocol.patch
+Patch0069: 0069-Support-UEFI-networking-protocols.patch
+Patch0070: 0070-AUDIT-0-http-boot-tracker-bug.patch
+Patch0071: 0071-grub-editenv-Add-incr-command-to-increment-integer-v.patch
+Patch0072: 0072-Add-auto-hide-menu-support.patch
+Patch0073: 0073-Add-grub-set-bootflag-utility.patch
+Patch0074: 0074-docs-Add-grub-boot-indeterminate.service-example.patch
+Patch0075: 0075-gentpl-add-disable-support.patch
+Patch0076: 0076-gentpl-add-pc-firmware-type.patch
+Patch0077: 0077-efinet-also-use-the-firmware-acceleration-for-http.patch
+Patch0078: 0078-efi-http-Make-root_url-reflect-the-protocol-hostname.patch
+Patch0079: 0079-Make-it-so-we-can-tell-configure-which-cflags-utils-.patch
+Patch0080: 0080-Rework-how-the-fdt-command-builds.patch
+Patch0081: 0081-Disable-non-wordsize-allocations-on-arm.patch
+Patch0082: 0082-Prepend-prefix-when-HTTP-path-is-relative.patch
+Patch0083: 0083-Make-reset-an-alias-for-the-reboot-command.patch
+Patch0084: 0084-Add-a-version-command.patch
+Patch0085: 0085-Add-more-dprintf-and-nerf-dprintf-in-script.c.patch
+Patch0086: 0086-Attempt-to-fix-up-all-the-places-Wsign-compare-error.patch
+Patch0087: 0087-Don-t-use-Wno-sign-compare-Wno-conversion-Wno-error-.patch
+Patch0088: 0088-Fix-getroot.c-s-trampolines.patch
+Patch0090: 0090-Reimplement-boot_counter.patch
+Patch0091: 0091-Fix-menu-entry-selection-based-on-ID-and-title.patch
+Patch0092: 0092-Make-the-menu-entry-users-option-argument-to-be-opti.patch
+Patch0093: 0093-Add-efi-export-env-and-efi-load-env-commands.patch
+Patch0094: 0094-Export-all-variables-from-the-initial-context-when-c.patch
+Patch0095: 0095-grub.d-Split-out-boot-success-reset-from-menu-auto-h.patch
+Patch0096: 0096-Don-t-assume-that-boot-commands-will-only-return-on-.patch
+Patch0097: 0097-grub-set-bootflag-Update-comment-about-running-as-ro.patch
+Patch0098: 0098-grub-set-bootflag-Write-new-env-to-tmpfile-and-then-.patch
+Patch0099: 0099-grub.d-Fix-boot_indeterminate-getting-set-on-boot_su.patch
+Patch0100: 0100-Add-start-symbol-for-RISC-V.patch
+Patch0101: 0101-bootstrap.conf-Force-autogen.sh-to-use-python3.patch
+Patch0102: 0102-efi-http-Export-fw-http-_path-variables-to-make-them.patch
+Patch0103: 0103-efi-http-Enclose-literal-IPv6-addresses-in-square-br.patch
+Patch0104: 0104-efi-net-Allow-to-specify-a-port-number-in-addresses.patch
+Patch0105: 0105-efi-ip4_config-Improve-check-to-detect-literal-IPv6-.patch
+Patch0106: 0106-efi-net-Print-a-debug-message-if-parsing-the-address.patch
+Patch0107: 0107-kern-term-Also-accept-F8-as-a-user-interrupt-key.patch
+Patch0108: 0108-http-Prepend-prefix-when-the-HTTP-path-is-relative-a.patch
+Patch0109: 0109-Fix-a-missing-return-in-efi-export-env-and-efi-load-.patch
+Patch0110: 0110-efi-dhcp-fix-some-allocation-error-checking.patch
+Patch0111: 0111-efi-http-fix-some-allocation-error-checking.patch
+Patch0112: 0112-efi-ip-46-_config.c-fix-some-potential-allocation-ov.patch
+Patch0113: 0113-Fix-const-char-pointers-in-grub-core-net-efi-ip4_con.patch
+Patch0114: 0114-Fix-const-char-pointers-in-grub-core-net-efi-ip6_con.patch
+Patch0115: 0115-Fix-const-char-pointers-in-grub-core-net-efi-net.c.patch
+Patch0116: 0116-Fix-const-char-pointers-in-grub-core-net-efi-pxe.c.patch
+Patch0117: 0117-Add-systemd-integration-scripts-to-make-systemctl-re.patch
+Patch0118: 0118-systemd-integration.sh-Also-set-old-menu_show_once-g.patch
+Patch0119: 0119-at_keyboard-use-set-1-when-keyboard-is-in-Translate-.patch
+Patch0120: 0120-grub-install-disable-support-for-EFI-platforms.patch
+Patch0121: 0121-New-with-debug-timestamps-configure-flag-to-prepend-.patch
+Patch0122: 0122-Added-debug-statements-to-grub_disk_open-and-grub_di.patch
+Patch0123: 0123-Introduce-function-grub_debug_is_enabled-void-return.patch
+Patch0124: 0124-Don-t-clear-screen-when-debugging-is-enabled.patch
+Patch0125: 0125-grub_file_-instrumentation-new-file-debug-tag.patch
+Patch0126: 0126-ieee1275-Avoiding-many-unecessary-open-close.patch
+Patch0127: 0127-ieee1275-powerpc-implements-fibre-channel-discovery-.patch
+Patch0128: 0128-ieee1275-powerpc-enables-device-mapper-discovery.patch
+Patch0129: 0129-Add-at_keyboard_fallback_set-var-to-force-the-set-ma.patch
+Patch0133: 0133-ieee1275-drop-HEAP_MAX_ADDR-HEAP_MIN_SIZE.patch
+Patch0134: 0134-ieee1275-ofdisk-retry-on-open-failure.patch
+Patch0135: 0135-efinet-Add-DHCP-proxy-support.patch
+Patch0136: 0136-Don-t-update-the-cmdline-when-generating-legacy-menu.patch
+Patch0137: 0137-Suppress-gettext-error-message.patch
+Patch0138: 0138-grub-set-password-Always-use-boot-grub2-user.cfg-as-.patch
+Patch0139: 0139-normal-main-Discover-the-device-to-read-the-config-f.patch
+Patch0140: 0140-powerpc-adjust-setting-of-prefix-for-signed-binary-c.patch
+Patch0141: 0141-powerpc-ieee1275-load-grub-at-4MB-not-2MB.patch
+Patch0142: 0142-efi-new-connectefi-command.patch
+Patch0143: 0143-powerpc-prefix-detection-support-device-names-with-c.patch
+Patch0144: 0144-make-ofdisk_retries-optional.patch
+Patch0145: 0145-ReiserFS-switch-to-using-grub_min-grub_max.patch
+Patch0146: 0146-misc-make-grub_boot_time-also-call-grub_dprintf-boot.patch
+Patch0147: 0147-grub_fs_probe-dprint-errors-from-filesystems.patch
+Patch0148: 0148-Make-debug-file-show-which-file-filters-get-run.patch
+Patch0149: 0149-BLS-create-etc-kernel-cmdline-during-mkconfig.patch
+Patch0150: 0150-squish-don-t-dup-rhgb-quiet-check-mtimes.patch
+Patch0151: 0151-squish-give-up-on-rhgb-quiet.patch
+Patch0152: 0152-squish-BLS-only-write-etc-kernel-cmdline-if-writable.patch
+Patch0153: 0153-ppc64le-signed-boot-media-changes.patch
+Patch0154: 0154-core-Fix-several-implicit-function-declarations.patch
+Patch0155: 0155-ieee1275-request-memory-with-ibm-client-architecture.patch
+Patch0156: 0156-hostdisk-work-around-proc-not-reporting-size.patch
+Patch0157: 0157-emu-Add-switch-root-to-grub-emu.patch
+Patch0158: 0158-util-Enable-default-kernel-for-updates.patch
+Patch0159: 0159-efi-http-change-uint32_t-to-uintn_t.patch
+Patch0160: 0160-Add-Install-section-to-aux-systemd-units.patch
+Patch0161: 0161-Fix-missing-include-in-ofdisk.c.patch
+Patch0162: 0162-add-flag-to-only-search-root-dev.patch
+Patch0163: 0163-cryptdisk-fix-incorrect-sign-comparison.patch
+Patch0164: 0164-grub-install-fix-a-sign-comparison-error.patch
+Patch0165: 0165-grub-mount-work-around-bad-integer-comparison.patch
+Patch0166: 0166-power-Fix-use-after-free-in-get_slave_from_dm.patch
+Patch0167: 0167-Fix-some-sign-comparison-errors.patch
+Patch0168: 0168-normal-Fix-a-discarded-const.patch
+Patch0169: 0169-at_keyboard-mark-grub_keyboard_controller_write-unus.patch
+Patch0170: 0170-Fix-another-minor-sign-comparison-error.patch
+Patch0171: 0171-Track-explicit-module-dependencies-in-Makefile.core..patch
+Patch0172: 0172-Revert-mm-Assert-that-we-preserve-header-vs-region-a.patch
+Patch0173: 0173-make-use-the-_CPU-variety-of-build-flags-for-PROGRAM.patch
+Patch0174: 0174-Work-around-extra_deps.lst-issue.patch
+Patch0175: 0175-include-proper-attribute-for-an-EFI-API-call-definit.patch
+Patch0176: 0176-cast-grub_error-status-parameter.patch
+Patch0177: 0177-remove-unused-varible.patch
+Patch0178: 0178-cast-grub_net_bootp_packet-pointer.patch
+Patch0180: 0180-Make-any-of-the-loaders-that-link-in-efi-mode-honor-.patch
+Patch0181: 0181-Add-grub_qdprintf-grub_dprintf-without-the-file-line.patch
+Patch0182: 0182-Make-a-gdb-dprintf-that-tells-us-load-addresses.patch
+Patch0183: 0183-grub-install-on-EFI-if-forced.patch
+Patch0184: 0184-Remove-Install-section-from-aux-systemd-units.patch
+Patch0185: 0185-grub-set-bootflag-Conservative-partial-fix-for-CVE-2.patch
+Patch0186: 0186-grub-set-bootflag-More-complete-fix-for-CVE-2024-104.patch
+Patch0187: 0187-grub-set-bootflag-Exit-calmly-when-not-running-as-ro.patch
+Patch0188: 0188-normal-Remove-grub_env_set-prefix-in-grub_try_normal.patch
+Patch0189: 0189-Ignore-warnings-for-incompatible-types.patch
+Patch0190: 0190-cmd-search-Rework-of-CVE-2023-4001-fix.patch
+Patch0191: 0191-Set-non-executable-stack-sections-on-EFI-assembly-fi.patch
+Patch0192: 0192-grub-mkconfig.in-turn-off-executable-owner-bit.patch
+Patch0193: 0193-grub2-mkconfig-Ensure-grub-cfg-stub-is-not-overwritt.patch
+Patch0194: 0194-grub2-mkconfig-Simplify-os_name-detection.patch
+Patch0195: 0195-grub-mkconfig-Remove-check-for-mount-point-for-grub-.patch
+Patch0196: 0196-grub-core-net-arp.c-fix-variable-name.patch
+Patch0197: 0197-load-EFI-commands-inside-test-expressions.patch
+Patch0198: 0198-Stop-grub.efi-from-always-printing-dynamic_load_symb.patch
+Patch0199: 0199-cmd-search-Fix-a-possible-NULL-ptr-dereference.patch
+Patch0200: 0200-Enable-building-blscfg-module-on-xen-and-xen_pvh.patch
+Patch0201: 0201-normal-menu-Check-return-code-of-the-script-when-exe.patch
+Patch0202: 0202-10_linux.in-escape-kernel-option-characters-properly.patch
+Patch0203: 0203-misc-add-z-length-modifier-support.patch
+Patch0204: 0204-util-grub.d-00_header.in-Prefer-dev-instead-of-root-.patch
+Patch0205: 0205-grub.d-Support-the-external-environment-block-for-au.patch
+Patch0206: 0206-grub-editenv-Make-automatic-hidden-menu-and-boot-cou.patch
+Patch0207: 0207-ieee1275-ofnet-Fix-hw_addr-variable-initialization.patch
+Patch0208: 0208-loader-efi-linux.c-Unload-image-on-errors.patch
+Patch0209: 0209-term-serial.c-default-efi0-as-serial-port-if-present.patch
+Patch0210: 0210-util-grub-editenv-remove-stale-env_block-on-unsuppor.patch
+Patch0211: 0211-Change-login-error-message.patch
+Patch0212: 0212-mdraid-fix-metadata-1.0-detection-in-userspace-utili.patch
+Patch0213: 0213-grub-install-use-search.fs_uuid-for-RAID1-on-IEEE127.patch
+Patch0214: 0214-ieee1275-powerpc-implements-fibre-channel-discovery-.patch
+Patch0215: 0215-ieee1275-implement-FCP-methods-for-WWPN-and-LUNs.patch
+Patch0216: 0216-ieee1275-change-the-logic-of-ieee1275_get_devargs.patch
+Patch0217: 0217-ieee1275-ofpath-enable-NVMeoF-logical-device-transla.patch
+Patch0218: 0218-ieee1275-support-added-for-multiple-nvme-bootpaths.patch
+Patch0219: 0219-ieee1275-add-support-for-NVMeoFC.patch
+Patch0220: 0220-grub-get-kernel-settings-Treate-kernel-uki-dtbloader.patch
+Patch0221: 0221-tpm-Only-skip-TPM-string-PCR-measurements-with-expli.patch
+Patch0222: 0222-bli-Allow-overriding-PACKAGE_STRING-via-grub-mkimage.patch
+Patch0223: 0223-platform-Return-i386-pc-when-proc-device-tree-is-pre.patch
+Patch0224: 0224-term-serial-Reject-caller-supplied-port-addresses-un.patch
+Patch0225: 0225-kern-efi-mm-try-allocating-in-the-lower-4GB-first.patch
+Patch0226: 0226-ieee1275-use-namespace-instead-of-disk-for-PCIe-NVMe.patch
+Patch0227: 0227-Allow-chainloading-EFI-apps-from-loop-mounts.patch
+Patch0228: 0228-efi-api.h-include-missing-__grub_efi_api-macros-on-E.patch
+Patch0229: 0229-mm-try-allocating-regions-above-defined-limit-as-las.patch
+Patch0230: 0230-work-around-clang-miscompilation-w-grub-2.12.patch
+Patch0231: 0231-build-force-no-pie.patch
+Patch0232: 0232-disable-falign-loops-which-is-not-supported-on-clang.patch
+Patch0233: 0233-workaround-enable-R_X86_64_32.patch
+Patch0234: 0234-arm64-add-missing-relocations-for-clang.patch
+Patch0235: 0235-freestanding-do-not-emit-.interp.patch
+Patch0236: 0236-util-mkimage-Some-fixes-to-PE-binaries-section-size-.patch
+Patch0237: 0237-riscv64-remove-R_RISCV_ALIGN-from-the-allowed-reloca.patch
+Patch0238: 0238-include-grub-i386-pc-int.h-Move-GRUB_MACHINE_PCBIOS-.patch
+Patch0239: 0239-build-i386-pc-Update-kernel-image-generation.patch
+Patch0240: 0240-Revert-configure-Print-a-more-helpful-error-if-autoc.patch
+Patch0241: 0241-Revert-configure-Check-linker-for-image-base-support.patch
+Patch0242: 0242-Revert-INSTALL-Add-note-that-the-GNU-Autoconf-Archiv.patch
+Patch0243: 0243-configure-Drop-Ttext-checks-for-i386-pc.patch
+Patch0244: 0244-configure-Add-image-base-check-for-non-i386.patch
+Patch0245: 0245-build-i386-cygwin-img-ld.sc-i386-cygwin-img.lds.patch
+Patch0246: 0246-conf-i386-cygwin-img.lds-Update-to-use-_grub_text_ba.patch
+Patch0247: 0247-configure-check-soft-float-options-for-all-utils-fla.patch
 
 %description
 %{desc}
@@ -1506,14 +1321,19 @@ sed -e "s,@@VERSION@@,%{version},g" -e "s,@@VERSION_RELEASE@@,%{version}-%{relea
     %{SOURCE12} > grub-%{grubxenpvharch}-%{tarversion}/sbat.csv
 git add grub-%{grubxenpvharch}-%{tarversion}
 %endif
+mkdir grub-tools-%{tarversion}
+grep -A100000 '# stuff "make" creates' .gitignore > grub-tools-%{tarversion}/.gitignore
+cp %{SOURCE4} grub-tools-%{tarversion}/unifont.pcf.gz
+git add grub-tools-%{tarversion}
 git commit -m "After making subdirs"
 
 %build
+%{expand:%do_tools_build}
 %if 0%{with_efi_arch}
-%{expand:%do_primary_efi_build %%{grubefiarch} %%{grubefiname} %%{grubeficdname} %%{_target_platform} %%{efi_target_cflags} %%{efi_host_cflags} %{sb_ca} %{sb_cer} %{sb_key}}
+%{expand:%do_primary_efi_build %%{grubefiarch} %%{grubefiname} %%{grubeficdname} %%{_target_platform}}
 %endif
 %if 0%{with_alt_efi_arch}
-%{expand:%do_alt_efi_build %%{grubaltefiarch} %%{grubaltefiname} %%{grubalteficdname} %%{_alt_target_platform} %%{alt_efi_target_cflags} %%{alt_efi_host_cflags} %{sb_ca} %{sb_cer} %{sb_key}}
+%{expand:%do_alt_efi_build %%{grubaltefiarch} %%{grubaltefiname} %%{grubalteficdname} %%{_alt_target_platform}}
 %endif
 %if 0%{with_legacy_arch}
 %{expand:%do_legacy_build %%{grublegacyarch}}
@@ -1522,13 +1342,13 @@ git commit -m "After making subdirs"
 %{expand:%do_emu_build}
 %endif
 %if 0%{with_xen_arch}
-%{expand:%do_xen_build %%{grubxenarch} %%{_target_platform} %%{xen_target_cflags} %%{xen_host_cflags}}
+%{expand:%do_xen_build %%{grubxenarch} %%{_target_platform}}
 %endif
 %if 0%{with_xen_pvh_arch}
-%{expand:%do_xen_pvh_build %%{grubxenpvharch} %%{_target_platform} %%{xen_pvh_target_cflags} %%{xen_pvh_host_cflags}}
+%{expand:%do_xen_pvh_build %%{grubxenpvharch} %%{_target_platform}}
 %endif
 %ifarch ppc64le
-%{expand:%do_ieee1275_build_images %%{grublegacyarch} %{grubelfname} %{sb_cer} %{sb_key}}
+%{expand:%do_ieee1275_build_images %%{grublegacyarch} %{grubelfname}}
 %endif
 makeinfo --info --no-split -I docs -o docs/grub-dev.info \
 	docs/grub-dev.texi
@@ -1543,6 +1363,19 @@ makeinfo --html --no-split -I docs -o docs/grub.html \
 set -e
 rm -fr $RPM_BUILD_ROOT
 
+%if 0%{with_efi_arch}
+%{expand:%do_platform_install %%{grubefiarch}}
+%endif
+%if 0%{with_legacy_arch}
+%{expand:%do_platform_install %%{grublegacyarch}}
+%endif
+%if 0%{with_xen_arch}
+%{expand:%do_platform_install %%{grubxenarch}}
+%endif
+%if 0%{with_xen_pvh_arch}
+%{expand:%do_platform_install %%{grubxenpvharch}}
+%endif
+%{expand:%do_tools_install}
 %do_common_install
 %if 0%{with_efi_arch}
 %{expand:%do_efi_install %%{grubefiarch} %%{grubefiname} %%{grubeficdname}}
@@ -1814,7 +1647,7 @@ fi
 %{_sbindir}/grub2-install
 %exclude %{_datarootdir}/grub/themes
 %exclude %{_datarootdir}/grub/*.h
-%{_datarootdir}/bash-completion/completions/grub
+%{_datarootdir}/bash-completion/completions/grub*
 %{_sbindir}/grub2-mkconfig
 %{_sbindir}/grub2-switch-to-blscfg
 %{_sbindir}/grub2-reboot
@@ -1822,6 +1655,7 @@ fi
 %{_bindir}/grub2-menulst2cfg
 %{_bindir}/grub2-mkimage
 %{_bindir}/grub2-mkrelpath
+%{_bindir}/grub2-protect
 %{_bindir}/grub2-script-check
 %{_libexecdir}/grub2
 %{_datadir}/man/man?/*

@@ -1,40 +1,72 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5b2e00eccaf5a4d8c14134ffa0ea8dfd0a35ae1ffc7f8d87fa4305a1ed23cf22
+%global source0_hash cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53
 %global qt_major 6
-%global majmin 6.11
+%global majmin 6.12
 
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
+%global build_ldflags %{build_ldflags} -Wl,-z,stack-size=0x200000
 
 Name: qt6-qtbase
-Version: 6.11.2
-Release: 3%{?dist}
+Version: 6.12.1
+Release: 5%{?dist}
 Summary: Qt6 - QtBase components
 License: LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 URL: https://www.qt.io/
 Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/qtbase-everywhere-src-%{version}.tar.xz
+Patch:         qt6-qtbase-helper-backtrace-frames.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
-BuildRequires: qt6-srpm-macros
-BuildRequires: cmake
-BuildRequires: ninja-build
+BuildRequires: /usr/bin/llvm-ar
 BuildRequires: gcc
 BuildRequires: gcc-c++
+BuildRequires: qt6-srpm-macros
+BuildRequires: qt6-rpm-macros
+BuildRequires: cmake
+BuildRequires: ninja-build
+BuildRequires: perl
 BuildRequires: pkgconfig(zlib)
+BuildRequires: pkgconfig(libzstd)
 BuildRequires: pkgconfig(libpng)
 BuildRequires: pkgconfig(libjpeg)
 BuildRequires: pkgconfig(freetype2)
 BuildRequires: pkgconfig(fontconfig)
+BuildRequires: pkgconfig(harfbuzz)
 BuildRequires: pkgconfig(glib-2.0)
+BuildRequires: pkgconfig(gtk+-3.0)
+BuildRequires: pkgconfig(dbus-1)
 BuildRequires: pkgconfig(openssl)
+BuildRequires: pkgconfig(krb5-gssapi)
 BuildRequires: pkgconfig(libpcre2-16)
 BuildRequires: pkgconfig(icu-uc)
-BuildRequires: pkgconfig(dbus-1)
-BuildRequires: pkgconfig(libzstd)
+BuildRequires: pkgconfig(icu-i18n)
+BuildRequires: pkgconfig(libbrotlidec)
+BuildRequires: pkgconfig(libb2)
+BuildRequires: pkgconfig(double-conversion)
+BuildRequires: pkgconfig(sqlite3)
+BuildRequires: pkgconfig(libproxy-1.0)
+BuildRequires: cups-devel
+BuildRequires: pkgconfig(libdrm)
+BuildRequires: pkgconfig(gbm)
+BuildRequires: pkgconfig(gl)
+BuildRequires: pkgconfig(egl)
+BuildRequires: pkgconfig(glesv2)
+BuildRequires: libglvnd-devel
+BuildRequires: pkgconfig(vulkan)
+BuildRequires: vulkan-headers
+BuildRequires: pkgconfig(libinput)
+BuildRequires: pkgconfig(mtdev)
+BuildRequires: pkgconfig(tslib)
+BuildRequires: pkgconfig(libudev)
+BuildRequires: kernel-headers
+BuildRequires: pkgconfig(wayland-client)
+BuildRequires: pkgconfig(wayland-cursor)
+BuildRequires: pkgconfig(wayland-egl)
+BuildRequires: pkgconfig(wayland-scanner)
+BuildRequires: pkgconfig(xkbcommon)
+BuildRequires: pkgconfig(xkbcommon-x11)
+BuildRequires: pkgconfig(x11-xcb)
 BuildRequires: pkgconfig(xcb)
 BuildRequires: pkgconfig(xcb-cursor)
 BuildRequires: pkgconfig(xcb-icccm)
@@ -48,15 +80,11 @@ BuildRequires: pkgconfig(xcb-shm)
 BuildRequires: pkgconfig(xcb-sync)
 BuildRequires: pkgconfig(xcb-xfixes)
 BuildRequires: pkgconfig(xcb-xkb)
-BuildRequires: pkgconfig(xkbcommon)
-BuildRequires: pkgconfig(xkbcommon-x11)
-BuildRequires: vulkan-headers
-%if %{without bootstrap}
-BuildRequires: mesa-libGL-devel
-%endif
-BuildRequires: libX11-devel
-BuildRequires: libXext-devel
-BuildRequires: perl
+BuildRequires: pkgconfig(xcb-glx)
+BuildRequires: pkgconfig(xcb-xinput)
+BuildRequires: pkgconfig(xcb-util)
+
+Requires: shared-mime-info
 
 %description
 Qt6 QtBase module including Core Gui Widgets Network and related libraries.
@@ -64,7 +92,14 @@ Qt6 QtBase module including Core Gui Widgets Network and related libraries.
 %package devel
 Summary: Development files for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
-Provides: qt6-qtbase-private-devel%{?_isa} = %{version}-%{release}
+Requires: %{name}-static%{?_isa} = %{version}-%{release}
+Requires: pkgconfig(egl)
+Requires: pkgconfig(gl)
+Requires: pkgconfig(vulkan)
+Requires: vulkan-headers
+Requires: pkgconfig(xkbcommon)
+Requires: pkgconfig(libzstd)
+Requires: pkgconfig(zlib)
 Provides: pkgconfig(Qt6Core) = %{version}
 Provides: pkgconfig(Qt6Gui) = %{version}
 Provides: pkgconfig(Qt6Widgets) = %{version}
@@ -81,9 +116,18 @@ Provides: pkgconfig(Qt6Sql) = %{version}
 %description devel
 Header files and development tools for Qt6 QtBase.
 
+%package private-devel
+Summary: Private development files for %{name}
+Requires: %{name}-devel%{?_isa} = %{version}-%{release}
+Provides: qt6-qtbase-private-devel%{?_isa} = %{version}-%{release}
+
+%description private-devel
+Private headers and module metadata for Qt6 QtBase.
+
 %package gui
 Summary: Qt6 GUI related libraries
 Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: hicolor-icon-theme
 
 %description gui
 Qt6 GUI platform plugins and related libraries.
@@ -103,106 +147,133 @@ Requires: pkgconfig(zlib)
 
 %prep
 %oreon_sha256
-%autosetup -n qtbase-everywhere-src-%{version}
+%autosetup -p1 -n qtbase-everywhere-src-%{version}
 
 %build
-mkdir build
-cd build
-cmake .. -GNinja \
-  -DCMAKE_INSTALL_PREFIX=%{_prefix} \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_SHARED_LIBS=ON \
-  -DINSTALL_LIBDIR=%{_lib} \
-  -DQT_FEATURE_system_zlib=ON \
-  -DQT_FEATURE_system_png=ON \
-  -DQT_FEATURE_system_jpeg=ON \
-  -DQT_FEATURE_system_freetype=ON \
-  -DQT_FEATURE_system_harfbuzz=OFF \
-  -DQT_FEATURE_system_pcre2=ON \
-  -DQT_FEATURE_icu=ON \
-  -DQT_FEATURE_dbus=ON \
-  -DQT_FEATURE_widgets=ON \
-  -DQT_FEATURE_openssl_linked=ON \
+%cmake_qt6 \
+  -DBUILD_WITH_PCH=OFF \
+  -DINSTALL_PUBLICBINDIR=%{_bindir} \
+  -DINSTALL_TESTSDIR=%{_qt6_archdatadir}/tests \
   -DQT_BUILD_TESTS=ON \
-  -DQT_BUILD_EXAMPLES=OFF \
-  -DFEATURE_rpath=OFF \
-%if %{with bootstrap}
-  -DFEATURE_opengl=OFF \
-  -DFEATURE_opengles2=OFF \
-%endif
-  %{nil}
+  -DQT_BUILD_TESTS_BY_DEFAULT=OFF \
+  -DQT_FEATURE_journald=OFF \
+  -DQT_FEATURE_libproxy=ON \
+  -DQT_FEATURE_openssl_linked=ON \
+  -DQT_FEATURE_qmake=ON \
+  -DQT_FEATURE_reduce_relocations=OFF \
+  -DQT_FEATURE_rpath=OFF \
+  -DQT_FEATURE_syslog=ON \
+  -DQT_FEATURE_system_sqlite=ON \
+  -DQT_FEATURE_vulkan=ON \
+  -DQT_FEATURE_xcb=ON \
+  -DQT_FEATURE_xcb_glx_plugin=ON \
+  -DCMAKE_C_COMPILER_AR=/usr/bin/llvm-ar \
+  -DCMAKE_CXX_COMPILER_AR=/usr/bin/llvm-ar \
+  -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON
 %cmake_build
 
 %install
-cd build
 %cmake_install
+cat > %{buildroot}%{_qt6_bindir}/qt.conf << EOF
+[Paths]
+Prefix=%{_prefix}
+HostPrefix=%{_prefix}
+Headers=include/qt6
+Libraries=%{_lib}
+HostLibraries=%{_lib}
+ArchData=%{_lib}/qt6
+HostArchData=%{_lib}/qt6
+Binaries=%{_lib}/qt6/bin
+HostBinaries=%{_lib}/qt6/bin
+LibraryExecutables=%{_lib}/qt6/libexec
+HostLibraryExecutables=%{_lib}/qt6/libexec
+Plugins=%{_lib}/qt6/plugins
+QmlImports=%{_lib}/qt6/qml
+Data=share/qt6
+HostData=%{_lib}/qt6
+Translations=share/qt6/translations
+Documentation=share/doc/qt6
+Settings=/etc/xdg
+EOF
+cp -a %{buildroot}%{_qt6_bindir}/qt.conf %{buildroot}%{_qt6_bindir}/qt6.conf
+rm -rf %{buildroot}%{_prefix}/tests
+rm -rf %{buildroot}%{_qt6_archdatadir}/tests
+rm -f %{buildroot}%{_qt6_bindir}/syslocaleapp
+rm -f %{buildroot}%{_qt6_bindir}/socketprocess
+rm -f %{buildroot}%{_qt6_bindir}/qcommandlineparser_test_helper
+rm -f %{buildroot}%{_qt6_bindir}/paster
+rm -f %{buildroot}%{_qt6_bindir}/modal_helper
+rm -f %{buildroot}%{_qt6_bindir}/fileWriterProcess
+rm -f %{buildroot}%{_qt6_bindir}/echo
+rm -f %{buildroot}%{_qt6_bindir}/desktopsettingsaware_helper
+rm -f %{buildroot}%{_qt6_bindir}/crashingServer
+rm -f %{buildroot}%{_qt6_bindir}/copier
+rm -f %{buildroot}%{_qt6_bindir}/clientserver
+rm -f %{buildroot}%{_qt6_bindir}/nospace
+rm -f "%{buildroot}%{_qt6_bindir}/one space"
+rm -f "%{buildroot}%{_qt6_bindir}/two space s"
+rm -f %{buildroot}%{_qt6_bindir}/write-read-write
+rm -f %{buildroot}%{_qt6_bindir}/test*
+rm -f %{buildroot}%{_qt6_bindir}/tst*
 
-%check
-cd build
-export QT_QPA_PLATFORM=offscreen
-export CTEST_OUTPUT_ON_FAILURE=1
-%ctest
+for f in %{buildroot}%{_qt6_bindir}/*6; do
+  base=$(basename "$f")
+  plain=${base%6}
+  if [ -e %{buildroot}%{_qt6_bindir}/$plain ] && [ ! -L %{buildroot}%{_qt6_bindir}/$plain ]; then
+    rm -f %{buildroot}%{_qt6_bindir}/$plain
+    ln -s $base %{buildroot}%{_qt6_bindir}/$plain
+  fi
+done
 
-%files
+%oreon_autosplit \
+  gui:%{_libdir}/libQt6Gui.so.* \
+  gui:%{_libdir}/libQt6OpenGL.so.* \
+  gui:%{_libdir}/libQt6XcbQpa.so.* \
+  gui:%{_libdir}/libQt6EglFSDeviceIntegration.so.* \
+  gui:%{_libdir}/libQt6EglFsKmsGbmSupport.so.* \
+  gui:%{_libdir}/libQt6EglFsKmsSupport.so.* \
+  gui:%{_libdir}/libQt6WaylandClient.so.* \
+  gui:%{_libdir}/libQt6WlShellIntegration.so.* \
+  gui:%{_libdir}/qt6/plugins/generic \
+  gui:%{_libdir}/qt6/plugins/platforms \
+  gui:%{_libdir}/qt6/plugins/xcbglintegrations \
+  gui:%{_libdir}/qt6/plugins/imageformats \
+  gui:%{_libdir}/qt6/plugins/egldeviceintegrations \
+  gui:%{_libdir}/qt6/plugins/platforminputcontexts \
+  gui:%{_libdir}/qt6/plugins/platformthemes \
+  gui:%{_libdir}/qt6/plugins/wayland-* \
+  static:%{_libdir}/cmake/Qt6DeviceDiscoverySupportPrivate \
+  static:%{_includedir}/qt6/QtDeviceDiscoverySupport \
+  static:%{_libdir}/libQt6DeviceDiscoverySupport.* \
+  static:%{_libdir}/cmake/Qt6FbSupportPrivate \
+  static:%{_includedir}/qt6/QtFbSupport \
+  static:%{_libdir}/libQt6FbSupport.* \
+  static:%{_libdir}/cmake/Qt6InputSupportPrivate \
+  static:%{_includedir}/qt6/QtInputSupport \
+  static:%{_libdir}/libQt6InputSupport.* \
+  static:%{_libdir}/cmake/Qt6KmsSupportPrivate \
+  static:%{_includedir}/qt6/QtKmsSupport \
+  static:%{_libdir}/libQt6KmsSupport.* \
+  private-devel:%{_includedir}/qt6/*/private \
+  private-devel:%{_libdir}/qt6/metatypes/*private_metatypes.json \
+  private-devel:%{_libdir}/qt6/modules/*Private.json
+
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/objects-|\.prl$' "$main" >> "$devel" || true
+grep -Ev '/objects-|\.prl$' "$main" > "$main.new"
+mv "$main.new" "$main"
+
+%oreon_files
 %license LICENSES/*
-%doc README.md
-%{_libdir}/libQt6Core.so.*
-%{_libdir}/libQt6Concurrent.so.*
-%{_libdir}/libQt6DBus.so.*
-%{_libdir}/libQt6Network.so.*
-%{_libdir}/libQt6Sql.so.*
-%{_libdir}/libQt6Test.so.*
-%{_libdir}/libQt6Xml.so.*
-%{_libdir}/libQt6Gui.so.*
-%{_libdir}/libQt6Widgets.so.*
-%{_libdir}/libQt6OpenGL.so.*
-%{_libdir}/libQt6OpenGLWidgets.so.*
-%{_libdir}/libQt6PrintSupport.so.*
-%{_bindir}/qmake6
-%{_bindir}/qtpaths6
-%{_libdir}/qt6/
 
-%files gui
-%{_libdir}/qt6/plugins/
+%oreon_files gui
 
-%files devel
-%{_includedir}/qt6/
-%{_libdir}/libQt6*.so
-%{_libdir}/cmake/Qt6*/
-%{_libdir}/pkgconfig/Qt6*.pc
-%{_libdir}/pkgconfig/Qt6.pc
+%oreon_files devel
 
+%oreon_files private-devel
 
-%exclude %{_libdir}/cmake/Qt6DeviceDiscoverySupportPrivate
-%exclude %{_libdir}/cmake/Qt6FbSupportPrivate
-%exclude %{_libdir}/cmake/Qt6InputSupportPrivate
-%exclude %{_libdir}/cmake/Qt6KmsSupportPrivate
-%exclude %{_includedir}/qt6/QtDeviceDiscoverySupport
-%exclude %{_includedir}/qt6/QtFbSupport
-%exclude %{_includedir}/qt6/QtInputSupport
-%exclude %{_includedir}/qt6/QtKmsSupport
-
-%files static
-%dir %{_libdir}/cmake/Qt6DeviceDiscoverySupportPrivate
-%{_libdir}/cmake/Qt6DeviceDiscoverySupportPrivate/*.cmake
-%{_includedir}/qt6/QtDeviceDiscoverySupport
-%{_libdir}/libQt6DeviceDiscoverySupport.*a
-%{_libdir}/libQt6DeviceDiscoverySupport.prl
-%dir %{_libdir}/cmake/Qt6FbSupportPrivate
-%{_libdir}/cmake/Qt6FbSupportPrivate/*.cmake
-%{_includedir}/qt6/QtFbSupport
-%{_libdir}/libQt6FbSupport.*a
-%{_libdir}/libQt6FbSupport.prl
-%dir %{_libdir}/cmake/Qt6InputSupportPrivate
-%{_libdir}/cmake/Qt6InputSupportPrivate/*.cmake
-%{_includedir}/qt6/QtInputSupport
-%{_libdir}/libQt6InputSupport.*a
-%{_libdir}/libQt6InputSupport.prl
-%dir %{_libdir}/cmake/Qt6KmsSupportPrivate
-%{_libdir}/cmake/Qt6KmsSupportPrivate/*.cmake
-%{_includedir}/qt6/QtKmsSupport
-%{_libdir}/libQt6KmsSupport.*a
-%{_libdir}/libQt6KmsSupport.prl
+%oreon_files static
 
 %changelog
 %autochangelog

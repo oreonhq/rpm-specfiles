@@ -17,13 +17,15 @@ Source0:        https://ftp.samba.org/pub/cwrap/%{name}-%{version}.tar.gz
 Source1:        nss_wrapper-1.1.16.tar.gz.asc
 Source2:        nss_wrapper.keyring
 Patch0:         nwrap-fix-tests.patch
+Patch1:         nwrap-call-gethostname-symbol.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  gnupg2
-BuildRequires:  libcmocka-devel
+BuildRequires:  cmocka-devel
 BuildRequires:  perl-generators
+BuildRequires:  ninja-build
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Recommends:     cmake

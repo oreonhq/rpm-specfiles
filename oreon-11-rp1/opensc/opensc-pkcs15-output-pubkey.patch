@@ -1,0 +1,45 @@
+--- a/src/tools/pkcs15-init.c	2026-12-09 10:03:13.316663498 -0800
++++ b/src/tools/pkcs15-init.c	2026-12-09 10:03:13.317275556 -0800
+@@ -1809,6 +1809,7 @@
+ 
+ 	memset(&keygen_args, 0, sizeof(keygen_args));
+ 	keygen_args.pubkey_label = opt_pubkey_label;
++	keygen_args.pubkey_file = opt_outkey;
+ 
+ 	if ((r = init_prkeyargs(&keygen_args.prkey_args)) < 0)
+ 		return r;
+--- a/src/pkcs15init/pkcs15-init.h	2026-12-09 10:03:13.316806831 -0800
++++ b/src/pkcs15init/pkcs15-init.h	2026-12-09 10:03:13.317193998 -0800
+@@ -240,6 +240,7 @@
+ struct sc_pkcs15init_keygen_args {
+ 	struct sc_pkcs15init_prkeyargs prkey_args;
+ 	const char *                   pubkey_label;
++	const char *                   pubkey_file;
+ };
+ 
+ struct sc_pkcs15init_pubkeyargs {
+--- a/src/pkcs15init/pkcs15-lib.c	2026-12-09 10:03:13.316945981 -0800
++++ b/src/pkcs15init/pkcs15-lib.c	2026-12-09 10:03:13.317483249 -0800
+@@ -1633,6 +1633,22 @@
+ 	r = sc_pkcs15_encode_pubkey(ctx, pubkey, &object->content.value, &object->content.len);
+ 	LOG_TEST_GOTO_ERR(ctx, r, "Failed to encode public key");
+ 
++	if (keygen_args->pubkey_file && object->content.len) {
++		FILE *fp = fopen(keygen_args->pubkey_file, "wb");
++		size_t wr;
++
++		if (!fp) {
++			r = SC_ERROR_FILE_NOT_FOUND;
++			LOG_TEST_GOTO_ERR(ctx, r, "Failed to open public key output file");
++		}
++		wr = fwrite(object->content.value, 1, object->content.len, fp);
++		fclose(fp);
++		if (wr != object->content.len) {
++			r = SC_ERROR_INTERNAL;
++			LOG_TEST_GOTO_ERR(ctx, r, "Failed to write public key output file");
++		}
++	}
++
+ 	r = sc_pkcs15init_add_object(p15card, profile, SC_PKCS15_PRKDF, object);
+ 	LOG_TEST_GOTO_ERR(ctx, r, "Failed to add generated private key object");
+ 

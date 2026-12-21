@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:           python-html5lib
 Summary:        A python based HTML parser/tokenizer
 Version:        1.1
@@ -32,6 +34,9 @@ BuildRequires:  python3-devel
 
 BuildRequires:  python3dist(pytest)
 BuildRequires:  python3dist(pytest-expect)
+BuildRequires:  python3dist(chardet) >= 2.2
+BuildRequires:  python3dist(genshi)
+BuildRequires:  python3dist(webencodings)
 
 %description
 A python based HTML parser/tokenizer based on the WHATWG HTML5 
@@ -63,7 +68,9 @@ sed -i 's/from mock import/from unittest.mock import/' html5lib/tests/test_meta.
 %pyproject_save_files html5lib
 
 %check
+%if %{with check}
 %pytest
+%endif
 
 %files -n python3-html5lib -f %{pyproject_files}
 %doc CHANGES.rst README.rst

@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a10d1ab5baf2c74ba92e8c7cf313e691696c26bddfa6df00db795e48d70cd4ca
+%global source0_hash 2cabe10253005f55bf4bbc0ebb25c0964d66f7c4121ffa47853ff1e70ea1aa54
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -12,7 +12,7 @@
 %define _binaries_in_noarch_packages_terminate_build 0
 
 Name:		linux-firmware
-Version:	20261019
+Version:	20261124
 Release:	1%{?dist}
 Summary:	Firmware files used by the Linux kernel
 License:	GPL-1.0-or-later AND GPL-2.0-or-later AND MIT AND LicenseRef-Callaway-Redistributable-no-modification-permitted
@@ -328,76 +328,126 @@ rm -f libertas/usb8388_v5.bin*
 rm -f check_whence.py Makefile README
 popd
 
-FILEDIR=`pwd`
-pushd %{buildroot}/%{_firmwarepath}
-find . \! -type d > $FILEDIR/linux-firmware.files
-find . -type d | sed -e '/^.$/d' > $FILEDIR/linux-firmware.dirs
-popd
-sed -i -e 's:^./::' linux-firmware.{files,dirs}
-sed \
-	-i -e '/^a300_p/d' \
-	-i -e '/^amdgpu/d' \
-	-i -e '/^amdnpu/d' \
-	-i -e '/^amd/d' \
-	-i -e '/^amdtee/d' \
-	-i -e '/^amd-ucode/d' \
-	-i -e '/^ar3k/d' \
-	-i -e '/^ath6k/d' \
-	-i -e '/^ath9k_htc/d' \
-	-i -e '/^ath10k/d' \
-	-i -e '/^ath11k/d' \
-	-i -e '/^ath12k/d' \
-	-i -e '/^as102_data/d' \
-	-i -e '/^av7110/d' \
-	-i -e '/^brcm/d' \
-	-i -e '/^cirrus/d' \
-	-i -e '/^cmmb/d' \
-	-i -e '/^cypress/d' \
-	-i -e '/^dvb/d' \
-	-i -e '/^i915/d' \
-	-i -e '/^intel\/avs/d' \
-	-i -e '/^intel\/catpt/d' \
-	-i -e '/^intel\/IntcSST2.bin/d' \
-	-i -e '/^intel\/dsp_fw/d' \
-	-i -e '/^intel\/fw_sst/d' \
-	-i -e '/^intel\/ibt/d' \
-	-i -e '/^intel\/ipu/d' \
-	-i -e '/^intel\/ipu3/d' \
-	-i -e '/^intel\/irci_irci/d' \
-	-i -e '/^intel\/vpu/d' \
-	-i -e '/^intel\/vsc/d' \
-	-i -e '/^isdbt/d' \
-	-i -e '/^iwlwifi/d' \
-	-i -e '/^intel\/iwlwifi/d' \
-	-i -e '/^nvidia\/a/d' \
-	-i -e '/^nvidia\/g/d' \
-	-i -e '/^nvidia\/tu/d' \
-	-i -e '/^libertas/d' \
-	-i -e '/^liquidio/d' \
-	-i -e '/^mellanox/d' \
-	-i -e '/^mediatek/d' \
-	-i -e '/^mrvl\/prestera/d' \
-	-i -e '/^mrvl\/sd8787/d' \
-	-i -e '/^mt76/d' \
-	-i -e '/^netronome/d' \
-	-i -e '/^nxp/d' \
-	-i -e '/^qca/d' \
-	-i -e '/^qcom/d' \
-	-i -e '/^qed/d' \
-	-i -e '/^radeon/d' \
-	-i -e '/^rtl_bt/d' \
-	-i -e '/^rtlwifi/d' \
-	-i -e '/^rtw88/d' \
-	-i -e '/^rtw89/d' \
-	-i -e '/^sms1xxx/d' \
-	-i -e '/^tdmb/d' \
-	-i -e '/^ti-connectivity/d' \
-	-i -e '/^v4l-cx2/d' \
-	-i -e '/^xe/d' \
-	linux-firmware.{files,dirs}
-sed -i -e 's!^!/usr/lib/firmware/!' linux-firmware.{files,dirs}
-sed -i -e 's/^/"/;s/$/"/' linux-firmware.files
-sed -e 's/^/%%dir /' linux-firmware.dirs >> linux-firmware.files
+%oreon_autosplit \
+  'amd-gpu-firmware:%{_firmwarepath}/amdgpu' \
+  'amd-gpu-firmware:%{_firmwarepath}/amdnpu' \
+  'amd-gpu-firmware:%{_firmwarepath}/radeon' \
+  'intel-gpu-firmware:%{_firmwarepath}/i915' \
+  'intel-gpu-firmware:%{_firmwarepath}/xe' \
+  'intel-npu-firmware:%{_firmwarepath}/intel/vpu' \
+  'nvidia-gpu-firmware:%{_firmwarepath}/nvidia/a*' \
+  'nvidia-gpu-firmware:%{_firmwarepath}/nvidia/g*' \
+  'nvidia-gpu-firmware:%{_firmwarepath}/nvidia/tu*' \
+  'amd-ucode-firmware:%{_firmwarepath}/amd' \
+  'amd-ucode-firmware:%{_firmwarepath}/amdtee' \
+  'amd-ucode-firmware:%{_firmwarepath}/amd-ucode' \
+  'atheros-firmware:%{_firmwarepath}/ar3k' \
+  'atheros-firmware:%{_firmwarepath}/ath6k' \
+  'atheros-firmware:%{_firmwarepath}/ath9k_htc' \
+  'atheros-firmware:%{_firmwarepath}/ath10k' \
+  'atheros-firmware:%{_firmwarepath}/ath11k' \
+  'atheros-firmware:%{_firmwarepath}/ath12k' \
+  'atheros-firmware:%{_firmwarepath}/qca' \
+  'brcmfmac-firmware:%{_firmwarepath}/brcm' \
+  'brcmfmac-firmware:%{_firmwarepath}/cypress' \
+  'iwlegacy-firmware:%{_firmwarepath}/iwlwifi-3945-*.ucode*' \
+  'iwlegacy-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-3945-*.ucode*' \
+  'iwlegacy-firmware:%{_firmwarepath}/iwlwifi-4965-*.ucode*' \
+  'iwlegacy-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-4965-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/iwlwifi-1??-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-1??-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/iwlwifi-1000-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-1000-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/iwlwifi-20?0-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-20?0-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/iwlwifi-5??0-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-5??0-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/iwlwifi-60?0-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-60?0-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/iwlwifi-6000g2?-*.ucode*' \
+  'iwlwifi-dvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-6000g2?-*.ucode*' \
+  'iwlwifi-mld-firmware:%{_firmwarepath}/iwlwifi-bz-b0*9[7-9].ucode*' \
+  'iwlwifi-mld-firmware:%{_firmwarepath}/iwlwifi-bz-b0*1??.ucode*' \
+  'iwlwifi-mld-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*9[7-9].ucode*' \
+  'iwlwifi-mld-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*1??.ucode*' \
+  'iwlwifi-mld-firmware:%{_firmwarepath}/iwlwifi-gl-c0*9[7-9].ucode*' \
+  'iwlwifi-mld-firmware:%{_firmwarepath}/iwlwifi-gl-c0*1??.ucode*' \
+  'iwlwifi-mld-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*9[7-9].ucode*' \
+  'iwlwifi-mld-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*1??.ucode*' \
+  'iwlwifi-mld-firmware:%{_firmwarepath}/iwlwifi-sc*-a0-*' \
+  'iwlwifi-mld-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-sc*-a0-*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-316?-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-316?-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-726?-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-726?-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-7265D-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-7265D-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-8000C-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-8000C-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-8265-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-8265-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-9??0-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-9??0-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-cc-a0-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-cc-a0-*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-gl-c0*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-ma-b0*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-ma-b0*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-Qu*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-Qu*.ucode*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-ty-a0*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-ty-a0*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-so-a0*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-so-a0*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/iwlwifi-bz-b0*' \
+  'iwlwifi-mvm-firmware:%{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*' \
+  'iwlbluetooth-firmware:%{_firmwarepath}/intel/ibt*' \
+  'mrvlprestera-firmware:%{_firmwarepath}/mrvl/prestera' \
+  'libertas-firmware:%{_firmwarepath}/libertas' \
+  'libertas-firmware:%{_firmwarepath}/mrvl/sd8787*' \
+  'mt7xxx-firmware:%{_firmwarepath}/mediatek/mt76*' \
+  'mt7xxx-firmware:%{_firmwarepath}/mediatek/mt791*' \
+  'mt7xxx-firmware:%{_firmwarepath}/mediatek/mt7925' \
+  'mt7xxx-firmware:%{_firmwarepath}/mediatek/mt7927' \
+  'mt7xxx-firmware:%{_firmwarepath}/mediatek/mt7996' \
+  'mt7xxx-firmware:%{_firmwarepath}/mediatek/BT*' \
+  'mt7xxx-firmware:%{_firmwarepath}/mediatek/WIFI*' \
+  'mt7xxx-firmware:%{_firmwarepath}/mt76*' \
+  'mediatek-firmware:%{_firmwarepath}/mediatek' \
+  'nxpwireless-firmware:%{_firmwarepath}/nxp' \
+  'qcom-wwan-firmware:%{_firmwarepath}/qcom/sdx*' \
+  'qcom-accel-firmware:%{_firmwarepath}/qcom/aic100' \
+  'qcom-accel-firmware:%{_firmwarepath}/qcom/qdu100' \
+  'qcom-firmware:%{_firmwarepath}/a300_p*' \
+  'qcom-firmware:%{_firmwarepath}/qcom' \
+  'realtek-firmware:%{_firmwarepath}/rtl_bt' \
+  'realtek-firmware:%{_firmwarepath}/rtlwifi' \
+  'realtek-firmware:%{_firmwarepath}/rtw88' \
+  'realtek-firmware:%{_firmwarepath}/rtw89' \
+  'tiwilink-firmware:%{_firmwarepath}/ti-connectivity' \
+  'liquidio-firmware:%{_firmwarepath}/liquidio' \
+  'mlxsw_spectrum-firmware:%{_firmwarepath}/mellanox' \
+  'netronome-firmware:%{_firmwarepath}/netronome' \
+  'qed-firmware:%{_firmwarepath}/qed' \
+  'intel-vsc-firmware:%{_firmwarepath}/intel/ipu3-fw.bin*' \
+  'intel-vsc-firmware:%{_firmwarepath}/intel/irci_irci_ecr-master_20161208_0213_20170112_1500.bin*' \
+  'intel-vsc-firmware:%{_firmwarepath}/intel/ipu' \
+  'intel-vsc-firmware:%{_firmwarepath}/intel/vsc' \
+  'cirrus-audio-firmware:%{_firmwarepath}/cirrus' \
+  'intel-audio-firmware:%{_firmwarepath}/intel/avs' \
+  'intel-audio-firmware:%{_firmwarepath}/intel/catpt' \
+  'intel-audio-firmware:%{_firmwarepath}/intel/dsp_fw*' \
+  'intel-audio-firmware:%{_firmwarepath}/intel/fw_sst*' \
+  'intel-audio-firmware:%{_firmwarepath}/intel/IntcSST2.bin*' \
+  'dvb-firmware:%{_firmwarepath}/av7110' \
+  'dvb-firmware:%{_firmwarepath}/as102_data*' \
+  'dvb-firmware:%{_firmwarepath}/cmmb*' \
+  'dvb-firmware:%{_firmwarepath}/dvb*' \
+  'dvb-firmware:%{_firmwarepath}/isdbt*' \
+  'dvb-firmware:%{_firmwarepath}/sms1xxx*' \
+  'dvb-firmware:%{_firmwarepath}/tdmb*' \
+  'dvb-firmware:%{_firmwarepath}/v4l-cx2*'
 
 %pretrans -n nvidia-gpu-firmware -p <lua>
 path = "/usr/lib/firmware/nvidia/ad103"
@@ -453,290 +503,134 @@ if st and st.type == "directory" then
   end
 end
 
-%files -f linux-firmware.files
-%license LICENSES/*
-%dir %{_firmwarepath}
-
 %files whence
 %license LICENSE WHENCE
 
-%files -n amd-gpu-firmware
-%license LICENSES/LICENSE.radeon LICENSES/LICENSE.amdgpu LICENSES/LICENSE.amdnpu
-%{_firmwarepath}/amdgpu/
-%{_firmwarepath}/amdnpu/
-%{_firmwarepath}/radeon/
+%oreon_files
+%license LICENSES/*
+%dir %{_firmwarepath}
+%dir %{_firmwarepath}/updates
 
-%files -n intel-gpu-firmware
+%oreon_files -n amd-gpu-firmware
+%license LICENSES/LICENSE.radeon LICENSES/LICENSE.amdgpu LICENSES/LICENSE.amdnpu
+
+%oreon_files -n intel-gpu-firmware
 %license LICENSES/LICENSE.i915
 %license LICENSES/LICENSE.xe
-%{_firmwarepath}/i915/
-%{_firmwarepath}/xe/
 
-%files -n intel-npu-firmware
+%oreon_files -n intel-npu-firmware
 %license LICENSES/LICENSE.intel_vpu
-%dir %{_firmwarepath}/intel/vpu/
-%{_firmwarepath}/intel/vpu/*
+%dir %{_firmwarepath}/intel/vpu
 
-%files -n nvidia-gpu-firmware
+%oreon_files -n nvidia-gpu-firmware
 %license LICENSES/LICENCE.nvidia
-%dir %{_firmwarepath}/nvidia/
-%{_firmwarepath}/nvidia/a*
-%{_firmwarepath}/nvidia/g*
-%{_firmwarepath}/nvidia/tu*
+%dir %{_firmwarepath}/nvidia
 
-%files -n amd-ucode-firmware
+%oreon_files -n amd-ucode-firmware
 %license LICENSES/LICENSE.amd-ucode
-%{_firmwarepath}/amd/
-%{_firmwarepath}/amdtee/
-%{_firmwarepath}/amd-ucode/
 
-%files -n atheros-firmware
+%oreon_files -n atheros-firmware
 %license LICENSES/LICENCE.atheros_firmware
 %license LICENSES/LICENSE.QualcommAtheros_ar3k
 %license LICENSES/LICENSE.QualcommAtheros_ath10k
 %license LICENSES/LICENCE.open-ath9k-htc-firmware
 %license LICENSES/NOTICE.qca
-%{_firmwarepath}/ar3k/
-%{_firmwarepath}/ath6k/
-%{_firmwarepath}/ath9k_htc/
-%{_firmwarepath}/ath10k/
-%{_firmwarepath}/ath11k/
-%{_firmwarepath}/ath12k/
-%{_firmwarepath}/qca/
 
-%files -n brcmfmac-firmware
+%oreon_files -n brcmfmac-firmware
 %license LICENSES/LICENCE.broadcom_bcm43xx
 %license LICENSES/LICENCE.cypress
-%{_firmwarepath}/brcm/
-%{_firmwarepath}/cypress/
 
-%files -n iwlegacy-firmware
+%oreon_files -n iwlegacy-firmware
 %license LICENSES/LICENCE.iwlwifi_firmware
-%{_firmwarepath}/iwlwifi-3945-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-3945-*.ucode*
-%{_firmwarepath}/iwlwifi-4965-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-4965-*.ucode*
 
-%files -n iwlwifi-dvm-firmware
+%oreon_files -n iwlwifi-dvm-firmware
 %license LICENSES/LICENCE.iwlwifi_firmware
-%{_firmwarepath}/iwlwifi-1??-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-1??-*.ucode*
-%{_firmwarepath}/iwlwifi-1000-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-1000-*.ucode*
-%{_firmwarepath}/iwlwifi-20?0-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-20?0-*.ucode*
-%{_firmwarepath}/iwlwifi-5??0-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-5??0-*.ucode*
-%{_firmwarepath}/iwlwifi-60?0-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-60?0-*.ucode*
-%{_firmwarepath}/iwlwifi-6000g2?-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-6000g2?-*.ucode*
 
-%files -n iwlwifi-mvm-firmware
+%oreon_files -n iwlwifi-mvm-firmware
 %license LICENSES/LICENCE.iwlwifi_firmware
-%{_firmwarepath}/iwlwifi-316?-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-316?-*.ucode*
-%{_firmwarepath}/iwlwifi-726?-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-726?-*.ucode*
-%{_firmwarepath}/iwlwifi-7265D-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-7265D-*.ucode*
-%{_firmwarepath}/iwlwifi-8000C-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-8000C-*.ucode*
-%{_firmwarepath}/iwlwifi-8265-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-8265-*.ucode*
-%{_firmwarepath}/iwlwifi-9??0-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-9??0-*.ucode*
-%{_firmwarepath}/iwlwifi-cc-a0-*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-cc-a0-*.ucode*
-%{_firmwarepath}/iwlwifi-gl-c0*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*
-%{_firmwarepath}/iwlwifi-ma-b0*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-ma-b0*
-%{_firmwarepath}/iwlwifi-Qu*.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-Qu*.ucode*
-%{_firmwarepath}/iwlwifi-ty-a0*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-ty-a0*
-%{_firmwarepath}/iwlwifi-so-a0*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-so-a0*
-%{_firmwarepath}/iwlwifi-bz-b0*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*
-%exclude %{_firmwarepath}/iwlwifi-bz-b0*9[7-9].ucode*
-%exclude %{_firmwarepath}/iwlwifi-bz-b0*1??.ucode*
-%exclude %{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*9[7-9].ucode*
-%exclude %{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*1??.ucode*
-%exclude %{_firmwarepath}/iwlwifi-gl-c0*9[7-9].ucode*
-%exclude %{_firmwarepath}/iwlwifi-gl-c0*1??.ucode*
-%exclude %{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*9[7-9].ucode*
-%exclude %{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*1??.ucode*
 
-%files -n iwlwifi-mld-firmware
+%oreon_files -n iwlwifi-mld-firmware
 %license LICENSES/LICENCE.iwlwifi_firmware
-%{_firmwarepath}/iwlwifi-bz-b0*9[7-9].ucode*
-%{_firmwarepath}/iwlwifi-bz-b0*1??.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*9[7-9].ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-bz-b0*1??.ucode*
-%{_firmwarepath}/iwlwifi-gl-c0*9[7-9].ucode*
-%{_firmwarepath}/iwlwifi-gl-c0*1??.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*9[7-9].ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-gl-c0*1??.ucode*
-%{_firmwarepath}/iwlwifi-sc-a0-*1??.ucode*
-%{_firmwarepath}/intel/iwlwifi/iwlwifi-sc-a0-*1??.ucode*
 
-%files -n iwlbluetooth-firmware
+%oreon_files -n iwlbluetooth-firmware
 %license LICENSES/LICENCE.ibt_firmware
-%{_firmwarepath}/intel/ibt*
 
-%files -n libertas-firmware
+%oreon_files -n libertas-firmware
 %license LICENSES/LICENCE.Marvell LICENSES/LICENCE.OLPC
 %dir %{_firmwarepath}/libertas
 %dir %{_firmwarepath}/mrvl
-%{_firmwarepath}/libertas/*
-%{_firmwarepath}/mrvl/sd8787*
 
-%files -n mt7xxx-firmware
+%oreon_files -n mt7xxx-firmware
 %license LICENSES/LICENCE.mediatek
 %license LICENSES/LICENCE.ralink_a_mediatek_company_firmware
 %dir %{_firmwarepath}/mediatek
-%{_firmwarepath}/mediatek/mt76*
-%{_firmwarepath}/mediatek/mt791*
-%{_firmwarepath}/mediatek/mt7925/
-%{_firmwarepath}/mediatek/mt7927/
-%{_firmwarepath}/mediatek/mt7996/
-%{_firmwarepath}/mediatek/BT*
-%{_firmwarepath}/mediatek/WIFI*
-%{_firmwarepath}/mt76*
 
-%files -n nxpwireless-firmware
+%oreon_files -n nxpwireless-firmware
 %license LICENSES/LICENSE.nxp
 %dir %{_firmwarepath}/nxp
-%{_firmwarepath}/nxp/*
 
-%files -n qcom-wwan-firmware
+%oreon_files -n qcom-wwan-firmware
 %license LICENSES/LICENSE.qcom LICENSES/NOTICE.qcom
 %dir %{_firmwarepath}/qcom
-%{_firmwarepath}/qcom/sdx*/
 
-%files -n realtek-firmware
+%oreon_files -n realtek-firmware
 %license LICENSES/LICENCE.rtlwifi_firmware.txt
-%{_firmwarepath}/rtl_bt/
-%{_firmwarepath}/rtlwifi/
-%{_firmwarepath}/rtw88/
-%{_firmwarepath}/rtw89/
 
-%files -n tiwilink-firmware
+%oreon_files -n tiwilink-firmware
 %license LICENSES/LICENCE.ti-connectivity
-%dir %{_firmwarepath}/ti-connectivity/
-%{_firmwarepath}/ti-connectivity/*
+%dir %{_firmwarepath}/ti-connectivity
 
-%files -n liquidio-firmware
+%oreon_files -n liquidio-firmware
 %license LICENSES/LICENCE.cavium_liquidio
 %dir %{_firmwarepath}/liquidio
-%{_firmwarepath}/liquidio/*
 
-%files -n mrvlprestera-firmware
+%oreon_files -n mrvlprestera-firmware
 %license LICENSES/LICENCE.Marvell
 %dir %{_firmwarepath}/mrvl/prestera
-%{_firmwarepath}/mrvl/prestera/*
 
-%files -n mlxsw_spectrum-firmware
-%dir %{_firmwarepath}/mellanox/
-%{_firmwarepath}/mellanox/*
+%oreon_files -n mlxsw_spectrum-firmware
+%dir %{_firmwarepath}/mellanox
 
-%files -n netronome-firmware
+%oreon_files -n netronome-firmware
 %license LICENSES/LICENCE.Netronome
 %dir %{_firmwarepath}/netronome
-%{_firmwarepath}/netronome/*
 
-%files -n qcom-accel-firmware
+%oreon_files -n qcom-accel-firmware
 %license LICENSES/LICENSE.qcom LICENSES/NOTICE.qcom
 %dir %{_firmwarepath}/qcom
 %dir %{_firmwarepath}/qcom/aic100
 %dir %{_firmwarepath}/qcom/qdu100
-%{_firmwarepath}/qcom/aic100/*
-%{_firmwarepath}/qcom/qdu100/*
 
-%files -n qed-firmware
+%oreon_files -n qed-firmware
 %dir %{_firmwarepath}/qed
-%{_firmwarepath}/qed/*
 
-%files -n mediatek-firmware
+%oreon_files -n mediatek-firmware
 %license LICENSES/LICENCE.mediatek
 %dir %{_firmwarepath}/mediatek
-%{_firmwarepath}/mediatek/mt798?*
-%{_firmwarepath}/mediatek/mt8173/
-%{_firmwarepath}/mediatek/mt8183/
-%{_firmwarepath}/mediatek/mt8186/
-%{_firmwarepath}/mediatek/mt8188/
-%{_firmwarepath}/mediatek/mt8189/
-%{_firmwarepath}/mediatek/mt8192/
-%{_firmwarepath}/mediatek/mt8195/
-%{_firmwarepath}/mediatek/mt8196/
-%{_firmwarepath}/mediatek/sof/
-%{_firmwarepath}/mediatek/sof-tplg/
 
-%files -n qcom-firmware
+%oreon_files -n qcom-firmware
 %license LICENSES/LICENSE.qcom LICENSES/LICENSE.qcom_yamato LICENSES/NOTICE.qcom
 %dir %{_firmwarepath}/qcom
-%{_firmwarepath}/a300_p*
-%{_firmwarepath}/qcom/eliza/
-%{_firmwarepath}/qcom/glymur/
-%{_firmwarepath}/qcom/hawi/
-%{_firmwarepath}/qcom/kaanapali/
-%{_firmwarepath}/qcom/maili/
-%{_firmwarepath}/qcom/nord/
-%{_firmwarepath}/qcom/*.fw*
-%{_firmwarepath}/qcom/*.bin*
-%{_firmwarepath}/qcom/*.m*
-%{_firmwarepath}/qcom/apq*/
-%{_firmwarepath}/qcom/qcm*/
-%{_firmwarepath}/qcom/qcs*/
-%{_firmwarepath}/qcom/qrb*/
-%{_firmwarepath}/qcom/sa*/
-%{_firmwarepath}/qcom/shikra/
-%{_firmwarepath}/qcom/sc*/
-%{_firmwarepath}/qcom/sdm*/
-%{_firmwarepath}/qcom/sm*/
-%{_firmwarepath}/qcom/venus-*/
-%{_firmwarepath}/qcom/vpu*/
-%{_firmwarepath}/qcom/x1*/
 
-%files -n intel-vsc-firmware
+%oreon_files -n intel-vsc-firmware
 %license LICENSES/LICENSE.ivsc
-%dir %{_firmwarepath}/intel/ipu/
-%dir %{_firmwarepath}/intel/vsc/
-%{_firmwarepath}/intel/ipu3-fw.bin*
-%{_firmwarepath}/intel/irci_irci_ecr-master_20161208_0213_20170112_1500.bin*
-%{_firmwarepath}/intel/ipu/*
-%{_firmwarepath}/intel/vsc/*
+%dir %{_firmwarepath}/intel/ipu
+%dir %{_firmwarepath}/intel/vsc
 
-%files -n cirrus-audio-firmware
+%oreon_files -n cirrus-audio-firmware
 %license LICENSES/LICENSE.cirrus
 %dir %{_firmwarepath}/cirrus
-%{_firmwarepath}/cirrus/*
 
-%files -n intel-audio-firmware
+%oreon_files -n intel-audio-firmware
 %license LICENSES/LICENCE.adsp_sst LICENSES/LICENCE.IntcSST2
-%dir %{_firmwarepath}/intel/
-%dir %{_firmwarepath}/intel/avs/
-%dir %{_firmwarepath}/intel/catpt/
-%{_firmwarepath}/intel/avs/*
-%{_firmwarepath}/intel/catpt/*
-%{_firmwarepath}/intel/dsp_fw*
-%{_firmwarepath}/intel/fw_sst*
-%{_firmwarepath}/intel/IntcSST2.bin*
+%dir %{_firmwarepath}/intel
+%dir %{_firmwarepath}/intel/avs
+%dir %{_firmwarepath}/intel/catpt
 
-%files -n dvb-firmware
+%oreon_files -n dvb-firmware
 %license LICENSES/LICENSE.dib0700 LICENSES/LICENCE.it913x LICENSES/LICENCE.siano
 %license LICENSES/LICENCE.xc4000 LICENSES/LICENCE.xc5000 LICENSES/LICENCE.xc5000c
-%dir %{_firmwarepath}/av7110/
-%{_firmwarepath}/av7110/*
-%{_firmwarepath}/as102_data*
-%{_firmwarepath}/cmmb*
-%{_firmwarepath}/dvb*
-%{_firmwarepath}/isdbt*
-%{_firmwarepath}/sms1xxx*
-%{_firmwarepath}/tdmb*
-%{_firmwarepath}/v4l-cx2*
+%dir %{_firmwarepath}/av7110
 
 %changelog
 %autochangelog

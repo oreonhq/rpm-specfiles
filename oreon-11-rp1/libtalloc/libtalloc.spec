@@ -20,6 +20,7 @@ URL:             https://talloc.samba.org/
 Source0:        https://www.samba.org/ftp/talloc/talloc-%{version}.tar.gz
 Source1:        https://www.samba.org/ftp/talloc/talloc-%{version}.tar.asc
 Source2:        talloc.keyring
+Patch0:         talloc-2.5.0-lld-version-script.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: make
@@ -68,12 +69,11 @@ Development libraries for python3-talloc
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %(test -z "%{source2_key_fpr}" || { f="%{SOURCE2}"; test -f "$f" || { echo "oreon: missing Source2 key $f" >&2; exit 1; }; fpr=$(GNUPGHOME=$(mktemp -d); export GNUPGHOME; trap 'rm -rf "$GNUPGHOME"' EXIT; gpg --batch --with-colons --import-options show-only --import "$f" | awk -F: '/^fpr:/ {print toupper($10); exit}'); test "$fpr" = "%{source2_key_fpr}" || { echo "oreon: Source2 key fingerprint mismatch" >&2; exit 1; }; })
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+zcat %{SOURCE0} | %oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data -
 %autosetup -n talloc-%{version} -p1
+sed -i '/pytalloc_CObject_FromTallocPtr/d' ABI/pytalloc-util-*.sigs
 
 %build
-zcat %{SOURCE0} | gpgv2 --quiet --keyring %{SOURCE2} %{SOURCE1} -
-
 export PYTHONARCHDIR=%{python3_sitearch}
 %configure --disable-rpath \
            --disable-rpath-install \

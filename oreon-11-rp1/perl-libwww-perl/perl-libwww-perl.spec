@@ -38,8 +38,7 @@ BuildRequires:  perl(Encode::Locale)
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(HTML::Entities)
-BuildRequires:  perl(HTML::HeadParser) =>
-BuildRequires:  3.71
+BuildRequires:  perl(HTML::HeadParser) >= 3.71
 BuildRequires:  perl(HTTP::Config)
 BuildRequires:  perl(HTTP::Cookies) >= 6
 BuildRequires:  perl(HTTP::Date) >= 6
@@ -106,6 +105,10 @@ Requires:       perl(Net::HTTP) >= 6.18
 Requires:       perl(URI) >= 1.10
 Requires:       perl(URI::Escape)
 Requires:       perl(WWW::RobotRules) >= 6
+Provides:       perl(LWP) = %{version}
+Provides:       perl(LWP::Simple) = %{version}
+Provides:       perl(LWP::UserAgent) = %{version}
+Provides:       perl(LWP::RobotUA)
 Provides:       perl(LWP::Debug::TraceHTTP::Socket) = %{version}
 Provides:       perl(LWP::Protocol::http::Socket) = %{version}
 Provides:       perl(LWP::Protocol::http::SocketMethods) = %{version}

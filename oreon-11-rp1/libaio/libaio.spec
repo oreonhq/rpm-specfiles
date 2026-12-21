@@ -12,10 +12,14 @@ Version:        0.3.113
 Release:        1%{?dist}
 Summary:        Linux-native asynchronous I/O access library
 License:        LGPL-2.1-or-later
-URL:            https://pagure.io/libaio
-Source0:        http://ftp.de.debian.org/debian/pool/main/liba/libaio/libaio_%{version}.orig.tar.gz
+URL:            https://codeberg.org/jmoyer/libaio
+Source0:        https://codeberg.org/jmoyer/libaio/releases/download/libaio-%{version}/libaio-%{version}.tar.gz
+
+Patch0:         libaio-clang-harness.patch
+Patch1:         libaio-c99-designator.patch
 
 BuildRequires:  oreon-rpm-macros
+BuildRequires:  clang
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  glibc-devel
@@ -37,10 +41,10 @@ Headers and libraries for building against %{name}.
 %autosetup -n libaio-%{version} -p1
 
 %build
-%make_build -C src CFLAGS="%{optflags} -fPIC"
+%make_build -C src
 
 %install
-%make_install -C src prefix=%{_prefix} includedir=%{_includedir} libdir=%{_libdir}
+%make_install -C src prefix=%{buildroot}%{_prefix} includedir=%{buildroot}%{_includedir} libdir=%{buildroot}%{_libdir}
 
 %check
 %make_build -C harness partcheck

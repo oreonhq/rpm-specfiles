@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5e0c9681799ec2b1179a712506266fb01fb2491e94bd2dba942b72fdef797cfd
+%global source0_hash be13ec1de1b9362a1112913871f390abb0bc85a61ff239eea3929264ace10ad8
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@
 
 Summary: Qt6 - Qt Remote Objects
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: %{autorelease}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -37,8 +37,8 @@ BuildRequires: gcc-c++
 BuildRequires: gcc
 BuildRequires: ninja-build
 BuildRequires: qt6-rpm-macros
-BuildRequires: qt6-qtbase-devel >= %{version}
-BuildRequires: qt6-qtbase-private-devel
+BuildRequires: qt6-qtbase-private-devel >= %{version}
+BuildRequires: qt6-qtbase-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: qt6-qtdeclarative-devel
 BuildRequires: pkgconfig(xkbcommon) >= 0.5.0
@@ -74,48 +74,23 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %cmake_install
+rm -rf %{buildroot}%{_prefix}/tests
+%oreon_autosplit %{?examples:examples:%{_qt6_examplesdir}}
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" >> "$devel" || true
+grep -Ev '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" > "$main.new"
+mv "$main.new" "$main"
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
-%{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
-%{_qt6_libexecdir}/repc
-%{_qt6_libdir}/libQt6RemoteObjects.so.6*
-%{_qt6_libdir}/libQt6RemoteObjectsQml.so.6*
-%{_qt6_qmldir}/QtRemoteObjects/
 
-%files devel
-%{_qt6_headerdir}/QtRemoteObjects/
-%{_qt6_headerdir}/QtRepParser/
-%{_qt6_headerdir}/QtRemoteObjectsQml/
-%{_qt6_libdir}/libQt6RemoteObjects.so
-%{_qt6_libdir}/libQt6RemoteObjects.prl
-%{_qt6_libdir}/libQt6RemoteObjectsQml.prl
-%{_qt6_libdir}/libQt6RemoteObjectsQml.so
-%dir %{_qt6_libdir}/cmake/Qt6RemoteObjects/
-%dir %{_qt6_libdir}/cmake/Qt6RemoteObjectsPrivate/
-%dir %{_qt6_libdir}/cmake/Qt6RemoteObjectsQml
-%dir %{_qt6_libdir}/cmake/Qt6RemoteObjectsQmlPrivate/
-%dir %{_qt6_libdir}/cmake/Qt6RemoteObjectsTools
-%dir %{_qt6_libdir}/cmake/Qt6RepParser
-%{_qt6_libdir}/cmake/Qt6BuildInternals/StandaloneTests/QtRemoteObjectsTestsConfig.cmake
-%{_qt6_libdir}/cmake/Qt6Qml/QmlPlugins/*.cmake
-%{_qt6_libdir}/cmake/Qt6RemoteObjects/*.cmake
-%{_qt6_libdir}/cmake/Qt6RemoteObjectsPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6RemoteObjectsQml/*.cmake
-%{_qt6_libdir}/cmake/Qt6RemoteObjectsQmlPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6RemoteObjectsTools/*.cmake
-%{_qt6_libdir}/cmake/Qt6RepParser/*.cmake
-%{_qt6_archdatadir}/mkspecs/features/*
-%{_qt6_archdatadir}/mkspecs/modules/*
-%{_qt6_libdir}/qt6/metatypes/qt6*_metatypes.json
-%{_qt6_libdir}/qt6/modules/*.json
-%{_qt6_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
 %if 0%{?examples}
-%files examples
-%{_qt6_examplesdir}/
+%oreon_files examples
 %endif
 
 %changelog

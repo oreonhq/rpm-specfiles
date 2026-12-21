@@ -18,12 +18,14 @@ Source0:        https://github.com/dyne/frei0r/archive/v%{version}/frei0r-plugin
 Buildrequires:  cmake
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: cmake
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  gavl-devel >= 0.2.3
 BuildRequires:  libglvnd-devel
 BuildRequires:  opencv-devel >= 1.0.0
 BuildRequires:  cairo-devel >= 1.0.0
+BuildRequires:  ninja-build
 
 %description
 It is a minimalist plugin API for video sources and filters. The behavior of

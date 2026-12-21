@@ -1,0 +1,10 @@
+--- a/tc/Makefile
++++ b/tc/Makefile
+@@ -168,6 +168,7 @@
+ # we don't attempt to compile it before the header has
+ # been generated as part of the yacc step.
+ emp_ematch.lex.o: emp_ematch.tab.c
++.SECONDARY: emp_ematch.lex.c emp_ematch.tab.c emp_ematch.tab.h
+ 
+ ifneq ($(SHARED_LIBS),y)
+ 

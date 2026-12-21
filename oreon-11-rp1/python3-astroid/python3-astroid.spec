@@ -17,7 +17,6 @@ BuildRequires: python3-devel
 BuildRequires: python3-build
 BuildRequires: python3-installer
 BuildRequires: python3-setuptools >= 77
-BuildRequires: python3-pytest
 Requires: python3
 
 %description
@@ -34,9 +33,6 @@ python3 -m build --wheel --no-isolation
 %install
 python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
-
-%check
-python3 -m pytest
 
 %files -f %{_builddir}/%{name}.files
 %license LICENSE

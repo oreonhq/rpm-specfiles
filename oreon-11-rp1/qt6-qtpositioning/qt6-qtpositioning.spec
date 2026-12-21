@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d8cf15ad43a3b1520adac64cec5900028525cf75f01a4c82a0002e7ac1ae7499
+%global source0_hash 8d8a27660c52c45ad71ab552968c1b073912cd09a4eb864ef67b7d6133e74fef
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@
 
 Summary: Qt6 - Positioning component
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: %{autorelease}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -39,8 +39,8 @@ BuildRequires: gcc-c++
 BuildRequires: gcc
 BuildRequires: ninja-build
 BuildRequires: qt6-rpm-macros
-BuildRequires: qt6-qtbase-devel >= %{version}
-BuildRequires: qt6-qtbase-private-devel
+BuildRequires: qt6-qtbase-private-devel >= %{version}
+BuildRequires: qt6-qtbase-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: qt6-qtdeclarative-devel >= %{version}
 BuildRequires: qt6-qtserialport-devel >= %{version}
@@ -87,6 +87,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %cmake_install
+rm -rf %{buildroot}%{_prefix}/tests
 
 pushd %{buildroot}%{_qt6_libdir}
 for prl_file in libQt6*.prl ; do

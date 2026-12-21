@@ -1,0 +1,10 @@
+--- a/utils/unsf.c	2026-12-08 13:38:50.630506187 -0800
++++ b/utils/unsf.c	2026-12-08 13:38:50.606728628 -0800
+@@ -63,6 +63,7 @@
+ #include <stdio.h>
+ #include <string.h>
+ #include <stdlib.h>
++#include <ctype.h>
+ #include <unistd.h>
+ #include <math.h>
+ #include <sys/stat.h>

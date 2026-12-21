@@ -20,6 +20,7 @@ BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  cmake
 BuildRequires:  python3
+BuildRequires:  ninja-build
 
 %description
 Catch2 is mainly a unit testing framework for C++, but it also provides basic

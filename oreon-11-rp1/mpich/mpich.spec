@@ -14,11 +14,11 @@
 Summary:        A high-performance implementation of MPI
 Name:           mpich
 Version:        5.0.2
-Release:        %{autorelease}
+Release:        %{autorelease -b 2}
 License:        mpich2
 URL:            https://www.mpich.org/
 
-Source0:        https://www.mpich.org/static/downloads/%{version}/%{name}-%{version}.tar.gz
+Source0:        https://github.com/pmodels/mpich/releases/download/v%{version}/%{name}-%{version}.tar.gz
 Source1:        mpich.macros
 Source3:        mpich.pth.py3
 
@@ -141,6 +141,10 @@ CONFIGURE_OPTS=(
 %endif
         --with-yaksa
 )
+
+LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
+  -e 's/-flto=thin//g')
+export LDFLAGS
 
 %configure "${CONFIGURE_OPTS[@]}"               \
   FFLAGS="$FFLAGS -fallow-argument-mismatch"    \

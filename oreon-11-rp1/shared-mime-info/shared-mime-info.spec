@@ -11,7 +11,7 @@
 
 Name:           shared-mime-info
 Version:        2.5.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Shared MIME information database
 License:        GPL-2.0-or-later
 URL:            https://freedesktop.org/wiki/Software/shared-mime-info/
@@ -65,6 +65,12 @@ mv ../xdgmime-%{xdgmime_commit} subprojects/xdgmime
 if [ $1 -eq 0 ]; then
   /usr/bin/update-mime-database %{_datadir}/mime >/dev/null 2>&1 || :
 fi
+
+%transfiletriggerin -- %{_datadir}/mime
+/usr/bin/update-mime-database -n %{_datadir}/mime >/dev/null 2>&1 || :
+
+%transfiletriggerpostun -- %{_datadir}/mime
+/usr/bin/update-mime-database -n %{_datadir}/mime >/dev/null 2>&1 || :
 
 %files -f %{name}.lang
 %license COPYING

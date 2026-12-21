@@ -1,14 +1,10 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b66935dc7d775f36b1d36267ac69d3687decf2a2f191b86747622b152ea83e06
+%global source0_hash 1c53359c33b31347b4d7b00d3611463fe5e942cae3ec0fefe0d2fd413fd47368
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-
-%global date 20240202
-%global commit 2213b76712c8e08d885482d117f904d570c990aa
-%global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %bcond libdv 1
 
@@ -18,12 +14,14 @@
 
 Summary:    Library for reading and writing Quicktime files
 Name:       libquicktime
-Version:    1.2.4^%{date}git%{shortcommit}
+Version:    1.2.4
 Release:    1%{?dist}
 License:    GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:        http://libquicktime.sourceforge.net/
-Source0:    https://sourceforge.net/code-snapshots/git/l/li/libquicktime/git.git/libquicktime-git-%{commit}.zip
+Source0:    https://downloads.sourceforge.net/project/libquicktime/libquicktime/%{version}/libquicktime-%{version}.tar.gz
 Patch0:     %{name}-modern-c.patch
+Patch1:     %{name}-1.2.4-implicit-func-decl.patch
+Patch2:     %{name}-1.2.4-c23.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -48,6 +46,7 @@ BuildRequires:  libvorbis-devel
 BuildRequires:  libXaw-devel
 BuildRequires:  libXt-devel
 BuildRequires:  libXv-devel
+BuildRequires:  make
 %{?with_schroedinger:BuildRequires:  schroedinger-devel}
 
 %package utils
@@ -82,7 +81,7 @@ enhancements. This package contains development files for %{name}.
 
 %prep
 %oreon_sha256
-%autosetup -n %{name}-git-%{commit}
+%autosetup -n %{name}-%{version} -p1
 
 %build
 ./autogen.sh
@@ -102,42 +101,15 @@ sed -i.rpath 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 %install
 %make_install
 rm -v %{buildroot}%{_libdir}/%{name}{,/lqt_*}.la
-%find_lang %{name}
+%oreon_autosplit 'utils:%{_bindir}' 'utils:%{_mandir}/man1'
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
 %doc README TODO
-%{_libdir}/%{name}.so.0{,.*}
-%dir %{_libdir}/%{name}
-%{_libdir}/%{name}/lqt_audiocodec.so
-%{?with_libdv:%{_libdir}/%{name}/lqt_dv.so}
-%{_libdir}/%{name}/lqt_faad2.so
-%{_libdir}/%{name}/lqt_lame.so
-%{_libdir}/%{name}/lqt_mjpeg.so
-%{_libdir}/%{name}/lqt_png.so
-%{_libdir}/%{name}/lqt_rtjpeg.so
-%{?with_schroedinger:%{_libdir}/%{name}/lqt_schroedinger.so}
-%{_libdir}/%{name}/lqt_videocodec.so
-%{_libdir}/%{name}/lqt_vorbis.so
 
-%files utils
-%{?with_gtk2:%{_bindir}/libquicktime_config}
-%{_bindir}/lqt_transcode
-%{_bindir}/lqtplay
-%{_bindir}/lqtremux
-%{_bindir}/qt2text
-%{_bindir}/qtdechunk
-%{_bindir}/qtdump
-%{_bindir}/qtinfo
-%{_bindir}/qtrechunk
-%{_bindir}/qtstreamize
-%{_bindir}/qtyuv4toyuv
-%{_mandir}/man1/lqtplay.1*
+%oreon_files utils
 
-%files devel
-%{_includedir}/lqt/
-%{_libdir}/pkgconfig/libquicktime.pc
-%{_libdir}/%{name}.so
+%oreon_files devel
 
 %changelog
 %autochangelog

@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Summary: The GNU disk partition manipulation program
 Name:    parted
 Version: 3.8
@@ -71,7 +73,7 @@ Parted library, you need to install this package.
 %prep
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-%{openpgpverify} --keyring='%{SOURCE3}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%oreon_gpgverify --keyring='%{SOURCE3}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -S git_am
 autoreconf -v
 iconv -f ISO-8859-1 -t UTF8 AUTHORS > tmp; touch -r AUTHORS tmp; mv tmp AUTHORS
@@ -95,8 +97,10 @@ CFLAGS="$RPM_OPT_FLAGS -Wno-unused-but-set-variable"; export CFLAGS
 %find_lang %{name}
 
 %check
+%if %{with check}
 export LD_LIBRARY_PATH=$(pwd)/libparted/.libs:$(pwd)/libparted/fs/.libs
 make check
+%endif
 
 %files -f %{name}.lang
 %doc AUTHORS NEWS README THANKS

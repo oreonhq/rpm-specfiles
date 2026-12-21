@@ -25,6 +25,7 @@ BuildRequires: pkgconfig(libjpeg)
 BuildRequires: pkgconfig(libpng)
 %endif
 BuildRequires: pkgconfig(zlib)
+BuildRequires: liberation-fonts
 
 Provides: gd = %{version}-%{release}
 Provides: pkgconfig(libgd) = %{version}

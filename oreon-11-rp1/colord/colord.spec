@@ -217,6 +217,7 @@ touch $RPM_BUILD_ROOT%{_localstatedir}/lib/colord/storage.db
 %{_libdir}/libcolordprivate.so
 %{_libdir}/libcolorhug.so
 %{_libdir}/pkgconfig/colord.pc
+%{_libdir}/pkgconfig/colorhug.pc
 %{_datadir}/gir-1.0/*.gir
 %{_datadir}/vala/vapi/colord.vapi
 %{_datadir}/vala/vapi/colord.deps

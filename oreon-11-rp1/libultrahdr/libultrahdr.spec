@@ -27,6 +27,7 @@ BuildRequires:  cmake
 BuildRequires:  libjpeg-turbo-devel
 BuildRequires:  gtest-devel
 BuildRequires:  gmock-devel
+BuildRequires:  ninja-build
 
 Provides:       bundled(image_io)
 

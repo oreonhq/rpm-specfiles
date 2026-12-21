@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Javier Martinez Canillas <javierm@redhat.com>
 Date: Fri, 11 Jun 2021 12:10:45 +0200
-Subject: [PATCH 001/356] Revert "templates: Fix user-facing typo with an
+Subject: [PATCH 001/235] Revert "templates: Fix user-facing typo with an
  incorrect use of "it's""
 
 This reverts commit 722737630889607c3b5761f1f5a48f1674cd2821.

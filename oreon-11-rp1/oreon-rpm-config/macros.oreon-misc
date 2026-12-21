@@ -61,3 +61,6 @@ if data ~= "" then
   print(rpm.expand("--data='%{SOURCE" .. data ..  "}' "))
 end
 }
+
+# Location of the cups server-side helper directories
+%_cups_serverbin %{_prefix}/lib/cups

@@ -34,6 +34,7 @@ BuildRequires:  qt6-qttools-devel
 BuildRequires:  qt6-linguist
 BuildRequires:  make
 BuildRequires:  boost-devel
+BuildRequires:  ninja-build
 
 %description
 Cppcheck is a static analysis tool for C/C++ code. Unlike C/C++

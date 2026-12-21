@@ -28,6 +28,7 @@ BuildRequires:	pkgconfig(gobject-introspection-1.0)
 BuildRequires:	pkgconfig(libxml-2.0)
 BuildRequires:	pkgconfig(icu-i18n)
 BuildRequires:	pkgconfig(icu-uc)
+BuildRequires:	icu
 BuildRequires:	perl(Getopt::Std)
 BuildRequires:	perl(lib)
 BuildRequires:	python3
@@ -77,70 +78,51 @@ Development files needed for building things which link against %{name}-glib.
 
 %build
 %{cmake} \
-  -DUSE_INTEROPERABLE_VTIMEZONES:BOOL=true \
-  -DICAL_ALLOW_EMPTY_PROPERTIES:BOOL=true \
-  -DGOBJECT_INTROSPECTION:BOOL=true \
-  -DICAL_GLIB:BOOL=true \
-  -DICAL_GLIB_VAPI:BOOL=true \
-  -DSHARED_ONLY:BOOL=true
+  -DLIBICAL_GOBJECT_INTROSPECTION:BOOL=true \
+  -DLIBICAL_GLIB:BOOL=true \
+  -DLIBICAL_GLIB_VAPI:BOOL=true \
+  -DLIBICAL_JAVA_BINDINGS:BOOL=false \
+  -DLIBICAL_BUILD_TESTING:BOOL=true
 
 %cmake_build -j1
 
 %install
 %cmake_install
 
-rm %{buildroot}/%{_libexecdir}/libical/ical-glib-src-generator
-rm %{buildroot}/%{_libdir}/cmake/LibIcal/IcalGlibSrcGenerator.cmake
-rm %{buildroot}/%{_libdir}/cmake/LibIcal/IcalGlibSrcGenerator-noconfig.cmake
+rm -f %{buildroot}/%{_libexecdir}/libical/ical-glib-src-generator
+rm -f %{buildroot}/%{_libdir}/cmake/LibIcal/IcalGlibSrcGenerator.cmake
+rm -f %{buildroot}/%{_libdir}/cmake/LibIcal/IcalGlibSrcGenerator-noconfig.cmake
+
+%oreon_autosplit \
+  glib:%{_libdir}/libical-glib.so.* \
+  glib:%{_libdir}/girepository-1.0/ICalGLib* \
+  glib-devel:%{_libdir}/libical-glib.so \
+  glib-devel:%{_libdir}/pkgconfig/libical-glib.pc \
+  glib-devel:%{_includedir}/libical-glib/* \
+  glib-devel:%{_datadir}/gir-1.0/ICalGLib* \
+  glib-devel:%{_datadir}/vala/vapi/libical-glib* \
+  glib-doc:%{_datadir}/doc/libical-glib/* \
+  glib-doc:%{_datadir}/gtk-doc/html/libical-glib/*
 
 %check
 %ctest
 
 %ldconfig_scriptlets
 
-%files
-%doc README.md ReleaseNotes.txt THANKS
-%license LICENSE
-%{_libdir}/libical.so.3
-%{_libdir}/libical.so.%{version}
-%{_libdir}/libical_cxx.so.3
-%{_libdir}/libical_cxx.so.%{version}
-%{_libdir}/libicalss.so.3
-%{_libdir}/libicalss.so.%{version}
-%{_libdir}/libicalss_cxx.so.3
-%{_libdir}/libicalss_cxx.so.%{version}
-%{_libdir}/libicalvcal.so.3
-%{_libdir}/libicalvcal.so.%{version}
-%{_libdir}/girepository-1.0/ICal-3.0.typelib
+%oreon_files
+%doc README.md
+%license COPYING.LESSER.txt
+%license LICENSE.txt
 
-%files devel
-%doc doc/UsingLibical.md
-%{_libdir}/libical.so
-%{_libdir}/libical_cxx.so
-%{_libdir}/libicalss.so
-%{_libdir}/libicalss_cxx.so
-%{_libdir}/libicalvcal.so
-%{_libdir}/pkgconfig/libical.pc
-%{_libdir}/cmake/LibIcal/
-%{_includedir}/libical/
-%{_datadir}/gir-1.0/ICal-3.0.gir
+%oreon_files devel
 
 %ldconfig_scriptlets glib
 
-%files glib
-%{_libdir}/libical-glib.so.3
-%{_libdir}/libical-glib.so.%{version}
-%{_libdir}/girepository-1.0/ICalGLib-3.0.typelib
+%oreon_files glib
 
-%files glib-devel
-%{_libdir}/libical-glib.so
-%{_libdir}/pkgconfig/libical-glib.pc
-%{_includedir}/libical-glib/
-%{_datadir}/gir-1.0/ICalGLib-3.0.gir
-%{_datadir}/vala/vapi/libical-glib.vapi
+%oreon_files glib-devel
 
-%files glib-doc
-%{_datadir}/gtk-doc/html/%{name}-glib
+%oreon_files glib-doc
 
 %changelog
 %autochangelog

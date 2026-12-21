@@ -8,7 +8,7 @@
 
 Name: texi2html
 Version: 5.0
-Release: %{autorelease}
+Release: 1%{?dist}
 License: GPL-2.0-or-later AND LicenseRef-OFSFDL AND (CC-BY-SA-3.0 OR GPL-2.0-only)
 Summary: A highly customizable texinfo to HTML and other formats translator
 Source0: http://download.savannah.nongnu.org/releases/%{name}/%{name}-%{version}.tar.bz2
@@ -21,7 +21,7 @@ BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: autoconf
 BuildRequires: automake
-BuildBuildRequires: gettext
+BuildRequires: gettext
 BuildRequires: perl-generators
 BuildRequires: perl(Data::Dumper)
 BuildRequires: perl(Locale::Messages)

@@ -20,6 +20,7 @@ BuildRequires:  clang
 BuildRequires:  gcc
 BuildRequires:  python3-devel
 BuildRequires:  pkgconfig(gpgme) >= %{version}
+BuildRequires:  make
 
 %description
 Python bindings to the GPGME API of the GnuPG cryptography library.
@@ -50,7 +51,7 @@ mv src gpg
 %pyproject_save_files gpg
 
 %check
-ln -s build python3-gpg
+ln -s build python-gpg
 cd tests
 make check
 

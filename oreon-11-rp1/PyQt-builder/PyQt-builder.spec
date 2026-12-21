@@ -17,6 +17,8 @@ License:        BSD-2-Clause
 URL:            https://www.riverbankcomputing.com/software/pyqt/
 Source0:        %{pypi_source}
 BuildArch:      noarch
+Provides:       python3dist(pyqt-builder) = %{version}
+Provides:       python3-pyqt-builder = %{version}-%{release}
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel

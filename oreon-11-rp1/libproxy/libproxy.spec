@@ -32,6 +32,7 @@ BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  pkgconfig(libcurl)
 BuildRequires:  python3-devel
 BuildRequires:  pkgconfig(gsettings-desktop-schemas)
+BuildRequires:  vala
 
 %description
 libproxy offers the following features:

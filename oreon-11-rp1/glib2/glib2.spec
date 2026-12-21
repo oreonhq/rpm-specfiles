@@ -19,6 +19,7 @@ Source0:        https://download.gnome.org/sources/glib/2.90/glib-%{version}.tar
 Patch:        gnutls-hmac.patch
 
 Patch:        default-terminal.patch
+Patch:        glib-string-sign-conversion.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++

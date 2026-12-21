@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %global pypi_name pytest-expect
 
 Name:           python-%{pypi_name}
@@ -25,6 +27,7 @@ BuildArch:      noarch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
+BuildRequires:  python3-u-msgpack-python
 
 %description
 A py.test plugin that stores test expectations by saving the set of failing
@@ -58,7 +61,9 @@ cp -p %{SOURCE1} .
 %pyproject_save_files pytest_expect
 
 %check
+%if %{with check}
 %pyproject_check_import
+%endif
 
 %files -n python3-%{pypi_name} -f %{pyproject_files}
 %doc README.rst

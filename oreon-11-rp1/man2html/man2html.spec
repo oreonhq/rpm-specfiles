@@ -19,7 +19,7 @@ Summary:    Convert man pages to HTML - CGI scripts
 License:    GPL-2.0-or-later AND GPL-1.0-or-later AND man2html
 
 URL:        http://www.kapiti.co.nz/michael/vhman2html.html
-Source0:    http://primates.ximian.com/~flucifredi/man/man-%{version}%{posttag}.tar.gz
+Source0:    https://deb.debian.org/debian/pool/main/m/man2html/man2html_%{version}%{posttag}.orig.tar.gz
 Source1:    https://ftp.debian.org/debian/pool/main/m/man2html/man2html_%{version}%{posttag}-%{debian_release}.debian.tar.xz
 Source2:    man2html.conf
 
@@ -93,12 +93,13 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 
 %build
 CFLAGS="${CFLAGS:-%optflags} -std=gnu17" ; export CFLAGS ;
+export CC=%{__cc} BUILD_CC=%{__cc}
 
 ./configure -d +fhs
 make %{?_smp_mflags}
 
 cd debian/sources
-make %{?_smp_mflags}
+make %{?_smp_mflags} CC=%{__cc}
 
 %install
 make -C man2html DESTDIR=%{buildroot} install install-hman

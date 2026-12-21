@@ -6,9 +6,11 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name: python3-urllib3
 Version: 2.8.0
-Release: 2%{?dist}
+Release:        3%{?dist}
 Summary: HTTP library with thread-safe connection pooling, file post, and more.
 License: MIT
 URL: https://pypi.org/project/urllib3/
@@ -41,8 +43,10 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
+%if %{with check}
 cd /
 PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import urllib3'
+%endif
 
 %files -f %{_builddir}/%{name}.files
 

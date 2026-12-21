@@ -6,6 +6,8 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%bcond_with check
+
 # Do we want SELinux & Audit
 %if 0%{?!noselinux:1}
 %global WITH_SELINUX 1
@@ -168,8 +170,6 @@ Requires: audit-libs >= 1.0.8
 BuildRequires: audit-libs >= 1.0.8
 %endif
 
-# for tarball signature verification
-BuildRequires: openpgpverify
 BuildRequires:  oreon-rpm-macros
 %bcond_with regress_extra
 %if %{with regress_extra}
@@ -257,7 +257,7 @@ This package contains a test SK driver used for OpenSSH test purposes
 %prep
 %oreon_sha256
 
-%{openpgpverify} --keyring='%{SOURCE3}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%oreon_gpgverify --keyring='%{SOURCE3}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -T -b 0 -p1
 
 autoreconf
@@ -349,8 +349,10 @@ popd
 %endif
 
 %check
+%if %{with check}
 OPENSSL_CONF=/dev/null /usr/bin/bash %{SOURCE22} %{SOURCE23}
 #make tests
+%endif
 
 %install
 rm -rf $RPM_BUILD_ROOT

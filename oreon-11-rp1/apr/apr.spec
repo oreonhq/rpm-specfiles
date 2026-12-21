@@ -8,7 +8,7 @@
 
 Name: apr
 Version: 1.7.6
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Apache Portable Runtime library
 License: Apache-2.0
 URL: https://apr.apache.org/

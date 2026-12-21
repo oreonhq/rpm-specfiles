@@ -2,9 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash c9e2916ace8aad64cc13a0d233ee22317f2b9025b9cf3295249fa985cc7082e9
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
+
+%bcond_with check
 
 Name: python3-sphinxcontrib-htmlhelp
 Version: 2.1.0
@@ -21,9 +20,6 @@ BuildRequires: python3-build
 BuildRequires: python3-installer
 BuildRequires: python3-flit-core
 BuildRequires: python3-rpm-macros
-%if %{without bootstrap}
-BuildRequires: python3-sphinx
-%endif
 Requires: python3
 
 %description
@@ -41,7 +37,7 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
-%if %{without bootstrap}
+%if %{with check}
 cd /
 PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import sphinxcontrib.htmlhelp'
 %endif

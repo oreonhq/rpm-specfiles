@@ -92,7 +92,7 @@ Python.
 %prep
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-xzcat '%{SOURCE0}' | %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data=-
+xzcat '%{SOURCE0}' | %oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data -
 %autosetup -p1
 
 sed -r -i 's/\$\(LIBICU_LIBS\)/\0 -licuuc/' scrub/Makefile

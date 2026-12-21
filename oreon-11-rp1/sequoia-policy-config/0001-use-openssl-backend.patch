@@ -1,0 +1,229 @@
+--- a/Cargo.toml	2026-12-06 23:12:59.520588765 -0800
++++ b/Cargo.toml	2026-12-06 23:12:59.537270145 -0800
+@@ -79,7 +79,7 @@
+ [target."cfg(not(windows))".dev-dependencies.sequoia-openpgp]
+ version = "2.4.0"
+ features = [
+-    "crypto-nettle",
++    "crypto-openssl",
+     "__implicit-crypto-backend-for-tests",
+ ]
+ default-features = false
+--- a/Cargo.lock	2026-12-06 23:12:59.520565855 -0800
++++ b/Cargo.lock	2026-12-06 23:13:02.011410970 -0800
+@@ -56,6 +56,16 @@
+ ]
+ 
+ [[package]]
++name = "annotate-snippets"
++version = "0.11.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "710e8eae58854cdc1790fcb56cca04d712a17be849eeb81da2a724bf4bae2bc4"
++dependencies = [
++ "anstyle",
++ "unicode-width",
++]
++
++[[package]]
+ name = "anstyle"
+ version = "1.0.14"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -133,10 +143,13 @@
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895"
+ dependencies = [
++ "annotate-snippets",
+  "bitflags",
+  "cexpr",
+  "clang-sys",
+  "itertools 0.13.0",
++ "log",
++ "prettyplease",
+  "proc-macro2",
+  "quote",
+  "regex",
+@@ -542,22 +555,6 @@
+ checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+ 
+ [[package]]
+-name = "errno"
+-version = "0.3.14"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+-dependencies = [
+- "libc",
+- "windows-sys",
+-]
+-
+-[[package]]
+-name = "fastrand"
+-version = "2.4.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9f1f227452a390804cdb637b74a86990f2a7d7ba4b7d5693aac9b4dd6defd8d6"
+-
+-[[package]]
+ name = "ff"
+ version = "0.13.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -966,12 +963,6 @@
+ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+ 
+ [[package]]
+-name = "linux-raw-sys"
+-version = "0.12.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+-
+-[[package]]
+ name = "litemap"
+ version = "0.8.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1011,33 +1002,6 @@
+ checksum = "68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a"
+ 
+ [[package]]
+-name = "nettle"
+-version = "7.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2578a3627c28fefb60f1680e20e85f38bd8c8bf98c288b370489a573b0640907"
+-dependencies = [
+- "getrandom 0.4.3",
+- "libc",
+- "nettle-sys",
+- "thiserror",
+- "typenum",
+-]
+-
+-[[package]]
+-name = "nettle-sys"
+-version = "2.3.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f35502358aa77e598570bbf9a79ad19c4985a1bcd157b5d70197688dafca9b48"
+-dependencies = [
+- "bindgen",
+- "cc",
+- "libc",
+- "pkg-config",
+- "tempfile",
+- "vcpkg",
+-]
+-
+-[[package]]
+ name = "new_debug_unreachable"
+ version = "1.0.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1121,6 +1085,32 @@
+ checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
+ 
+ [[package]]
++name = "openssl-sys"
++version = "0.9.118"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
++dependencies = [
++ "bindgen",
++ "cc",
++ "libc",
++ "pkg-config",
++ "vcpkg",
++]
++
++[[package]]
++name = "ossl"
++version = "1.5.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f65b494167306ab30c2e8e3b3913f8d14a496aa4199633316105bfc72e4023b3"
++dependencies = [
++ "bindgen",
++ "cfg-if",
++ "libc",
++ "openssl-sys",
++ "pkg-config",
++]
++
++[[package]]
+ name = "parking_lot"
+ version = "0.12.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1259,6 +1249,16 @@
+ ]
+ 
+ [[package]]
++name = "prettyplease"
++version = "0.2.37"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
++dependencies = [
++ "proc-macro2",
++ "syn",
++]
++
++[[package]]
+ name = "proc-macro2"
+ version = "1.0.106"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1376,19 +1376,6 @@
+ ]
+ 
+ [[package]]
+-name = "rustix"
+-version = "1.1.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
+-dependencies = [
+- "bitflags",
+- "errno",
+- "libc",
+- "linux-raw-sys",
+- "windows-sys",
+-]
+-
+-[[package]]
+ name = "rustversion"
+ version = "1.0.22"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1455,10 +1442,10 @@
+  "lalrpop-util",
+  "libc",
+  "memsec",
+- "nettle",
+  "num-bigint-dig",
+  "num-integer",
+  "ocb3",
++ "ossl",
+  "rand_core 0.6.4",
+  "regex",
+  "regex-syntax",
+@@ -1686,19 +1673,6 @@
+ checksum = "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369"
+ 
+ [[package]]
+-name = "tempfile"
+-version = "3.27.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+-dependencies = [
+- "fastrand",
+- "getrandom 0.4.3",
+- "once_cell",
+- "rustix",
+- "windows-sys",
+-]
+-
+-[[package]]
+ name = "term"
+ version = "1.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1795,6 +1769,12 @@
+ checksum = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+ 
+ [[package]]
++name = "unicode-width"
++version = "0.2.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
++
++[[package]]
+ name = "unicode-xid"
+ version = "0.2.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"

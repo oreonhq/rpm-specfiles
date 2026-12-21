@@ -13,7 +13,7 @@ Name:           sdl12-compat
 Version:        1.2.76
 Release:        1%{?dist}
 Summary:        SDL 1.2 runtime compatibility library using SDL 2.0
-License:        Zlib AND (MIT-0 OR Unlicense OR CC0-1.0) AND MIT AND LicenseRef-Fedora-Public-Domain
+License:        Zlib AND (MIT-0 OR Unlicense OR CC0-1.0) AND MIT AND LicenseRef-Oreon-Public-Domain
 URL:            https://github.com/libsdl-org/sdl12-compat
 Source0:        %{url}/archive/release-%{version}/%{name}-%{version}.tar.gz
 Source1:        SDL_config.h
@@ -29,6 +29,7 @@ BuildRequires:  make
 BuildRequires:  SDL2-devel
 BuildRequires:  mesa-libGL-devel
 BuildRequires:  mesa-libGLU-devel
+BuildRequires:  ninja-build
 Obsoletes:      SDL < 1.2.15-49
 Conflicts:      SDL < 1.2.50
 Provides:       SDL = %{version}

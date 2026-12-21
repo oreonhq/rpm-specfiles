@@ -9,7 +9,7 @@
 
 Name: python3-installer
 Version: 1.1.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Library for installing Python wheels
 License: MIT
 URL: https://pypi.org/project/installer/
@@ -17,6 +17,7 @@ Source0: https://files.pythonhosted.org/packages/source/i/installer/installer-%{
 BuildArch: noarch
 Requires: python3
 Provides: python3dist(installer) = %{version}
+Provides: python3.15dist(installer) = %{version}
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: python3

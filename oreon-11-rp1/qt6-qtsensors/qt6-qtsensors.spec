@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 68c8e44dfb32e8e2182f63f5544c2f462089b1bb049574f1d504ee2648903119
+%global source0_hash 68965b9ad073c4f535cb6028858f0217cca320a7fca087005d85d7750caaf7fb
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@
 
 Summary: Qt6 - Sensors component
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: %{autorelease}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -39,8 +39,8 @@ BuildRequires: gcc-c++
 BuildRequires: gcc
 BuildRequires: ninja-build
 BuildRequires: qt6-rpm-macros
-BuildRequires: qt6-qtbase-devel >= %{version}
-BuildRequires: qt6-qtbase-private-devel
+BuildRequires: qt6-qtbase-private-devel >= %{version}
+BuildRequires: qt6-qtbase-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: qt6-qtdeclarative-devel >= %{version}
 BuildRequires: qt6-qtsvg-devel >= %{version}
@@ -82,6 +82,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %cmake_install
+rm -rf %{buildroot}%{_prefix}/tests
 
 pushd %{buildroot}%{_qt6_libdir}
 for prl_file in libQt6*.prl ; do

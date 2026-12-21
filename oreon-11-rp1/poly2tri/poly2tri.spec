@@ -48,7 +48,7 @@ mv AUTHORS.conv AUTHORS
 
 %build
 cd %{name}
-CFLAGS="%{optflags}" LDFLAGS="%{build_ldflags}" %make_build
+CFLAGS="%{optflags}" CXX="%{__cxx}" LDFLAGS="%{build_ldflags}" %make_build
 cd -
 
 %install
@@ -64,6 +64,7 @@ done
 cd %{name}
 make check \
   CFLAGS="%{optflags}" \
+  CXX="%{__cxx}" \
   LDFLAGS="%{build_ldflags}" \
   SMOKE_INCLUDE="-I%{buildroot}%{_includedir}" \
   SMOKE_LIBDIR="%{buildroot}%{_libdir}"

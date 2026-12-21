@@ -30,6 +30,7 @@ BuildRequires: hwloc-devel
 BuildRequires: python3-devel
 BuildRequires: %{py3_dist setuptools}
 BuildRequires: swig
+BuildRequires: ninja-build
 
 Provides: oneTBB = %{version}-%{release}
 
@@ -82,6 +83,7 @@ Python 3 TBB module.
 %pyproject_buildrequires -d python
 
 %build
+export LDFLAGS="$LDFLAGS -Wl,--undefined-version"
 export TBBROOT=$PWD
 export PYTHONPATH=$(sed "s,%{_prefix},$PWD/%{_vpath_builddir}/python/build," <<< %{python3_sitearch})
 %cmake \

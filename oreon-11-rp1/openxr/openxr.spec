@@ -38,6 +38,7 @@ BuildRequires:  pkgconfig(xcb-randr)
 BuildRequires:  pkgconfig(xcb-dri2)
 BuildRequires:  pkgconfig(xrandr)
 BuildRequires:  python3dist(jinja2)
+BuildRequires:  ninja-build
 
 %description
 OpenXR provides a vendor-neutral API for XR hardware, enabling portable

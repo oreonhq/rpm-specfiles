@@ -1,0 +1,28 @@
+Patch status: here forever(?)
+
+Ensure user flags are respected, and provide readelf path. Qt has
+a QT_FEATURE_webengine_pass_extra_flags option, but it does not
+handle every flags and may not work as expected for cross.
+
+(it also currently assigns CXXFLAGS to CPPFLAGS)
+
+File is processed twice for host(CBUILD) and target(CHOST), so it
+is better to use cmake's variables where possible rather than
+getenv (still subpar). Odds are cross is still completely broken
+for many reasons though.
+
+https://bugs.gentoo.org/652172
+--- a/src/host/BUILD.toolchain.gn.in
++++ b/src/host/BUILD.toolchain.gn.in
+@@ -7,6 +7,9 @@
+   ar = "@CMAKE_AR@"
+   nm = "@CMAKE_NM@"
+-  extra_cppflags = "@GN_EXTRA_CXX_FLAGS@"
+-  extra_cflags = "@GN_EXTRA_C_FLAGS@"
++  readelf = "@CMAKE_READELF@"
++  extra_cflags = "@CMAKE_C_FLAGS@"
++  extra_cppflags = getenv("CPPFLAGS")
++  extra_cxxflags = "@CMAKE_CXX_FLAGS@"
++  extra_ldflags = "@CMAKE_EXE_LINKER_FLAGS@"
+   toolchain_args = {
+     current_os = "@GN_OS@"

@@ -21,6 +21,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires:	ruby(release)
 BuildRequires:	rubygems-devel
 BuildRequires:	rubygem(minitest)
+BuildRequires:	rubygem(rdoc)
 BuildArch:	noarch
 
 %description

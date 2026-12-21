@@ -1,0 +1,123 @@
+--- a/Modules/_ssl.c	2026-12-03 10:03:24.628606012 +0100
++++ b/Modules/_ssl.c	2026-12-03 10:03:24.632682955 +0100
+@@ -591,8 +591,7 @@
+     self->handshake_done = 0;
+     Py_INCREF(sslctx);
+ 
+-    /* Make sure the SSL error state is initialized */
+-    (void) ERR_get_state();
++    /* ERR_get_state() was removed. Clearing the queue is enough. */
+     ERR_clear_error();
+ 
+     PySSL_BEGIN_ALLOW_THREADS
+@@ -956,18 +955,18 @@
+             goto fail;
+         }
+ 
+-        p = X509_EXTENSION_get_data(ext)->data;
++        p = ASN1_STRING_get0_data(X509_EXTENSION_get_data(ext));
+         if (method->it)
+             names = (GENERAL_NAMES*)
+               (ASN1_item_d2i(NULL,
+                              &p,
+-                             X509_EXTENSION_get_data(ext)->length,
++                             (long)ASN1_STRING_get_length(X509_EXTENSION_get_data(ext)),
+                              ASN1_ITEM_ptr(method->it)));
+         else
+             names = (GENERAL_NAMES*)
+               (method->d2i(NULL,
+                            &p,
+-                           X509_EXTENSION_get_data(ext)->length));
++                           (long)ASN1_STRING_get_length(X509_EXTENSION_get_data(ext))));
+ 
+         for(j = 0; j < sk_GENERAL_NAME_num(names); j++) {
+             /* get a rendering of each name in the set of names */
+@@ -1028,8 +1027,8 @@
+                     goto fail;
+                 }
+                 PyTuple_SET_ITEM(t, 0, v);
+-                v = PyString_FromStringAndSize((char *)ASN1_STRING_data(as),
+-                                               ASN1_STRING_length(as));
++                v = PyString_FromStringAndSize((char *)ASN1_STRING_get0_data(as),
++                                               (Py_ssize_t)ASN1_STRING_get_length(as));
+                 if (v == NULL) {
+                     Py_DECREF(t);
+                     goto fail;
+@@ -1173,8 +1172,9 @@
+             continue;
+         }
+         uri = ad->location->d.uniformResourceIdentifier;
+-        ostr = PyUnicode_FromStringAndSize((char *)uri->data,
+-                                           uri->length);
++        ostr = PyUnicode_FromStringAndSize(
++                (char *)ASN1_STRING_get0_data(uri),
++                (Py_ssize_t)ASN1_STRING_get_length(uri));
+         if (ostr == NULL) {
+             goto fail;
+         }
+@@ -1240,8 +1240,9 @@
+                 continue;
+             }
+             uri = gn->d.uniformResourceIdentifier;
+-            ouri = PyUnicode_FromStringAndSize((char *)uri->data,
+-                                               uri->length);
++            ouri = PyUnicode_FromStringAndSize(
++                    (char *)ASN1_STRING_get0_data(uri),
++                    (Py_ssize_t)ASN1_STRING_get_length(uri));
+             if (ouri == NULL)
+                 goto done;
+ 
+@@ -2189,24 +2190,21 @@
+         return NULL;
+ 
+     PySSL_BEGIN_ALLOW_THREADS
+-    if (proto_version == PY_SSL_VERSION_TLS1)
+-        ctx = SSL_CTX_new(TLSv1_method());
++    if (proto_version == PY_SSL_VERSION_TLS1
+ #if HAVE_TLSv1_2
+-    else if (proto_version == PY_SSL_VERSION_TLS1_1)
+-        ctx = SSL_CTX_new(TLSv1_1_method());
+-    else if (proto_version == PY_SSL_VERSION_TLS1_2)
+-        ctx = SSL_CTX_new(TLSv1_2_method());
++        || proto_version == PY_SSL_VERSION_TLS1_1
++        || proto_version == PY_SSL_VERSION_TLS1_2
+ #endif
++        || proto_version == PY_SSL_VERSION_TLS)
++        ctx = SSL_CTX_new(TLS_method());
+ #ifndef OPENSSL_NO_SSL3
+     else if (proto_version == PY_SSL_VERSION_SSL3)
+-        ctx = SSL_CTX_new(SSLv3_method());
++        proto_version = -1; /* SSLv3_method() was removed */
+ #endif
+ #ifndef OPENSSL_NO_SSL2
+     else if (proto_version == PY_SSL_VERSION_SSL2)
+-        ctx = SSL_CTX_new(SSLv2_method());
++        proto_version = -1;
+ #endif
+-    else if (proto_version == PY_SSL_VERSION_TLS)
+-        ctx = SSL_CTX_new(TLS_method());
+     else
+         proto_version = -1;
+     PySSL_END_ALLOW_THREADS
+@@ -2228,6 +2226,21 @@
+         return NULL;
+     }
+     self->ctx = ctx;
++#if OPENSSL_VERSION_NUMBER >= 0x10100000L
++    if (proto_version == PY_SSL_VERSION_TLS1) {
++        SSL_CTX_set_min_proto_version(ctx, TLS1_VERSION);
++        SSL_CTX_set_max_proto_version(ctx, TLS1_VERSION);
++    }
++#if HAVE_TLSv1_2
++    else if (proto_version == PY_SSL_VERSION_TLS1_1) {
++        SSL_CTX_set_min_proto_version(ctx, TLS1_1_VERSION);
++        SSL_CTX_set_max_proto_version(ctx, TLS1_1_VERSION);
++    } else if (proto_version == PY_SSL_VERSION_TLS1_2) {
++        SSL_CTX_set_min_proto_version(ctx, TLS1_2_VERSION);
++        SSL_CTX_set_max_proto_version(ctx, TLS1_2_VERSION);
++    }
++#endif
++#endif
+ #if HAVE_NPN
+     self->npn_protocols = NULL;
+ #endif

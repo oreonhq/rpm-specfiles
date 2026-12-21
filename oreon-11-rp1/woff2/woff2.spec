@@ -24,6 +24,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  clang
 BuildRequires:  brotli-devel >= 1.0
+BuildRequires:  ninja-build
 
 %description
 Web Open Font Format (WOFF) 2.0 is an update to the existing WOFF 1.0 with

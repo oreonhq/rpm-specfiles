@@ -95,7 +95,7 @@
 
 # Fortran compiler flags.  Makefiles use both FFLAGS and FCFLAGS as
 # the corresponding variable names.
-%build_fflags %{__build_flags_common} -I%{_fmoddir} %{?_distro_extra_fflags} %{?_pkg_extra_fflags}
+%build_fflags %(echo '%{__build_flags_common}' | sed -e 's!-flto=thin!!g' -e 's!--config=[^ ]*!!g') -I%{_fmoddir} %{?_distro_extra_fflags} %{?_pkg_extra_fflags}
 
 # Vala compiler flags. This is used to set VALAFLAGS.
 %build_valaflags -g
@@ -246,7 +246,7 @@ for k,_ in pairs(stripped_flags) do print(k .. " ") end
   done ; \
   [ "%_configure_libtool_hardening_hack" = 1 ] && [ x != "x%{_hardened_ldflags}" ] && \
       for i in $(find . -name ltmain.sh) ; do \
-        %{__sed} -i.backup -e 's~compiler_flags=$~compiler_flags="%{_hardened_ldflags}"~' $i \
+        %{__sed} -i.backup -e 's~compiler_flags=$~compiler_flags="%[ "%{toolchain}" == "clang" ? "-Wl,-z,now -fuse-ld=lld" : "%{_hardened_ldflags}" ]"~' $i \
       done
 
 %configure \
@@ -268,10 +268,9 @@ for k,_ in pairs(stripped_flags) do print(k .. " ") end
 	%{?_configure_use_runstatedir:$(grep -q "runstatedir=DIR" %{_configure} && echo '--runstatedir=%{_runstatedir}')} \\\
 	--sharedstatedir=%{_sharedstatedir} \\\
 	--mandir=%{_mandir} \\\
-	--infodir=%{_infodir} %{?*}
+	--infodir=%{_infodir}
 
-%make_build \
-  %{__make} %{_make_output_sync} %{?_smp_mflags} %{_make_verbose}
+%make_build %{__make} %{_make_output_sync} %{?_smp_mflags} %{_make_verbose}
 
 #==============================================================================
 # ---- Build policy macros.
@@ -359,8 +358,7 @@ for k,_ in pairs(stripped_flags) do print(k .. " ") end
 # from RPM spec files.
 
 %_hardening_gcc_cflags   -specs=/usr/lib/rpm/oreon/oreon-hardened-cc1
-%_hardening_clang_cflags --config=/usr/lib/rpm/oreon/oreon-hardened-clang.cfg
-%_hardening_cflags	 %{expand:%%{_hardening_%{toolchain}_cflags}} -fstack-protector-strong
+%_hardening_cflags	 %[ "%{toolchain}" == "gcc" ? "%{_hardening_gcc_cflags}" : "" ] -fstack-protector-strong
 
 # Have the linker generate errors instead of warnings for binaries that
 # contain memory regions with both write and execute permissions.
@@ -369,8 +367,7 @@ for k,_ in pairs(stripped_flags) do print(k .. " ") end
 
 # we don't escape symbols '~', '"', etc. so be careful when changing this
 %_hardening_gcc_ldflags   -specs=/usr/lib/rpm/oreon/oreon-hardened-ld %{?_hardened_linker_errors:%{_hardening_linker_errors}}
-%_hardening_clang_ldflags --config=/usr/lib/rpm/oreon/oreon-hardened-clang-ld.cfg
-%_hardening_ldflags	   -Wl,-z,now %{expand:%%{_hardening_%{toolchain}_ldflags}}
+%_hardening_ldflags	   -Wl,-z,now %[ "%{toolchain}" == "gcc" ? "%{_hardening_gcc_ldflags}" : "" ]
 
 # Harden packages by default.
 # Use "%undefine _hardened_build" to disable.
@@ -455,7 +452,7 @@ for k,_ in pairs(stripped_flags) do print(k .. " ") end
 # so we need to specify the right algorithm to use.
 %_build_id_flags	-Wl,--build-id=sha1
 
-%_general_options       -O3 %{?_lto_cflags} -fexceptions -g -grecord-gcc-switches -pipe
+%_general_options       -O3 %{?_lto_cflags} -g -grecord-gcc-switches -pipe
 %_warning_options       -Wall%[%__build_for_lang_any && "%toolchain" == "gcc" ? " -Wno-complain-wrong-lang" : ""]%[%__build_for_lang_c + %__build_for_lang_cxx ? " -Werror=format-security" : ""]%[%__build_for_lang_c && (%build_type_safety_c == 0) ? " -fpermissive" : ""]%[%__build_for_lang_c && (%build_type_safety_c == 1) ? " -Wno-error=int-conversion" : ""]%[%__build_for_lang_c && (%build_type_safety_c > 0 && %build_type_safety_c < 3) ? " -Wno-error=incompatible-pointer-types" : ""]
 %_preprocessor_defines  %{_fortify_level_flags} -Wp,-D_GLIBCXX_ASSERTIONS
 

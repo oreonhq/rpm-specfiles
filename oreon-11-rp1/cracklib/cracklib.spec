@@ -26,7 +26,7 @@ Source2: cracklib.default.zh_CN.po
 Source3: missing-words.gz
 
 BuildRequires: gcc
-BuildRequires: words, gettext
+BuildRequires: gettext
 BuildRequires: gettext-autopoint
 BuildRequires: zlib-devel
 Conflicts: cracklib-dicts < 2.8
@@ -61,7 +61,6 @@ for compiling applications which use cracklib.
 
 %package dicts
 Summary: The standard CrackLib dictionaries
-BuildRequires: words >= 2-13
 BuildRequires: make
 BuildRequires:  oreon-rpm-macros
 Requires: cracklib = %{version}-%{release}
@@ -73,6 +72,14 @@ which is normally put in /usr/share/dict/words. Cracklib-dicts also
 contains the utilities necessary for the creation of new dictionaries.
 
 If you are installing CrackLib, you should also install cracklib-dicts.
+
+
+%package words
+Summary: Word list for CrackLib and /usr/share/dict
+Provides: words = %{version}-%{release}
+
+%description words
+The official CrackLib word list, also installed as /usr/share/dict/words.
 
 %prep
 %oreon_sha256
@@ -109,6 +116,13 @@ make
 rm -f %{buildroot}%{dictdir}/cracklib-small
 sed s,/usr/lib/cracklib_dict,%{dictpath},g lib/crack.h > %{buildroot}%{_includedir}/crack.h
 ln -s cracklib-format %{buildroot}%{_sbindir}/mkdict
+
+install -d %{buildroot}%{_datadir}/dict
+gzip -dc %{SOURCE1} > %{buildroot}%{_datadir}/dict/linux.words
+chmod 0644 %{buildroot}%{_datadir}/dict/linux.words
+ln -sf linux.words %{buildroot}%{_datadir}/dict/words
+install -Dpm0644 %{SOURCE1} %{buildroot}%{dictdir}/cracklib-words-%{version}.gz
+
 # packer link removed as it clashes with hashicorp's packer binary.
 #ln -s cracklib-packer %{buildroot}/%{_sbindir}/packer
 touch %{buildroot}/top
@@ -164,6 +178,12 @@ make test DESTDIR=%{buildroot}
 %{_libdir}/cracklib_dict.*
 %{_sbindir}/mkdict
 
+
+
+%files words
+%{_datadir}/dict/linux.words
+%{_datadir}/dict/words
+%{dictdir}/cracklib-words-%{version}.gz
 
 %changelog
 %autochangelog

@@ -1,8 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c4b26b2c58295ad6f43176607d07a345f05d9770d53e7234299701b6956b3761
-%global source1_hash ea39044e69f843d4fff7617e9a98875a9e950f18b7233bfaac731ffc9ec48184
+%global source0_hash eb7d7d14c239117478f229cf174dc359fa2ba1e0817a7cb16277cc5251709f0f
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,8 +15,7 @@ License:        MIT
 URL:            https://gpuopen.com/advanced-media-framework/
 BuildArch:      noarch
 
-Source0:        %{name}-cleaned-%{version}.tar.gz
-Source1:        %{name}-tarball.sh
+Source0:        https://github.com/GPUOpen-LibrariesAndSDKs/AMF/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 %description
 A light-weight, portable multimedia framework that abstracts away most of the
@@ -51,8 +49,8 @@ that is available in the main %{name}-devel package in Markdown format.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1
+rm -rf Thirdparty
 
 %install
 mkdir -p %{buildroot}%{_includedir}/%{name}

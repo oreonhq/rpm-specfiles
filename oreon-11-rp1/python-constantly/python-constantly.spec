@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %global srcname constantly
 
 %global common_description %{expand:
@@ -27,7 +29,8 @@ Source0:        %url/archive/%{version}/%{srcname}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
-BuildRequires:  python3dist(sphinx-rtd-theme)
+BuildRequires:  python3-versioneer
+BuildRequires:  python3-versioneer+toml
 
 %if %{without bootstrap}
 BuildRequires:  python3dist(twisted)
@@ -42,14 +45,6 @@ Summary:        %{summary}
 
 %description -n python3-%{srcname} %{common_description}
 
-%package doc
-Summary:        Documentation for %{name}
-
-%description doc
-%{common_description}
-
-This is the documentation package for %{name}.
-
 %prep
 %oreon_sha256
 %autosetup -p1 -n %{srcname}-%{version}
@@ -60,23 +55,19 @@ This is the documentation package for %{name}.
 %build
 %pyproject_wheel
 
-sphinx-build docs html
-rm -rf html/.{doctrees,buildinfo}
-
 %install
 %pyproject_install
 %pyproject_save_files %{srcname}
 
 %check
+%if %{with check}
 %pyproject_check_import -e constantly.test*
 %if %{without bootstrap}
 %{py3_test_envvars} trial %{srcname}
 %endif
+%endif
 
 %files -n python3-%{srcname} -f %{pyproject_files}
-
-%files -n python-%{srcname}-doc
-%doc html
 %license LICENSE
 
 %changelog

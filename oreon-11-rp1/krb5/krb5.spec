@@ -91,7 +91,7 @@ BuildRequires: git
 
 # Enable compilation of optional tests
 BuildRequires: resolv_wrapper
-BuildRequires: libcmocka-devel
+BuildRequires: cmocka-devel
 %bcond_with opensc
 %if %{with opensc}
 BuildRequires: opensc

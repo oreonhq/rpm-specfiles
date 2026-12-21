@@ -1,4 +1,4 @@
-CXX = g++
+CXX ?= g++
 CFLAGS ?= -O2 -g -pipe -Wall
 
 LIBS = -lGL

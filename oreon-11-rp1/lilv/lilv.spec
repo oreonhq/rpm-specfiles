@@ -30,8 +30,6 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires:  gnupg2
 BuildRequires:  meson
-BuildRequires:  doxygen
-BuildRequires:  graphviz
 BuildRequires:  pkgconfig(sord-0) >= 0.16.16
 BuildRequires:  pkgconfig(sratom-0) >= 0.6.10
 BuildRequires:  pkgconfig(lv2) >= 1.18.2
@@ -39,9 +37,6 @@ BuildRequires:  pkgconfig(python3)
 BuildRequires:  pkgconfig(serd-0) >= 0.30.10
 BuildRequires:  pkgconfig(sndfile) >= 1.0.0
 BuildRequires:  pkgconfig(zix-0) >= 0.6.0
-BuildRequires:  python3-sphinx
-BuildRequires:  python3-sphinx_lv2_theme
-BuildRequires:  python3-sphinxygen
 
 Requires:       lv2 >= 1.18.2
 
@@ -91,20 +86,16 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %autosetup -p1
 
 %build
-%meson
+%meson -Ddocs=disabled
 %meson_build
 
 %install
 %meson_install
 
-install -d %{buildroot}%{_docdir}/%{name}
-mv %{buildroot}%{_docdir}/%{name}-%{maj} %{buildroot}%{_docdir}/%{name}
-
 %check
 %meson_test
 
 %files
-%exclude %{_pkgdocdir}/%{name}-%{maj}/
 %{_bindir}/lv2info
 %{_bindir}/lv2ls
 %{_bindir}/lv2bench
@@ -121,7 +112,6 @@ mv %{buildroot}%{_docdir}/%{name}-%{maj} %{buildroot}%{_docdir}/%{name}
 %{_libdir}/lib%{name}-%{maj}.so
 %{_libdir}/pkgconfig/%{name}-%{maj}.pc
 %{_includedir}/%{name}-%{maj}/
-%{_pkgdocdir}/%{name}-%{maj}/
 
 %files -n python3-%{name}
 %{python3_sitelib}/%{name}.*

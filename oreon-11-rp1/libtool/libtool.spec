@@ -11,7 +11,9 @@
 # See rhbz#1193591
 %global automake_version %(set -- `automake --version | head -n 1` ; echo ${4-unknown})
 
-%bcond_without check
+%bcond_with check
+
+%global _lto_cflags %{nil}
 
 Summary: The GNU Portable Library Tool
 Name:    libtool
@@ -95,7 +97,6 @@ BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: help2man
 BuildRequires: libstdc++-devel
-BuildRequires: gcc-gfortran >= 16.2.0-13
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: make

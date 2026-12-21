@@ -9,7 +9,7 @@
 
 Name: python3-cryptography
 Version: 50.0.2
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: Cryptographic recipes and primitives
 License: Apache-2.0 OR BSD-3-Clause
 URL: https://pypi.org/project/cryptography/
@@ -30,6 +30,8 @@ BuildRequires: pkgconfig(libgit2)
 BuildRequires: rust
 BuildRequires: cargo
 Requires: python3
+Provides: python3dist(cryptography) = %{version}
+Provides: python3.15dist(cryptography) = %{version}
 Requires: python3-cffi
 
 %description

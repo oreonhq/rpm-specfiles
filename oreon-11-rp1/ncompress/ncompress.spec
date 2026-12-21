@@ -32,14 +32,16 @@ ncompress is a fast compression and decompression package.
 
 %prep
 %oreon_sha256
-%autosetup -n ncompress-%{version} -p1
+%autosetup -n ncompress-%{version} -p2
 
 %build
 %make_build
 
 %install
-mkdir -p %{buildroot}%{_bindir} %{buildroot}%{_mandir}/man1
-%make_install PREFIX=%{buildroot}%{_prefix} MANPATH=%{buildroot}%{_mandir}/man1
+install -m755 compress -D %{buildroot}%{_bindir}/compress
+ln -sf compress %{buildroot}%{_bindir}/uncompress
+install -m644 compress.1 -D %{buildroot}%{_mandir}/man1/compress.1
+ln -sf compress.1 %{buildroot}%{_mandir}/man1/uncompress.1
 
 %check
 %make_build check

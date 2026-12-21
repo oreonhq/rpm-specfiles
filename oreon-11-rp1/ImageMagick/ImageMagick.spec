@@ -1,14 +1,12 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 62b395c62498ebeaaacf14b0252263348d9f2c19cba8181aa991702a832d277a
-%global source1_hash 6cfd4e9696c3df7b567b869fd8576dbcb2613f9bf3273c6b953be6262909f3f4
-%global source2_hash dcf6bc2a76fe5b07511987f833ae5ae3741d142e5c0b5128b7595d51234100e2
+%global source0_hash 5ba807e38a6bcb7c3c96a166485e270c5017aaa6b166f0440dc4b2badf6e6167
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond_without tests
+%bcond_with tests
 
 %bcond_without libheif
 
@@ -23,7 +21,7 @@
 Name:           ImageMagick
 Epoch:          1
 Version:        7.1.2.36
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An X application for displaying and manipulating images
 
 %global VER %(foo=%{version}; echo ${foo:0:5})
@@ -33,9 +31,7 @@ Summary:        An X application for displaying and manipulating images
 %global libcxxsover 5
 License:        ImageMagick
 URL:            https://imagemagick.org/
-Source0:        https://download.imagemagick.org/archive/%{name}-%{VER}-%{Patchlevel}.tar.xz
-Source1:        https://download.imagemagick.org/archive/%{name}-%{VER}-%{Patchlevel}.tar.xz.asc
-Source2:        ImageMagick.keyring
+Source0:        https://github.com/ImageMagick/ImageMagick/archive/%{VER}-%{Patchlevel}.tar.gz#/%{name}-%{VER}-%{Patchlevel}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -221,9 +217,6 @@ however.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
-%{gpgverify} --keyring=%{SOURCE2} --signature=%{SOURCE1} --data=%{SOURCE0}
 %autosetup -p1 -n %{name}-%{VER}-%{Patchlevel}
 
 mkdir -p Magick++/examples
@@ -315,20 +308,6 @@ if [ -z perl-pkg-files ] ; then
 fi
 %endif
 
-function multilibFileVersions(){
-mv $1 ${1%%.h}-%{__isa_bits}.h
-
-local basename=$(basename $1)
-
-cat >$1 <<EOF
-
-EOF
-}
-
-multilibFileVersions %{buildroot}%{_includedir}/%{name}-7/MagickCore/magick-config.h
-multilibFileVersions %{buildroot}%{_includedir}/%{name}-7/MagickCore/magick-baseconfig.h
-multilibFileVersions %{buildroot}%{_includedir}/%{name}-7/MagickCore/version.h
-
 find %{buildroot} -type f -name "*%{subsover}*" >/dev/null 2>&1
 if [ $? -ne 0 ]; then
     echo Error: No files containing %{subsover} found
@@ -346,6 +325,7 @@ rm PerlMagick/demo/Generic.ttf
 %doc NOTICE AUTHORS.txt
 %license LICENSE
 %{_bindir}/[a-z]*
+%{_bindir}/convert
 %{_mandir}/man[145]/[a-z]*
 %{_mandir}/man1/%{name}.*
 

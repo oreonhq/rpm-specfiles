@@ -8,7 +8,7 @@
 
 Name: python3-platformdirs
 Version: 4.14.5
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Platform directories
 License: MIT
 URL: https://pypi.org/project/platformdirs/
@@ -24,6 +24,8 @@ BuildRequires: python3-hatchling
 BuildRequires: python3-hatch-vcs
 BuildRequires: python3-hatch-fancy-pypi-readme
 Requires: python3
+Provides: python3dist(platformdirs) = %{version}
+Provides: python3.15dist(platformdirs) = %{version}
 
 %description
 Platform directories

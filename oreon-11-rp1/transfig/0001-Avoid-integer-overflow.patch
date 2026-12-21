@@ -6,8 +6,8 @@ Subject: [PATCH] Avoid integer overflow
 Upstream: https://sourceforge.net/p/mcj/tickets/199/
 
 ---
- fig2dev/bound.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fig2dev/bound.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/fig2dev/bound.c b/fig2dev/bound.c
 index 7221aee..baa2700 100644
@@ -22,15 +22,3 @@ index 7221aee..baa2700 100644
  	sina = dy / l;
  	cosa = dx / l;
  
-@@ -1303,7 +1303,7 @@ compute_ellarc(F_arc *a,F_el_ends *ellend)
- 
-     rx = a->point[1].x - a->center.x;
-     ry = a->point[1].y - a->center.y;
--    radius = round(sqrt(rx * rx + ry * ry));
-+    radius = round(hypot(rx, ry));
-     ellend->ra = abs(round(radius*cos(a->angle)));
-     ellend->rb = abs(round(radius*sin(a->angle)));
-     ellend->phi =  a->angle - compute_angle((double)rx,(double)ry);
--- 
-2.51.1
-

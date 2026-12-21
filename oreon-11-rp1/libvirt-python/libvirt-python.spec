@@ -23,8 +23,7 @@ License: LGPL-2.1-or-later
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
-BuildRequires: libvirt-devel ==
-BuildRequires: %{version}
+BuildRequires: libvirt-devel == %{version}
 BuildRequires: python3-devel
 BuildRequires: python3-pytest
 BuildRequires: python3-lxml

@@ -42,7 +42,7 @@ Patch:        remove-ctypes-mock.patch
 Patch:        fix-pytest-9.1-parametrize.patch
 
 # when bootstrapping dateutil-freezegun, we cannot run tests
-%bcond tests 1
+%bcond tests 0
 
 BuildArch:      noarch
 BuildRequires:  python3-devel

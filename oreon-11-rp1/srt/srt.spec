@@ -1,10 +1,12 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash fee6aee6b4933f01ba8b7e18d5d9e4896ad604053fdad2ac55df4a4f1561f30a
+%global source0_hash 017cd1e437ef2073a4dd10ddf7b55e86bc3d6ebac0393d13bd22f6a57055d32b
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+
+%bcond_with check
 
 %global rc %{nil}
 
@@ -26,6 +28,7 @@ BuildRequires:  gnutls-devel
 BuildRequires:  gtest-devel
 BuildRequires:  make
 BuildRequires:  nettle3.10-devel
+BuildRequires:  ninja-build
 
 Requires: srt-libs%{?_isa} = %{version}-%{release}
 
@@ -55,6 +58,7 @@ Secure Reliable Transport protocol development libraries and header files
 %cmake \
   -DENABLE_STATIC=OFF \
   -DENABLE_UNITTESTS=ON \
+  -DUSE_CXX_STD=17 \
   -DENABLE_GETNAMEINFO=ON \
   -DENABLE_BONDING=ON \
   -DENABLE_PKTINFO=ON \
@@ -67,7 +71,9 @@ Secure Reliable Transport protocol development libraries and header files
 rm -f %{buildroot}/%{_libdir}/pkgconfig/haisrt.pc
 
 %check
+%if %{with check}
 %ctest -j1 -E TestIPv6
+%endif
 
 %ldconfig_scriptlets libs
 

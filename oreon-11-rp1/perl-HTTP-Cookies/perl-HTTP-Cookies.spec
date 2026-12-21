@@ -30,8 +30,7 @@ BuildRequires:  perl(HTTP::Request)
 BuildRequires:  perl(locale)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(HTTP::Response)
-BuildRequires:  perl(Test::More) =>
-BuildRequires:  0.96
+BuildRequires:  perl(Test::More) >= 0.96
 BuildRequires:  perl(URI)
 Requires:       perl(Carp)
 Requires:       perl(HTTP::Date) >= 6
@@ -39,6 +38,8 @@ Requires:       perl(HTTP::Headers::Util) >= 6
 Conflicts:      perl-libwww-perl < 6
 
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}perl\\((HTTP::Date|HTTP::Headers::Util|Win32)\\)$
+
+Provides:       perl(HTTP::Cookies) = %{version}
 
 %description
 This class is for objects that represent a "cookie jar" -- that is, a

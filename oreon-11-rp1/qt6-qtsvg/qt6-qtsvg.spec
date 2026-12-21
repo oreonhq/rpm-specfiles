@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d594337feca84c26fb67fe87b85e6a5c12fda404b611d905f9d138210c311876
+%global source0_hash 6a7157a9a0556a129ae6582c7fbe57a0d6c0b83083cfcbd38d5d4a93b30c46e1
 
 %global qt_module qtsvg
 
@@ -9,7 +9,7 @@
 
 Summary: Qt6 - Support for rendering and displaying SVG
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: 1%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -23,14 +23,15 @@ Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submod
 %global __provides_exclude_from ^%{_qt6_plugindir}/.*\\.so$
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: qt6-rpm-macros
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: ninja-build
-BuildRequires: qt6-qtbase-devel >= %{version}
+BuildRequires: qt6-qtbase-private-devel >= %{version}
 BuildRequires: pkgconfig(zlib)
 BuildRequires: pkgconfig(xkbcommon) >= 0.4.1
 
-BuildRequires: qt6-qtbase-private-devel
+BuildRequires: qt6-qtbase-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 
 %description
@@ -60,6 +61,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %build
 %cmake_qt6 \
+  -DQT_BUILD_TESTS=ON \
   -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
   -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
 
@@ -68,6 +70,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %cmake_install
+rm -rf %{buildroot}%{_prefix}/tests
 
 ## .prl/.la file love
 # nuke .prl reference(s) to %%buildroot, excessive (.la-like) libs
@@ -81,6 +84,9 @@ for prl_file in libQt6*.prl ; do
 done
 popd
 
+%check
+export QT_QPA_PLATFORM=offscreen
+%ctest -E module_includes
 
 %files
 %license LICENSES/GPL* LICENSES/LGPL*

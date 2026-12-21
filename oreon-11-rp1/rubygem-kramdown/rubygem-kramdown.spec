@@ -23,6 +23,7 @@ BuildRequires:	rubygem(minitest) >= 5
 BuildRequires:	rubygem(rexml)
 BuildRequires:	rubygem(rouge) >= 3.26.0
 BuildRequires:	rubygem(test-unit)
+BuildRequires:	rubygem(rdoc)
 Requires:	ruby(release)
 Requires:	ruby(rubygems)
 BuildArch: noarch

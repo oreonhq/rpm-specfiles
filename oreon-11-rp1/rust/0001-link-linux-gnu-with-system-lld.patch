@@ -1,0 +1,11 @@
+--- a/compiler/rustc_target/src/spec/base/linux_gnu.rs
++++ b/compiler/rustc_target/src/spec/base/linux_gnu.rs
+@@ -7,6 +7,8 @@ pub(crate) fn opts() -> TargetOptions {
+         static_position_independent_executables: true,
+         ..base::linux::opts()
+     };
++
++    base.linker_flavor = LinkerFlavor::Gnu(Cc::Yes, Lld::Yes);
+ 
+     // When we're asked to use the `rust-lld` linker by default, set the appropriate lld-using
+     // linker flavor, and self-contained linker component.

@@ -9,13 +9,14 @@
 
 Name: vulkan-headers
 Version: 1.4.350.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Vulkan Header files and API registry
 License: Apache-2.0
 URL: https://github.com/KhronosGroup/Vulkan-Headers
 Source0: %{url}/archive/vulkan-sdk-%{version}.tar.gz#/Vulkan-Headers-sdk-%{version}.tar.gz
 
 BuildArch: noarch
+Provides: cmake(VulkanHeaders) = %{version}
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: cmake

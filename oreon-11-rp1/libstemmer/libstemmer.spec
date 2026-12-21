@@ -12,7 +12,7 @@ URL: https://snowballstem.org/
 Source0: https://github.com/snowballstem/snowball/archive/refs/tags/v%{version}.tar.gz#/snowball-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
-BuildRequires: gcc
+BuildRequires: clang
 BuildRequires: make
 BuildRequires: perl
 
@@ -33,7 +33,7 @@ Headers and the unversioned linker interface for libstemmer.
 
 %build
 %make_build CFLAGS="%{build_cflags} -fPIC"
-gcc -shared %{build_ldflags} \
+%{__cc} -shared %{build_ldflags} \
   -Wl,-soname,libstemmer.so.0 \
   -Wl,--whole-archive libstemmer.a -Wl,--no-whole-archive \
   -o libstemmer.so.0.0.0

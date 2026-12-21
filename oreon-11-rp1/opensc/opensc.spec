@@ -19,6 +19,10 @@ Patch1:         opensc-0.19.0-pinpad.patch
 Patch9:         %{name}-0.27.1-fips-sha1.patch
 Patch10:        %{name}-0.27.1-deepbind-workaround.patch
 Patch11:        0001-Use-OpenSSL-accessors-for-opaque-structures.patch
+Patch12:        opensc-0.27.1-belpic-unused.patch
+Patch13:        opensc-asn1-unused-package-name.patch
+Patch14:        opensc-cryptoflex-unused-pubkey.patch
+Patch15:        opensc-pkcs15-output-pubkey.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  make
@@ -31,9 +35,9 @@ BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  clang
-BuildRequires:  bash-completion
+BuildRequires:  pkgconfig(bash-completion)
 BuildRequires:  zlib-devel
-BuildRequires:  libcmocka-devel
+BuildRequires:  cmocka-devel
 BuildRequires:  vim-common
 BuildRequires:  softhsm
 BuildRequires:  openpace-devel
@@ -87,6 +91,7 @@ sed -i -e 's/opensc.conf/opensc-%{_arch}.conf/g' src/libopensc/Makefile.in
 %endif
 sed -i -e 's|"/lib /usr/lib\b|"/%{_lib} %{_libdir}|' configure # lib64 rpaths
 %set_build_flags
+export OBJC="%{__cc}"
 CFLAGS="$CFLAGS -Wstrict-aliasing=2 -Wno-deprecated-declarations"
 %configure --disable-static \
   --disable-autostart-items \

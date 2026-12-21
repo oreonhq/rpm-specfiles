@@ -18,6 +18,12 @@ Source0:        https://files.pythonhosted.org/packages/source/a/attrs/attrs-26.
 BuildArch:      noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
+BuildRequires:  python3-hatchling
+BuildRequires:  python3-hatch-vcs
+BuildRequires:  python3-hatch-fancy-pypi-readme
+BuildRequires:  python3-pip
+BuildRequires:  python3-packaging
+BuildRequires:  pyproject-rpm-macros
 
 %description
 attrs is a Python package that lets you write classes without boilerplate.
@@ -31,9 +37,6 @@ attrs is a Python package that lets you write classes without boilerplate.
 %prep
 %oreon_sha256
 %autosetup -p1 -n attrs-%{version}
-
-%generate_buildrequires
-%pyproject_buildrequires
 
 %build
 %pyproject_wheel

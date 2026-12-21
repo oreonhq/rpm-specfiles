@@ -1,0 +1,22 @@
+--- a/psm2_linker_script_map.in
++++ b/psm2_linker_script_map.in
+@@ -63,8 +63,6 @@
+         /* Below symbols are used for hfidiags hfi1_pkt_test */
+         /* opa_udebug.h - global */
+         hfi_debug;
+-        hfi_get_unit_name;
+-        __progname;
+ 
+         /* opa_udebug.h - _HFI_DEBUGGING */
+         __hfi_mylabel;
+--- a/Makefile
++++ b/Makefile
+@@ -597,7 +597,7 @@ $(OUTDIR)/${TARGLIB}.so.${MAJOR}.${MINOR}: ${${TARGLIB}-objs} $(LINKER_SCRIPT_FILE)
+ 	echo "char psmi_hfi_IFS_version[]=\"`printenv RELEASE_TAG`\";" > ${OUTDIR}/_revision.c
+ 	date -u -d@$${SOURCE_DATE_EPOCH:-$$(date +%s)} +'char psmi_hfi_build_timestamp[] ="%F %T%:z";' >> ${OUTDIR}/_revision.c
+ 	echo "char psmi_hfi_sources_checksum[] =\"${SOURCES_CHKSUM_VALUE}\";" >> ${OUTDIR}/_revision.c
+-	echo "char psmi_hfi_git_checksum[] =\"`git rev-parse HEAD`\";" >> ${OUTDIR}/_revision.c
++	echo "char psmi_hfi_git_checksum[] =\"`git rev-parse --is-inside-work-tree >/dev/null 2>&1 && git rev-parse HEAD || echo unknown`\";" >> ${OUTDIR}/_revision.c
+ 	$(CC) -c $(CFLAGS) $(BASECFLAGS) $(INCLUDES) ${OUTDIR}/_revision.c -o $(OUTDIR)/_revision.o
+ 	$(CC) $(LINKER_SCRIPT) $(LDFLAGS) -o $@ -Wl,-soname=${TARGLIB}.so.${MAJOR} -shared \
+ 		${${TARGLIB}-objs} $(OUTDIR)/_revision.o $(LDLIBS)

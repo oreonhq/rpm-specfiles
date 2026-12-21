@@ -34,19 +34,14 @@ imake is a C preprocessor interface to the make utility.
 
 %install
 %make_install
+%oreon_autosplit
 
 %check
 %make_build check
 
-%files
+%oreon_files
 %license COPYING
 %doc ChangeLog README*
-%{_bindir}/imake
-%{_bindir}/xmkmf
-%{_bindir}/makeg
-%{_mandir}/man1/imake.1*
-%{_mandir}/man1/xmkmf.1*
-%{_mandir}/man1/makeg.1*
 
 %changelog
 %autochangelog

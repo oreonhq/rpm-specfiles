@@ -1,16 +1,16 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 967b5e02ec6b793cdb360622cd6e703132836af983208d678dae4b50f109cd9f
+%global source0_hash 5a125bc2bede8c6512296e0f3204a9922741fd144fcae7d4a66b3c007bb125e3
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 %global qt_module qtmultimedia
 
-%global gst 0.10
+%global gst 1.0
 
-%bcond_without ffmpeg
+%bcond ffmpeg %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %if 0%{?unstable}
 %global prerelease rc
@@ -20,7 +20,7 @@
 
 Summary: Qt6 - Multimedia support
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: 1%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -44,8 +44,8 @@ BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: ninja-build
 BuildRequires: qt6-rpm-macros
-BuildRequires: qt6-qtbase-devel >= %{version}
-BuildRequires: qt6-qtbase-private-devel
+BuildRequires: qt6-qtbase-private-devel >= %{version}
+BuildRequires: qt6-qtbase-devel
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: qt6-qtdeclarative-devel >= %{version}
 BuildRequires: qt6-qtshadertools-devel >= %{version}
@@ -59,7 +59,7 @@ BuildRequires: pkgconfig(gstreamer-app-%{gst})
 BuildRequires: pkgconfig(gstreamer-audio-%{gst})
 BuildRequires: pkgconfig(gstreamer-base-%{gst})
 BuildRequires: pkgconfig(gstreamer-pbutils-%{gst})
-BuildRequires: pkgconfig(gstreamer-plugins-bad-%{gst})
+BuildRequires: gstreamer1-plugins-bad-free-devel
 BuildRequires: pkgconfig(gstreamer-video-%{gst})
 BuildRequires: pkgconfig(libpulse)
 BuildRequires: pkgconfig(libpulse-mainloop-glib)
@@ -109,6 +109,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %build
 %cmake_qt6 \
+  -DQT_FEATURE_ffmpeg=%{?with_ffmpeg:ON}%{!?with_ffmpeg:OFF} \
   -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
   -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
 
@@ -116,6 +117,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %cmake_install
+rm -rf %{buildroot}%{_prefix}/tests
 
 pushd %{buildroot}%{_qt6_libdir}
 for prl_file in *.prl ; do
@@ -126,98 +128,24 @@ for prl_file in *.prl ; do
   fi
 done
 popd
-
 rm -r %{buildroot}%{_qt6_archdatadir}/mkspecs/features/ios/add_ios_ffmpeg_libraries.prf
+%oreon_autosplit %{?examples:examples:%{_qt6_examplesdir}}
+main=%{_builddir}/%{name}.files
+devel=%{_builddir}/%{name}-devel.files
+grep -E '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" >> "$devel" || true
+grep -Ev '/metatypes/|/modules/|/mkspecs/|\.prl$' "$main" > "$main.new"
+mv "$main.new" "$main"
+
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSES/*
-%{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
-%{_qt6_libdir}/libQt6Multimedia.so.6*
-%{_qt6_libdir}/libQt6MultimediaQuick.so.6*
-%{_qt6_libdir}/libQt6MultimediaWidgets.so.6*
-%{_qt6_libdir}/libQt6SpatialAudio.so.6*
-%{_qt6_libdir}/libQt6Quick3DSpatialAudio.so.6*
-%{_qt6_archdatadir}/qml/QtMultimedia/
-%dir %{_qt6_archdatadir}/qml/QtQuick3D/SpatialAudio
-%{_qt6_archdatadir}/qml/QtQuick3D/SpatialAudio/
-%dir %{_qt6_plugindir}/multimedia
-%{_qt6_plugindir}/multimedia/libgstreamermediaplugin.so
-%if %{with ffmpeg}
-%{_qt6_plugindir}/multimedia/libffmpegmediaplugin.so
-%endif
 
-%files devel
-%if %{with ffmpeg}
-%{_qt6_headerdir}/QtFFmpegMediaPluginImpl/
-%endif
-%{_qt6_headerdir}/QtGstreamerMediaPluginImpl/
-%{_qt6_headerdir}/QtMultimedia/
-%{_qt6_headerdir}/QtMultimediaTestLib/
-%{_qt6_headerdir}/QtMultimediaQuick/
-%{_qt6_headerdir}/QtMultimediaWidgets/
-%{_qt6_headerdir}/QtSpatialAudio/
-%{_qt6_headerdir}/QtQuick3DSpatialAudio/
-%{_qt6_libdir}/libQt6BundledResonanceAudio.a
-%if %{with ffmpeg}
-%{_qt6_libdir}/libQt6FFmpegMediaPluginImpl.a
-%{_qt6_libdir}/libQt6FFmpegMediaPluginImpl.prl
-%endif
-%{_qt6_libdir}/libQt6GstreamerMediaPluginImpl.a
-%{_qt6_libdir}/libQt6GstreamerMediaPluginImpl.prl
-%{_qt6_libdir}/libQt6Multimedia.so
-%{_qt6_libdir}/libQt6Multimedia.prl
-%{_qt6_libdir}/libQt6MultimediaTestLib.a
-%{_qt6_libdir}/libQt6MultimediaTestLib.prl
-%{_qt6_libdir}/libQt6MultimediaQuick.so
-%{_qt6_libdir}/libQt6MultimediaQuick.prl
-%{_qt6_libdir}/libQt6MultimediaWidgets.so
-%{_qt6_libdir}/libQt6MultimediaWidgets.prl
-%{_qt6_libdir}/libQt6SpatialAudio.so
-%{_qt6_libdir}/libQt6SpatialAudio.prl
-%{_qt6_libdir}/libQt6Quick3DSpatialAudio.so
-%{_qt6_libdir}/libQt6Quick3DSpatialAudio.prl
-%dir  %{_qt6_libdir}/cmake/Qt6MultimediaQuickPrivate
-%dir %{_qt6_libdir}/cmake/Qt6BundledResonanceAudio/
-%if %{with ffmpeg}
-%dir %{_qt6_libdir}/cmake/Qt6FFmpegMediaPluginImplPrivate
-%endif
-%dir %{_qt6_libdir}/cmake/Qt6GstreamerMediaPluginImplPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Multimedia
-%dir %{_qt6_libdir}/cmake/Qt6MultimediaPrivate
-%dir %{_qt6_libdir}/cmake/Qt6MultimediaTestLibPrivate/
-%dir %{_qt6_libdir}/cmake/Qt6MultimediaWidgets
-%dir %{_qt6_libdir}/cmake/Qt6MultimediaWidgetsPrivate
-%dir %{_qt6_libdir}/cmake/Qt6Qml/QmlPlugins
-%dir %{_qt6_libdir}/cmake/Qt6Quick3DSpatialAudioPrivate
-%dir %{_qt6_libdir}/cmake/Qt6SpatialAudio/
-%dir %{_qt6_libdir}/cmake/Qt6SpatialAudioPrivate
-%{_qt6_libdir}/cmake/Qt6/*.cmake
-%{_qt6_libdir}/cmake/Qt6BuildInternals/StandaloneTests/*.cmake
-%{_qt6_libdir}/cmake/Qt6BundledResonanceAudio/*.cmake
-%if %{with ffmpeg}
-%{_qt6_libdir}/cmake/Qt6FFmpegMediaPluginImplPrivate/*.cmake
-%endif
-%{_qt6_libdir}/cmake/Qt6GstreamerMediaPluginImplPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Multimedia/*.cmake
-%{_qt6_libdir}/cmake/Qt6MultimediaPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6MultimediaQuickPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6MultimediaTestLibPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6MultimediaWidgets/*.cmake
-%{_qt6_libdir}/cmake/Qt6MultimediaWidgetsPrivate/*.cmake
-%{_qt6_libdir}/cmake/Qt6Qml/QmlPlugins/*.cmake
-%{_qt6_libdir}/cmake/Qt6Quick3DSpatialAudioPrivate/*cmake
-%{_qt6_libdir}/cmake/Qt6SpatialAudio/*cmake
-%{_qt6_libdir}/cmake/Qt6SpatialAudioPrivate/*.cmake
-%{_qt6_archdatadir}/mkspecs/modules/*.pri
-%{_qt6_libdir}/qt6/metatypes/qt6*_metatypes.json
-%{_qt6_libdir}/qt6/modules/*.json
-%{_qt6_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
 %if 0%{?examples}
-%files examples
-%{_qt6_examplesdir}/
+%oreon_files examples
 %endif
 
 %changelog

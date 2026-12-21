@@ -17,6 +17,7 @@ Source0:          %{url}/%{name}-%{version}.tar.bz2
 Source1:          %{name}.service
 Source2:          %{name}.start-stop
 Source3:          %{name}-config
+Patch0:           ipset-7.24-version-script.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang

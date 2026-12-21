@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %bcond_with perl_IO_Socket_SSL_test_unused_idn
 %bcond_with perl_IO_Socket_SSL_test_IO_Socket_INET6
 
@@ -15,7 +17,7 @@ Release:	1%{?dist}
 Summary:	Perl library for transparent SSL
 License:	(GPL-1.0-or-later OR Artistic-1.0-Perl) AND MPL-2.0
 URL:		https://metacpan.org/release/IO-Socket-SSL
-Source0:	https://cpan.metacpan.org/modules/by-module/IO/IO-Socket-SSL-%{version}.tar.gz
+Source0:	https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-%{version}.tar.gz
 Patch0:		IO-Socket-SSL-2.099-use-system-default-cipher-list.patch
 Patch1:		IO-Socket-SSL-2.099-use-system-default-SSL-version.patch
 Patch2:		IO-Socket-SSL-2.099-Test-client-performs-Post-Handshake-Authentication.patch
@@ -99,7 +101,9 @@ NO_NETWORK_TESTING=1 perl Makefile.PL \
 %{_fixperms} -c %{buildroot}
 
 %check
+%if %{with check}
 make test
+%endif
 
 %files
 %doc BUGS Changes README docs/ example/

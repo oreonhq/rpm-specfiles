@@ -19,6 +19,7 @@ BuildRequires: gcc
 BuildRequires:	cmake
 BuildRequires:	coreutils
 BuildRequires:	findutils
+BuildRequires:	ninja-build
 
 %description
 Application-Level Forward Erasure Correction codes, or AL-FEC (also called

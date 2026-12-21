@@ -12,7 +12,7 @@ Version: 8.40
 Release: 1%{?dist}
 Summary: Command line tool for updating bootloader configs
 License: GPL-2.0-or-later
-URL: https://src.fedoraproject.org/rpms/grubby
+URL: https://github.com/rhboot/grubby
 Source1: grubby-bls
 Source3: COPYING
 Source5: 95-kernel-hooks.install

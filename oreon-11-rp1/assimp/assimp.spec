@@ -1,8 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9679fe40fce2966a46528f4aff65ed5fedd25a7dbad8c5a067f666f7f9fdf5c6
-%global source1_hash 5189a7b617875253eddd7c3faeab6267999b621ea1d6ca51214ec2a332efe9d1
+%global source0_hash 5f7ed412b76575621df0525a762b31da5874afff352b3a890c6308db4ac7204c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,14 +10,13 @@
 
 Name:           assimp
 Version:        6.0.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Library to import various 3D model formats into applications
 
 License:        BSD-3-Clause AND MIT AND BSL-1.0 AND Unlicense AND Zlib
 URL:            https://github.com/assimp/assimp
 
-Source0:        %{name}-%{version}-free.tar.xz
-Source1:        assimp_generate_tarball.sh
+Source0:        https://github.com/assimp/assimp/archive/v%{version}/assimp-%{version}.tar.gz
 
 Patch0:         %{name}-unbundle.patch
 Patch1:         %{name}-pythonpath.patch
@@ -47,6 +45,8 @@ BuildRequires:  stb_image-devel
 BuildRequires:  stb_image-static
 BuildRequires:  utf8cpp-devel
 BuildRequires:  utf8cpp-static
+BuildRequires:  ninja-build
+BuildRequires: pkgconfig(minizip)
 
 Provides: bundled(polyclipping) = 4.8.8
 Provides: bundled(open3dgc)
@@ -67,6 +67,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: poly2tri-devel
 Requires: pugixml-devel
 Requires: zlib-devel
+Requires: pkgconfig(minizip)
 
 %description devel
 This package contains the header files and libraries
@@ -90,7 +91,6 @@ BuildArch: noarch
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1 -n %{name}-%{version}
 find contrib/ -maxdepth 1 -mindepth 1 \
   | grep -Ev '(clipper|Open3DGC|openddlparser|tinyusdz|unzip|zip)' \
@@ -121,8 +121,7 @@ mkdir -p %{buildroot}%{python3_sitelib}/pyassimp/
 install -m0644 port/PyAssimp/pyassimp/*.py %{buildroot}%{python3_sitelib}/pyassimp/
 
 %check
-exclude="utMD5Importer.importBoarMan|utMD5Importer.importBob|utMD2Importer.importDolphin|utMD2Importer.importFlag|utMD2Importer.importHorse|utQ3BSPImportExport.importerTest|utBlenderImporter.importBob|utBlenderImporter.importFleurOptonl|utPMXImporter.importTest|utXImporter.importDwarf|utDXFImporterExporter.importRifle|utX3DImportExport.importX3DChevyTahoe|ut3DSImportExport.importGranate|ut3DSImportExport.importJeep1|ut3DSImportExport.importMp5Sil|ut3DSImportExport.importMarRifle|ut3DSImportExport.importPyramob|ut3DImportExport.importMarRifle|ut3DImportExport.importMarRifleA|ut3DImportExport.importMarRifleD|ut3DSImportExport.importCartWheel"
-%ctest --exclude-regex $exclude
+%ctest
 
 %files
 %license LICENSE

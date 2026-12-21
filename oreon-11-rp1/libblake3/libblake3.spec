@@ -67,7 +67,8 @@ test "$(./blake3-smoke)" = \
 
 %files
 %license LICENSE_A2 LICENSE_CC0
-%{_libdir}/libblake3.so.0*
+%{_libdir}/libblake3.so.0
+%{_libdir}/libblake3.so.%{version}
 
 %files devel
 %doc c/README.md

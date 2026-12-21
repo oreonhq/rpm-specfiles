@@ -2,10 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
-%global source1_hash d617fd94ea354dadd2a8bb16243d37c44e1e9729b06b6ad58fe30bfb0fa943f2
-%global source2_hash fd543a75d3bba61b759ca25b135e6f91b34aa37ae6987316e5c636bf3c78ae8d
-%global source20_hash 84ee7d0501f5c9d501f9518f5f9d2458f529ae519b51df0bd9751c66dfaa03b6
-%global source21_hash ad0d40f82a257aac9c00a49154a566b6773ef5fdfe580d59b6b0b0192aadf858
+%global source20_hash d831ced769261fbedb11458be9def56a19039ddba20f72f280aeaa5703f9de64
+%global source21_hash 27ac5df4666f3a91cf8304065f988d50d5a229e560b038b4cb780f6cc69fd047
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -46,7 +44,7 @@
 %endif
 
 %bcond chromaprint %{?with_bootstrap:0}%{!?with_bootstrap:1}
-%bcond flite 1
+%bcond flite %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %bcond lcms2 1
 %bcond placebo 1
@@ -83,19 +81,15 @@ Name:           ffmpeg
 %global pkg_name %{name}%{?pkg_suffix}
 
 Version:        9.0.2
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        A complete solution to record, convert and stream audio and video
 License:        GPL-3.0-or-later
 URL:            https://ffmpeg.org/
 Source0:        https://ffmpeg.org/releases/ffmpeg-%{version}.tar.xz
-Source1:        https://ffmpeg.org/releases/ffmpeg-%{version}.tar.xz.asc
-Source2:        ffmpeg.keyring
 Source20:       enable_decoders
 Source21:       enable_encoders
 
 Patch1:         ffmpeg-codec-choice.patch
-Patch2:         ffmpeg-allow-fdk-aac-free.patch
-Patch3:         ffmpeg-allow-decklink.patch
 Patch4:         ffmpeg-vapoursynth-lib-rename.patch
 Patch5:         https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/883e8a6336b2651f7be79a6a9aa5f3cc22937948.patch#/ffmpeg-openh264-flush-callback.patch
 Patch6:         https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24968.patch#/ffmpeg-fix-streamcopy-pts.patch
@@ -114,9 +108,8 @@ Requires:       libswscale%{?pkg_suffix}%{_isa} = %{version}-%{release}
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
+BuildRequires: llvm
 BuildRequires:  AMF-devel
-BuildRequires:  decklink-static
-BuildRequires:  fdk-aac-free-devel
 %if %{with flite}
 BuildRequires:  flite-devel >= 2.2
 %endif
@@ -149,7 +142,9 @@ BuildRequires:  pkgconfig(ffnvcodec)
 BuildRequires:  pkgconfig(flac)
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(freetype2)
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(frei0r)
+%endif
 BuildRequires:  pkgconfig(fribidi)
 BuildRequires:  pkgconfig(gl)
 BuildRequires:  pkgconfig(gnutls)
@@ -187,7 +182,9 @@ BuildRequires:  pkgconfig(librabbitmq)
 BuildRequires:  pkgconfig(librist)
 BuildRequires:  pkgconfig(librsvg-2.0)
 BuildRequires:  pkgconfig(libssh)
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(libv4l2)
+%endif
 BuildRequires:  pkgconfig(libva)
 BuildRequires:  pkgconfig(libva-drm)
 BuildRequires:  pkgconfig(libva-x11)
@@ -202,7 +199,9 @@ BuildRequires:  pkgconfig(lv2)
 %endif
 BuildRequires:  pkgconfig(oapv)
 BuildRequires:  pkgconfig(ogg)
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(openal)
+%endif
 BuildRequires:  pkgconfig(opencore-amrnb)
 BuildRequires:  pkgconfig(OpenCL)
 BuildRequires:  pkgconfig(openh264)
@@ -312,7 +311,9 @@ This build of ffmpeg is limited in the number of codecs supported.
 %files -n %{pkg_name}
 %doc CREDITS README.md
 %{_bindir}/ffmpeg
+%if !%{with bootstrap}
 %{_bindir}/ffplay
+%endif
 %{_bindir}/ffprobe
 %{_mandir}/man1/ff*.1*
 %dir %{_datadir}/%{name}
@@ -661,11 +662,8 @@ This build includes the full range of codecs offered by ffmpeg.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 echo '%{source20_hash}  %{SOURCE20}' | sha256sum -c -
 echo '%{source21_hash}  %{SOURCE21}' | sha256sum -c -
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
 %autosetup -S git_am
 install -m 0644 %{SOURCE20} enable_decoders
@@ -686,9 +684,17 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
     --libdir=%{_libdir} \
     --mandir=%{_mandir} \
     --arch=%{_target_cpu} \
+    --cc=%{__cc} \
+    --cxx=%{__cxx} \
+    --ld=%{__cc} \
+    --as=%{__cc} \
+    --ar=llvm-ar \
+    --nm=llvm-nm \
+    --host-cc=%{__cc} \
+    --host-ld=%{__cc} \
+    --host-cflags="%{build_cflags}" \
+    --host-ldflags="%{build_ldflags}" \
     --optflags="%{build_cflags}" \
-    --extra-cflags="-I%{_includedir}/decklink" \
-    --extra-cxxflags="-I%{_includedir}/decklink" \
     --extra-ldflags="%{build_ldflags}" \
     --disable-htmlpages \
     --disable-static \
@@ -713,8 +719,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
 %if %{with ffnvcodec}
     --enable-cuvid \
 %endif
-    --enable-decklink \
+%if !%{with bootstrap}
     --enable-frei0r \
+%else
+    --disable-frei0r \
+%endif
     --enable-gcrypt \
     --enable-gmp \
     --enable-gnutls \
@@ -740,7 +749,6 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
 %endif
     --enable-libdvdnav \
     --enable-libdvdread \
-    --enable-libfdk-aac \
 %if %{with flite}
     --enable-libflite \
 %endif
@@ -812,7 +820,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
     --disable-libtorch \
     --disable-libuavs3d \
     --enable-libtwolame \
+%if !%{with bootstrap}
     --enable-libv4l2 \
+%else
+    --disable-libv4l2 \
+%endif
     --enable-libvidstab \
 %if %{with vmaf}
     --enable-libvmaf \
@@ -862,7 +874,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
     --enable-nvdec \
     --enable-nvenc \
 %endif
+%if !%{with bootstrap}
     --enable-openal \
+%else
+    --disable-openal \
+%endif
     --disable-openssl \
     --enable-pthreads \
 %if !%{with bootstrap}

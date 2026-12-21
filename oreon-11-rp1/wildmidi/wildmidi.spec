@@ -23,6 +23,7 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  alsa-lib-devel
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 

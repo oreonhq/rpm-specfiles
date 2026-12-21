@@ -5,12 +5,13 @@
 
 Name: python3-pytest
 Version: 9.2.0
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: pytest: simple powerful testing with Python
 License: MIT
 URL: https://pypi.org/project/pytest/
 Source0: https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-%{version}.tar.gz
 BuildArch: noarch
+Provides: python3.15dist(pytest) = %{version}
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: python3

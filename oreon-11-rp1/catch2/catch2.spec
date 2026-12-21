@@ -40,7 +40,7 @@ Headers and CMake config for %{name}.
 %cmake -G Ninja \
   -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DCATCH_BUILD_TESTING=ON \
-  -DCATCH_INSTALL_DOCS=ON \
+  -DCATCH_INSTALL_DOCS=OFF \
   -DCATCH_ENABLE_WERROR=OFF
 %cmake_build
 
@@ -56,7 +56,7 @@ Headers and CMake config for %{name}.
 %{_includedir}/catch2
 %{_datadir}/Catch2
 %{_libdir}/cmake/Catch2
-%{_datadir}/cmake/Catch2
+%{_datadir}/pkgconfig/catch2.pc
 
 %changelog
 %autochangelog

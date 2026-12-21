@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 3a3fd2204178b6d2adcf09cb4f6426ffef54762577a7c9b54c159008cb288c18
-%global source1_hash 50e2b2197d20d04e01e33821ced9623a3d472470a2b9f3b2f74b21f489cb4bc0
-%global source2_hash 4175ae75116d9e1da3169ffd4b8f76ef6a83c098aba728024e3b83566afd7af4
+%global source1_hash 5143f416484363af5964c7dcee73863242a30a1dd4754bb7b968ec40f53dab93
+%global source2_hash 3d6cf0405508b0f2687e02db7ef7f1c6f82ddaa5e0042b9f55a6b244d4c00766
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@ Version:            4.3.0
 Release:        %{autorelease}
 Summary:            %{sum}
 
-License:            Apache-2.0 AND LicenseRef-Fedora-Public-Domain
+License:            Apache-2.0 AND LicenseRef-Oreon-Public-Domain
 URL:                https://pypi.python.org/pypi/bcrypt
 Source0:            %pypi_source bcrypt
 Source1:            bcrypt-%{version}-vendor.tar.xz
@@ -30,13 +30,15 @@ Patch:          python-bcrypt-4.3.0-pyo3.patch
 %package -n python3-%{modname}
 Summary:            %{sum}
 License:            %{shrink:
-    Apache-2.0 AND LicenseRef-Fedora-Public-Domain AND
+    Apache-2.0 AND LicenseRef-Oreon-Public-Domain AND
     BSD-3-Clause AND
     MIT AND
     (Apache-2.0 OR MIT) AND
     (Unlicense OR MIT)
     }
 BuildRequires: oreon-rpm-macros
+BuildRequires: python3-setuptools >= 84.2.1-3
+BuildRequires: python3-setuptools-rust
 BuildRequires: clang
 BuildRequires:      cargo-rpm-macros
 
@@ -50,13 +52,20 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %autosetup -n %{modname}-%{version} -p1
 cp -f %{SOURCE2} src/_bcrypt/Cargo.lock
 tar -C src/_bcrypt -xf %{SOURCE1}
-mkdir -p src/_bcrypt/.cargo
+mkdir -p .cargo src/_bcrypt/.cargo
 cat > src/_bcrypt/.cargo/config.toml << 'EOF'
 [source.crates-io]
 replace-with = "vendored-sources"
 
 [source.vendored-sources]
 directory = "vendor"
+EOF
+cat > .cargo/config.toml << 'EOF'
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "src/_bcrypt/vendor"
 EOF
 
 %generate_buildrequires

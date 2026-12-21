@@ -55,6 +55,7 @@ find %{buildroot} -name '*.la' -delete
 %{_includedir}/urcu*.h
 %{_libdir}/liburcu*.so
 %{_libdir}/pkgconfig/liburcu*.pc
+%{_datadir}/doc/userspace-rcu
 
 %changelog
 %autochangelog

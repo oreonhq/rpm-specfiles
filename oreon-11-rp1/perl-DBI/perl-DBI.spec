@@ -106,6 +106,7 @@ Suggests:       perl(SQL::Statement) >= 1.402
 %endif
 
 %{?perl_default_filter}
+Provides:       perl(DBI) = %{version}
 %global __requires_exclude %{?__requires_exclude:%{__requires_exclude}|}^perl\\(RPC::\\)
 %global __requires_exclude %{__requires_exclude}|^perl\\(DBI::db\\)
 %global __requires_exclude %{__requires_exclude}|^perl\\(DBI::st\\)

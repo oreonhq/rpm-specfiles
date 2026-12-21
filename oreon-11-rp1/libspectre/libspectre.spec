@@ -19,7 +19,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: make
-BuildRequires: ghostscript-devel >= 8.61
+BuildRequires: libgs-devel >= 8.61
 
 %description
 %{name} is a small library for rendering PostScript(TM) documents.

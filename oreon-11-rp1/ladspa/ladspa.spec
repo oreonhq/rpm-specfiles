@@ -52,8 +52,9 @@ perl -pi -e 's/^(CFLAGS.*)-O2(.*)/$1\$\(RPM_OPT_FLAGS\)$2 -DDEFAULT_LADSPA_PATH=
 
 perl -pi -e 's/-mkdirhier/-mkdir -p/' src/Makefile
 
-perl -pi -e 's/CC(.*)=(.*)cc//' src/makefile
-perl -pi -e 's/CPP(.*)=(.*)c\+\+//' src/makefile
+perl -pi -e 's|^CC\s*=.*|CC = %{__cc}|' src/Makefile
+perl -pi -e 's|^CPP\s*=.*|CPP = %{__cxx}|' src/Makefile
+perl -pi -e 's|^CXX\s*=.*|CXX = %{__cxx}|' src/Makefile
 
 cd doc
 perl -pi -e "s!HREF=\"ladspa.h.txt\"!href=\"file:///usr/include/ladspa.h\"!" *.html
@@ -61,7 +62,7 @@ perl -pi -e "s!HREF=\"ladspa.h.txt\"!href=\"file:///usr/include/ladspa.h\"!" *.h
 %build
 %set_build_flags
 cd src
-PLUGINDIR=%{_libdir}/ladspa make targets %{?_smp_mflags} LD="ld --build-id"
+PLUGINDIR=%{_libdir}/ladspa make targets %{?_smp_mflags} CC="%{__cc}" CPP="%{__cxx}" CXX="%{__cxx}" LD="%{__ld} --build-id"
 
 %install
 cd src

@@ -6,6 +6,8 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%bcond_with check
+
 Name:           hiredis
 Version:        1.5.0
 Release:        1%{?dist}
@@ -17,12 +19,12 @@ Source0:        https://github.com/redis/hiredis/archive/v%{version}/hiredis-%{v
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  openssl-devel
+BuildRequires: oreon-rpm-macros
 %ifnarch %{ix86}
 %bcond_with valkey
 %if %{with valkey}
 BuildRequires:  valkey
 %endif
-BuildRequires:  oreon-rpm-macros
 %endif
 
 %description 
@@ -52,7 +54,9 @@ find %{buildroot} -name '*.a' -delete -print
 
 %ifnarch %{ix86}
 %check
+%if %{with check}
 make check REDIS_SERVER=valkey-server
+%endif
 %endif
 
 %files

@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 45dd60aa69976de1918b5ced6b4e7b6a25abd2a919ecef5fd5826ecc76718889
+%global source0_hash 17bb18b3ae953ab54b23026291ecea2579b028597b56c281a752c8ed66dd1a58
 %global source1_hash 2aa293bacba88b77f2ac4ff1facf02720eaf8bca6688fadc08d86bdf9e88fb39
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,7 +9,7 @@
 
 Summary: PyQt6 is Python bindings for Qt6
 Name:    python-pyqt6
-Version: 6.11.0
+Version: 6.12.1
 Release: 1%{?dist}
 License: gpl-3.0-only
 Url:     http://www.riverbankcomputing.com/software/pyqt/
@@ -19,6 +19,7 @@ Source1: macros.pyqt6
 Patch:   py315.patch
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: qt6-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires: make
@@ -158,70 +159,48 @@ sed -i \
   -e "s|@@EVR@@|%{?epoch:%{epoch:}}%{version}-%{release}|g" \
   %{buildroot}%{_rpmmacrodir}/macros.pyqt6
 
-%files rpm-macros
-%{_rpmmacrodir}/macros.pyqt6
+%oreon_autosplit \
+  'rpm-macros:%{_rpmmacrodir}/*' \
+  'doc:%{_qt6_datadir}/qsci/*' \
+  'python%{python3_pkgversion}-pyqt6-devel:%{python3_sitearch}/PyQt6/bindings/*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtBluetooth.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtDesigner.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtHelp.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtMultimedia.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtMultimediaWidgets.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtNfc.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtOpenGLWidgets.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtPositioning.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtQml.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtQuick.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtQuick3D.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtQuickControls2.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtQuickWidgets.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtRemoteObjects.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtSensors.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtSerialPort.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtSpatialAudio.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtSvg.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtSvgWidgets.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtTextToSpeech.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtWebChannel.*' \
+  'python%{python3_pkgversion}-pyqt6:%{python3_sitearch}/PyQt6/QtWebSockets.*' \
+  'python%{python3_pkgversion}-pyqt6-base:%{python3_sitearch}/*' \
+  'python%{python3_pkgversion}-pyqt6-base:%{_qt6_plugindir}/*' \
+  'python%{python3_pkgversion}-pyqt6-base:%{_bindir}/*'
 
-%files -n python%{python3_pkgversion}-pyqt6
+%oreon_files rpm-macros
 
-%{python3_sitearch}/PyQt6/QtBluetooth.*
-%{python3_sitearch}/PyQt6/QtDesigner.*
-%{python3_sitearch}/PyQt6/QtHelp.*
-%{python3_sitearch}/PyQt6/QtMultimedia.*
-%{python3_sitearch}/PyQt6/QtMultimediaWidgets.*
-%{python3_sitearch}/PyQt6/QtNfc.*
-%{python3_sitearch}/PyQt6/QtPositioning.*
-%{python3_sitearch}/PyQt6/QtQml.*
-%{python3_sitearch}/PyQt6/QtQuick.*
-%{python3_sitearch}/PyQt6/QtQuickWidgets.*
-%{python3_sitearch}/PyQt6/QtSensors.*
-%{python3_sitearch}/PyQt6/QtSerialPort.*
-%{python3_sitearch}/PyQt6/QtSvg.*
-%{python3_sitearch}/PyQt6/QtTextToSpeech.*
-%{python3_sitearch}/PyQt6/QtWebChannel.*
-%{python3_sitearch}/PyQt6/QtWebSockets.*
-%{python3_sitearch}/PyQt6/QtOpenGLWidgets.*
-%{python3_sitearch}/PyQt6/QtSvgWidgets.*
-%{python3_sitearch}/PyQt6/QtQuick3D.*
-%{python3_sitearch}/PyQt6/QtRemoteObjects.*
-%{python3_sitearch}/PyQt6/QtSpatialAudio.*
+%oreon_files -n python%{python3_pkgversion}-pyqt6
 
-%files -n python%{python3_pkgversion}-pyqt6-base
+%oreon_files -n python%{python3_pkgversion}-pyqt6-base
 %doc NEWS
 %license LICENSE
-%{python3_dbus_dir}/pyqt6.abi3.so
-%dir %{python3_sitearch}/PyQt6/
-%{python3_sitearch}/pyqt6-%{version}%{?snap:.%{snap}}.dist-info
-%{python3_sitearch}/PyQt6/__pycache__/__init__.*
-%{python3_sitearch}/PyQt6/__init__.py*
-%{python3_sitearch}/PyQt6/QtCore.*
-%{python3_sitearch}/PyQt6/QtDBus.*
-%{python3_sitearch}/PyQt6/QtGui.*
-%{python3_sitearch}/PyQt6/QtNetwork.*
-%{python3_sitearch}/PyQt6/QtOpenGL.*
-%{python3_sitearch}/PyQt6/QtPrintSupport.*
-%{python3_sitearch}/PyQt6/QtSql.*
-%{python3_sitearch}/PyQt6/QtTest.*
-%{python3_sitearch}/PyQt6/QtWidgets.*
-%{python3_sitearch}/PyQt6/QtXml.*
 
-%{_qt6_plugindir}/PyQt6/
-%{_qt6_plugindir}/designer/libpyqt6.so
-%{python3_sitearch}/PyQt6/uic/
-%{python3_sitearch}/PyQt6/lupdate/
-%{_bindir}/pylupdate6
-%{_bindir}/pyuic6
-%{python3_sitearch}/PyQt6/py.typed
-%{python3_sitearch}/PyQt6/sip.pyi
+%oreon_files -n python%{python3_pkgversion}-pyqt6-devel
 
-%files -n python%{python3_pkgversion}-pyqt6-devel
-%{python3_sitearch}/PyQt6/bindings/
-
-%files doc
+%oreon_files doc
 %doc examples/
-%dir %{_qt6_datadir}/qsci/
-%dir %{_qt6_datadir}/qsci/api/
-%dir %{_qt6_datadir}/qsci/api/python/
-%doc %{_qt6_datadir}/qsci/api/python/PyQt6.api
 
 %changelog
 %autochangelog

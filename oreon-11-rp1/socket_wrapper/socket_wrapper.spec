@@ -16,12 +16,14 @@ URL:            https://cwrap.org/
 Source0:        https://ftp.samba.org/pub/cwrap/%{name}-%{version}.tar.gz
 Source1:        socket_wrapper-1.5.2.tar.gz.asc
 Source2:        socket_wrapper.keyring
+Patch0:         socket_wrapper-unfortified-headers.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  gnupg2
-BuildRequires:  libcmocka-devel >= 1.1.0
+BuildRequires:  cmocka-devel >= 1.1.0
+BuildRequires:  ninja-build
 
 Recommends:     cmake
 Recommends:     pkgconfig

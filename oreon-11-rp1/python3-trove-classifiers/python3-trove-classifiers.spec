@@ -8,7 +8,7 @@
 
 Name: python3-trove-classifiers
 Version: 2026.9.21.13
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Canonical source for classifiers on PyPI (pypi.org).
 License: Apache Software License
 URL: https://pypi.org/project/trove-classifiers/

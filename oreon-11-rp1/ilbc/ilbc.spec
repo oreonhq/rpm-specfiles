@@ -23,6 +23,7 @@ BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  abseil-cpp-devel
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 %description
 iLBC (internet Low Bitrate Codec) is a FREE speech codec suitable for robust
 voice communication over IP. The codec is designed for narrow band speech and

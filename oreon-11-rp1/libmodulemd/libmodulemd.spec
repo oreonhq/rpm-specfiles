@@ -34,6 +34,7 @@ Source0:        https://github.com/fedora-modularity/libmodulemd/releases/downlo
 Source1:        modulemd-2.15.4.tar.xz.asc
 # Key exported from Petr Pisar's keyring
 Source2:        keyring-10E1B1BC73B4796EE25B9CA42D20EEFCA8895F65.pgp
+Patch0:         libmodulemd-test-compiler.patch
 
 BuildRequires:  gnupg2
 BuildRequires:  meson >= 0.47

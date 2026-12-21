@@ -24,6 +24,7 @@ BuildRequires:  cmake >= 2.8.11
 BuildRequires:  make
 %if %{with tests}
 BuildRequires:  pkgconfig(sndfile)
+BuildRequires:  ninja-build
 %endif
 
 %description

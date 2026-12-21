@@ -11,7 +11,7 @@
 
 Name:           wayland-protocols
 Version:        1.50
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Wayland protocols that adds functionality not available in the core protocol
 
 License:        MIT
@@ -38,6 +38,7 @@ wayland-protocols.
 
 %package devel
 Summary:        Wayland protocols that adds functionality not available in the core protocol
+Provides:       %{name} = %{version}-%{release}
 Provides:       %{name}-static = %{version}-%{release}
 BuildArch:      noarch
 

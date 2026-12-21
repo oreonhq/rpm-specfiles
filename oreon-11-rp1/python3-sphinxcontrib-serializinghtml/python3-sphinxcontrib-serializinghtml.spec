@@ -8,7 +8,7 @@
 
 Name: python3-sphinxcontrib-serializinghtml
 Version: 2.0.0
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: sphinxcontrib-serializinghtml is a sphinx extension which outputs "...
 License: BSD License
 URL: https://pypi.org/project/sphinxcontrib-serializinghtml/
@@ -25,6 +25,8 @@ BuildRequires: python3-rpm-macros
 BuildRequires: python3-sphinx
 %endif
 Requires: python3
+Provides: python3dist(sphinxcontrib-serializinghtml) = %{version}
+Provides: python3.15dist(sphinxcontrib-serializinghtml) = %{version}
 
 %description
 sphinxcontrib-serializinghtml is a sphinx extension which outputs "...

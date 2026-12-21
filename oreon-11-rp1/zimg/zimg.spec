@@ -8,7 +8,7 @@
 
 Name:           zimg
 Version:        3.0.6
-Release:        %{autorelease}
+Release:        2%{?dist}
 Summary:        Scaling, color space conversion, and dithering library
 License:        WTFPL
 URL:            https://github.com/sekrit-twc/zimg
@@ -38,6 +38,7 @@ programmer to adapt "z" to many scenarios.
 %package        devel
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Provides:       pkgconfig(libzimg) = %{version}
 
 %description    devel
 The %{name}-devel package contains libraries and header files for
@@ -56,7 +57,7 @@ autoreconf -vif
 
 %install
 %make_install
-install -m 755 -p -D testapp %{buildroot}%{_bindir}/testapp
+ln -s %{name}.pc %{buildroot}%{_libdir}/pkgconfig/libzimg.pc
 
 find %{buildroot} -name '*.la' -delete
 
@@ -72,11 +73,11 @@ rm -fr %{buildroot}%{_docdir}/%{name}
 ./testapp cpuinfo
 
 %files devel
-%{_bindir}/testapp
 %{_includedir}/zimg.h
 %{_includedir}/zimg++.hpp
 %{_libdir}/lib%{name}.so
 %{_libdir}/pkgconfig/%{name}.pc
+%{_libdir}/pkgconfig/libzimg.pc
 
 %changelog
 %autochangelog

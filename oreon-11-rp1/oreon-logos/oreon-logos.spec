@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b149d6af715699d5ca13108f7f67e56041d2bf9cf592c7b2948f0d12d15ad3cf
+%global source0_hash 91236911a76784ea94d8cb31ab69b951c1945071ee95447b99ea8c257c731762
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,7 +11,7 @@
 
 Name:       oreon-logos
 Version:    11
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    Oreon-related icons and pictures
 
 URL:        https://oreonhq.com

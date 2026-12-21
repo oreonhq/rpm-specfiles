@@ -37,6 +37,7 @@ Patch:         0001-flymake.el-Generalize-trusted-content-p-check-to-all.patch
 Patch:         emacs-metainfo-internet.patch
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: autoconf
 BuildRequires: bzip2
 BuildRequires: dbus-devel
 BuildRequires: desktop-file-utils
@@ -349,7 +350,7 @@ fi
 %{_rpmconfigdir}/emacs_lisp.rec
 %{_rpmconfigdir}/macros.d/macros.emacs
 %license build-nw/etc/COPYING
-%doc build-nw/doc/NEWS build-nw/BUGS build-nw/README
+%doc build-nw/etc/NEWS build-nw/BUGS build-nw/README
 %{_bindir}/ebrowse
 %{_bindir}/etags
 %{_datadir}/applications/emacs.desktop

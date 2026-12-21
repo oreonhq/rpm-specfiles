@@ -66,6 +66,7 @@ BuildRequires: pkgconfig(xdamage)
 BuildRequires: gettext
 BuildRequires: cups-devel
 BuildRequires: python3-devel
+BuildRequires: python-rpm-macros
 BuildRequires: gtk-doc
 BuildRequires: automake
 BuildRequires: autoconf
@@ -232,7 +233,7 @@ cp %{SOURCE2} $RPM_BUILD_ROOT%{_bindir}/update-gtk-immodules
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/X11/xinit/xinput.d
 cp %{SOURCE3} $RPM_BUILD_ROOT%{_sysconfdir}/X11/xinit/xinput.d
 
-%{__python3} %{_rpmconfigdir}/redhat/pathfix.py -pn -i %{__python3} $RPM_BUILD_ROOT%{_bindir}/gtk-builder-convert
+%{__python3} %{_rpmconfigdir}/oreon/pathfix.py -pn -i %{__python3} $RPM_BUILD_ROOT%{_bindir}/gtk-builder-convert
 
 rm $RPM_BUILD_ROOT%{_libdir}/*.la
 rm $RPM_BUILD_ROOT%{_libdir}/gtk-2.0/*/*.la
@@ -305,7 +306,12 @@ mkdir -p $RPM_BUILD_ROOT%{_libdir}/gtk-2.0/%{bin_version}/filesystems
 %{_includedir}/*
 %{_datadir}/aclocal/*
 %{_bindir}/gtk-builder-convert
-%{_libdir}/pkgconfig/*
+%{_libdir}/pkgconfig/gdk-2.0.pc
+%{_libdir}/pkgconfig/gdk-x11-2.0.pc
+%{_libdir}/pkgconfig/gtk+-2.0.pc
+%{_libdir}/pkgconfig/gtk+-unix-print-2.0.pc
+%{_libdir}/pkgconfig/gtk+-x11-2.0.pc
+%{_libdir}/pkgconfig/gail.pc
 %{_bindir}/gtk-demo
 %{_datadir}/gtk-2.0/demo
 %{_datadir}/gir-1.0

@@ -31,6 +31,8 @@ BuildRequires:  make
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(cppunit)
 BuildRequires:  python3-devel
+BuildRequires:  python3-iso8601
+BuildRequires:  python3-testtools
 
 %if %{without bootstrap}
 BuildRequires:  pkgconfig(check)

@@ -8,7 +8,7 @@
 
 Name:		console-setup
 Version:	1.249
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Tools for configuring the console using X Window System key maps
 
 License:	GPL-2.0-or-later AND MIT AND LicenseRef-Oreon-Public-Domain
@@ -20,6 +20,7 @@ Patch1:		console-setup-1.76-fsf-address.patch
 Patch2:		console-setup-1.84-ctrll-lock.patch
 
 Requires:	kbd
+Requires:	ckbcomp = %{version}-%{release}
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:	perl-generators
@@ -34,6 +35,14 @@ scheme that X Window System has. Besides the keyboard, the package configures
 also the font on the console.  It includes a rich collection of fonts and
 supports several languages that would be otherwise unsupported on the console
 (such as Armenian, Georgian, Lao and Thai).
+
+%package -n ckbcomp
+Summary:	Compile an XKB layout into a console keymap
+Requires:	perl-interpreter
+Requires:	xkeyboard-config
+
+%description -n ckbcomp
+ckbcomp reads an XKB layout and writes a console keymap.
 
 %package -n bdf2psf
 Summary:	Generate console fonts from BDF source fonts
@@ -75,13 +84,15 @@ cp -a Fonts/fontsets Fonts/*.equivalents Fonts/*.set \
 
 %files
 %doc README COPYRIGHT CHANGES copyright.fonts copyright.xkb Fonts/copyright
-%{_bindir}/ckbcomp
 %{_bindir}/setupcon
 %config(noreplace) %{_sysconfdir}/default/console-setup
 %config(noreplace) %{_sysconfdir}/default/keyboard
 %{_datadir}/consolefonts
-%{_datadir}/consoletrans
 %{_mandir}/*/*
+
+%files -n ckbcomp
+%{_bindir}/ckbcomp
+%{_datadir}/consoletrans
 
 %files -n bdf2psf
 %{_bindir}/bdf2psf

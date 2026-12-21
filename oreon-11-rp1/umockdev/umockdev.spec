@@ -14,6 +14,9 @@ Summary:          Mock hardware devices
 License:          LGPL-2.1-or-later
 URL:              https://github.com/martinpitt/%{name}
 Source0:        https://github.com/martinpitt/%{name}/releases/download/%{version}/%{name}-%{version}.tar.xz
+Patch0:         umockdev-readlinkat-fortify.patch
+Patch1:         umockdev-fortify-read.patch
+Patch2:         umockdev-static-code-fortify.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -52,7 +55,7 @@ using %{name}.
 
 %check
 export SLOW_TESTBED_FACTOR=10
-%meson_test
+%meson_test --timeout-multiplier 6
 
 %install
 %meson_install

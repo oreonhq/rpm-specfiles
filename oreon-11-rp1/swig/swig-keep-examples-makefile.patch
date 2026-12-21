@@ -1,0 +1,71 @@
+--- a/Examples/Makefile.in
++++ b/Examples/Makefile.in
+@@ -23,7 +23,11 @@
+ 
+ # Regenerate Makefile if Makefile.in or config.status have changed.
+ Makefile: @srcdir@/Makefile.in ../config.status
+-	cd .. && $(SHELL) ./config.status Examples/Makefile
++	@test -f $@ || ( cd .. && $(SHELL) ./config.status Examples/Makefile )
++
++.NOTINTERMEDIATE:
++.PRECIOUS: Makefile ../../../Examples/Makefile
++.NOTINTERMEDIATE: Makefile ../../../Examples/Makefile
+ 
+ # SRCDIR is the relative path to the current source directory
+ # - For in-source-tree builds, SRCDIR with be either '' or './', but
+@@ -1187,7 +1191,9 @@
+ 
+ perl5_cpp: $(SRCDIR_SRCS)
+ 	$(SWIG) -perl5 -c++ $(SWIGOPT) -o $(ICXXSRCS) $(INTERFACEPATH)
+-	$(CXX) -c $(CCSHARED) $(CPPFLAGS) $(CXXFLAGS) $(SRCDIR_SRCS) $(SRCDIR_CXXSRCS) $(ICXXSRCS) $(INCLUDES) $(PERL5_CCFLAGS) $(PERL5_CCCDLFLAGS) -I$(PERL5_INCLUDE)
++	for src in $(SRCDIR_SRCS) $(SRCDIR_CXXSRCS) $(ICXXSRCS); do \
++	  $(CXX) -c $(CCSHARED) $(CPPFLAGS) $(CXXFLAGS) "$$src" $(INCLUDES) $(PERL5_CCFLAGS) $(PERL5_CCCDLFLAGS) -I$(PERL5_INCLUDE) || exit 1; \
++	done
+ 	$(CXXSHARED) $(CXXFLAGS) $(LDFLAGS) $(PERL5_CCDLFLAGS) $(OBJS) $(IOBJS) $(PERL5_LDFLAGS) $(PERL5_DLNK) $(LIBS) $(CPP_DLLIBS) -o $(LIBPREFIX)$(TARGET)$(SO)
+ 
+ # ----------------------------------------------------------------
+
+--- a/Examples/test-suite/common.mk
++++ b/Examples/test-suite/common.mk
+--- a/Examples/test-suite/common.mk
++++ b/Examples/test-suite/common.mk
+@@ -1014,7 +1014,7 @@
+ 	$(MAKE) check CC=true CXX=true LDSHARED=true CXXSHARED=true RUNTOOL=true COMPILETOOL=true
+ 
+ swig_and_compile_cpp_helper = \
+-	$(MAKE) -f $(top_builddir)/$(EXAMPLES)/Makefile SRCDIR='$(SRCDIR)' CXXSRCS='$(CXXSRCS)' \
++	$(MAKE) -f $(top_builddir)/$(EXAMPLES)/Makefile -o $(top_builddir)/$(EXAMPLES)/Makefile SRCDIR='$(SRCDIR)' CXXSRCS='$(CXXSRCS)' \
+ 	SWIG_LIB_DIR='$(SWIG_LIB_DIR)' SWIGEXE='$(SWIGEXE)' \
+ 	LIBS='$(LIBS)' INCLUDES='$(INCLUDES)' SWIGOPT=$(2) NOLINK=true \
+ 	TARGET="$(TARGETPREFIX)$(1)$(TARGETSUFFIX)" INTERFACEDIR='$(INTERFACEDIR)' INTERFACE="$(1).i" \
+@@ -1021,14 +1021,14 @@
+ 	$(LANGUAGE)$(VARIANT)_cpp
+ 
+ swig_and_compile_cpp =  \
+-	$(MAKE) -f $(top_builddir)/$(EXAMPLES)/Makefile SRCDIR='$(SRCDIR)' CXXSRCS='$(CXXSRCS)' \
++	$(MAKE) -f $(top_builddir)/$(EXAMPLES)/Makefile -o $(top_builddir)/$(EXAMPLES)/Makefile SRCDIR='$(SRCDIR)' CXXSRCS='$(CXXSRCS)' \
+ 	SWIG_LIB_DIR='$(SWIG_LIB_DIR)' SWIGEXE='$(SWIGEXE)' \
+ 	INCLUDES='$(INCLUDES)' SWIGOPT='$(SWIGOPT)' NOLINK=true \
+ 	TARGET='$(TARGETPREFIX)$*$(TARGETSUFFIX)' INTERFACEDIR='$(INTERFACEDIR)' INTERFACE='$*.i' \
+ 	$(LANGUAGE)$(VARIANT)_cpp
+ 
+ swig_and_compile_c =  \
+-	$(MAKE) -f $(top_builddir)/$(EXAMPLES)/Makefile SRCDIR='$(SRCDIR)' CSRCS='$(CSRCS)' \
++	$(MAKE) -f $(top_builddir)/$(EXAMPLES)/Makefile -o $(top_builddir)/$(EXAMPLES)/Makefile SRCDIR='$(SRCDIR)' CSRCS='$(CSRCS)' \
+ 	SWIG_LIB_DIR='$(SWIG_LIB_DIR)' SWIGEXE='$(SWIGEXE)' \
+ 	INCLUDES='$(INCLUDES)' SWIGOPT='$(SWIGOPT)' NOLINK=true \
+ 	TARGET='$(TARGETPREFIX)$*$(TARGETSUFFIX)' INTERFACEDIR='$(INTERFACEDIR)' INTERFACE='$*.i' \
+@@ -1040,11 +1040,11 @@
+ 	done
+ 
+ swig_and_compile_external =  \
+-	$(MAKE) -f $(top_builddir)/$(EXAMPLES)/Makefile SRCDIR='$(SRCDIR)' \
++	$(MAKE) -f $(top_builddir)/$(EXAMPLES)/Makefile -o $(top_builddir)/$(EXAMPLES)/Makefile SRCDIR='$(SRCDIR)' \
+ 	SWIG_LIB_DIR='$(SWIG_LIB_DIR)' SWIGEXE='$(SWIGEXE)' \
+ 	TARGET='$*_wrap_hdr.h' \
+ 	$(LANGUAGE)$(VARIANT)_externalhdr && \
+-	$(MAKE) -f $(top_builddir)/$(EXAMPLES)/Makefile SRCDIR='$(SRCDIR)' CXXSRCS='$(CXXSRCS) $*_external.cxx' \
++	$(MAKE) -f $(top_builddir)/$(EXAMPLES)/Makefile -o $(top_builddir)/$(EXAMPLES)/Makefile SRCDIR='$(SRCDIR)' CXXSRCS='$(CXXSRCS) $*_external.cxx' \
+ 	SWIG_LIB_DIR='$(SWIG_LIB_DIR)' SWIGEXE='$(SWIGEXE)' \
+ 	INCLUDES='$(INCLUDES)' SWIGOPT='$(SWIGOPT)' NOLINK=true \
+ 	TARGET='$(TARGETPREFIX)$*$(TARGETSUFFIX)' INTERFACEDIR='$(INTERFACEDIR)' INTERFACE='$*.i' \

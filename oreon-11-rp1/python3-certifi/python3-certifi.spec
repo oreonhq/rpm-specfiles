@@ -8,19 +8,20 @@
 
 Name: python3-certifi
 Version: 2026.10.23
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Python package for providing Mozilla's CA Bundle.
 License: MPL-2.0
 URL: https://pypi.org/project/certifi/
 Source0: https://files.pythonhosted.org/packages/fd/11/b524cbd9bbdaca58608e4cf4053fd463417549e1959fa8d3aa18319f9555/certifi-2026.10.23.tar.gz
 BuildArch: noarch
 
-BuildRequires: oreon-rpm-macros
+BuildRequires: oreon-rpm-macros >= 1-32
 BuildRequires: python3-devel
 BuildRequires: python3-build
 BuildRequires: python3-installer
 BuildRequires: python3-setuptools
 Requires: python3
+Provides: python3.15dist(certifi) = %{version}
 
 %description
 Python package for providing Mozilla's CA Bundle.

@@ -86,6 +86,7 @@ BuildRequires:  pkgconfig(vulkan)
 BuildRequires:  mesa-libgbm-devel
 BuildRequires:  libdrm-devel
 BuildRequires:	libXtst-devel
+BuildRequires:	ninja-build
 
 Requires:       (libdecor-%{libdecor_majver}.so.%{libdecor_majver}%{libsymbolsuffix} if libwayland-client)
 
@@ -169,7 +170,7 @@ mv %{buildroot}%{_includedir}/SDL3/SDL_revision.h %{buildroot}%{_includedir}/SDL
 install -p -m 644 %{SOURCE10} %{buildroot}%{_includedir}/SDL3/SDL_revision.h
 
 %check
-%ctest
+%ctest -j1
 
 %files
 %license LICENSE.txt

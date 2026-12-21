@@ -26,6 +26,7 @@ BuildRequires:  doxygen
 BuildRequires:  clang
 BuildRequires:  pkgconfig(cairomm-1.0) >= %{cairomm_version}
 BuildRequires:  pkgconfig(glibmm-2.4) >= %{glibmm_version}
+BuildRequires:  libsigc++2 >= 2.12.2-2
 BuildRequires:  pkgconfig(pangocairo) >= %{pango_version}
 BuildRequires:  libxslt
 BuildRequires:  m4

@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 85b01a57bd059583ab520a857990dfdf4021447507ff5b9498f036b7295e6037
+%global source0_hash e0319d2f365bc128b45b051ac9de54240279d26188256bb9b1e89d3a99f3be62
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@
 
 Summary: Qt6 - Connectivity components
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.12.1
 Release: %{autorelease}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -39,8 +39,8 @@ BuildRequires: gcc-c++
 BuildRequires: gcc
 BuildRequires: ninja-build
 BuildRequires: qt6-rpm-macros
-BuildRequires: qt6-qtbase-devel >= %{version}
 BuildRequires: qt6-qtbase-private-devel >= %{version}
+BuildRequires: qt6-qtbase-devel >= %{version}
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: qt6-qtdeclarative-devel >= %{version}
 BuildRequires: pkgconfig(bluez)
@@ -77,6 +77,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %install
 %cmake_install
+rm -rf %{buildroot}%{_prefix}/tests
 
 pushd %{buildroot}%{_qt6_libdir}
 for prl_file in libQt6*.prl ; do
@@ -93,6 +94,7 @@ popd
 %files
 %license LICENSES/GPL* LICENSES/LGPL*
 %{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
+%{_bindir}/sdpscanner6
 %{_qt6_libexecdir}/sdpscanner
 %{_qt6_libdir}/libQt6Bluetooth.so.6*
 %{_qt6_libdir}/libQt6Nfc.so.6*

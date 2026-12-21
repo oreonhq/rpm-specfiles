@@ -14,7 +14,7 @@ Name:           libdvdread
 Version:        7.1.1
 Release:        1%{?dist}
 Summary:        A library for reading DVD video discs based on Ogle code
-License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND LicenseRef-Fedora-Public-Domain
+License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND LicenseRef-Oreon-Public-Domain
 URL:            https://www.videolan.org/developers/libdvdnav.html
 Source0:        https://download.videolan.org/pub/videolan/libdvdread/%{version}/libdvdread-%{version}.tar.xz
 Source1:        https://download.videolan.org/pub/videolan/libdvdread/%{version}/libdvdread-%{version}.tar.xz.asc

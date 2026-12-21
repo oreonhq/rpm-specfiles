@@ -22,10 +22,11 @@ BuildRequires:  cmake
 BuildRequires:  doxygen
 BuildRequires:  gcc
 BuildRequires:  gnupg2
-BuildRequires:  libcmocka-devel
+BuildRequires:  cmocka-devel
 BuildRequires:  pam-devel
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires:  ninja-build
 
 Recommends:     cmake
 Recommends:     pkgconfig
@@ -80,6 +81,13 @@ Requires:       libpamtest%{?_isa} = %{version}-%{release}
 If you plan to develop python tests for a PAM module you can use this
 Python module to quickly write tests in Python.
 
+%package devel
+Summary:        Development files for pam_wrapper
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+
+%description devel
+Headers, pkg-config, and CMake files for pam_wrapper.
+
 %prep
 %oreon_sha256
 %oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data %{SOURCE0}
@@ -106,10 +114,6 @@ Python module to quickly write tests in Python.
 %files
 %license LICENSE
 %{_libdir}/libpam_wrapper.so*
-%{_libdir}/pkgconfig/pam_wrapper.pc
-%dir %{_libdir}/cmake/pam_wrapper
-%{_libdir}/cmake/pam_wrapper/pam_wrapper-config-version.cmake
-%{_libdir}/cmake/pam_wrapper/pam_wrapper-config.cmake
 %dir %{_libdir}/pam_wrapper
 %{_libdir}/pam_wrapper/pam_chatty.so
 %{_libdir}/pam_wrapper/pam_matrix.so
@@ -135,6 +139,12 @@ Python module to quickly write tests in Python.
 
 %files -n libpamtest-doc
 %doc %{__cmake_builddir}/doc/html
+
+%files devel
+%{_libdir}/pkgconfig/pam_wrapper.pc
+%dir %{_libdir}/cmake/pam_wrapper
+%{_libdir}/cmake/pam_wrapper/pam_wrapper-config-version.cmake
+%{_libdir}/cmake/pam_wrapper/pam_wrapper-config.cmake
 
 %files -n python3-libpamtest
 %{python3_sitearch}/pypamtest.so

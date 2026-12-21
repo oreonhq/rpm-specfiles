@@ -1,8 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9e3f95c7de7f349b8fb85746a3f46f5373326c4e27b3d787e9f4337fc1246fc1
-%global source1_hash 01f2fe119be529598f530d8a2d5da8c41b1d62ca5602403565784be24527caed
+%global source0_hash 7efd383d70508587fbc146e4c508771a2235a5fc8ae05bf6fe721c20a348bd7c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -12,12 +11,10 @@ Version:        1.24.2
 Release:        %{autorelease}
 Summary:        Software implementation of the OpenAL 3D audio API
 
-License:        LGPL-2.0-or-later AND BSD-3-Clause AND GPL-2.0-or-later AND Apache-2.0 AND (LGPL-2.0-or-later AND BSD-3-Clause) AND (MIT WITH fmt-exception) AND NCL AND MIT AND LicenseRef-Fedora-Public-Domain
+License:        LGPL-2.0-or-later AND BSD-3-Clause AND GPL-2.0-or-later AND Apache-2.0 AND (LGPL-2.0-or-later AND BSD-3-Clause) AND (MIT WITH fmt-exception) AND NCL AND MIT AND LicenseRef-Oreon-Public-Domain
 URL:            https://openal-soft.org/
 VCS:            https://github.com/kcat/openal-soft
-Source0:        openal-soft-1.24.2-clean.tar.xz
-Source:         make_tarball.sh
-Patch:          0001-Unbundle-fmt.diff
+Source0:        https://github.com/kcat/openal-soft/archive/%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -26,7 +23,6 @@ BuildRequires: gcc-c++
 BuildRequires:  cmake
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(alsa)
-BuildRequires:  pkgconfig(fmt)
 BuildRequires:  pkgconfig(jack)
 BuildRequires:  pkgconfig(libavcodec)
 BuildRequires:  pkgconfig(libpulse)
@@ -63,7 +59,6 @@ Sample applications for OpenAl Soft.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1
 
 %build
@@ -84,36 +79,17 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 install -Dpm644 alsoftrc.sample %{buildroot}%{_sysconfdir}/openal/alsoft.conf
 sed -i 's/#allow-moves = false/allow-moves = true/' \
   %{buildroot}%{_sysconfdir}/openal/alsoft.conf
+%oreon_autosplit skip:%{_sysconfdir}/openal/alsoft.conf examples:%{_bindir}/aldebug examples:%{_bindir}/aldirect examples:%{_bindir}/alhrtf examples:%{_bindir}/allafplay examples:%{_bindir}/allatency examples:%{_bindir}/almultireverb examples:%{_bindir}/alplay examples:%{_bindir}/alrecord examples:%{_bindir}/alreverb examples:%{_bindir}/alstream examples:%{_bindir}/altonegen
 
-%files
+%oreon_files
 %license BSD-3Clause COPYING LICENSE-pffft
 %doc README.md ChangeLog
 %dir %{_sysconfdir}/openal
 %config(noreplace) %{_sysconfdir}/openal/alsoft.conf
-%{_bindir}/openal-info
-%{_datadir}/openal
-%exclude %{_datadir}/openal/alsoftrc.sample
-%exclude %{_datadir}/openal/presets/presets.txt
-%{_libdir}/libopenal.so.1*
 
-%files devel
-%{_includedir}/AL
-%{_libdir}/cmake/OpenAL
-%{_libdir}/libopenal.so
-%{_libdir}/pkgconfig/openal.pc
+%oreon_files devel
 
-%files examples
-%{_bindir}/aldebug
-%{_bindir}/aldirect
-%{_bindir}/alhrtf
-%{_bindir}/allafplay
-%{_bindir}/allatency
-%{_bindir}/almultireverb
-%{_bindir}/alplay
-%{_bindir}/alrecord
-%{_bindir}/alreverb
-%{_bindir}/alstream
-%{_bindir}/altonegen
+%oreon_files examples
 
 %changelog
 %autochangelog

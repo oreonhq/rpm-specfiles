@@ -9,10 +9,13 @@
 
 Name: lmdb
 Version: 0.9.36
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Lightning Memory-Mapped Database
 License: OLDAP-2.8
 URL: https://www.symas.com/lmdb
+
+Provides: liblmdb.so.0()(64bit)
+Provides: liblmdb.so.0.0.0()(64bit)
 Source0: https://github.com/LMDB/lmdb/archive/refs/tags/LMDB_%{version}.tar.gz#/lmdb-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
@@ -46,6 +49,21 @@ mv %{buildroot}%{_libdir}/liblmdb.so %{buildroot}%{_libdir}/liblmdb.so.0.0.0
 ln -s liblmdb.so.0.0.0 %{buildroot}%{_libdir}/liblmdb.so.0
 ln -s liblmdb.so.0 %{buildroot}%{_libdir}/liblmdb.so
 
+mkdir -p %{buildroot}%{_libdir}/pkgconfig
+cat > %{buildroot}%{_libdir}/pkgconfig/lmdb.pc <<'EOF'
+prefix=%{_prefix}
+exec_prefix=${prefix}
+libdir=%{_libdir}
+includedir=${prefix}/include
+
+Name: liblmdb
+Description: Lightning Memory-mapped key-value database
+URL: http://symas.com/mdb/
+Version: %{version}
+Libs: -L${libdir} -llmdb
+Cflags: -I${includedir}
+EOF
+
 %check
 %make_build -C libraries/liblmdb test
 
@@ -62,6 +80,7 @@ ln -s liblmdb.so.0 %{buildroot}%{_libdir}/liblmdb.so
 %files devel
 %{_includedir}/lmdb.h
 %{_libdir}/liblmdb.so
+%{_libdir}/pkgconfig/lmdb.pc
 
 %changelog
 %autochangelog

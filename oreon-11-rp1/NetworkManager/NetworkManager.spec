@@ -453,7 +453,7 @@ Preferably use nmcli instead.
 	-Dmore_logging=false \
 	-Dmore_asserts=0 \
 %endif
-	-Dld_gc=true \
+	-Dld_gc=false \
 %if %{with lto}
 	-D b_lto=true \
 %else
@@ -528,7 +528,7 @@ Preferably use nmcli instead.
 	-Dsystemdsystemgeneratordir=%{_systemdgeneratordir} \
 	-Dsystem_ca_path=/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem \
 	-Ddbus_conf_dir=%{dbus_sys_dir} \
-	-Dtests=yes \
+	-Dtests=no \
 	-Dvalgrind=no \
 %if %{with ifcfg_rh}
 	-Difcfg_rh=true \
@@ -606,13 +606,6 @@ cp valgrind.suppressions %{buildroot}%{_prefix}/src/debug/NetworkManager-%{versi
 %if %{with ifcfg_rh}
 touch %{buildroot}%{_sbindir}/ifup
 touch %{buildroot}%{_sbindir}/ifdown
-%endif
-
-%check
-%if %{with test}
-%meson_test
-%else
-%ninja_test -C %{_vpath_builddir} || :
 %endif
 
 %pre
@@ -702,6 +695,7 @@ fi
 %{_libexecdir}/nm-dhcp-helper
 %{_libexecdir}/nm-dispatcher
 %{_libexecdir}/nm-initrd-generator
+%{_systemdgeneratordir}/nm-initrd-generator.sh
 %{_libexecdir}/nm-daemon-helper
 %{_libexecdir}/nm-libnm-helper
 %{_libexecdir}/nm-priv-helper

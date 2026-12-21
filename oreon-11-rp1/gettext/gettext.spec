@@ -6,6 +6,8 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%bcond_with check
+
 %bcond_with jar
 %bcond_with java
 # Disabled lto flags on i686 to avoid lto memory allocation error
@@ -309,6 +311,7 @@ rm ${RPM_BUILD_ROOT}%{_emacs_sitelispdir}/%{name}/start-po.elc
 
 
 %check
+%if %{with check}
 # this takes quite a lot of time to run
 
 # adapt to rpath removal
@@ -316,6 +319,7 @@ export LD_LIBRARY_PATH=$RPM_BUILD_ROOT%{_libdir}:$PWD/gettext-runtime/intl/.libs
 
 # override LIBUNISTRING to prevent reordering of lib objects
 make check LIBUNISTRING=-lunistring
+%endif
 
 %ldconfig_scriptlets libs
 

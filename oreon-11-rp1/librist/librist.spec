@@ -20,13 +20,15 @@ URL:            https://code.videolan.org/rist/librist
 Source0:        %{url}/-/archive/v%{version}/librist-v%{version}.tar.gz
 
 Patch0:         gcc16-fix-const-correctness.patch
+Patch1:         nettle-4-aes.patch
+Patch2:         nettle-4-sha256.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  meson
 BuildRequires:  ninja-build
-BuildRequires:  libcmocka-devel
+BuildRequires:  cmocka-devel
 BuildRequires:  gnutls-devel
 BuildRequires:  nettle-devel
 BuildRequires:  pkgconfig(libcjson)

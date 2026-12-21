@@ -29,6 +29,8 @@ BuildRequires:  perl(Sub::Name)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Tie::Hash)
 
+Provides:       perl(Class::Accessor) = %{version}
+
 %description
 This module automagically generates accessors/mutators for your class.
 

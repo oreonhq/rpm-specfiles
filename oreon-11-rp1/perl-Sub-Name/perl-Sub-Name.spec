@@ -42,6 +42,7 @@ BuildRequires:	perl(Devel::CheckBin)
 %endif
 
 %{?perl_default_filter}
+Provides:       perl(Sub::Name) = %{version}
 
 %description
 This module allows one to "name" or rename subroutines, including anonymous

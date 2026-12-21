@@ -7,14 +7,13 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The .S → .o build rule used only $(ASFLAGS), which amounted to just
-"-g3 -fpic". This meant that when building as a Fedora RPM, the
+"-g3 -fpic". This meant that when building as an RPM, the
 hardening flags from %{set_build_flags} (set via CFLAGS) were not
 applied to assembly files — no annobin, no stack protector specs, etc.
 
 Add $(CFLAGS) $(BASECFLAGS) $(INCLUDES) to match the .c compilation
 rule and the .S dependency-generation rule.
 
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 Signed-off-by: Michal Schmidt <mschmidt@redhat.com>
 ---
  opa/Makefile | 2 +-

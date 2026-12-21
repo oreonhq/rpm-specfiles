@@ -37,6 +37,7 @@ Requires:       perl(Carp::Clan) >= 5.3
 Requires:       perl(Storable) >= 2.21
 
 %{?perl_default_filter}
+Provides:       perl(Bit::Vector) = %{version}
 
 %global __provides_exclude %{?__provides_exclude:%__provides_exclude|}^perl\\(Bit::Vector\\)$
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\(Carp::Clan\\)\s*$

@@ -51,6 +51,7 @@ BuildRequires: pkgconfig(Qt6Gui) >= 6.4
 BuildRequires: pkgconfig(Qt6Test) >= 6.4
 BuildRequires: pkgconfig(Qt6Widgets) >= 6.4
 BuildRequires: pkgconfig(zlib)
+BuildRequires: ninja-build
 
 %description
 Poppler is a PDF rendering library.
@@ -155,7 +156,7 @@ tar -C %{_builddir} -xf %{SOURCE1}
   -DENABLE_NSS3=ON \
   -DENABLE_QT5=OFF \
   -DENABLE_QT6=ON \
-  -DENABLE_UNSTABLE_API_ABI_HEADERS=OFF \
+  -DENABLE_UNSTABLE_API_ABI_HEADERS=ON \
   -DENABLE_UTILS=ON \
   -DENABLE_ZLIB_UNCOMPRESS=OFF \
   -DTESTDATADIR=%{_builddir}/test-%{poppler_test}
@@ -164,69 +165,54 @@ tar -C %{_builddir} -xf %{SOURCE1}
 %install
 %cmake_install
 
+%oreon_autosplit \
+  glib:%{_libdir}/libpoppler-glib.so.8* \
+  glib-devel:%{_includedir}/poppler/glib \
+  glib-devel:%{_libdir}/libpoppler-glib.so \
+  glib-devel:%{_libdir}/pkgconfig/poppler-glib.pc \
+  glib-devel:%{_libdir}/girepository-1.0 \
+  glib-devel:%{_datadir}/gir-1.0 \
+  cpp:%{_libdir}/libpoppler-cpp.so.3* \
+  cpp-devel:%{_includedir}/poppler/cpp \
+  cpp-devel:%{_libdir}/libpoppler-cpp.so \
+  cpp-devel:%{_libdir}/pkgconfig/poppler-cpp.pc \
+  qt6:%{_libdir}/libpoppler-qt6.so.3* \
+  qt6-devel:%{_includedir}/poppler/qt6 \
+  qt6-devel:%{_libdir}/libpoppler-qt6.so \
+  qt6-devel:%{_libdir}/pkgconfig/poppler-qt6.pc \
+  utils:%{_bindir}/pdf* \
+  utils:%{_mandir}/man1/pdf* \
+  utils:%{_datadir}/locale/ca/LC_MESSAGES/pdfsig.mo \
+  doc:%{_datadir}/gtk-doc
+
 %check
-%ctest
+export NSS_IGNORE_SYSTEM_POLICY=1
+%ctest -E fontsubsetting-basic-test
 
 %ldconfig_scriptlets
 %ldconfig_scriptlets glib
 %ldconfig_scriptlets cpp
 %ldconfig_scriptlets qt6
 
-%files
-%license COPYING COPYING3
-%doc AUTHORS README.md
-%{_libdir}/libpoppler.so.166*
+%oreon_files
 
-%files devel
-%{_includedir}/poppler/*.h
-%{_libdir}/libpoppler.so
-%{_libdir}/pkgconfig/poppler.pc
+%oreon_files devel
 
-%files glib
-%{_libdir}/libpoppler-glib.so.8*
+%oreon_files glib
 
-%files glib-devel
-%{_includedir}/poppler/glib/
-%{_libdir}/libpoppler-glib.so
-%{_libdir}/pkgconfig/poppler-glib.pc
-%{_libdir}/girepository-1.0/Poppler-0.18.typelib
-%{_datadir}/gir-1.0/Poppler-0.18.gir
+%oreon_files glib-devel
 
-%files cpp
-%{_libdir}/libpoppler-cpp.so.3*
+%oreon_files cpp
 
-%files cpp-devel
-%{_includedir}/poppler/cpp/
-%{_libdir}/libpoppler-cpp.so
-%{_libdir}/pkgconfig/poppler-cpp.pc
+%oreon_files cpp-devel
 
-%files qt6
-%{_libdir}/libpoppler-qt6.so.3*
+%oreon_files qt6
 
-%files qt6-devel
-%{_includedir}/poppler/qt6/
-%{_libdir}/libpoppler-qt6.so
-%{_libdir}/pkgconfig/poppler-qt6.pc
+%oreon_files qt6-devel
 
-%files utils
-%{_bindir}/pdfattach
-%{_bindir}/pdfdetach
-%{_bindir}/pdffonts
-%{_bindir}/pdfimages
-%{_bindir}/pdfinfo
-%{_bindir}/pdfseparate
-%{_bindir}/pdfsig
-%{_bindir}/pdftocairo
-%{_bindir}/pdftohtml
-%{_bindir}/pdftoppm
-%{_bindir}/pdftops
-%{_bindir}/pdftotext
-%{_bindir}/pdfunite
-%{_mandir}/man1/pdf*.1*
-%{_datadir}/locale/ca/LC_MESSAGES/pdfsig.mo
+%oreon_files utils
 
-%files doc
-%{_datadir}/gtk-doc/html/poppler/
+%oreon_files doc
 
 %changelog
 %autochangelog

@@ -1,0 +1,24 @@
+--- a/gdb/ada-lex.l
++++ b/gdb/ada-lex.l
+@@ -74,6 +74,9 @@
+    Defining YY_NO_INPUT comments it out.  */
+ #define YY_NO_INPUT
+ 
++/* flex 2.6.11 does not emit yyunput unless a rule calls unput */
++#define YY_NO_UNPUT
++
+ /* The character we use to represent the completion point.  */
+ #define COMPLETE_CHAR '\001'
+ 
+@@ -753,11 +756,4 @@
+   yyrestart (NULL);
+ }
+ 
+-/* Dummy definition to suppress warnings about unused static definitions. */
+-typedef void (*dummy_function) ();
+-dummy_function ada_flex_use[] =
+-{
+-  (dummy_function) yyunput
+-};
+-
+ DIAGNOSTIC_POP

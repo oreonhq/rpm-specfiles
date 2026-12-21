@@ -8,7 +8,7 @@
 
 Name: python3-packageurl
 Version: 0.17.6
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Python parser for package URLs
 License: MIT
 URL: https://pypi.org/project/packageurl-python/
@@ -22,6 +22,8 @@ BuildRequires: python3-installer
 BuildRequires: python3-setuptools
 BuildRequires: python3-wheel
 Requires: python3
+Provides: python3dist(packageurl-python) = %{version}
+Provides: python3.15dist(packageurl-python) = %{version}
 
 %description
 Python parser for package URLs

@@ -48,10 +48,11 @@
 Summary: Connects C/C++/Objective C to some high-level programming languages
 Name:    swig
 Version:        4.5.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 License: GPL-3.0-or-later AND BSD-3-Clause
 URL:     https://www.swig.org/
 Source0:        http://downloads.sourceforge.net/project/swig/swig/swig-%{version}/swig-%{version}.tar.gz
+Patch0:         swig-keep-examples-makefile.patch
 # Define the part of man page sections
 Source1: description.h2m
 %if %{with build_ccache_swig}
@@ -68,11 +69,9 @@ BuildRequires: python%{python3_pkgversion}-devel
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: gawk
-%bcond_with dos2unix
-%if %{with dos2unix}
 BuildRequires: dos2unix
-%endif
 BuildRequires: gcc-c++
+BuildRequires: clang
 BuildRequires: gdb
 BuildRequires: help2man
 BuildRequires: sed
@@ -240,7 +239,7 @@ for a in sys.argv[1:]:
     args.append(a)
 os.execv(os.environ["OREON_REAL_CC"], [os.environ["OREON_REAL_CC"], *args])
 PY
-for pair in "gcc:/usr/bin/gcc" "cc:/usr/bin/gcc" "g++:/usr/bin/g++" "c++:/usr/bin/c++"; do
+for pair in "gcc:/usr/bin/clang" "cc:/usr/bin/clang" "g++:/usr/bin/clang++" "c++:/usr/bin/clang++"; do
   name=${pair%%:*}
   real=${pair#*:}
   cat > "$wrapdir/$name" << EOF
@@ -312,7 +311,6 @@ export LDFLAGS="$LDFLAGS -Wl,-z,notext"
 %{make_build}
 
 %if %{with testsuite}
-# Test suite
 make check PY3=1 -j1
 %endif
 

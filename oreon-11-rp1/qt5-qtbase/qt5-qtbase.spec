@@ -4,7 +4,6 @@
 %global source0_hash 7b632550ea1048fc10c741e46e2e3b093e5ca94dfa6209e9e0848800e247023b
 %global source1_hash 7493edc0df47c1bb9040331694922d4500b897b30515d698ec482c866ee5d9d3
 %global source10_hash a2a2f8f341f17493bcba3cef1c5c6c32072648f981bc0aefde68055aab74a31b
-%global source100_hash 5f6fb23a6c2f87ebc570dc2aa1d64d100c36b4abe0279ffa16805289532de34b
 %global source5_hash 2d01cdbfd11a887a1729f1ce2c4e0ad0c080509cc009279090bd68521845be93
 %global source6_hash 5f44f1723eb599d4b82d22dc022725764b13c387aec66de51d6c06bee8cf50de
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -28,11 +27,7 @@
 
 %global __brp_remove_la_files %nil
 
-%global platform linux-g++
-
-%if 0%{?use_clang}
 %global platform linux-clang
-%endif
 
 %global qt_module qtbase
 
@@ -48,7 +43,7 @@ Release: 1%{?dist}
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://qt-project.org/
 %global  majmin 5.15
-Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-opensource-src-%{version}.tar.xz
+Source0: https://download.qt.io/archive/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-opensource-src-%{version}.tar.xz
 
 Source1: qtlogging.ini
 
@@ -88,8 +83,115 @@ Patch61: qtbase-5.15.10-work-around-pyside2-brokenness.patch
 
 Patch90: %{name}-gcc11.patch
 
-Patch100: kde-5.15-rollup-20251104.patch.gz
-Source100: kde-5.15-rollup-20251104.patch.gz
+Patch1001: 0001-Fix-get-out-of-bounds-index-in-QSortFilterProxyModel.patch
+Patch1002: 0002-Fix-handling-of-surrogates-in-QBidiAlgorithm.patch
+Patch1003: 0003-Don-t-own-unique-name-for-QDBusTrayIcon.patch
+Patch1004: 0004-Deprecate-QMutex-in-recursive-mode.patch
+Patch1005: 0005-Fix-QAbstractItemModelTester-false-positive.patch
+Patch1006: 0006-QTableView-honor-spans-when-calculating-height-width.patch
+Patch1007: 0007-Fix-no-mapping-for-SysReq-key.patch
+Patch1008: 0008-fix-Optimize-the-performance-of-the-inotify-file-sys.patch
+Patch1009: 0009-Fix-copy-and-paste-bug-in-QDTEP-getMaximum.patch
+Patch1010: 0010-Optimize-quadratic-time-insertion-in-QSortFilterProx.patch
+Patch1011: 0011-xcb-Remove-need-for-QXCBScreen-to-resolve-QXcbGlInte.patch
+Patch1012: 0012-Fix-memory-leak-of-QOffscreenScreen-in-QOffscreenInt.patch
+Patch1013: 0013-Remove-another-usage-of-mysql_get_client_version.patch
+Patch1014: 0014-linux-clang-qplatformdefs-fix-building-with-musl-lib.patch
+Patch1015: 0015-Remove-checks-for-glibc-2-from-qplatformdefs.h-files.patch
+Patch1016: 0016-Cater-for-upstream-changes-in-eglplatform.h.patch
+Patch1017: 0017-Fix-memory-leak.patch
+Patch1018: 0018-Fix-QPainterPath-with-QFont-SmallCaps.patch
+Patch1019: 0019-Respect-font-stretch-if-set-together-with-font-style.patch
+Patch1020: 0020-Support-transformations-in-pattern-texture-brushes-i.patch
+Patch1021: 0021-Fix-highdpi-conversion-of-QTabletEvent-coordinates-o.patch
+Patch1022: 0022-Revert-Fix-highdpi-conversion-of-QTabletEvent-coordi.patch
+Patch1023: 0023-Use-icon-themes-in-QPrintPreviewDialog-if-they-exist.patch
+Patch1024: 0024-Dont-s-use-DTLS_MAX_VERSION-when-setting-SSL_CTX.patch
+Patch1025: 0025-Diffie-Hellman-parameters-remove-useless-fix.patch
+Patch1026: 0026-Respect-AT_SPI_BUS_ADDRESS-env-var-on-Linux.patch
+Patch1027: 0027-Fix-check-for-malformed-input-when-decoding-translat.patch
+Patch1028: 0028-Qt-namespace-fix-QT_Q_FLAG-declaration-for-Qt-MouseE.patch
+Patch1029: 0029-QAction-Add-NOTIFY-changed-declaration-to-priority-p.patch
+Patch1030: 0030-QPA-add-ButtonPressKeys-ThemeHint.patch
+Patch1031: 0031-QGnomeTheme-Allow-Space-Return-Enter-and-Select-to-p.patch
+Patch1032: 0032-QGnomeTheme-remove-unneeded-Q_D.patch
+Patch1033: 0033-testlib-qasciikey-Add-keypad-navigation-keys.patch
+Patch1034: 0034-Fix-a-QDBusConnection-crash-with-pending-calls-when-.patch
+Patch1035: 0035-Prevent-crashing-when-FcFontList-fails.patch
+Patch1036: 0036-QPushButton-fusion-style-don-t-ignore-QIcon-On-icon.patch
+Patch1037: 0037-CUPS-Add-support-for-accessible-IPP-printers.patch
+Patch1038: 0038-QShader-fix-memory-leak-in-detach.patch
+Patch1039: 0039-QAbstractItemDelegate-fix-rect-given-to-tooltip-hand.patch
+Patch1040: 0040-QDBusMenuConnection-Close-open-D-Bus-connection.patch
+Patch1041: 0041-Widgets-use-QPlatformTheme-ButtonPressKeys-for-press.patch
+Patch1042: 0042-QAbstractButton-QComboBox-QGroupBox-static_cast-even.patch
+Patch1043: 0043-Drop-call-to-setPlatformScreen-in-QHighDpiScaling-se.patch
+Patch1044: 0044-Add-QXdgDesktopPortalFileDialog-useNativeFileDialog.patch
+Patch1045: 0045-Fallback-to-another-file-dialog-implementation-when-.patch
+Patch1046: 0046-Fix-compile-with-MinGW-W64-9.0.0-Redefinition-of-str.patch
+Patch1047: 0047-Revert-CUPS-Add-support-for-accessible-IPP-printers.patch
+Patch1048: 0048-xcb-Update-_NET_SUPPORTED-when-the-window-manager-ch.patch
+Patch1049: 0049-fix-AT_SPI_BUS_ADDRESS-actually-working.patch
+Patch1050: 0050-Use-class-scope-to-refer-to-static-function.patch
+Patch1051: 0051-add-color-picking-support-on-wayland-using-the-XDG-d.patch
+Patch1052: 0052-Fix-build-without-dbus-support.patch
+Patch1053: 0053-Fix-typo-in-code.patch
+Patch1054: 0054-Assert-validity-in-QStringIterator-s-unchecked-metho.patch
+Patch1055: 0055-ANGLE-Fix-compilation-on-GCC-11.patch
+Patch1056: 0056-Send-string-to-Atspi-DBus-interface-on-value-changed.patch
+Patch1057: 0057-Send-string-to-Atspi-DBus-interface-on-name-descript.patch
+Patch1058: 0058-offer-an-opt-out-of-automatic-xdg-desktop-portal-use.patch
+Patch1059: 0059-a11y-support-GetAccessibleId-for-at-spi.patch
+Patch1060: 0060-Annotate-QMutex-with-TSAN-annotations.patch
+Patch1061: 0061-Send-accessible-focus-event-after-list-view-has-focu.patch
+Patch1062: 0062-Scale-BMP-color-samples-with-periodic-bit-expansion.patch
+Patch1063: 0063-QKeySequence-Add-missing-modifier-names.patch
+Patch1064: 0064-TLS-backend-SecureTransport-properly-clear-SSLContex.patch
+Patch1065: 0065-xcb-correctly-disconnect-xsettings-callbacks.patch
+Patch1066: 0066-QSysInfo-prettyProductName-add-missing-macOS-product.patch
+Patch1067: 0067-QSysInfo-prettyProductName-Add-macOS-Ventura-product.patch
+Patch1068: 0068-QToolButton-reimplement-the-fix-for-QTBUG-95255.patch
+Patch1069: 0069-Do-not-set-Qt-ToolTip-flag-for-QShapedPixmapWindow.patch
+Patch1070: 0070-Add-QImage-null-check-when-QOpenGLTexture-converts.patch
+Patch1071: 0071-QCborValue-fix-incorrect-to-Array-Map-when-the-value.patch
+Patch1072: 0072-Use-pkgconfig-in-order-to-find-libproxy-configuratio.patch
+Patch1073: 0073-qxcbwindow.cpp-Fix-sign-compare-and-another-warnings.patch
+Patch1074: 0074-Fix-tst_moc-for-C-17.patch
+Patch1075: 0075-Revert-Draw-the-cursor-considering-the-descent-is-0.patch
+Patch1076: 0076-Fix-Croatia-s-currency.patch
+Patch1077: 0077-QColorDialog-Ignore-mouse-move-events-when-no-mouse-.patch
+Patch1078: 0078-Fix-capitalization-error-in-auto-generated-qdbusmacr.patch
+Patch1079: 0079-Qt3DRender-includemocs.patch
+Patch1080: 0080-Fix-UB-signed-char-passed-to-cctype-function.patch
+Patch1081: 0081-Fix-highdpi-conversion-of-QTabletEvent-coordinates-o.patch
+Patch1082: 0082-a11y-atspi-Fix-incorrect-use-of-x-instead-of-y-posit.patch
+Patch1083: 0083-a11y-atspi-Take-dialog-into-account-as-top-level-win.patch
+Patch1084: 0084-a11y-atspi-translate-coords-for-GetOffsetAtPoint-the.patch
+Patch1085: 0085-Fix-QTextEdit-cursor-rectangle-vertical-positioning.patch
+Patch1086: 0086-QTextLayout-Reconsider-cursor-drawing-on-TextObject.patch
+Patch1087: 0087-a11y-atspi-Map-ButtonMenu-role-to-AT-SPI-equivalent.patch
+Patch1088: 0088-QPluginLoader-report-the-right-load-hints.patch
+Patch1089: 0089-QLibraryPrivate-Actually-merge-load-hints.patch
+Patch1090: 0090-QStandardItemModel-don-t-leak-in-mimeData.patch
+Patch1091: 0091-QDial-don-t-crash-when-min-max-and-setting-a-value-m.patch
+Patch1092: 0092-OpenFile-portal-do-not-use-O_PATH-fds.patch
+Patch1093: 0093-Fix-potential-leak-of-QPropertyAnimation-in-QLineEdi.patch
+Patch1094: 0094-Revert-xcb-only-set-base-size-when-it-s-valid.patch
+Patch1095: 0095-qxkbcommon-fix-isKeypad.patch
+Patch1096: 0096-SQL-ODBC-Pass-correct-length-to-SQLColAttribute.patch
+Patch1097: 0097-xcb-Avoid-repeatedly-registering-xsettings-callbacks.patch
+Patch1098: 0098-qxmlstreamparser_p.h-fix-Wshadow-in-parse.patch
+Patch1099: 0099-xcb-check-validity-of-RandR-output-info-before-using.patch
+Patch1100: 0100-Doc-note-QWindow-winId-will-cause-platform-window-cr.patch
+Patch1101: 0101-Opt-out-of-standard-library-memory_resource-on-macOS.patch
+Patch1102: 0102-XML-QDom-speedup-encodeText.patch
+Patch1103: 0103-QFileSystemEngine-Win-Use-GetTempPath2-when-availabl.patch
+Patch1104: 0104-qDecodeDataUrl-fix-precondition-violation-in-call-to.patch
+Patch1105: 0105-Protect-headers-against-min-max-macros.patch
+Patch1106: 0106-Update-shared-mime-info-to-the-2.1-release-adjust-im.patch
+Patch1107: 0107-QMimeDatabase-fix-detection-of-pattern-conflict-in-d.patch
+Patch1108: 0108-QMimeDatabase-handle-buggy-type-definitions-with-cir.patch
+Patch1109: 0109-Revert-xcb-handle-XI2-input-button-and-motion-events.patch
 
 Patch101: qtbase-5.15.10-fix-missing-qtsan-include.patch
 Patch102: qtbase-QTBUG-111994.patch
@@ -97,7 +199,7 @@ Patch103: qtbase-QTBUG-112136.patch
 
 Patch104: 0001-Update-SSL-trust-store-locations-for-modern-Red-Hat-.patch
 
-Patch105: qtbase-openssl4-opaque-structs.patch
+Patch105: qtbase-5.15.19-openssl4.patch
 
 Patch150: 0001-Use-Wayland-by-default-on-GNOME.patch
 
@@ -126,13 +228,10 @@ Patch200: qtbase-use-qgnomeplatform-as-default-platform-theme-on-gnome.patch
 %global __requires_exclude_from ^%{_qt5_plugindir}/platformthemes/.*$
 %global __provides_exclude_from ^%{_qt5_plugindir}/.*\\.so$
 
-%if 0%{?use_clang}
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires: clang >= 3.7.0
-%else
-%endif
 BuildRequires: make
 BuildRequires: cups-devel
 BuildRequires: desktop-file-utils
@@ -159,6 +258,7 @@ BuildRequires: openssl-devel
 BuildRequires: pkgconfig(libpulse)
 BuildRequires: pkgconfig(libpulse-mainloop-glib)
 BuildRequires: pkgconfig(libinput)
+BuildRequires: pkgconfig(mtdev)
 BuildRequires: pkgconfig(libsystemd)
 BuildRequires: pkgconfig(xcb-xkb) >= 1.10
 BuildRequires: pkgconfig(xcb-util)
@@ -247,9 +347,7 @@ Requires: pkgconfig(gl)
 Requires: pkgconfig(vulkan)
 %endif
 Requires: qt5-rpm-macros
-%if 0%{?use_clang}
 Requires: clang >= 3.7.0
-%endif
 %description devel
 %{summary}.
 
@@ -328,7 +426,7 @@ Obsoletes: adwaita-qt5 <= 1.4.2
 Obsoletes: libadwaita-qt5 <= 1.4.2
 Obsoletes: qgnomeplatform-qt5 <= 0.9.2
 Provides:  qgnomeplatform-qt5 = %{version}-%{release}
-Requires: glx-utils
+Requires: mesa-demos-core
 %description gui
 Qt5 libraries used for drawing widgets and OpenGL items.
 
@@ -336,7 +434,6 @@ Qt5 libraries used for drawing widgets and OpenGL items.
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 echo '%{source10_hash}  %{SOURCE10}' | sha256sum -c -
-echo '%{source100_hash}  %{SOURCE100}' | sha256sum -c -
 echo '%{source5_hash}  %{SOURCE5}' | sha256sum -c -
 echo '%{source6_hash}  %{SOURCE6}' | sha256sum -c -
 %setup -q -n %{qt_module}-everywhere-src-%{version}
@@ -355,11 +452,12 @@ echo '%{source6_hash}  %{SOURCE6}' | sha256sum -c -
 
 %patch -P90 -p1 -b .gcc11
 
-%patch -P100 -p1
+%autopatch -p1 -m 1001 -M 1109
 %patch -P101 -p1
 %patch -P102 -p1
 %patch -P103 -p1
 %patch -P104 -p1
+%patch -P105 -p1
 
 %patch -P180 -p1
 
@@ -387,9 +485,7 @@ sed -i -e "s|^#!/usr/bin/env perl$|#!%{__perl}|" \
 RPM_OPT_FLAGS=`echo $RPM_OPT_FLAGS | sed 's|-fexceptions||g'`
 RPM_OPT_FLAGS="$RPM_OPT_FLAGS %{?qt5_arm_flag} %{?qt5_deprecated_flag} %{?qt5_null_flag}"
 
-%if 0%{?use_clang}
 RPM_OPT_FLAGS=`echo $RPM_OPT_FLAGS | sed 's|-fno-delete-null-pointer-checks||g'`
-%endif
 
 export CFLAGS="$CFLAGS $RPM_OPT_FLAGS"
 export CXXFLAGS="$CXXFLAGS $RPM_OPT_FLAGS"
@@ -428,6 +524,7 @@ export MAKEFLAGS="%{?_smp_mflags}"
   -optimized-qmake \
   -openssl-linked \
   -libproxy \
+  -mtdev \
   -sctp \
   %{!?examples:-nomake examples} \
   %{!?tests:-nomake tests} \

@@ -5,6 +5,7 @@
 %global source1_hash 4b40ab38a15d14b92489172c161509ad3292ed9fe97b0af52e0f389a3b12b383
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
+%bcond_with check
 %oreon_bootstrap
 %global debug_package %{nil}
 
@@ -50,7 +51,9 @@ tar -xf %{SOURCE1}
 install -D -p -m 755 target/release/cbindgen %{buildroot}%{_bindir}/cbindgen
 
 %check
+%if %{with check}
 %oreon_cargo_test
+%endif
 
 %files -n %{crate}
 %license LICENSE

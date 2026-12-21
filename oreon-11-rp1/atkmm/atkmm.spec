@@ -24,6 +24,7 @@ BuildRequires:  atk-devel
 BuildRequires:  doxygen
 BuildRequires:  clang
 BuildRequires:  pkgconfig(glibmm-2.4) >= %{glibmm24_version}
+BuildRequires:  libsigc++2 >= 2.12.2-2
 BuildRequires:  libxslt
 BuildRequires:  m4
 BuildRequires:  meson

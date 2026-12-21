@@ -21,7 +21,7 @@ that support Ogg Vorbis.}
 Summary:	The Vorbis General Audio Compression Codec
 Name:		libvorbis
 Version:	1.3.7
-Release:        %{autorelease}
+Release:        1%{?dist}
 Epoch:		1
 License:	BSD-3-Clause
 URL:		https://www.xiph.org/vorbis
@@ -51,6 +51,7 @@ BuildRequires:	mingw64-binutils
 BuildRequires:	mingw64-filesystem >= 95
 BuildRequires:	mingw64-gcc
 BuildRequires:	mingw64-libogg
+BuildRequires:	ninja-build
 %endif
 
 %description
@@ -72,6 +73,7 @@ BuildArch: noarch
 %description devel-docs
 Documentation for developing applications with libvorbis.
 
+%if %{with mingw}
 %package -n mingw32-%{name}
 Summary: %{summary}
 
@@ -89,6 +91,7 @@ Summary: %{summary}
 This package is MinGW compiled %{name} library for the Win64 target.
 
 %{?mingw_debug_package}
+%endif
 
 %prep
 %oreon_sha256
@@ -136,7 +139,7 @@ install -D -p -m 0644 ./vorbis.m4 %{buildroot}%{mingw64_datadir}/aclocal/vorbis.
 %{_datadir}/aclocal/vorbis.m4
 
 %files devel-docs
-%{_pkgdocdir}/*
+%doc doc
 
 %if %{with mingw}
 %files -n mingw32-%{name}
@@ -169,8 +172,6 @@ install -D -p -m 0644 ./vorbis.m4 %{buildroot}%{mingw64_datadir}/aclocal/vorbis.
 %{mingw64_libdir}/pkgconfig/vorbisfile.pc
 %{mingw64_datadir}/aclocal/vorbis.m4
 %endif
-
-%autochangelog
 
 %changelog
 %autochangelog

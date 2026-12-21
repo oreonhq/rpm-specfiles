@@ -13,11 +13,13 @@ Summary: System-level performance monitoring and performance management
 License: GPL-2.0-or-later AND LGPL-2.1-or-later AND CC-BY-3.0
 URL:     https://pcp.io
 
-Source0: https://github.com/performancecopilot/pcp/releases/pcp-%{version}.tar.gz
+Source0: https://github.com/performancecopilot/pcp/archive/refs/tags/%{version}.tar.gz
 ExcludeArch: %{ix86}
 
 Patch1: pcp-libbpf.patch
 Patch2: pcp-bpftool.patch
+Patch3: pcp-getdomainname-export.patch
+Patch4: pcp-qt-includes.patch
 
 %undefine _package_note_flags
 
@@ -990,6 +992,7 @@ URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: perl-PCP-PMDA = %{version}-%{release}
 Requires: perl(DBI)
+BuildRequires: perl(DBI)
 
 %description pmda-oracle
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
@@ -1014,6 +1017,8 @@ URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: perl-PCP-PMDA = %{version}-%{release}
 Requires: perl-Time-HiRes
+Requires: postfix-perl-scripts
+BuildRequires: postfix-perl-scripts
 %if "%{_vendor}" == "suse"
 Requires: postfix-doc
 BuildRequires: postfix-doc
@@ -1673,7 +1678,7 @@ License: GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH Qwt-e
 Summary: Visualization tools for the Performance Co-Pilot toolkit
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
-Requires: liberation-sans-fonts
+Requires: liberation-fonts
 BuildRequires: hicolor-icon-theme
 
 %description gui
@@ -2705,7 +2710,7 @@ fi
 %files pmda-oracle -f pcp-pmda-oracle-files.rpm
 %endif
 
-%if !%{disable_perl}
+%if !%{disable_snmp}
 %files pmda-snmp -f pcp-pmda-snmp-files.rpm
 %endif
 

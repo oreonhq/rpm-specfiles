@@ -36,7 +36,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires:  autoconf
 BuildRequires:  automake
-BuildRequires:  g++
+BuildRequires:  gcc-c++
 BuildRequires:  gnupg2
 BuildRequires:  libtool
 BuildRequires:  libuuid-devel

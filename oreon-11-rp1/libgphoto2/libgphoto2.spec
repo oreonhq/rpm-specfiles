@@ -22,6 +22,9 @@ Source0:        http://downloads.sourceforge.net/gphoto/%{name}-%{version}.tar.b
 Patch1:         gphoto2-pkgcfg.patch
 Patch2:         gphoto2-device-return.patch
 Patch3:         0001-merge-music-players.h-from-libmtp.patch
+Patch4:         gphoto2-const-strings.patch
+Patch5:         gphoto2-directory-const.patch
+Patch6:         gphoto2-print-camera-list-const.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang

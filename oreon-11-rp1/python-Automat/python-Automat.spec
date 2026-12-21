@@ -22,7 +22,7 @@ Summary:        Self-service finite-state machines for the programmer on the go
 
 License:        MIT
 URL:            https://github.com/glyph/automat
-Source0:        %pypi_source
+Source0:        https://files.pythonhosted.org/packages/source/A/Automat/automat-%{version}.tar.gz
 
 BuildArch:      noarch
 BuildRequires: oreon-rpm-macros

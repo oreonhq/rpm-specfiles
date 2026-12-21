@@ -31,6 +31,7 @@ BuildRequires: openssl-devel >= 1.1.1
 BuildRequires: popt-devel >= 1.14
 BuildRequires: xmlto
 BuildRequires: make
+BuildRequires: ninja-build
 
 %description
 This is a C-language AMQP client library for use with AMQP servers

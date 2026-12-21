@@ -112,7 +112,7 @@ Development files for decoding and output libraries.
 %build
 autoreconf -vfi
 %configure --enable-modules=yes --with-default-audio=alsa \
-  --with-audio=alsa,%{?enable_jack:jack},%{?enable_pulse:pulse},oss,%{?enable_portaudio:portaudio}
+  --with-audio=alsa,oss%[0%{?enable_pulse} ? ",pulse" : ""]%[0%{?enable_jack} ? ",jack" : ""]%[0%{?enable_portaudio} ? ",portaudio" : ""]
 %make_build
 pushd doc
   doxygen doxygen.conf

@@ -10,6 +10,8 @@ Summary:        Advanced IP routing and network configuration tools
 License:        GPL-2.0-or-later AND NIST-PD
 URL:            https://kernel.org/pub/linux/utils/net/iproute2/
 Source0:        https://kernel.org/pub/linux/utils/net/iproute2/iproute2-%{version}.tar.xz
+Patch0:         iproute-keep-lexer-source.patch
+Patch1:         iproute-testsuite-dmesg.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  bison
@@ -18,6 +20,7 @@ BuildRequires:  flex
 BuildRequires:  gcc
 BuildRequires:  libbpf-devel
 BuildRequires:  libcap-devel
+BuildRequires:  sudo
 BuildRequires:  libmnl-devel
 BuildRequires:  libselinux-devel
 BuildRequires:  make
@@ -56,7 +59,7 @@ Examples and additional documentation for iproute tools.
 
 %prep
 %oreon_sha256
-%autosetup -n iproute2-%{version}
+%autosetup -n iproute2-%{version} -p1
 
 %build
 %configure --color auto
@@ -70,15 +73,13 @@ install -Dpm0644 lib/libnetlink.a %{buildroot}%{_libdir}/libnetlink.a
 rm -rf %{buildroot}%{_docdir}
 
 %check
-make check
+make check PREFIX="unshare -r -n"
 
 %files
 %license COPYING
 %doc README README.devel
-%dir %{_sysconfdir}/iproute2
 %dir %{_datadir}/iproute2
 %config(noreplace) %{_datadir}/iproute2/*
-%{_sysconfdir}/iproute2/*
 %{_sbindir}/*
 %exclude %{_sbindir}/tc
 %{_mandir}/man7/*

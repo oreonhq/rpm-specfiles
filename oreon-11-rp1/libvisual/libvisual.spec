@@ -10,7 +10,7 @@
 
 Name:           libvisual
 Version:        0.4.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Epoch:          1
 
 Summary:        Abstraction library for audio visualisation plugins
@@ -79,29 +79,6 @@ autoreconf -ifv
 
 %install
 %make_install
-
-case `uname -i` in
-  i386 | ppc | s390 | sparc )
-    wordsize="32"
-    ;;
-  x86_64 | ppc64 | s390x | sparc64 )
-    wordsize="64"
-    ;;
-  *)
-    wordsize=""
-    ;;
-esac
-
-if test -n "$wordsize"
-then
-  mv %{buildroot}%{_includedir}/libvisual-%{smallversion}/libvisual/lvconfig.h \
-     %{buildroot}%{_includedir}/libvisual-%{smallversion}/libvisual/lvconfig-$wordsize.h
-
-  cat >%{buildroot}%{_includedir}/libvisual-%{smallversion}/libvisual/lvconfig.h <<EOF
-
-EOF
-
-fi
 
 find %{buildroot} -type f -name "*.la" -exec rm -f {} ';'
 

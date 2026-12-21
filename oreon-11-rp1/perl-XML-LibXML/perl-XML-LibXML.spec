@@ -60,6 +60,8 @@ BuildRequires:  perl(POSIX)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(XML::SAX)
 BuildRequires:  perl(XML::SAX::ParserFactory)
+BuildRequires:  perl(Data::Dump) >= 1.13
+BuildRequires:  perl(Data::Dump::Trace)
 %if %{with thread_test}
 BuildRequires:  perl(threads)
 BuildRequires:  perl(threads::shared)
@@ -73,6 +75,7 @@ Provides:       perl-XML-LibXML-Common = %{version}
 Obsoletes:      perl-XML-LibXML-Common <= 0.13
 
 %{?perl_default_filter}
+Provides:       perl(XML::LibXML) = %{version}
 %global __provides_exclude_from %{?__provides_exclude_from:%__provides_exclude_from|}^%{_libexecdir}
 %global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\(Collector\\)\s*$
 %global __requires_exclude %{__requires_exclude}|^perl\\(Counter)\s*$

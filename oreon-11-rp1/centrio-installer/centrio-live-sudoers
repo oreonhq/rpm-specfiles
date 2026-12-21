@@ -1,0 +1,2 @@
+liveuser ALL=(ALL) NOPASSWD: ALL
+live ALL=(ALL) NOPASSWD: ALL

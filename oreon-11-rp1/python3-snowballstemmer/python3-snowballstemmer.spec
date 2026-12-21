@@ -8,7 +8,7 @@
 
 Name: python3-snowballstemmer
 Version: 3.1.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: This package provides 36 stemmers for 34 languages generated from S...
 License: BSD-3-Clause
 URL: https://pypi.org/project/snowballstemmer/
@@ -22,6 +22,8 @@ BuildRequires: python3-installer
 BuildRequires: python3-wheel
 BuildRequires: python3-setuptools
 Requires: python3
+Provides: python3dist(snowballstemmer) = %{version}
+Provides: python3.15dist(snowballstemmer) = %{version}
 
 %description
 This package provides 36 stemmers for 34 languages generated from S...

@@ -21,19 +21,18 @@ Release:        %{autorelease}
 Summary:        Instrument file software library
 
 URL:            http://www.swamiproject.org/
-License:        LGPL-2.1-only AND LicenseRef-Fedora-Public-Domain
+License:        LGPL-2.1-only AND LicenseRef-Oreon-Public-Domain
 SourceLicense:  %{license} AND GPL-2.0-only
 
 %global forgeurl https://github.com/swami/libinstpatch
 Source0:        %{forgeurl}/archive/v%{version}/libinstpatch-%{version}.tar.gz
 
-BuildSystem:    cmake
-BuildOption(conf): -DGTKDOC_ENABLED:BOOL=ON
-BuildOption(conf): -DINTROSPECTION_ENABLED:BOOL=%{with introspection}
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
+BuildRequires: cmake
+BuildRequires: ninja-build
 BuildRequires:  pkgconfig(gobject-2.0)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gthread-2.0)
@@ -78,14 +77,20 @@ BuildArch:      noarch
 The libinstpatch-doc package contains documentation and examples for
 libinstpatch.
 
-%prep -a
+%prep
+%oreon_sha256
+%autosetup -p1
 find examples -type f -name '*.py' -print -delete
 
 sed --regexp-extended --in-place \
     's/([" ])-Wfatal-errors([" ])/\1\2/' CMakeLists.txt
 
+%build
+%cmake \
+  -DGTKDOC_ENABLED:BOOL=ON \
+  -DINTROSPECTION_ENABLED:BOOL=%{with introspection}
+%cmake_build
 %if %{with ctest}
-%build -a
 mkdir --parents %{_vpath_builddir}/test-app
 ${CC} -c test-app/src/main.c -o %{_vpath_builddir}/test-app/main.o \
     ${CFLAGS} %{?arch_has_asan:-fsanitize=address} -I%{_vpath_builddir} -I. \
@@ -95,6 +100,12 @@ ${CC} -o %{_vpath_builddir}/test-app/test_instpa_a \
     ${LDFLAGS} -L%{_vpath_builddir}/libinstpatch \
     -linstpatch-%{api_version} $(pkg-config --libs glib-2.0 gobject-2.0)
 
+%endif
+
+%install
+%cmake_install
+
+%if %{with ctest}
 %check
 LD_LIBRARY_PATH=%{_vpath_builddir}/libinstpatch \
     %{_vpath_builddir}/test-app/test_instpa_a

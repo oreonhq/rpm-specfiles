@@ -18,13 +18,19 @@ License: LicenseRef-Oreon-Public-Domain AND (GPL-2.0-only WITH ClassPath-excepti
 URL: https://www.iana.org/time-zones
 Source0:        https://data.iana.org/time-zones/releases/tzdata%{version}.tar.gz
 Source1:        https://data.iana.org/time-zones/releases/tzcode%{version}.tar.gz
+Source3: javazic-1.8-37392f2f5d59.tar.xz
+Source4: ZoneTest.java
 
 Patch002:        0002-Fix-have-snprintf-error.patch
+Patch100:        8051641.patch
+Patch101:        javazic-harden-links.patch
 
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: gawk, glibc, perl-interpreter
+%if %{without bootstrap}
 BuildRequires: java-25-openjdk-devel
+%endif
 BuildRequires: glibc-common >= 2.5.90-7
 BuildRequires:  oreon-rpm-macros
 Conflicts: glibc-common <= 2.3.2-63
@@ -38,15 +44,13 @@ ExcludeArch: i686
 This package contains data files with rules for various timezones around
 the world.
 
+%if %{without bootstrap}
 %package java
 Summary: Timezone data for Java
-Source3: javazic-1.8-37392f2f5d59.tar.xz
-Source4: ZoneTest.java
-Patch100:        8051641.patch
-Patch101:        javazic-harden-links.patch
 
 %description java
 This package contains timezone information for use by Java runtimes.
+%endif
 
 %prep
 %oreon_sha256
@@ -102,6 +106,7 @@ JAVA_FILES="rearguard/africa rearguard/antarctica rearguard/asia \
       rearguard/southamerica rearguard/etcetera \
       rearguard/backward"
 
+%if %{without bootstrap}
 # Java 8 tzdata
 pushd javazic-1.8
 javac -source 1.8 -target 1.8 -classpath . `find . -name \*.java`
@@ -111,14 +116,17 @@ java -classpath javazic-1.8 build.tools.tzdb.TzdbZoneRulesCompiler \
     -srcdir . -dstfile tzdb.dat \
     -verbose \
     $JAVA_FILES javazic-1.8/tzdata_jdk/gmt javazic-1.8/tzdata_jdk/jdk11_backward
+%endif
 
 %install
 rm -fr $RPM_BUILD_ROOT
 install -d $RPM_BUILD_ROOT%{_datadir}
 cp -prd zoneinfo $RPM_BUILD_ROOT%{_datadir}
 install -p -m 644 zone.tab zone1970.tab iso3166.tab leap-seconds.list leapseconds tzdata.zi $RPM_BUILD_ROOT%{_datadir}/zoneinfo
+%if %{without bootstrap}
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/javazi-1.8
 install -p -m 644 tzdb.dat $RPM_BUILD_ROOT%{_datadir}/javazi-1.8/
+%endif
 
 %check
 echo ============TESTING===============
@@ -126,6 +134,7 @@ echo ============TESTING===============
 for p in date zdump zic ; do cp /usr/bin/$p . ; done
 make -k CC=: CHECK_WEB_PAGES="" check && true
 
+%if %{without bootstrap}
 # Create a custom JAVA_HOME, where we can replace tzdb.dat with the
 # one just built, for testing.
 system_java_home=$(dirname $(readlink -f $(which java)))/..
@@ -139,6 +148,7 @@ done
 cp %{SOURCE4} .
 javac ZoneTest.java
 java_home/bin/java ZoneTest
+%endif
 echo ============END TESTING===========
 
 %files
@@ -149,8 +159,10 @@ echo ============END TESTING===========
 %doc tz-link.html
 %doc tz-art.html
 
+%if %{without bootstrap}
 %files java
 %{_datadir}/javazi-1.8
+%endif
 
 
 %changelog

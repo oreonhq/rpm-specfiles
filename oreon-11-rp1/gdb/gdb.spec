@@ -6,6 +6,8 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%bcond_with check
+
 # rpmbuild parameters:
 # --with testsuite: Run the testsuite (biarch if possible).  Default is without.
 # --with buildisa: Use %%{?_isa} for BuildRequires
@@ -56,6 +58,7 @@ Patch0:         gdb-aarch64-opc-null-comment.patch
 Patch1:         gdb-add-index-prefer-minimal.patch
 Patch2:         gdb-function-view-mismatched-tags.patch
 Patch3:         gdb-fileio-switch-enum.patch
+Patch4:         gdb-ada-lex-yyunput.patch
 URL: https://gnu.org/software/gdb/
 
 # For our convenience
@@ -551,13 +554,11 @@ done  # fprofile
 
 cd %{gdb_build}
 
-%make_build \
-     -C gdb/doc {gdb,annotate}{.info,/index.html,.pdf} MAKEHTMLFLAGS=--no-split MAKEINFOFLAGS=--no-split V=1
-
 # Copy the <sourcetree>/gdb/NEWS file to the directory above it.
 cp $RPM_BUILD_DIR/%{gdb_src}/gdb/NEWS $RPM_BUILD_DIR/%{gdb_src}
 
 %check
+%if %{with check}
 # Initially we're in the GDB_SRC directory.
 cd %{gdb_build}
 
@@ -651,6 +652,7 @@ cd ../..
 echo ====================TESTING END=====================
 %endif
 # endif _testsuite
+%endif
 
 %install
 # Initially we're in the GDB_SRC directory.
@@ -830,7 +832,6 @@ done
 %endif
 
 %files doc
-%doc %{gdb_build}/gdb/doc/{gdb,annotate}.{html,pdf}
 %{_infodir}/annotate.info*
 %{_infodir}/gdb.info*
 

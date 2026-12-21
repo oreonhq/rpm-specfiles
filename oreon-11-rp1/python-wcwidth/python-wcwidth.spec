@@ -15,7 +15,7 @@ Summary:        Measures number of Terminal column cells of wide-character codes
 
 License:        MIT AND HPND-Markus-Kuhn
 URL:            https://github.com/jquast/wcwidth
-Source0:        wcwidth-%{version}.tar.gz
+Source0:        %{pypi_source wcwidth}
 
 %description
 This API is mainly for Terminal Emulator implementors, or those writing programs

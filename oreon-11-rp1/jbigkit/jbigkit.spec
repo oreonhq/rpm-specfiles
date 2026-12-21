@@ -62,7 +62,7 @@ formats.
 
 %build
 %set_build_flags
-%make_build
+%make_build CC="%{__cc}" CFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}"
 
 %install
 mkdir -p $RPM_BUILD_ROOT%{_libdir}
@@ -84,7 +84,7 @@ install -p -m0755 pbmtools/???to???85 $RPM_BUILD_ROOT%{_bindir}
 install -p -m0644 pbmtools/*.1 $RPM_BUILD_ROOT%{_mandir}/man1
 
 %check
-make test
+make test CC="%{__cc}" CFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}"
 
 %ldconfig_scriptlets libs
 

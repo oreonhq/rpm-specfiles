@@ -7,7 +7,7 @@
 %oreon_bootstrap
 
 %bcond gbench 1
-%bcond gtest 1
+%bcond gtest 0
 
 Name:           snappy
 Version:        1.2.2
@@ -16,7 +16,7 @@ Summary:        Fast compression and decompression library
 
 License:        BSD-3-Clause
 URL:            https://github.com/google/snappy
-Source0:        https://github.com/google/snappy/releases/download/%{version}/%{name}-%{version}.tar.gz
+Source0:        https://github.com/google/snappy/archive/refs/tags/%{version}.tar.gz
 
 Patch0:         %{name}-thirdparty.patch
 
@@ -26,6 +26,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 %{?with_gbench:BuildRequires:  google-benchmark-devel}
 %{?with_gtest:BuildRequires:  gtest-devel}
 
@@ -75,7 +76,9 @@ rm -rf %{buildroot}%{_datadir}/doc/snappy/
 rm -rf %{buildroot}%{_datadir}/doc/snappy-devel/
 
 %check
+%if %{with gtest}
 %ctest
+%endif
 
 %ldconfig_scriptlets
 

@@ -964,8 +964,7 @@ run_tests()
     # with -fvisibility=hidden no longer being usable in its shared form.
 %if %{without testsuite}
     echo ================ $target == TESTSUITE DISABLED ====================
-    return
-%endif
+%else
 
     pushd build-$target
 
@@ -1038,6 +1037,7 @@ run_tests()
     fi
 
     popd
+%endif
 }
 
 #----------------------------------------------------------------------------

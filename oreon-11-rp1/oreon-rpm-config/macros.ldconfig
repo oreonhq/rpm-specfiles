@@ -1,9 +1,10 @@
 %ldconfig %{_sbindir}/ldconfig
-%ldconfig_post(n:) %{?ldconfig:%post -p %ldconfig %{?*} %{-n:-n %{-n*}}\
+%ldconfig_post(n:) %{?ldconfig:%post -p %ldconfig %{?-n:-n %{-n*}}%{?!-n:%{?*}}\
 %end}
-%ldconfig_postun(n:) %{?ldconfig:%postun -p %ldconfig %{?*} %{-n:-n %{-n*}}\
+%ldconfig_postun(n:) %{?ldconfig:%postun -p %ldconfig %{?-n:-n %{-n*}}%{?!-n:%{?*}}\
 %end}
 %ldconfig_scriptlets(n:) %{?ldconfig:\
-%ldconfig_post %{?*} %{-n:-n %{-n*}}\
-%ldconfig_postun %{?*} %{-n:-n %{-n*}}\
+%{?-n:%ldconfig_post -n %{-n*}\
+%ldconfig_postun -n %{-n*}}%{?!-n:%ldconfig_post %{?*}\
+%ldconfig_postun %{?*}}\
 }

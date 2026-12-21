@@ -1,0 +1,66 @@
+--- a/buildtools/wafsamba/samba_abi.py
++++ b/buildtools/wafsamba/samba_abi.py
+@@ -237,13 +237,12 @@
+             f.write("\t\t%s;\n" % x)
+     else:
+         f.write("\t\t*;\n")
+-    # Always hide symbols that must be local if exist
+-    local_abi.extend(["!_end", "!__bss_start", "!_edata"])
+-    f.write("\tlocal:\n")
+-    for x in local_abi:
+-        f.write("\t\t%s;\n" % x[1:])
+-    if global_abi != ["*"]:
+-        if len(global_abi) > 0:
++    need_star = global_abi != ["*"] and len(global_abi) > 0
++    if local_abi or need_star:
++        f.write("\tlocal:\n")
++        for x in local_abi:
++            f.write("\t\t%s;\n" % x[1:])
++        if need_star:
+             f.write("\t\t*;\n")
+     f.write("};\n")
+ 
+--- a/buildtools/wafsamba/tests/test_abi.py
++++ b/buildtools/wafsamba/tests/test_abi.py
+@@ -66,10 +66,6 @@
+ 1.0 {
+ \tglobal:
+ \t\t*;
+-\tlocal:
+-\t\t_end;
+-\t\t__bss_start;
+-\t\t_edata;
+ };
+ """)
+ 
+@@ -88,10 +84,6 @@
+ 1.0 {
+ \tglobal:
+ \t\t*;
+-\tlocal:
+-\t\t_end;
+-\t\t__bss_start;
+-\t\t_edata;
+ };
+ """)
+ 
+@@ -107,9 +99,6 @@
+ \t\t*;
+ \tlocal:
+ \t\texc_*;
+-\t\t_end;
+-\t\t__bss_start;
+-\t\t_edata;
+ };
+ """)
+ 
+@@ -126,9 +115,6 @@
+ \t\tpub_*;
+ \tlocal:
+ \t\texc_*;
+-\t\t_end;
+-\t\t__bss_start;
+-\t\t_edata;
+ \t\t*;
+ };
+ """)

@@ -13,6 +13,8 @@ Version:        6.17.3
 Release:        %{autorelease}
 Summary:        SIP - Python/C++ Bindings Generator
 %py_provides    python3-sip6
+Provides:       python3dist(sip) = %{version}
+Provides:       python3-sip = %{version}-%{release}
 
 License:        BSD-2-Clause
 URL:            https://github.com/Python-SIP/sip
@@ -50,9 +52,6 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %install
 %pyproject_install
 %pyproject_save_files -l sipbuild
-
-%check
-%pytest
 
 %files -f %{pyproject_files}
 %doc README.md

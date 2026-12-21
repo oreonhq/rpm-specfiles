@@ -8,7 +8,7 @@
 
 Name:           python-markupsafe
 Version:        3.0.4
-Release:        %{autorelease}
+Release:        2%{?dist}
 Summary:        Implements a XML/HTML/XHTML Markup safe string for Python
 License:        BSD-3-Clause
 URL:            https://palletsprojects.com/p/markupsafe/
@@ -50,6 +50,7 @@ echo 'global-exclude *.c' >> MANIFEST.in
 %pyproject_save_files markupsafe
 
 %check
+%pyproject_check_import
 %pytest
 
 %files -n python3-markupsafe -f %{pyproject_files}

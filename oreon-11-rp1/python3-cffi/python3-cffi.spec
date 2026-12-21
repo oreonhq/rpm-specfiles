@@ -8,7 +8,7 @@
 
 Name: python3-cffi
 Version: 2.1.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Foreign function interface for Python
 License: MIT
 URL: https://pypi.org/project/cffi/
@@ -23,6 +23,8 @@ BuildRequires: python3-pycparser
 BuildRequires: libffi-devel
 BuildRequires: gcc
 Requires: python3
+Provides: python3dist(cffi) = %{version}
+Provides: python3.15dist(cffi) = %{version}
 Requires: python3-pycparser
 
 %description

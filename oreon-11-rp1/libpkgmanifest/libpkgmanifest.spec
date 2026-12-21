@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Oreon HQ
-# SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 05deb3f91fee952c342f8a2861d5840bf41178a94e2e4d97acf51aa896b7ab98
 
@@ -18,6 +18,7 @@ Summary: Library for working with RPM manifests
 License: LGPL-2.1-or-later
 URL: https://github.com/rpm-software-management/libpkgmanifest
 Source0: https://github.com/rpm-software-management/libpkgmanifest/archive/v%{version}/libpkgmanifest-%{version}.tar.gz
+Patch:         libpkgmanifest-0.6.2-unused-field.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: cmake
@@ -37,6 +38,7 @@ BuildRequires: doxygen
 BuildRequires: python3dist(breathe)
 BuildRequires: python3dist(sphinx)
 BuildRequires: python3dist(sphinx-rtd-theme)
+BuildRequires: ninja-build
 %endif
 
 %description
@@ -86,7 +88,6 @@ Python 3 bindings for %{name}.
 %license COPYING.LIB
 %doc README.md
 %{_libdir}/libpkgmanifest.so.0
-%{_libdir}/libpkgmanifest.so.0.*
 
 %files devel
 %{_libdir}/libpkgmanifest.so

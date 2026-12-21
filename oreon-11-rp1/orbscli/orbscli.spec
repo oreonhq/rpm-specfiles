@@ -6,22 +6,28 @@
 %oreon_bootstrap
 
 Name:           orbscli
-Version:        1.0.0
+Version:        1.0.5
 Release:        1%{?dist}
 Summary:        Oreon Build Service Command Line Interface
 License:        GPL-3.0-or-later
-URL:            https://tarballs.oreonhq.com/orbscli-%{version}.tar.gz
-Source0:        orbscli-%{version}.tar.gz
+URL:            https://github.com/oreonhq/orbscli
+Source0:        https://tarballs.oreonhq.com/orbscli-%{version}.tar.gz
 BuildArch:      noarch
 
+BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
 BuildRequires:  python3dist(setuptools)
 BuildRequires:  python3dist(pip)
 BuildRequires:  python3dist(wheel)
+BuildRequires:  python3dist(click) >= 8.1
+BuildRequires:  python3dist(httpx) >= 0.26
+BuildRequires:  python3dist(packaging)
 BuildRequires:  pyproject-rpm-macros
-BuildRequires:  oreon-rpm-macros
 
 Requires:       python3-rpm
+Requires:       python3dist(click) >= 8.1
+Requires:       python3dist(httpx) >= 0.26
+Requires:       python3dist(packaging)
 Requires:       git
 
 %description
@@ -29,6 +35,7 @@ Interacts with Oreon Build Service and helps with maintenance.
 
 %prep
 %autosetup -n orbscli-%{version}
+sed -i 's/^license = "GPL-3.0-or-later"/license = {text = "GPL-3.0-or-later"}/' pyproject.toml
 
 %build
 %pyproject_wheel

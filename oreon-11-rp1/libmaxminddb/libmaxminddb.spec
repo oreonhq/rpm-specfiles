@@ -14,6 +14,7 @@ Release:        %{autorelease}
 License:        Apache-2.0 AND BSD-3-Clause
 URL:            https://maxmind.github.io/libmaxminddb/
 Source0:        https://github.com/maxmind/libmaxminddb/releases/download/%{version}/%{name}-%{version}.tar.gz
+Patch0:         libmaxminddb-syntax-only-ld.patch
 Source1:        maxminddb_config.h
 BuildRequires: oreon-rpm-macros
 BuildRequires:  autoconf

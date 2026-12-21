@@ -15,6 +15,9 @@ URL:            https://mjpeg.sourceforge.io/
 Source0:        https://downloads.sourceforge.net/mjpeg/%{name}/%{version}/%{name}-%{version}.tar.gz
 Patch:          7b1989861157b1af5b98a797bd7a9080609a31f2.patch
 Patch:          https://sources.debian.org/data/main/m/mjpegtools/1%3A2.1.0%2Bdebian-8.1/debian/patches/10_usr_local.patch
+Patch:          mjpegtools-2.2.1-c++17-register-fix.patch
+Patch:          mjpegtools-2.2.1-c++17-no-auto_ptr-fix.patch
+Patch:          mjpegtools-2.2.1-lto.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -29,6 +32,7 @@ BuildRequires:  pkgconfig(libdv) >= 0.9
 BuildRequires:  pkgconfig(gtk+-2.0) >= 2.4.0
 BuildRequires:  pkgconfig(sdl) >= 1.1.3
 BuildRequires:  SDL_gfx-devel
+BuildRequires:  make
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Requires:       /usr/bin/ffmpeg
@@ -94,7 +98,6 @@ for building applications that use mjpegtools lavpipe libraries.
 %prep
 %oreon_sha256
 %autosetup -p1
-autoreconf -fiv
 
 for f in docs/yuvfps.1 ; do
     iconv -f iso-8859-1 -t utf-8 $f > $f.utf8 ; mv $f.utf8 $f

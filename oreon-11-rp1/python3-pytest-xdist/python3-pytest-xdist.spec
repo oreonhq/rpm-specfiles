@@ -27,6 +27,7 @@ BuildRequires: python3-pytest
 Requires: python3
 Requires: python3-execnet
 Requires: python3-pytest
+Provides: python3dist(pytest-xdist) = %{version}
 
 %description
 pytest xdist plugin for distributed testing, most importantly acros...

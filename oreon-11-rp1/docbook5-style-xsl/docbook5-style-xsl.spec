@@ -11,7 +11,7 @@
 
 Name:           docbook5-style-xsl
 Version:        1.79.2
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Norman Walsh's XSL stylesheets for DocBook 5
 License:        DocBook-Stylesheet
 URL:            https://github.com/docbook/xslt10-stylesheets
@@ -25,6 +25,9 @@ BuildRequires:  libxml2
 
 Requires:       libxml2
 Requires:       libxslt
+Requires:       xml-common
+Requires(post): xml-common
+Requires(postun): xml-common
 Provides:       docbook-xsl-ns = %{version}-%{release}
 
 %description
@@ -63,6 +66,18 @@ grep -q 'foo does foo' foo.html
 rm -f foo.1
 XML_CATALOG_FILES=%{buildroot}%{xsldir}/catalog.xml xsltproc http://docbook.sourceforge.net/release/xsl-ns/current/manpages/docbook.xsl refentry.xml
 grep -q 'does foo' foo.1
+
+%post
+xmlcatalog --noout --add nextCatalog "" \
+  file://%{xsldir}/catalog.xml \
+  %{_sysconfdir}/xml/catalog
+
+%postun
+if [ "$1" -eq 0 ]; then
+  xmlcatalog --noout --del \
+    file://%{xsldir}/catalog.xml \
+    %{_sysconfdir}/xml/catalog || :
+fi
 
 %files
 %license COPYING

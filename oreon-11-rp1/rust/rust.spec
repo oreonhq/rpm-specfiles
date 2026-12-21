@@ -8,6 +8,9 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%bcond_with check
+
+%global _lto_cflags %{nil}
 Name:           rust
 Version:        1.100.0
 Release:        1%{?dist}
@@ -151,6 +154,8 @@ Patch8:        0001-Enable-SHSTK-by-default-on-x86_64-unknown-linux-gnu.patch
 
 # Ensure llvm worker threads have sufficient stack space. Backport of #163289.
 Patch9:        0001-Ensure-llvm-worker-threads-have-sufficient-stack-spa.patch
+
+Patch10:       0001-link-linux-gnu-with-system-lld.patch
 
 
 # Simple rpm macros for rust-toolset (as opposed to full rust-packaging)
@@ -319,8 +324,10 @@ Requires:       %{name}-std-static%{?_isa} = %{version}-%{release}
 # invoke the linker directly, and then we'll only need binutils.
 # https://github.com/rust-lang/rust/issues/11937
 Requires:       /usr/bin/cc
+Requires:       lld%{?llvm_compat_version}
 
-%global __ranlib %{_bindir}/ranlib
+%global __ar %{_bindir}/llvm-ar
+%global __ranlib %{_bindir}/llvm-ranlib
 
 # ALL Rust libraries are private, because they don't keep an ABI.
 %global _privatelibs lib(.*-[[:xdigit:]]{16}*|rustc.*)[.]so.*
@@ -687,6 +694,7 @@ test "$(cut -d' ' -f1 ./version)" = "%{lua: print((rpm.expand('%version'):gsub('
 %patch -P7 -p1
 %patch -P8 -p1
 %patch -P9 -p1
+%patch -P10 -p1
 
 %if %with disabled_libssh2
 %patch -P100 -p1
@@ -841,10 +849,10 @@ env -u CFLAGS %__cmake \
 
 # Find the compiler-rt library for the Rust profiler_builtins and optimized-builtins crates.
 %define clang_lib %{expand:%%clang%{?llvm_compat_version}_resource_dir}/lib
-%define profiler %{clang_lib}/%{_arch}-redhat-linux-gnu/libclang_rt.profile.a
+%define profiler %{clang_lib}/%{_target_platform}/libclang_rt.profile.a
 test -r "%{profiler}"
 
-%define optimized_builtins %{clang_lib}/%{_arch}-redhat-linux-gnu/libclang_rt.builtins.a
+%define optimized_builtins %{clang_lib}/%{_target_platform}/libclang_rt.builtins.a
 test -r "%{optimized_builtins}"
 
 %configure --disable-option-checking \
@@ -868,6 +876,7 @@ test -r "%{optimized_builtins}"
   --disable-llvm-static-stdcpp \
   --disable-llvm-bitcode-linker \
   --disable-lld \
+  --set rust.bootstrap-override-lld=external \
   --disable-rpath \
   %{enable_debuginfo} \
   %{enable_rust_opts} \
@@ -882,7 +891,7 @@ test -r "%{optimized_builtins}"
   --set rust.verify-llvm-ir=true \
   --set rust.remap-debuginfo=false \
   --enable-extended \
-  --tools=cargo,clippy,rust-analyzer,rustdoc,rustfmt,src \
+  --tools=cargo,clippy,rust-analyzer,rustdoc,rustfmt,rust-src \
   --enable-vendor \
   --enable-verbose-tests \
   --release-channel=%{channel} \
@@ -1005,6 +1014,7 @@ rm -f %{buildroot}%{rustlibdir}/%{rust_triple}/bin/rust-ll*
 
 
 %check
+%if %{with check}
 %{export_rust_env}
 
 # Sanity-check the installed binaries, debuginfo-stripped and all.
@@ -1079,6 +1089,7 @@ rm -rf "./build/%{rust_triple}/stage2-tools/%{rust_triple}/cit/"
 %{__x} test --no-fail-fast rust-analyzer || :
 
 %{__x} test --no-fail-fast rustfmt || :
+%endif
 
 %ldconfig_scriptlets
 

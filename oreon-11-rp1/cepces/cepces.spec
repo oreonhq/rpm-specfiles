@@ -26,6 +26,7 @@ Source0:        https://github.com/openSUSE/%{name}/archive/v%{version}/%{name}-
 BuildArch:      noarch
 
 BuildRequires: oreon-rpm-macros
+BuildRequires:  python3-requests >= 2.34.2-4
 BuildRequires:  python3dist(pytest)
 BuildRequires:  python3dist(pyasn1)
 
@@ -75,6 +76,7 @@ Uninstall revert the action.
 Summary:        SELinux support for %{name}
 
 BuildRequires:  selinux-policy-devel
+BuildRequires:  make
 
 Requires:       %{name} = %{version}-%{release}
 Requires:       selinux-policy-%{selinuxtype}

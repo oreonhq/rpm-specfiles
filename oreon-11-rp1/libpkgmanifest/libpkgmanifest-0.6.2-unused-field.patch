@@ -1,0 +1,19 @@
+--- a/src/api/common/repositories_impl.hpp	2026-11-12 04:44:59.000000000 -0800
++++ b/src/api/common/repositories_impl.hpp	2026-12-03 09:10:29.421280905 -0800
+@@ -16,7 +16,7 @@
+ 
+ class RepositoriesIterator::Impl {
+ public:
+-    Impl(Repositories * repositories) : repositories(repositories) {}
++    Impl(Repositories *) {}
+ 
+     void set(typename std::map<std::string, std::unique_ptr<IRepository>>::iterator it) { this->it = it; }
+ 
+@@ -27,7 +27,6 @@
+     IRepository * get_object() { return it->second.get(); }
+ 
+ private:
+-    Repositories * repositories;
+     typename std::map<std::string, std::unique_ptr<IRepository>>::iterator it;
+ };
+ 

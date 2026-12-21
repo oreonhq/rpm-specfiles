@@ -1,0 +1,22 @@
+--- a/src/crypto/srp.c
++++ b/src/crypto/srp.c
+@@ -103,6 +103,7 @@
+ 
+ #elif HAVE_NETTLE
+ #include <nettle/sha2.h>
++#include <nettle/version.h>
+ #include <nettle/bignum.h>
+ #define BIGNUM MP_INT
+ #define BIGNUM_INIT(num) mpz_init(num)
+@@ -172,7 +173,11 @@
+ 	return mbedtls_sha256_finish_ret( hash_ctx, data);
+ #endif
+ #else
++#if NETTLE_VERSION_MAJOR >= 4
++	nettle_sha256_digest( hash_ctx, data);
++#else
+ 	nettle_sha256_digest( hash_ctx, SHA256_DIGEST_LENGTH, data);
++#endif
+ #endif
+ 	return 0;
+ }

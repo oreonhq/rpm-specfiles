@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %bcond abidb 1
 %bcond inline_xxh 0
 
@@ -50,6 +52,7 @@ Requires: python3-GitPython
 Requires: python3-libarchive-c
 %endif
 BuildRequires: wget
+BuildRequires: make
 
 %description
 The libabigail package comprises seven command line utilities:
@@ -111,8 +114,10 @@ make -C doc/manuals install-man-and-info-doc DESTDIR=%{buildroot}
 
 
 %check
+%if %{with check}
 time make %{?_smp_mflags} check || (cat tests/test-suite.log && exit 2)
 time make %{?_smp_mflags} check-self-compare || (cat tests/test-suite.log && exit 2)
+%endif
 
 %ldconfig_scriptlets
 

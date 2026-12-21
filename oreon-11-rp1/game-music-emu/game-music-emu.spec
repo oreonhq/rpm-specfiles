@@ -23,6 +23,7 @@ BuildRequires:  cmake
 BuildRequires:  zlib-devel
 BuildRequires:  SDL2-devel
 BuildRequires: make
+BuildRequires: ninja-build
 
 %package devel
 Summary:        Development files for Game_Music_Emu

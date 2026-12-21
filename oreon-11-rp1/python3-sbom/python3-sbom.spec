@@ -35,6 +35,15 @@ Requires: python3-zipremove
 %description
 Software bill of materials helpers
 
+%package -n python3-sbom+hatch
+Summary: Metapackage for python3-sbom, hatch extras
+Requires: python3-sbom = %{version}-%{release}
+Requires: python3-hatchling
+Provides: python3dist(python-sbom[hatch]) = %{version}
+
+%description -n python3-sbom+hatch
+This is a metapackage bringing in the hatch extras requirements for python3-sbom.
+
 %prep
 %oreon_sha256
 %autosetup -n python_sbom-0.3.1
@@ -51,6 +60,8 @@ cd %{_builddir}
 PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import python_sbom'
 
 %files -f %{_builddir}/%{name}.files
+
+%files -n python3-sbom+hatch
 
 %changelog
 %autochangelog

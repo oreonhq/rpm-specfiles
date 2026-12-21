@@ -153,6 +153,26 @@ cp test/test_python.py %{buildroot}%{_docdir}
 find ${RPM_BUILD_ROOT} -name '*.la' -or -name '*.a' | xargs rm -f
 
 rm -rf $RPM_BUILD_ROOT%{_docdir}/%{name}/
+%if %{JAVA}
+%global zbar_java_split 'java:%{_jnidir}' 'java:%{_libdir}/libzbarjni.so*'
+%endif
+%oreon_autosplit \
+  'libs:%{_libdir}/libzbar.so.*' \
+  'libs:%{_libdir}/girepository-1.0' \
+  'libs:%{_datadir}/locale' \
+  'gtk:%{_libdir}/libzbargtk.so.*' \
+  'gtk:%{_bindir}/zbarcam-gtk' \
+  'gtk-devel:%{_libdir}/libzbargtk.so' \
+  'gtk-devel:%{_libdir}/pkgconfig/zbar-gtk.pc' \
+  'gtk-devel:%{_includedir}/zbar/zbargtk.h' \
+  'qt:%{_libdir}/libzbarqt.so.*' \
+  'qt:%{_bindir}/zbarcam-qt' \
+  'qt-devel:%{_libdir}/libzbarqt.so' \
+  'qt-devel:%{_libdir}/pkgconfig/zbar-qt.pc' \
+  'qt-devel:%{_includedir}/zbar/QZBar*' \
+  %{?zbar_java_split} \
+  'python3-zbar:%{python3_sitearch}' \
+  'python3-zbar:%{_docdir}/test_python.py'
 
 %ldconfig_scriptlets
 
@@ -162,64 +182,28 @@ rm -rf $RPM_BUILD_ROOT%{_docdir}/%{name}/
 
 %ldconfig_scriptlets qt
 
-%find_lang zbar
-
-%files
+%oreon_files
 %doc NEWS.md README.md INSTALL.md
-%{_bindir}/zbarimg
-%{_bindir}/zbarcam
-%{_mandir}/man1/*
-%{_sysconfdir}/dbus-1/system.d/org.linuxtv.Zbar.conf
 
-%files libs -f zbar.lang
+%oreon_files libs
 %license COPYING LICENSE.md
-%{_libdir}/libzbar.so.0*
-%{_libdir}/girepository-1.0/ZBar-1.0.typelib
 
-%files devel
+%oreon_files devel
 %doc HACKING.md TODO.md
-%{_libdir}/libzbar.so
-%{_libdir}/pkgconfig/zbar.pc
-%dir %{_includedir}/zbar
-%{_includedir}/zbar.h
-%{_includedir}/zbar/Exception.h
-%{_includedir}/zbar/Symbol.h
-%{_includedir}/zbar/Image.h
-%{_includedir}/zbar/Scanner.h
-%{_includedir}/zbar/Decoder.h
-%{_includedir}/zbar/ImageScanner.h
-%{_includedir}/zbar/Video.h
-%{_includedir}/zbar/Window.h
-%{_includedir}/zbar/Processor.h
-%{_datadir}/gir-1.0/ZBar-1.0.gir
 
-%files gtk
-%{_libdir}/libzbargtk.so.*
-%{_bindir}/zbarcam-gtk
+%oreon_files gtk
 
-%files gtk-devel
-%{_libdir}/libzbargtk.so
-%{_libdir}/pkgconfig/zbar-gtk.pc
-%{_includedir}/zbar/zbargtk.h
+%oreon_files gtk-devel
 
-%files qt
-%{_libdir}/libzbarqt.so.*
-%{_bindir}/zbarcam-qt
+%oreon_files qt
 
-%files qt-devel
-%{_libdir}/libzbarqt.so
-%{_libdir}/pkgconfig/zbar-qt.pc
-%{_includedir}/zbar/QZBar*.h
+%oreon_files qt-devel
 
 %if %{JAVA}
-%files java
-%{_jnidir}/zbar.jar
-%{_libdir}/libzbarjni.so*
+%oreon_files java
 %endif
 
-%files -n python3-zbar
-%{python3_sitearch}/zbar*so
-%{_docdir}/test_python.py
+%oreon_files -n python3-zbar
 
 %changelog
 %autochangelog

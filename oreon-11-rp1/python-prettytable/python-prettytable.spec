@@ -17,7 +17,7 @@ Summary:        Python library to display tabular data in tables
 
 License:        BSD-3-Clause
 URL:            https://github.com/jazzband/prettytable
-Source0:        prettytable-%{version}.tar.gz
+Source0:        %{pypi_source prettytable}
 
 BuildArch:      noarch
 

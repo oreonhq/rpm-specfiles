@@ -7,6 +7,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%global _lto_cflags %{nil}
+
 %global gs_tag 10080
 %global urw_fontdir %{_fontbasedir}/urw-base35
 
@@ -63,6 +65,7 @@ files, ICC profiles and PostScript library files that it needs at run time.
 %package -n     libgs-devel
 Summary:        Development files for the Ghostscript library
 Requires:       libgs%{?_isa} = %{version}-%{release}
+Provides:       ghostscript-devel%{?_isa} = %{version}-%{release}
 
 %description -n libgs-devel
 Header files and the shared library link for developing applications that use
@@ -105,16 +108,21 @@ rm -rf brotli freetype jbig2dec jpeg leptonica libpng openjpeg tesseract tiff zl
         --with-x \
         --without-libidn \
         --without-tesseract
-%make_build so
+%make_build all so
 
 %install
-make DESTDIR=%{buildroot} soinstall
+make DESTDIR=%{buildroot} install soinstall \
+        cups_serverroot=%{buildroot}%{_sysconfdir}/cups \
+        cups_serverbin=%{buildroot}%{_libdir}/cups
 
-mv %{buildroot}%{_bindir}/gsc %{buildroot}%{_bindir}/gs
+if [ -e %{buildroot}%{_bindir}/gsc ]; then
+  mv -f %{buildroot}%{_bindir}/gsc %{buildroot}%{_bindir}/gs
+fi
 
-for font in %{buildroot}%{_datadir}/ghostscript/%{version}/Resource/Font/*; do
+install -d %{buildroot}%{_datadir}/ghostscript/%{version}/Resource/Font
+for font in %{urw_fontdir}/*.t1; do
   name=$(basename "$font")
-  ln -sf "%{urw_fontdir}/$name.t1" "$font"
+  ln -sf "%{urw_fontdir}/$name" %{buildroot}%{_datadir}/ghostscript/%{version}/Resource/Font/"$name"
 done
 
 %check

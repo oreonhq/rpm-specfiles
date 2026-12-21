@@ -12,7 +12,7 @@
 
 Name:           python-%{pypi_name}
 Version:        1.12.0
-Release:        %{autorelease}
+Release:        1%{?dist}
 Summary:        A testing tool for command line utilities
 License:        BSD-3-Clause
 URL:            https://github.com/nih-at/nihtest
@@ -23,6 +23,9 @@ BuildArch:      noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
 BuildRequires:  python3-devel
+BuildRequires:  python3-setuptools
+BuildRequires:  python3-pip
+BuildRequires:  pyproject-rpm-macros
 BuildRequires:  git-core
 BuildRequires:  make
 BuildRequires:  mandoc
@@ -53,9 +56,6 @@ Provides:       nihtest = %{?epoch:%{epoch}:}%{version}-%{release}
 %autosetup -p1 -n %{pypi_name}-%{version} -S git
 
 echo -e '\n[tool.setuptools]\npackages = ["nihtest"]\n' >> pyproject.toml
-
-%generate_buildrequires
-%pyproject_buildrequires
 
 %build
 %pyproject_wheel

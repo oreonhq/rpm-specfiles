@@ -21,7 +21,8 @@ BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  gnupg2
-BuildRequires:  libcmocka-devel >= 1.1.0
+BuildRequires:  cmocka-devel >= 1.1.0
+BuildRequires:  ninja-build
 
 Recommends:     cmake
 Recommends:     pkgconfig

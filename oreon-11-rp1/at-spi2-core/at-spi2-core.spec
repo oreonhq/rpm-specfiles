@@ -1,22 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash cca6b6a86e4389d89b370288761ce2385ddeceb10c4412da78689bc30c88af2d
+%global source0_hash 7ce81820ddf873b8d930177e0790f730f60d22d8e0acee9ba8f75d8202598de3
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global major_minor_version %(echo %{version} | cut -d "." -f 1-2)
-
 Name:           at-spi2-core
-Version:        2.62.1
+Version:        2.62.2
 Release:        1%{?dist}
+%global major_minor_version 2.62
 Summary:        Protocol definitions and daemon for D-Bus at-spi
 
 License:        LGPL-2.1-or-later
 URL:            https://gitlab.gnome.org/GNOME/%{name}/
 Source0:        https://download.gnome.org/sources/%{name}/%{major_minor_version}/%{name}-%{version}.tar.xz
-Source1:        xwayland-session-scriptlet
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -31,6 +29,7 @@ BuildRequires:  pkgconfig(gio-2.0)
 BuildRequires:  pkgconfig(libei-1.0)
 BuildRequires:  pkgconfig(libsystemd)
 BuildRequires:  pkgconfig(libxml-2.0)
+BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xi)
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(xtst)
@@ -111,7 +110,6 @@ library.
 
 %install
 %meson_install
-install -Dpm 0755 %{SOURCE1} %{buildroot}%{_sysconfdir}/xdg/Xwayland-session.d/00-at-spi
 
 %{find_lang} %{name}
 

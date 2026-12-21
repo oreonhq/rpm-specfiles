@@ -1,0 +1,18 @@
+--- a/t/decoder_limits_t.pl
++++ b/t/decoder_limits_t.pl
+@@ -67,6 +67,7 @@
+         @base,
+         $definition,
+         '-fsyntax-only',
++        '-Wno-unused-command-line-argument',
+         "$src_dir/maxminddb.c",
+     );
+     is( $status, 0, "$definition compiles without warnings" )
+@@ -85,6 +86,7 @@
+         @base,
+         $definition,
+         '-fsyntax-only',
++        '-Wno-unused-command-line-argument',
+         "$src_dir/maxminddb.c",
+     );
+     isnt( $status, 0, "$definition is rejected" );

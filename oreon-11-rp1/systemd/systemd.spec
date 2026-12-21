@@ -90,7 +90,7 @@ Version:        262.2
 %else
 Version:        %{?version_override}%{!?version_override:%(cat meson.version)}
 %endif
-Release:        1%{?dist}
+Release:        2%{?dist}
 
 %global stable %(c="%version"; [ "$c" = "${c#*.*}" ]; echo $?)
 
@@ -156,6 +156,8 @@ Patch:        0001-core-create-userdb-root-directory-with-correct-label.patch
 # temp workaround
 Patch:        0002-machined-continue-without-resolve.hook-socket.patch
 
+Patch:        0003-nsresourced-mq_open-wants-a-writable-attr.patch
+
 %endif
 
 %ifarch %{ix86} x86_64 aarch64 riscv64 loongarch64
@@ -169,7 +171,9 @@ BuildRequires:  coreutils
 BuildRequires:  libmount-devel
 BuildRequires:  libfdisk-devel
 BuildRequires:  libpwquality-devel
+%if %{without bootstrap}
 BuildRequires:  cryptsetup-devel
+%endif
 BuildRequires:  p11-kit-devel
 BuildRequires:  qrencode-devel
 BuildRequires:  pcre2-devel
@@ -225,6 +229,7 @@ BuildRequires:  pkgconfig(tss2-esys)
 BuildRequires:  pkgconfig(tss2-rc)
 BuildRequires:  pkgconfig(tss2-mu)
 BuildRequires:  pkgconfig(libbpf)
+BuildRequires:  bpftool
 BuildRequires:  systemtap-sdt-devel
 %if %{with docs}
 BuildRequires:  libxslt
@@ -250,11 +255,6 @@ BuildRequires:  gettext
 BuildRequires:  iptables-devel
 BuildRequires:  python3dist(pillow)
 BuildRequires:  firewalld-filesystem
-%ifnarch %ix86
-BuildRequires:  bpftool
-BuildRequires:  kernel-devel
-%global have_bpf 1
-%endif
 %ifarch x86_64 aarch64
 %global have_xen 1
 BuildRequires:  xen-devel
@@ -285,7 +285,9 @@ Recommends:     systemd-sysusers%{_isa} = %{version}-%{release}
 
 Recommends:     diffutils
 Requires:       (util-linux-core or util-linux)
-Requires:       (libbpf >= 2:1.4.7 if libbpf)
+%ifnarch %{ix86}
+Requires:       libbpf.so.1()(64bit)
+%endif
 Provides:       /bin/systemctl
 Provides:       /sbin/shutdown
 Provides:       syslog
@@ -786,28 +788,6 @@ echo %{status}
 %global ntpvendor %(source /etc/os-release; echo ${ID})
 %{!?ntpvendor: echo 'NTP vendor zone is not set!'; exit 1}
 
-VMLINUX_H_PATH=''
-
-%if 0%{?have_bpf}
-
-%global find_vmlinux_h %{expand:
-import functools, glob, subprocess
-def cmp(a, b):
-  c = subprocess.call(["rpmdev-vercmp", a, b], stdout=subprocess.DEVNULL)
-  return {0:0, 11:+1, 12:-1}[c]
-choices = list(glob.glob("/usr/src/kernels/*/vmlinux.h"))
-assert choices
-print(max(choices, key=functools.cmp_to_key(cmp)))
-}
-
-# The build fails on ppc64le with
-# "GCC error "Must specify a BPF target arch via __TARGET_ARCH_xxx".
-# TODO: Remove this when libbpf checks for __powerpc64__ macro.
-%ifnarch ppc64le
-VMLINUX_H_PATH=$(%python3 -c '%find_vmlinux_h')
-%endif
-%endif
-
 CONFIGURE_OPTS=(
         -Dmode=release
         -Dslow-tests=true
@@ -822,9 +802,12 @@ CONFIGURE_OPTS=(
         -Dseccomp=enabled
         -Dima=true
         -Dselinux=enabled
-        -Dbpf-framework=%[0%{?have_bpf}?"enabled":"disabled"]
-        -Dvmlinux-h=%[0%{?have_bpf}?"auto":"disabled"]
-        -Dvmlinux-h-path="$VMLINUX_H_PATH"
+%ifnarch %{ix86}
+        -Dbpf-compiler=clang
+        -Dbpf-framework=enabled
+%else
+        -Dbpf-framework=disabled
+%endif
         -Dapparmor=disabled
         -Dpolkit=enabled
         -Dxz=%[%{with xz}?"enabled":"disabled"]
@@ -1106,7 +1089,6 @@ mv -v %{buildroot}/usr/sbin/* %{buildroot}%{_bindir}/
 %endif
 
 %if %{without upstream}
-# This requires https://pagure.io/setup/pull-request/50
 # We skip this on upstream builds so that new users and groups
 # can be added without breaking the build.
 IGNORED=empower \

@@ -33,8 +33,8 @@ Patch9: wpa_supplicant-Revert-Mark-authorization-completed-on-driver-indica.patc
 
 URL: http://w1.fi/wpa_supplicant/
 
-%if %with gui
 BuildRequires: oreon-rpm-macros
+%if %with gui
 BuildRequires: qt6-qtbase-devel
 BuildRequires: qt6-linguist
 %endif
@@ -45,6 +45,7 @@ BuildRequires: libnl3-devel
 BuildRequires: systemd-units
 BuildRequires: docbook-utils
 BuildRequires: clang
+BuildRequires: make
 Requires(post): systemd-sysv
 Requires(post): systemd
 Requires(preun): systemd
@@ -84,8 +85,8 @@ pushd wpa_supplicant
   export LIBDIR="%{_libdir}"
   make %{_smp_mflags} V=1
 %if %with gui
-  make %{_smp_mflags} V=1 wpa_gui-qt4 QTDIR=%{_libdir}/qt6 \
-     QMAKE='%{qmake_qt6}' LRELEASE='%{_qt6_bindir}/lrelease'
+  make %{_smp_mflags} V=1 wpa_gui-qt4 \
+     QMAKE=%{_libdir}/qt6/bin/qmake LRELEASE=%{_libdir}/qt6/bin/lrelease
 %endif
   make eapol_test V=1
   make -C doc/docbook man V=1

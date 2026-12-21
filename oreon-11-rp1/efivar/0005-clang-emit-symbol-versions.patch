@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oreon Packaging <packaging@oreonhq.com>
+Date: Thu, 11 Dec 2026 07:40:00 +0000
+Subject: [PATCH] emit symbol versions on clang
+---
+ src/compiler.h | 4 +++-
+ src/lib.c      | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/src/compiler.h b/src/compiler.h
+index 1111111..2222222 100644
+--- a/src/compiler.h
++++ b/src/compiler.h
+@@ -54,7 +54,9 @@
+ #define FLATTEN __attribute__((__flatten__))
+ #define PACKED __attribute__((__packed__))
+ #if defined(__clang__)
+-# define VERSION(sym, ver)
++# define VERSION(sym, ver) \
++	__asm__(".symver " # sym "," # ver); \
++	__attribute__((used, retain, noinline))
+ #else
+ # if GNUC_PREREQ(10,0)
+ #  define VERSION(sym, ver) __attribute__ ((symver (# ver)))
+diff --git a/src/lib.c b/src/lib.c
+index 1111111..2222222 100644
+--- a/src/lib.c
++++ b/src/lib.c
+@@ -62,7 +62,7 @@
+ 	return rc;
+ }
+ 
+-VERSION(_efi_set_variable_mode,efi_set_variable@@LIBEFIVAR_0.24)
++VERSION(_efi_set_variable_mode,efi_set_variable@@@LIBEFIVAR_0.24)
+ int NONNULL(2, 3) PUBLIC
+ _efi_set_variable_mode(efi_guid_t guid, const char *name, const uint8_t *data,
+ 		       size_t data_size, uint32_t attributes, mode_t mode)

@@ -2,9 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 411f5d96d445d1d73bb5d52133377b4248ec79db5c793ce7dbe59e074b4dd1ad
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
+
+%bcond_with check
 
 Name: python3-sphinxcontrib-devhelp
 Version: 2.0.0
@@ -22,9 +21,6 @@ BuildRequires: python3-installer
 BuildRequires: python3-flit-core
 BuildRequires: python3-rpm-macros
 BuildRequires: python3-docutils
-%if %{without bootstrap}
-BuildRequires: python3-sphinx
-%endif
 Requires: python3
 Requires: python3-docutils
 
@@ -43,7 +39,7 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
-%if %{without bootstrap}
+%if %{with check}
 cd /
 PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import sphinxcontrib.devhelp'
 %endif

@@ -20,6 +20,7 @@ BuildRequires: clang
 BuildRequires: glib2-devel >= 2.56
 BuildRequires: gobject-introspection-devel
 BuildRequires: gtk-doc
+BuildRequires: gi-docgen
 BuildRequires: pkgconfig(gudev-1.0) >= 147
 BuildRequires: libmbim-devel >= 1.18.0
 BuildRequires: libqrtr-glib-devel
@@ -59,7 +60,7 @@ from the command line.
 
 %install
 %meson_install
-find %{buildroot}%{_datadir}/gtk-doc |xargs touch --reference meson.build
+find %{buildroot}%{_docdir}/libqmi-glib-1.0 -type f -exec touch --reference meson.build {} +
 mkdir -p %{buildroot}%{_datadir}/bash-completion/completions
 cp -a src/qmicli/qmicli %{buildroot}%{_datadir}/bash-completion/completions/
 
@@ -78,7 +79,7 @@ cp -a src/qmicli/qmicli %{buildroot}%{_datadir}/bash-completion/completions/
 %{_includedir}/libqmi-glib/
 %{_libdir}/pkgconfig/qmi-glib.pc
 %{_libdir}/libqmi-glib.so
-%{_datadir}/gtk-doc/html/libqmi-glib/
+%{_docdir}/libqmi-glib-1.0/
 %{_datadir}/gir-1.0/Qmi-1.0.gir
 
 %files utils

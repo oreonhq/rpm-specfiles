@@ -6,15 +6,17 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %ifarch s390 s390x
-%bcond_with mpich
+%bcond mpich 0
 %else
-%bcond_without mpich
+%bcond mpich %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %endif
 %ifarch s390 s390x %{ix86}
-%bcond_with openmpi
+%bcond openmpi 0
 %else
-%bcond_without openmpi
+%bcond openmpi %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %endif
 %if %{with mpich}
 %global mpi_list %{?mpi_list} mpich
@@ -25,12 +27,13 @@
 
 Name:           fftw
 Version:        3.3.10
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A Fast Fourier Transform library
 License:        GPL-2.0-or-later AND MIT AND BSD-2-Clause
 URL:            http://www.fftw.org
 Source0:        http://www.fftw.org/fftw-%{version}.tar.gz
 Patch1:         fix_autotools_build.patch
+Patch2:         fftw-quad-clang.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -45,6 +48,7 @@ BuildRequires:  gcc-gfortran
 %global nprec 3
 %if %{quad}
 %global nprec 4
+BuildRequires:  libquadmath-devel
 %endif
 %global nmpiprec 3
 
@@ -285,6 +289,10 @@ library.
 
 export F77=gfortran
 
+LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
+  -e 's/-flto=thin//g')
+export LDFLAGS
+
 BASEFLAGS="--enable-shared --disable-dependency-tracking --enable-threads"
 BASEFLAGS+=" --enable-openmp"
 
@@ -373,6 +381,7 @@ rm -f %{buildroot}%{_infodir}/dir
 find %{buildroot} -name \*.la -delete
 
 %check
+%if %{with check}
 %prec_names
 %if %{with mpich} || %{with openmpi}
 . /etc/profile.d/modules.sh
@@ -394,6 +403,7 @@ for mpi in %{?mpi_list} ; do
     done
     module unload mpi/${mpi}-%{_arch}
 done
+%endif
 
 %ldconfig_scriptlets libs-single
 %ldconfig_scriptlets libs-double

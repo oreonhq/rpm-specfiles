@@ -107,6 +107,7 @@ Source8:          glusterfsd.init
 Patch0001:        0001-configure.ac.patch
 Patch0002:        0002-contrib-aclocal-python.m4.patch
 Patch0003:        0003-makefile-am-subdirs.patch
+Patch0004:        0004-gfapi-clang-symver.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -152,7 +153,7 @@ BuildRequires:    rpcgen
 BuildRequires:    userspace-rcu-devel >= 0.7
 BuildRequires:    libuuid-devel
 %if ( 0%{?_with_cmocka:1} )
-BuildRequires:    libcmocka-devel >= 1.0.1
+BuildRequires:    cmocka-devel >= 1.0.1
 %endif
 %if ( 0%{!?_without_georeplication:1} )
 BuildRequires:    libattr-devel
@@ -644,6 +645,7 @@ echo '%{source8_hash}  %{SOURCE8}' | sha256sum -c -
 %endif
 %patch 0002 -p1
 %patch 0003 -p1
+%patch 0004 -p1
 %if ( ! %{_usepython3} )
 echo "fixing python shebangs..."
 for f in api events extras geo-replication libglusterfs tools xlators; do
@@ -660,6 +662,7 @@ EOF
 %set_build_flags
 export CFLAGS="$(echo $CFLAGS) -DUATOMIC_NO_LINK_ERROR"
 %endif
+export LDFLAGS="$LDFLAGS -Wl,--undefined-version"
 sed -i -e 's/--quiet//' configure.ac
 echo "v%{version}-0" > VERSION
 cat VERSION
@@ -803,17 +806,15 @@ install -m0644 -D glusterfs.sysusers.conf %{buildroot}%{_sysusersdir}/glusterfs.
 %endif
 exit 0
 
-%ldconfig_scriptlets libglusterfs0
+%ldconfig_scriptlets -n libglusterfs0
 
-%ldconfig_scriptlets libgfchangelog0
+%ldconfig_scriptlets -n libgfchangelog0
 
-%ldconfig_scriptlets libgfapi0
+%ldconfig_scriptlets -n libgfapi0
 
-%ldconfig_scriptlets libgfrpc0
+%ldconfig_scriptlets -n libgfrpc0
 
-%ldconfig_scriptlets libgfxdr0
-
-%ldconfig_scriptlets libgfglusterd0
+%ldconfig_scriptlets -n libgfxdr0
 
 %if ( 0%{!?_without_events:1} )
 %post events
@@ -831,8 +832,6 @@ if [ $1 -ge 1 ]; then
 fi
 exit 0
 %endif
-
-%ldconfig_scriptlets libs
 
 %if ( 0%{!?_without_server:1} )
 %post server

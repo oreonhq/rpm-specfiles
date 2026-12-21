@@ -1,0 +1,55 @@
+From e6a4c4740c15ace9dd79dc7c18955f2eb413a6a5 Mon Sep 17 00:00:00 2001
+From: Povilas Kanapickas <povilas@radix.lt>
+Date: Sat, 8 Feb 2025 00:24:26 +0200
+Subject: [PATCH] meson: Add dependency on xv
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Symbols such as XvCreateImage, XvPutImage, XvGetPortAttribute come from
+libXv.so. Linking to this dependency directly fixes build errors on
+Debian Bookworm against xserver 21.1.
+
+Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+---
+ meson.build                      | 1 +
+ src/legacy/i810/xvmc/meson.build | 1 +
+ xvmc/meson.build                 | 1 +
+ 3 files changed, 3 insertions(+)
+
+diff --git a/meson.build b/meson.build
+index 227ca2ebb..553902bbb 100644
+--- a/meson.build
++++ b/meson.build
+@@ -157,6 +157,7 @@ endif
+ 
+ with_xvmc = get_option('xvmc')
+ if with_xvmc
++  dependency('xv', required : true)
+   dependency('xvmc', required : true)
+   dependency('dri2proto', required : true)
+   dependency('x11', required : true)
+diff --git a/src/legacy/i810/xvmc/meson.build b/src/legacy/i810/xvmc/meson.build
+index cd05f3ef7..3505f15b1 100644
+--- a/src/legacy/i810/xvmc/meson.build
++++ b/src/legacy/i810/xvmc/meson.build
+@@ -4,6 +4,7 @@ shared_library('I810XvMC',
+ 	       sources : 'I810XvMC.c',
+ 	       dependencies : [
+ 		 dependency('x11', required : true),
++		 dependency('xv', required : true),
+ 		 dependency('xvmc', required : true),
+ 		 dependency('xorg-server', required : true),
+ 		 dependency('libdrm', required : true),
+diff --git a/xvmc/meson.build b/xvmc/meson.build
+index 0ecc51e57..eeba2b669 100644
+--- a/xvmc/meson.build
++++ b/xvmc/meson.build
+@@ -14,6 +14,7 @@ shared_library('IntelXvMC',
+ 	       dependencies : [
+ 		 dependency('threads', required : true),
+ 		 dependency('x11', required : true),
++		 dependency('xv', required : true),
+ 		 dependency('xvmc', required : true),
+ 		 dependency('xorg-server', required : true),
+ 		 dependency('x11-xcb', required : true),

@@ -29,6 +29,7 @@ BuildRequires: mingw32-gcc-c++
 
 BuildRequires: mingw64-filesystem
 BuildRequires: mingw64-gcc-c++
+BuildRequires: ninja-build
 %endif
 
 %description
@@ -75,6 +76,8 @@ MinGW Windows GEOS library.
 %autosetup -p1
 
 %build
+export CFLAGS="%{build_cflags} -ftrapping-math"
+export CXXFLAGS="%{build_cxxflags} -ftrapping-math"
 %cmake -DDISABLE_GEOS_INLINE=ON -DBUILD_DOCUMENTATION=ON
 %cmake_build
 %cmake_build --target docs

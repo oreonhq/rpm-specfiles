@@ -34,6 +34,7 @@ BuildRequires:  make
 BuildRequires:  SDL3-devel >= %{sdl3_minver}
 BuildRequires:  mesa-libGL-devel
 BuildRequires:  mesa-libGLU-devel
+BuildRequires:  ninja-build
 Obsoletes:      SDL2 < 2.30.11-2
 Conflicts:      SDL2 < 2.32.50~
 Provides:       SDL2 = %{version}
@@ -58,6 +59,7 @@ Obsoletes:      SDL2-devel < 2.30.11-2
 Conflicts:      SDL2-devel < 2.32.50~
 Provides:       SDL2-devel = %{version}
 Provides:       SDL2-devel%{?_isa} = %{version}
+Provides:       pkgconfig(sdl2) = %{version}
 %if ! %{with static}
 Obsoletes:      SDL2-static < 2.30.11-2
 Conflicts:      SDL2-static < 2.30.50~

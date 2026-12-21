@@ -35,6 +35,7 @@ Headers and the pkg-config file for libqrencode.
 %prep
 %oreon_sha256
 %autosetup -n libqrencode-%{version} -p1
+sed -i '1s/VERSION 3.1.0/VERSION 3.10/' CMakeLists.txt
 
 %build
 %cmake \

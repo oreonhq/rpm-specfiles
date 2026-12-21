@@ -5,7 +5,7 @@
 
 Name: python3-hyperframe
 Version: 6.1.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: HTTP/2 framing layer for Python
 License: MIT
 URL: https://github.com/python-hyper/hyperframe

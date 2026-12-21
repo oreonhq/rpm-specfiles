@@ -14,7 +14,7 @@ Release:        1%{?dist}
 Summary:        Recursively copy perl data types
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Clone
-Source0:        https://cpan.metacpan.org/modules/by-module/Clone/Clone-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-%{version}.tar.gz
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
@@ -59,6 +59,7 @@ BuildRequires:  perl(Taint::Runtime)
 %endif
 
 %{?perl_default_filter}
+Provides:       perl(Clone) = %{version}
 
 %description
 This module provides a clone() method that makes recursive

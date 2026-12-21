@@ -20,7 +20,7 @@ Release:        %{autorelease}
 License: LGPL-2.1-or-later
 URL: https://alioth.debian.org/projects/lockdev/
 
-Source0: lockdev-%{version}.%{checkout}.tar.gz
+Source0: https://file-store.openmandriva.org/api/v1/file_stores/799423f74018a0fc9742b2d915d8a226b377fff4#/lockdev-%{version}.%{checkout}.tar.gz
 
 Patch1: lockdev-euidaccess.patch
 Patch2: 0001-major-and-minor-functions-moved-to-sysmacros.h.patch

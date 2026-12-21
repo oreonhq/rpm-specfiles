@@ -1,0 +1,23 @@
+From dff649160d69d196ac9fe6571f420965226a12de Mon Sep 17 00:00:00 2001
+From: Philip Withnall <pwithnall@gnome.org>
+Date: Sat, 25 Oct 2026 00:00:00 +0000
+Subject: [PATCH] tests: Cast prepend_c argument to char
+
+Fixes: https://gitlab.gnome.org/GNOME/glib/-/issues/4091
+---
+ glib/tests/string.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/glib/tests/string.c b/glib/tests/string.c
+index 3d922961..73a125d4 100644
+--- a/glib/tests/string.c
++++ b/glib/tests/string.c
+@@ -348,7 +348,7 @@ test_string_prepend_c (void)
+   string = g_string_new ("hi pete!");
+ 
+   for (i = 0; i < 10000; i++)
+-    g_string_prepend_c (string, 'a'+(i%26));
++    g_string_prepend_c (string, (char)('a'+(i%26)));
+ 
+   g_assert((strlen("hi pete!") + 10000) == string->len);
+   g_assert((strlen("hi pete!") + 10000) == strlen(string->str));

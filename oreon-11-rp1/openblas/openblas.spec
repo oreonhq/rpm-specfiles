@@ -9,7 +9,7 @@
 
 Name:           openblas
 Version:        0.3.34
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Optimized BLAS and LAPACK
 License:        BSD-3-Clause
 URL:            https://www.openblas.net
@@ -56,8 +56,6 @@ FFLAGS=$(printf '%s\n' "$FFLAGS" | sed \
   -e 's/-msse2//g' \
   -e 's/-I[^ ]*gfortran\/modules//g')
 FCFLAGS="$FFLAGS"
-LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
-  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g')
 export FFLAGS FCFLAGS LDFLAGS
 
 %cmake \

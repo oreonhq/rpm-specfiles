@@ -28,6 +28,7 @@ Patch0:         flite-2.2-lto.patch
 Patch1:         flite-2.2-texinfo-7.0.patch
 Patch2:         flite-2.2-parallel-make.patch
 Patch3:         flite-2.2-tests.patch
+Patch4:         flite-2.2-remove-const-cast.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
@@ -60,6 +61,7 @@ Development files for Flite, a small, fast speech synthesis engine.
 %patch -P1 -p1 -b .ti7
 %patch -P2 -p1 -b .pmake
 %patch -P3 -p1 -b .tst
+%patch -P4 -p1
 
 %build
 autoreconf -vif

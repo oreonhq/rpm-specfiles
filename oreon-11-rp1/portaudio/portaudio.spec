@@ -17,6 +17,7 @@ VCS:            https://github.com/PortAudio/portaudio
 Source0:        %{VCS}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch:          portaudio-pkgconfig-alsa.patch
 Patch:          portaudio-audacity.patch
+Patch:          portaudio-alsa-goto.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -53,14 +54,10 @@ portaudio library.
 %prep
 %oreon_sha256
 %autosetup -p1 -n %{name}-%{version}
-autoreconf -fiv
-autoreconf -fiv
+autoreconf -fi . bindings/cpp
 
 %build
-%configure --disable-static --enable-cxx \
-%if %{with bootstrap}
-    --without-jack \
-%endif
+%configure --disable-static --enable-cxx %{?with_bootstrap:--without-jack}
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' bindings/cpp/libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' bindings/cpp/libtool
 make

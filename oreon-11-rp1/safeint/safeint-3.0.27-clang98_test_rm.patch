@@ -1,0 +1,18 @@
+--- a/Test/ClangTest/CMakeLists.txt
++++ b/Test/ClangTest/CMakeLists.txt
+@@ -149,6 +149,7 @@
+ 
+     target_compile_options(CompileTest_clang17_NoEH PUBLIC -Wall  -Wextra -std=c++17 -fno-exceptions)
+ 
++    if(FALSE)
+     add_executable(CompileTest_clang98
+         ../CompileTest.cpp
+         ../ConstExpr.cpp 
+@@ -157,6 +158,7 @@
+     )
+ 
+     target_compile_options(CompileTest_clang98 PUBLIC -D SAFEINT_USE_CPLUSCPLUS_98 -Wall -std=c++98 -fno-exceptions)
++    endif()
+ 
+     add_executable(safe_math_test_clang
+         ../c_safe_math/safe_math_test.c

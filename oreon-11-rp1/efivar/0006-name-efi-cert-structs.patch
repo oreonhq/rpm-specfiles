@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oreon Packaging <packaging@oreonhq.com>
+Date: Fri, 11 Dec 2026 20:30:00 +0000
+Subject: [PATCH] name the efi cert structs
+---
+ src/include/efivar/efisec-types.h  | 6 +++---
+ src/include/efivar/efivar-types.h  | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/include/efivar/efisec-types.h b/src/include/efivar/efisec-types.h
+index 1111111..2222222 100644
+--- a/src/include/efivar/efisec-types.h
++++ b/src/include/efivar/efisec-types.h
+@@ -36,17 +36,17 @@
+ #define EFI_IMAGE_SECURITY_DATABASE2 L"dbt"
+ #define EFI_IMAGE_SECURITY_DATABASE3 L"dbr"
+ 
+-typedef struct {
++typedef struct efi_cert_x509_sha256_t {
+ 	efi_sha256_hash_t	to_be_signed_hash;
+ 	efi_time_t		time_of_revocation;
+ } efi_cert_x509_sha256_t __attribute__((__aligned__(1)));
+ 
+-typedef struct {
++typedef struct efi_cert_x509_sha384_t {
+ 	efi_sha384_hash_t	to_be_signed_hash;
+ 	efi_time_t		time_of_revocation;
+ } efi_cert_x509_sha384_t __attribute__((__aligned__(1)));
+ 
+-typedef struct {
++typedef struct efi_cert_x509_sha512_t {
+ 	efi_sha512_hash_t	to_be_signed_hash;
+ 	efi_time_t		time_of_revocation;
+ } efi_cert_x509_sha512_t __attribute__((__aligned__(1)));
+diff --git a/src/include/efivar/efivar-types.h b/src/include/efivar/efivar-types.h
+index 1111111..2222222 100644
+--- a/src/include/efivar/efivar-types.h
++++ b/src/include/efivar/efivar-types.h
+@@ -70,8 +70,8 @@
+  *
+  * As I write this, there is a 37 second error.
+  */
+-typedef struct {
++typedef struct efi_time_t {
+ 	uint16_t	year;		// 1900 - 9999
+ 	uint8_t		month;		// 1 - 12
+ 	uint8_t		day;		// 1 - 31
+ 	uint8_t		hour;		// 0 - 23

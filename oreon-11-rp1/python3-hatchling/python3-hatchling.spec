@@ -8,14 +8,14 @@
 
 Name: python3-hatchling
 Version: 1.33.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Modern, extensible Python build backend
 License: MIT
 URL: https://pypi.org/project/hatchling/
 Source0: https://files.pythonhosted.org/packages/7a/f1/e47b937226ae3b093bbd0132eb0b7ee5bfad12c2b5324afd10ae49946b05/hatchling-1.33.0.tar.gz
 BuildArch: noarch
 
-BuildRequires: oreon-rpm-macros
+BuildRequires: oreon-rpm-macros >= 1-32
 BuildRequires: python3-devel
 BuildRequires: python3-build
 BuildRequires: python3-installer
@@ -30,6 +30,7 @@ Requires: python3-pathspec
 Requires: python3-pluggy
 Requires: python3-trove-classifiers
 Requires: python3-tomlkit
+Provides: python3.15dist(hatchling) = %{version}
 
 %description
 Modern, extensible Python build backend

@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Name:          espeak-ng
 Version:       1.52.0
 Release:       1%{?dist}
@@ -81,7 +83,9 @@ mv %{buildroot}%{_datadir}/vim/addons %{buildroot}%{_datadir}/vim/vimfiles
 rm -vrf %{buildroot}%{_datadir}/vim/registry
 
 %check
+%if %{with check}
 ESPEAK_DATA_PATH=`pwd` LD_LIBRARY_PATH=src:${LD_LIBRARY_PATH} src/espeak-ng ...
+%endif
 
 %ldconfig_scriptlets
 

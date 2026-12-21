@@ -33,6 +33,7 @@ Patch7:         kbd-2.0.4-vlock-add-prompt-option.patch
 Patch8:         kbd-2.10.0-vlock-foreground-vt.patch
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: autoconf
 BuildRequires:  clang
 BuildRequires:  bison
 BuildRequires:  flex
@@ -42,7 +43,7 @@ BuildRequires:  check-devel
 BuildRequires:  automake
 BuildRequires:  make
 BuildRequires:  perl-interpreter
-BuildRequires:  console-setup
+BuildRequires:  ckbcomp
 BuildRequires:  xkeyboard-config
 BuildRequires:  libxkbcommon-devel
 Requires:       %{name}-misc = %{version}-%{release}

@@ -1,10 +1,6 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
-
 %global debug_package %{nil}
 %{!?pkgconfig_personalitydir:%global pkgconfig_personalitydir %{_datadir}/pkgconfig/personality.d}
 
@@ -79,9 +75,7 @@ environment for all Oreon MinGW packages.
 Summary:        MinGW cross compiler base filesystem and environment for the win32 target
 Requires:       %{name}-base = %{version}-%{release}
 Provides:       mingw32-pkg-config = 0.28-17
-%if %{without bootstrap}
 Recommends:     mingw-binutils-generic
-%endif
 
 %description -n mingw32-filesystem
 This package contains the base filesystem layout, RPM macros and
@@ -92,9 +86,7 @@ environment for all Oreon MinGW packages.
 Summary:        MinGW cross compiler base filesystem and environment for the win64 target
 Requires:       %{name}-base = %{version}-%{release}
 Provides:       mingw64-pkg-config = 0.28-17
-%if %{without bootstrap}
 Recommends:     mingw-binutils-generic
-%endif
 
 %description -n mingw64-filesystem
 This package contains the base filesystem layout, RPM macros and
@@ -105,9 +97,7 @@ environment for all Oreon MinGW packages.
 Summary:        MinGW cross compiler base filesystem and environment for the win64 UCRT target
 Requires:       %{name}-base = %{version}-%{release}
 Provides:       ucrt64-pkg-config = 0.28-17
-%if %{without bootstrap}
 Recommends:     mingw-binutils-generic
-%endif
 
 %description -n ucrt64-filesystem
 This package contains the base filesystem layout, RPM macros and

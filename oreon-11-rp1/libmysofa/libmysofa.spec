@@ -23,7 +23,8 @@ BuildRequires:  cmake
 BuildRequires:  pkgconfig(cunit)
 BuildRequires:  pkgconfig(zlib)
 BuildRequires: make
-%{?!_without_tests:BuildRequires: nodejs, /usr/bin/node}
+BuildRequires: ninja-build
+%{?!_without_tests:BuildRequires: nodejs}
 
 %description
 This is a simple set of C functions to read AES SOFA files, if they
@@ -62,7 +63,7 @@ Tools for %{name}.
 %{?!_without_tests:
 %check
 export MYSOFA2JSON=%{_builddir}/%{buildsubdir}/%{_vpath_builddir}/src/mysofa2json
-%ctest
+%ctest -j1
 }
 
 %files

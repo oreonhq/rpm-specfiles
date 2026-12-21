@@ -1,0 +1,24 @@
+--- a/src/libpcp/src/exports.in
++++ b/src/libpcp/src/exports.in
+@@ -508,7 +508,9 @@
+     __pmtimevalParse;
+     __pmtimevalPause;
+     __pmtimevalSleep;
++#if ! HAVE_GETDOMAINNAME
+     getdomainname;
++#endif
+     getmachineid;
+     pmAddDerived;
+     pmAddDerivedMetric;
+--- a/src/libpcp3/src/exports.in
++++ b/src/libpcp3/src/exports.in
+@@ -664,7 +664,9 @@
+     random;
+     srandom;
+ #endif
++#if ! HAVE_GETDOMAINNAME
+     getdomainname;
++#endif
+     getmachineid;
+ } PCP_3.22;
+ 

@@ -25,6 +25,8 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: make
 BuildRequires: gawk
 BuildRequires: xmlto
+BuildRequires: docbook-dtds >= 1.0-11
+BuildRequires: docbook-style-xsl
 BuildRequires: lynx
 
 Requires: coreutils

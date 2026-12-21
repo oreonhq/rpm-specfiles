@@ -61,14 +61,14 @@ rm -rf %{buildroot}%{mingw32_datadir}/doc/zlib
 rm -rf %{buildroot}%{mingw64_datadir}/doc/zlib
 
 %check
-mingw32-objdump -p %{buildroot}%{mingw32_bindir}/zlib1.dll |
+%{mingw32_objdump} -p %{buildroot}%{mingw32_bindir}/libz.dll |
   grep -F zlibVersion
-mingw64-objdump -p %{buildroot}%{mingw64_bindir}/zlib1.dll |
+%{mingw64_objdump} -p %{buildroot}%{mingw64_bindir}/libz.dll |
   grep -F zlibVersion
 
 %files -n mingw32-zlib
 %license LICENSE
-%{mingw32_bindir}/zlib1.dll
+%{mingw32_bindir}/libz.dll
 %{mingw32_includedir}/zconf.h
 %{mingw32_includedir}/zlib.h
 %{mingw32_libdir}/libz.dll.a
@@ -77,7 +77,7 @@ mingw64-objdump -p %{buildroot}%{mingw64_bindir}/zlib1.dll |
 
 %files -n mingw64-zlib
 %license LICENSE
-%{mingw64_bindir}/zlib1.dll
+%{mingw64_bindir}/libz.dll
 %{mingw64_includedir}/zconf.h
 %{mingw64_includedir}/zlib.h
 %{mingw64_libdir}/libz.dll.a

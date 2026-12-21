@@ -285,6 +285,8 @@ EOF
   --enable-kcapi-rngapp  \
   --enable-kcapi-speed   \
   --enable-kcapi-test    \
+  --enable-lib-asym      \
+  --enable-lib-kpp       \
   --enable-shared        \
   --enable-static        \
   --enable-sum-prefix=   \

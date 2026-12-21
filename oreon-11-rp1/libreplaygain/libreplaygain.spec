@@ -21,6 +21,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  cmake
+BuildRequires:  ninja-build
 %description
 Gain analysis library used by Musepack utilities and libraries
 

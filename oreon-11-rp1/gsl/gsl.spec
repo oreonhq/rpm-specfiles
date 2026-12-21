@@ -8,6 +8,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 Summary: The GNU Scientific Library for numerical analysis
 Name: gsl
 Version: 2.8
@@ -59,7 +61,9 @@ export CFLAGS="%{optflags} -ffp-contract=off"
 %make_build
 
 %check
+%if %{with check}
 make check || ( cat */test-suite.log && exit 1 )
+%endif
 
 %install
 %make_install

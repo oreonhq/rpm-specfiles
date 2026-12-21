@@ -51,6 +51,7 @@ BuildRequires:  xxhash-devel
 # clang for additional tests
 BuildRequires:  clang clang-tools-extra
 BuildRequires:  oreon-rpm-macros
+BuildRequires:  ninja-build
 # coreutils for triggerin, triggerpostun
 Requires:       coreutils
 # For groupadd
@@ -72,7 +73,7 @@ being done again.  The main focus is to handle the GNU C/C++ compiler
 
 %autosetup -p1
 # win32-compat gets imported, but not used
-rm -r src/third_party/{[ad-lo-tvy-z]*,cpp-httplib}
+rm -r src/third_party/[ad-lo-tvy-z]*
 sed -e 's|@LIBDIR@|%{_libdir}|g' -e 's|@CACHEDIR@|%{_var}/cache/ccache|g' \
     %{SOURCE1} > %{name}.sh
 sed -e 's|@LIBDIR@|%{_libdir}|g' -e 's|@CACHEDIR@|%{_var}/cache/ccache|g' \

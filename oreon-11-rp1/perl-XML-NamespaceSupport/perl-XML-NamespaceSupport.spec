@@ -28,6 +28,8 @@ BuildRequires:  perl(constant)
 BuildRequires:  perl(vars)
 BuildRequires:  perl(Test::More)
 
+Provides:       perl(XML::NamespaceSupport) = %{version}
+
 %description
 This module offers a simple to process name-spaced XML names (unames) from
 within any application that may need them. It also helps maintain a prefix

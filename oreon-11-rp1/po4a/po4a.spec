@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 6e390eb7707501a86f2e648d78fddb0d211d1e8699aa1ee201176e9f966a798b
+%global source1_hash 1ae770eab0866a96186fe4156b7f5d61c17c784be40efd8d971508f5afc08d15
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -14,6 +15,9 @@ Summary: Tools for translating documentation with gettext
 License: GPL-2.0-or-later
 URL: https://po4a.org/
 Source0: https://github.com/mquinson/po4a/archive/v%{version}/po4a-%{version}.tar.gz
+Source1: https://ctan.math.illinois.edu/systems/texlive/tlnet/archive/latex.tar.xz
+Patch0: po4a-msginit-empty-po.patch
+Patch1: po4a-tex-no-kpsewhich.patch
 BuildArch: noarch
 
 BuildRequires: oreon-rpm-macros
@@ -37,6 +41,7 @@ BuildRequires: perl(Module::Build)
 BuildRequires: perl(Pod::Man)
 BuildRequires: gettext
 BuildRequires: opensp
+BuildRequires: docbook-dtds >= 1.0-9
 BuildRequires: perl(Carp)
 BuildRequires: perl(Config)
 BuildRequires: perl(Cwd)
@@ -64,11 +69,8 @@ BuildRequires: perl(Text::WrapI18N)
 BuildRequires: perl(Unicode::GCString)
 BuildRequires: perl(Test::More)
 BuildRequires: perl(Test::Pod)
-%bcond_with extra_perl
-%if %{with extra_perl}
 BuildRequires: perl(Syntax::Keyword::Try)
 BuildRequires: perl(YAML::Tiny)
-%endif
 
 Requires: /usr/bin/xsltproc
 Requires: gettext
@@ -78,12 +80,15 @@ Requires: perl(I18N::Langinfo)
 Requires: perl(Term::ReadKey)
 Requires: perl(Text::WrapI18N)
 Requires: perl(Unicode::GCString)
+Requires: perl(Syntax::Keyword::Try)
+Requires: perl(YAML::Tiny)
 
 %description
 po4a eases translations using gettext tools on documentation.
 
 %prep
 %oreon_sha256
+echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1
 chmod +x scripts/*
 
@@ -97,18 +102,19 @@ export PO4AFLAGS="-v -v -v"
 find %{buildroot} -type d -depth -exec rmdir {} 2>/dev/null ';'
 %{_fixperms} %{buildroot}/*
 %find_lang %{name}
+%oreon_autosplit skip:%{_datadir}/locale
+cat %{name}.lang >> %{_builddir}/%{name}.files
 
 %check
-./Build test
+mkdir -p t/fmt/tex
+tar -xJf %{SOURCE1} -C t/fmt/tex tex/latex/base/article.cls
+mv t/fmt/tex/tex/latex/base/article.cls t/fmt/tex/article.cls
+rm -rf t/fmt/tex/tex
+TEXINPUTS=$PWD/t/fmt/tex ./Build test
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
 %doc README* TODO
-%{_bindir}/*
-%{perl_vendorlib}/Locale/
-%{perl_vendorlib}/Po4a/
-%{_mandir}/man*/*
-%{_datadir}/po4a/
 
 %changelog
 %autochangelog

@@ -305,7 +305,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: sqlite-devel
 BuildRequires: systemtap-sdt-devel
 BuildRequires: tcl-devel
-%bcond_with tk
+%bcond tk 1
 %if %{with tk}
 BuildRequires: tk-devel
 %endif

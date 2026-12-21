@@ -71,7 +71,10 @@ Requires(postun): /usr/sbin/update-alternatives
 Provides:  %{name}-compat = %{version}-%{release}
 Obsoletes: %{name}-compat < 1.8.9-7
 
-%sbin_merge_compat %{_prefix}/sbin/iptables
+%if "%{_sbindir}" == "%{_bindir}"
+Requires: filesystem(unmerged-sbin-symlinks)
+Provides: /usr/sbin/iptables
+%endif
 
 %description legacy
 The iptables utility controls the network packet filtering code in the
@@ -164,7 +167,10 @@ Provides: arptables
 Provides: ebtables
 Conflicts: arptables-legacy < 0.0.5-16
 
-%sbin_merge_compat %{_prefix}/sbin/iptables
+%if "%{_sbindir}" == "%{_bindir}"
+Requires: filesystem(unmerged-sbin-symlinks)
+Provides: /usr/sbin/iptables
+%endif
 
 %description nft
 nftables compatibility for iptables, arptables and ebtables.

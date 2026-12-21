@@ -1,0 +1,18 @@
+--- openpgm-release-5-3-128/openpgm/pgm/cpu.c
++++ openpgm-release-5-3-128/openpgm/pgm/cpu.c
+@@ -34,6 +34,7 @@
+ 
+ 
+ #ifndef _MSC_VER
++#if defined(__i386__) || defined(__x86_64__)
+ static
+ void
+ __cpuidex (int cpu_info[4], int function_id, int subfunction_id) {
+@@ -57,6 +58,7 @@
+   return (((uint64_t)(edx)) << 32) | eax;
+ }
+ #endif
++#endif
+ 
+ 
+ #if defined(__i386__) || defined(__x86_64__)

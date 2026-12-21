@@ -23,12 +23,18 @@ Patch3: time-1.9-Fix-compiling-with-GCC15.patch
 Patch4: time-1.9-Fix-formatting-a-trailing-backslash-and-a-percent-si.patch
 Patch5: time-1.9-Improve-info-directory-index-entry-description.patch
 Patch6: time-1.9-Use-kibibytes-instead-of-kilobytes-in-a-documentatio.patch
+Patch7: time-1.9-ansi-prototypes.patch
+Patch8: time-1.9-resuse-prototypes.patch
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: clang
 BuildRequires: gcc
+BuildRequires: autoconf
+BuildRequires: automake
 BuildRequires: make
 BuildRequires: gnupg2
 BuildRequires: texinfo
+BuildRequires: help2man
 
 %description
 GNU time measures how long a command takes.
@@ -39,12 +45,16 @@ GNU time measures how long a command takes.
 %autosetup -p1
 
 %build
+autoreconf -fiv
 %configure
 %make_build
 
 %install
 %make_install
 rm -f %{buildroot}%{_infodir}/dir
+help2man --no-info --name 'run a command and summarize its system resource usage' -o time.1 %{buildroot}%{_bindir}/time
+mkdir -p %{buildroot}%{_mandir}/man1
+install -p -m 644 time.1 %{buildroot}%{_mandir}/man1/time.1
 
 %check
 %make_build check

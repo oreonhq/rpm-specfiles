@@ -1,0 +1,226 @@
+--- a/dc1394/juju/control.c
++++ b/dc1394/juju/control.c
+@@ -280,41 +280,50 @@
+ static int
+ juju_handle_event (platform_camera_t * cam)
+ {
+-    union {
+-        struct {
+-            struct fw_cdev_event_response r;
+-            __u32 buffer[cam->max_response_quads];
+-        } response;
+-        struct fw_cdev_event_bus_reset reset;
+-        struct fw_cdev_event_iso_resource resource;
+-    } u;
++    size_t resp_sz = sizeof (struct fw_cdev_event_response)
++        + (size_t) cam->max_response_quads * sizeof (__u32);
++    size_t buflen = resp_sz;
++
++    if (sizeof (struct fw_cdev_event_bus_reset) > buflen)
++        buflen = sizeof (struct fw_cdev_event_bus_reset);
++    if (sizeof (struct fw_cdev_event_iso_resource) > buflen)
++        buflen = sizeof (struct fw_cdev_event_iso_resource);
++
++    void *raw = malloc (buflen);
++    if (!raw)
++        return -1;
++
++    struct fw_cdev_event_response *response = raw;
++    struct fw_cdev_event_bus_reset *reset = raw;
++    struct fw_cdev_event_iso_resource *resource = raw;
+     int len, i;
+     juju_response_info *resp_info;
+     juju_iso_info *iso_info;
+ 
+-    len = read (cam->fd, &u, sizeof u);
++    len = read (cam->fd, raw, buflen);
+     if (len < 0) {
+         dc1394_log_error("juju: Read failed: %m");
++        free (raw);
+         return -1;
+     }
+ 
+-    switch (u.reset.type) {
++    switch (reset->type) {
+     case FW_CDEV_EVENT_BUS_RESET:
+-        cam->generation = u.reset.generation;
+-        cam->node_id = u.reset.node_id;
++        cam->generation = reset->generation;
++        cam->node_id = reset->node_id;
+         dc1394_log_debug ("juju: Bus reset, gen %d, node 0x%x",
+                 cam->generation, cam->node_id);
+         break;
+ 
+     case FW_CDEV_EVENT_RESPONSE:
+-        if (!u.response.r.closure) {
++        if (!response->closure) {
+             dc1394_log_warning ("juju: Unsolicited response, rcode %x len %d",
+-                    u.response.r.rcode, u.response.r.length);
++                    response->rcode, response->length);
+             break;
+         }
+-        resp_info = u64_to_ptr(u.response.r.closure);
+-        resp_info->rcode = u.response.r.rcode;
+-        resp_info->actual_num_quads = u.response.r.length/4;
++        resp_info = u64_to_ptr(response->closure);
++        resp_info->rcode = response->rcode;
++        resp_info->actual_num_quads = response->length/4;
+         resp_info->got_response = 1;
+         if (resp_info->rcode || !resp_info->data)
+             break;
+@@ -326,51 +335,52 @@
+ 
+         len = MIN(resp_info->actual_num_quads, resp_info->num_quads);
+         for (i = 0; i < len; i++)
+-            resp_info->data[i] = ntohl (u.response.r.data[i]);
++            resp_info->data[i] = ntohl (response->data[i]);
+         break;
+ 
+     case FW_CDEV_EVENT_ISO_RESOURCE_ALLOCATED:
+-        if (!u.resource.closure) {
++        if (!resource->closure) {
+             dc1394_log_warning ("juju: Spurious ISO allocation event: "
+-                    "handle %d, chan %d, bw %d", u.resource.handle,
+-                    u.resource.channel, u.resource.bandwidth);
++                    "handle %d, chan %d, bw %d", resource->handle,
++                    resource->channel, resource->bandwidth);
+             break;
+         }
+-        iso_info = u64_to_ptr(u.resource.closure);
+-        if (iso_info->handle != u.resource.handle)
++        iso_info = u64_to_ptr(resource->closure);
++        if (iso_info->handle != resource->handle)
+             dc1394_log_warning ("juju: ISO alloc handle was %d, expected %d",
+-                    u.resource.handle, iso_info->handle);
++                    resource->handle, iso_info->handle);
+         dc1394_log_debug ("juju: Allocated handle %d: chan %d bw %d",
+-                u.resource.handle, u.resource.channel, u.resource.bandwidth);
++                resource->handle, resource->channel, resource->bandwidth);
+         iso_info->got_alloc = 1;
+-        iso_info->channel = u.resource.channel;
+-        iso_info->bandwidth = u.resource.bandwidth;
++        iso_info->channel = resource->channel;
++        iso_info->bandwidth = resource->bandwidth;
+         break;
+ 
+     case FW_CDEV_EVENT_ISO_RESOURCE_DEALLOCATED:
+-        if (!u.resource.closure) {
++        if (!resource->closure) {
+             dc1394_log_warning ("juju: Spurious ISO deallocation event: "
+-                    "handle %d, chan %d, bw %d", u.resource.handle,
+-                    u.resource.channel, u.resource.bandwidth);
++                    "handle %d, chan %d, bw %d", resource->handle,
++                    resource->channel, resource->bandwidth);
+             break;
+         }
+-        iso_info = u64_to_ptr(u.resource.closure);
+-        if (iso_info->handle != u.resource.handle)
++        iso_info = u64_to_ptr(resource->closure);
++        if (iso_info->handle != resource->handle)
+             dc1394_log_warning ("juju: ISO dealloc handle was %d, expected %d",
+-                    u.resource.handle, iso_info->handle);
++                    resource->handle, iso_info->handle);
+         dc1394_log_debug ("juju: Deallocated handle %d: chan %d bw %d",
+-                u.resource.handle, u.resource.channel, u.resource.bandwidth);
++                resource->handle, resource->channel, resource->bandwidth);
+         iso_info->got_dealloc = 1;
+-        iso_info->channel = u.resource.channel;
+-        iso_info->bandwidth = u.resource.bandwidth;
++        iso_info->channel = resource->channel;
++        iso_info->bandwidth = resource->bandwidth;
+         break;
+ 
+     default:
+         dc1394_log_warning ("juju: Unhandled event type %d",
+-                u.reset.type);
++                reset->type);
+         break;
+     }
+ 
++    free (raw);
+     return 0;
+ }
+ 
+--- a/dc1394/juju/capture.c
++++ b/dc1394/juju/capture.c
+@@ -319,13 +319,17 @@
+ 		return DC1394_CAPTURE_IS_NOT_SET;
+ 	}
+ 
+-    struct {
+-        struct fw_cdev_event_iso_interrupt i;
+-		__u32 headers[craw->packets_per_frame*2 + 16]; // HPK 20161209
+-    } iso;
++    size_t nheaders = (size_t) craw->packets_per_frame * 2 + 16;
++    size_t isosize = sizeof (struct fw_cdev_event_iso_interrupt)
++        + nheaders * sizeof (__u32);
++    struct fw_cdev_event_iso_interrupt *iso = malloc (isosize);
++    if (!iso)
++        return DC1394_FAILURE;
+ 
+-    if ( (policy<DC1394_CAPTURE_POLICY_MIN) || (policy>DC1394_CAPTURE_POLICY_MAX) )
++    if ( (policy<DC1394_CAPTURE_POLICY_MIN) || (policy>DC1394_CAPTURE_POLICY_MAX) ) {
++        free (iso);
+         return DC1394_INVALID_CAPTURE_POLICY;
++    }
+ 
+     // default: return NULL in case of failures or lack of frames
+     *frame_return=NULL;
+@@ -339,18 +343,21 @@
+             if (errno == EINTR)
+                 continue;
+             dc1394_log_error("poll() failed for device %s.", craw->filename);
++            free (iso);
+             return DC1394_FAILURE;
+         } else if (err == 0) {
++            free (iso);
+             return DC1394_SUCCESS;
+         }
+ 
+-        len = read (craw->iso_fd, &iso, sizeof iso);
++        len = read (craw->iso_fd, iso, isosize);
+         if (len < 0) {
+             dc1394_log_error("Juju: dequeue failed to read a response: %m");
++            free (iso);
+             return DC1394_FAILURE;
+         }
+ 
+-        if (iso.i.type == FW_CDEV_EVENT_ISO_INTERRUPT)
++        if (iso->type == FW_CDEV_EVENT_ISO_INTERRUPT)
+             break;
+     }
+ 
+@@ -358,7 +365,7 @@
+     f = craw->frames + craw->current;
+ 
+     dc1394_log_debug("Juju: got iso event, cycle 0x%04x, header_len %d",
+-            iso.i.cycle, iso.i.header_length);
++            iso->cycle, iso->header_length);
+ 
+     f->frame.frames_behind = 0;
+     f->frame.timestamp = 0;
+@@ -368,14 +375,14 @@
+         /* Current bus time in usec as retrieved by the ioctl */
+         uint32_t bus_time = bus_time_to_usec(tm.cycle_timer);
+         /* Bus time of the interrupt packet (end of frame) */
+-        uint32_t dma_time = iso.i.cycle;
++        uint32_t dma_time = iso->cycle;
+         /* Estimated usec between start of frame and end of frame */
+         uint32_t diff =
+             (craw->frames[0].frame.packets_per_frame - 1) * 125;
+ 
+         /* If per-packet timestamps are available in the headers use them */
+         if (craw->header_size >= 8) {
+-            uint8_t * b = (uint8_t *)(iso.i.header + 1);
++            uint8_t * b = (uint8_t *)(iso->header + 1);
+             /* Bus time of the first frame in the packet */
+             dma_time = (b[2] << 8) | b[3];
+             dc1394_log_debug("Juju: using cycle 0x%04x (diff was %d)",
+@@ -394,6 +401,7 @@
+ 
+     *frame_return = &f->frame;
+ 
++    free (iso);
+     return DC1394_SUCCESS;
+ }
+ 

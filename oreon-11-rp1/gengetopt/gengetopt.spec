@@ -12,7 +12,7 @@ Release:          1%{?dist}
 Summary:          Tool to write command line option parsing code for C programs
 License:          GPL-3.0-or-later
 URL:              http://www.gnu.org/software/gengetopt/
-Source0:          ftp://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
+Source0:          https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang

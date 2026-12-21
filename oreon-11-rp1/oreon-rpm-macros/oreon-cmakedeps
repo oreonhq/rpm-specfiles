@@ -1,0 +1,18 @@
+#!/usr/bin/python3
+
+import os
+import sys
+
+seen = set()
+for line in sys.stdin:
+    path = line.strip()
+    if not path.endswith("Config.cmake") or path.endswith("ConfigVersion.cmake"):
+        continue
+    folder = os.path.basename(os.path.dirname(path))
+    if not folder or folder in (".", "cmake"):
+        continue
+    name = "cmake(%s)" % folder
+    if name in seen:
+        continue
+    seen.add(name)
+    print(name)

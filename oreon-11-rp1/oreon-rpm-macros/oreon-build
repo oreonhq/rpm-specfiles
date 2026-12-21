@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 set -euo pipefail
 
-default_cflags="-O2 -g -pipe -Wall -Werror=format-security -fexceptions -fstack-protector-strong -Wp,-D_FORTIFY_SOURCE=3"
+default_cflags="-O2 -g -pipe -Wall -Werror=format-security -fstack-protector-strong -Wp,-D_FORTIFY_SOURCE=3"
 default_ldflags="-Wl,-z,relro -Wl,-z,now -Wl,--as-needed"
 
 prefix=/usr
@@ -23,6 +23,7 @@ destdir="${RPM_BUILD_ROOT:-}"
 cargo_registry=/usr/share/oreon-cargo/registry
 out=
 devel_out=
+python_brp=
 extra=()
 
 if [ $# -lt 1 ]; then
@@ -53,6 +54,7 @@ while [ $# -gt 0 ]; do
     --cargo-registry) cargo_registry=$2; shift 2 ;;
     --out) out=$2; shift 2 ;;
     --devel-out) devel_out=$2; shift 2 ;;
+    --python-brp) python_brp=$2; shift 2 ;;
     --) shift; break ;;
     *)
       echo "oreon-build: unknown option $1" >&2
@@ -106,6 +108,9 @@ cmake_setup() {
     -DCMAKE_INSTALL_INFODIR="$infodir" \
     -DCMAKE_C_FLAGS_RELWITHDEBINFO:STRING="-DNDEBUG" \
     -DCMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING="-DNDEBUG" \
+    -DCMAKE_AR=/usr/bin/llvm-ar \
+    -DCMAKE_RANLIB=/usr/bin/llvm-ranlib \
+    -DCMAKE_NM=/usr/bin/llvm-nm \
     -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON \
     -DCMAKE_INSTALL_DO_STRIP:BOOL=OFF \
     -DBUILD_SHARED_LIBS:BOOL=ON
@@ -210,8 +215,15 @@ py_install() {
   fi
 }
 
+python_bytecompile() {
+  if [ -n "$python_brp" ] && [ -x "$python_brp" ]; then
+    RPM_BUILD_ROOT="$destdir" "$python_brp" "" 1 0
+  fi
+}
+
 py_save() {
   need_destdir
+  python_bytecompile
   if [ -z "$out" ]; then
     echo "oreon-build: py-save needs --out" >&2
     exit 2
@@ -392,8 +404,163 @@ with open(out, "w", encoding="utf-8") as fh:
 PY
 }
 
+autosplit_is_devel() {
+  local rel=$1
+  local path=$2
+  case "$rel" in
+    */include/*|*/pkgconfig/*|*/aclocal/*|*/cmake/*|*/config-[0-9]*|*.a|*.h|*.pc)
+      return 0
+      ;;
+    */share/gir-*/*|*/share/vala/vapi/*|*/share/installed-tests/*)
+      return 0
+      ;;
+    *.so)
+      case "$rel" in
+        */lib-dynload/*|*/site-packages/*|*/security/*) return 1 ;;
+      esac
+      if [ -L "$path" ] || ! head -c 4 "$path" | grep -q 'ELF'; then
+        return 0
+      fi
+      return 1
+      ;;
+  esac
+  return 1
+}
+
+autosplit_emit() {
+  local rel=$1
+  local target=$2
+  local base
+  case "$rel" in
+    "$mandir"/*|"$infodir"/*)
+      base=$(basename "$rel")
+      base=${base%.gz}
+      base=${base%.bz2}
+      base=${base%.xz}
+      base=${base%.zst}
+      printf '%s\n' "$(dirname "$rel")/${base}*" >> "$target"
+      ;;
+    *\ *)
+      printf '"%s"\n' "$rel" >> "$target"
+      ;;
+    *)
+      printf '%s\n' "$rel" >> "$target"
+      ;;
+  esac
+}
+
+autosplit_run() {
+  local spec name pat target matched skipped
+  local -A wanted=()
+  local -a skips=()
+  need_destdir
+  if [ -z "$out" ] || [ -z "$devel_out" ]; then
+    echo "oreon-build: autosplit needs --out and --devel-out" >&2
+    exit 2
+  fi
+  if [ -s "$out" ]; then
+    return 0
+  fi
+  if [ -n "$python_brp" ] && [ -x "$python_brp" ]; then
+    RPM_BUILD_ROOT="$destdir" "$python_brp" "" 1 0
+  fi
+  for spec in "${extra[@]}"; do
+    case "$spec" in
+      skip:*)
+        pat=${spec#skip:}
+        if [ -z "$pat" ]; then
+          echo "oreon-build: bad split $spec" >&2
+          exit 2
+        fi
+        skips+=("$pat")
+        ;;
+      *:*)
+        name=${spec%%:*}
+        pat=${spec#*:}
+        if [ -z "$name" ] || [ -z "$pat" ] || [ "$name" = "skip" ]; then
+          echo "oreon-build: bad split $spec" >&2
+          exit 2
+        fi
+        wanted["$name"]=1
+        ;;
+      *)
+        echo "oreon-build: split must be name:pattern, got $spec" >&2
+        exit 2
+        ;;
+    esac
+  done
+  rm -f "$destdir$infodir/dir"
+  find "$destdir" -name '*.la' -delete
+  : > "$out"
+  : > "$devel_out"
+  for name in "${!wanted[@]}"; do
+    if [ "$name" != "devel" ]; then
+      : > "${out%.files}-$name.files"
+    fi
+  done
+  while IFS= read -r -d '' path; do
+    rel=${path#"$destdir"}
+    case "$rel" in
+      */share/licenses/*|/var/cache/swcatalog|/var/cache/swcatalog/*) continue ;;
+    esac
+    skipped=0
+    if [ "${#skips[@]}" -gt 0 ]; then
+      for pat in "${skips[@]}"; do
+        case "$rel" in
+          $pat|$pat/*)
+            skipped=1
+            break
+            ;;
+        esac
+      done
+    fi
+    if [ "$skipped" -eq 1 ]; then
+      continue
+    fi
+    target=$out
+    matched=0
+    for spec in "${extra[@]}"; do
+      case "$spec" in
+        skip:*) continue ;;
+      esac
+      name=${spec%%:*}
+      pat=${spec#*:}
+      case "$rel" in
+        $pat|$pat/*)
+          if [ "$name" = "devel" ]; then
+            target=$devel_out
+          else
+            target="${out%.files}-$name.files"
+          fi
+          matched=1
+          break
+          ;;
+      esac
+    done
+    if [ "$matched" -eq 0 ] && autosplit_is_devel "$rel" "$path"; then
+      target=$devel_out
+    fi
+    autosplit_emit "$rel" "$target"
+  done < <(find "$destdir" \( -type f -o -type l \) -print0 | sort -z)
+  sort -u -o "$out" "$out"
+  sort -u -o "$devel_out" "$devel_out"
+  for name in "${!wanted[@]}"; do
+    if [ "$name" = "devel" ]; then
+      target=$devel_out
+    else
+      target="${out%.files}-$name.files"
+    fi
+    sort -u -o "$target" "$target"
+    if [ ! -s "$target" ]; then
+      echo "oreon-build: split $name matched nothing" >&2
+      exit 1
+    fi
+  done
+}
+
 files_run() {
   need_destdir
+  python_bytecompile
   if [ -z "$out" ]; then
     echo "oreon-build: files needs --out" >&2
     exit 2
@@ -417,7 +584,7 @@ files_run() {
           ;;
         *.so)
           case "$rel" in
-            */lib-dynload/*|*/site-packages/*) ;;
+            */lib-dynload/*|*/site-packages/*|*/security/*) ;;
             *)
               # dev symlinks and ld scripts are devel; a real ELF named
               # foo-1.2.so (e.g. libelf-0.196.so) is the runtime library
@@ -478,6 +645,7 @@ case $cmd in
   cargo-install) cargo_install_bin ;;
   cargo-install-lib) cargo_install_lib ;;
   files) files_run ;;
+  autosplit) autosplit_run ;;
   *)
     echo "oreon-build: unknown command $cmd" >&2
     exit 2

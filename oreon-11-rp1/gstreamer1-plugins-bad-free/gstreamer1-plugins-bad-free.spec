@@ -16,7 +16,7 @@
 
 %bcond aom 1
 %bcond extras 0
-%bcond opencv 1
+%bcond opencv %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %bcond openh264 1
 %bcond svtav1 1
 %bcond webrtc 1
@@ -34,10 +34,10 @@
 
 Name:           gstreamer1-plugins-bad-free
 Version:        1.28.9
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        GStreamer streaming media framework "bad" plugins
 
-License:        LGPL-2.1-or-later AND LGPL-2.0-or-later AND (MIT OR LGPL-2.1-or-later) AND MPL-1.1 AND BSD-2-Clause AND BSD-3-Clause AND BSD-2-Clause-Views AND (BSD-2-Clause AND DOC) AND MIT-Festival AND (LGPL-2.0-or-later AND LicenseRef-Fedora-Public-Domain) AND (MPL-1.1 OR LGPL-2.0-or-later OR MIT) AND BSD-3-Clause WITH AdditionRef-Dart AND MIT AND GPL-2.0-only WITH Linux-syscall-note
+License:        LGPL-2.1-or-later AND LGPL-2.0-or-later AND (MIT OR LGPL-2.1-or-later) AND MPL-1.1 AND BSD-2-Clause AND BSD-3-Clause AND BSD-2-Clause-Views AND (BSD-2-Clause AND DOC) AND MIT-Festival AND (LGPL-2.0-or-later AND LicenseRef-Oreon-Public-Domain) AND (MPL-1.1 OR LGPL-2.0-or-later OR MIT) AND BSD-3-Clause WITH AdditionRef-Dart AND MIT AND GPL-2.0-only WITH Linux-syscall-note
 URL:            http://gstreamer.freedesktop.org/
 %if 0%{?gitrel}
 Source0:        gst-plugins-bad-%{version}.tar.xz
@@ -671,6 +671,9 @@ EOF
 %endif
 
 %{_libdir}/gstreamer-%{majorminor}/libgstdebugutilsbad.so
+%if %{with dc1394}
+%{_libdir}/gstreamer-%{majorminor}/libgstdc1394.so
+%endif
 
 %if %{with extras}
 %files extras
@@ -680,9 +683,6 @@ EOF
 %{_libdir}/gstreamer-%{majorminor}/libgstavtp.so
 %{_libdir}/gstreamer-%{majorminor}/libgstbs2b.so
 %{_libdir}/gstreamer-%{majorminor}/libgstchromaprint.so
-%if %{with dc1394}
-%{_libdir}/gstreamer-%{majorminor}/libgstdc1394.so
-%endif
 %{_libdir}/gstreamer-%{majorminor}/libgstdecklink.so
 %{_libdir}/gstreamer-%{majorminor}/libgstdtsdec.so
 %{_libdir}/gstreamer-%{majorminor}/libgstflite.so

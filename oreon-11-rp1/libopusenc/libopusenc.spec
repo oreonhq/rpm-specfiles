@@ -13,7 +13,7 @@ Summary:  A library that provides an easy way to encode Ogg Opus files
 License:  LicenseRef-Callaway-BSD
 URL:      https://opus-codec.org/
 
-Source0:  https://archive.mozilla.org/pub/opus/%{name}-%{version}.tar.gz
+Source0:  https://downloads.xiph.org/releases/opus/%{name}-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang

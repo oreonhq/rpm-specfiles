@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Oreon Packaging <packaging@oreonhq.com>
+Date: Fri, 11 Dec 2026 20:22:02 -0800
+Subject: [PATCH] Do not build with -Werror
+
+---
+ Make.defaults | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Make.defaults b/Make.defaults
+index b91e1e3..a487f47 100644
+--- a/Make.defaults
++++ b/Make.defaults
+@@ -60,7 +60,7 @@ cflags	= $(CFLAGS) $(ARCH3264) $(ARCH_CFLAGS) \
+ 	-Wall -Wextra -Wsign-compare -Wmissing-prototypes -Wstrict-prototypes -Wno-unused-result \
+ 	-Wno-unused-function -Wno-missing-field-initializers \
+ 	$(call enabled,ENABLE_LEAK_CHECKER,-Wno-analyzer-malloc-leak,) \
+-	-Werror -Wno-error=cpp -Wno-free-nonheap-object \
++	-Wno-error=cpp -Wno-free-nonheap-object \
+ 	-std=gnu11 -fshort-wchar -fPIC -fno-strict-aliasing \
+ 	-D_GNU_SOURCE -DCONFIG_$(ARCH) -I../include \
+ 	'-DRUNDIR="$(rundir)"' \

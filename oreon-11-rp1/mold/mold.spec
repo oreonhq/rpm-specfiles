@@ -35,7 +35,7 @@ License:        %{shrink:
     Zlib
 }
 URL:            %{forgeurl}
-Source0:        mold-%{version}.tar.gz
+Source0:        %{forgeurl}/archive/%{tag}/%{name}-%{version}.tar.gz
 Source1:        mold-%{version}-vendor.tar.xz
 Source2:        mold-%{version}-Cargo.lock
 

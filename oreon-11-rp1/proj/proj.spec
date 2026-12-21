@@ -41,6 +41,7 @@ BuildRequires: mingw64-filesystem >= 95
 BuildRequires: mingw64-gcc-c++
 BuildRequires: mingw64-libtiff
 BuildRequires: mingw64-sqlite
+BuildRequires: ninja-build
 %endif
 
 Requires:       proj-data = %{version}-%{release}

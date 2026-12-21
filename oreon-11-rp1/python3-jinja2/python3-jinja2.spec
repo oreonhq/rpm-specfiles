@@ -11,7 +11,7 @@
 
 Name: python3-jinja2
 Version: 3.1.6
-Release: 11%{?dist}
+Release: 12%{?dist}
 Summary: Template engine for Python
 License: BSD-3-Clause
 URL: https://github.com/pallets/jinja
@@ -19,6 +19,8 @@ Source0: https://files.pythonhosted.org/packages/source/j/jinja2/jinja2-%{versio
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: python3
+Provides: python3dist(jinja2) = %{version}
+Provides: python3.15dist(jinja2) = %{version}
 Requires: python3
 Requires: python3-markupsafe
 

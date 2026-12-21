@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Fedora Ninjas <grub2-owner@fedoraproject.org>
 Date: Mon, 13 Jan 2014 21:50:59 -0500
-Subject: [PATCH 020/356] Add .eh_frame to list of relocations stripped
+Subject: [PATCH 020/235] Add .eh_frame to list of relocations stripped
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---

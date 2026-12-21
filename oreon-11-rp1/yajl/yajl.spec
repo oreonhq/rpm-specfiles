@@ -17,7 +17,7 @@ Summary: Yet Another JSON Library (YAJL)
 License: ISC
 URL: http://lloyd.github.com/yajl/
 
-Source0: %{name}-%{version}.tar.gz
+Source0: https://github.com/lloyd/yajl/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 Patch: 0001-pkg-config-file-should-be-in-lib-dir-not-shared-data.patch
 Patch: 0002-pkg-config-include-dir-should-not-have-the-yajl-suff.patch
@@ -34,6 +34,7 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires: cmake
 BuildRequires: git
+BuildRequires: ninja-build
 
 %package devel
 Summary: Libraries, includes, etc to develop with YAJL

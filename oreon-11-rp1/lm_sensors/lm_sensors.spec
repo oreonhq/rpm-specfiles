@@ -46,11 +46,11 @@ Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires(post): systemd-units
 BuildRequires: kernel-headers >= 2.2.16, bison, flex, gawk
 BuildRequires: perl-generators
-%bcond_with rrdtool
+%bcond_without rrdtool
 %if %{with rrdtool}
 BuildRequires: rrdtool-devel
 %endif
-BuildRequires: gcc
+BuildRequires: clang
 BuildRequires: make
 BuildRequires:  oreon-rpm-macros
 
@@ -115,12 +115,12 @@ sed -i 's|SBINDIR := \$(PREFIX)/sbin|SBINDIR := %_sbindir|' Makefile
 
 %build
 %set_build_flags
-%{make_build} PREFIX=%{_prefix} LIBDIR=%{_libdir} MANDIR=%{_mandir} ETCDIR=%{_sysconfdir} \
+%{make_build} CC="%{__cc}" PREFIX=%{_prefix} LIBDIR=%{_libdir} MANDIR=%{_mandir} ETCDIR=%{_sysconfdir} \
   EXLDFLAGS="$LDFLAGS" PROG_EXTRA=sensord BUILD_STATIC_LIB=0 user
 
 
 %install
-make PREFIX=%{_prefix} LIBDIR=%{_libdir} MANDIR=%{_mandir} ETCDIR=%{_sysconfdir} PROG_EXTRA=sensord \
+make CC="%{__cc}" PREFIX=%{_prefix} LIBDIR=%{_libdir} MANDIR=%{_mandir} ETCDIR=%{_sysconfdir} PROG_EXTRA=sensord \
   DESTDIR=$RPM_BUILD_ROOT BUILD_STATIC_LIB=0 user_install
 
 ln -s sensors.conf.5.gz $RPM_BUILD_ROOT%{_mandir}/man5/sensors3.conf.5.gz
@@ -203,6 +203,8 @@ fi
 %{_libexecdir}/%{name}/lm_sensors-wrapper
 %exclude %{_sbindir}/sensord
 %exclude %{_mandir}/man8/sensord.8.gz
+%{_datadir}/zsh/site-functions/_sensors
+%{_datadir}/zsh/site-functions/_sensors-detect
 
 %files libs
 %{_libdir}/*.so.*

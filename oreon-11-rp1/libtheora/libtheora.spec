@@ -2,12 +2,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash f36da409947aa2b3dcc6af0a8c2e3144bc19db2ed547d64e9171c59c66561c61
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
 
-%bcond bootstrap 1
-%bcond devel_docs %[%{without bootstrap} && 1]
+%bcond_with devel_docs
+%global _lto_cflags %{nil}
 
 Name:           libtheora
 Epoch:          1
@@ -78,9 +75,8 @@ with theora bitstreams.
 %patch -P1 -p0 -b .libpng16
 %patch -P2 -p1
 
-cp /usr/lib/rpm/redhat/config.* .
-
 %build
+cp -f "$(automake --print-libdir)/config.guess" "$(automake --print-libdir)/config.sub" .
 ./autogen.sh
 sed -i 's/CFLAGS="$CFLAGS $cflags_save"/CFLAGS="$cflags_save"/g' configure
 %configure --enable-shared --disable-static

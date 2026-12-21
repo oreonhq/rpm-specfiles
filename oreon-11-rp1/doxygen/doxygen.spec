@@ -107,6 +107,7 @@ Requires: %{name} = %{epoch}:%{version}-%{release}
 BuildRequires: qt6-qtbase-devel
 BuildRequires: qt6-qtsvg-devel
 BuildRequires:  oreon-rpm-macros
+BuildRequires:  ninja-build
 
 %description doxywizard
 Doxywizard is a GUI for creating and editing configuration files that
@@ -127,6 +128,7 @@ cp %{SOURCE3} .
 %build
 %cmake \
 	-Dbuild_wizard=%{build_wizard} \
+	-Duse_libc++=OFF \
 	-DBUILD_SHARED_LIBS=OFF \
 	-DCMAKE_INSTALL_PREFIX:PATH=%{_prefix} \
 	-Dbuild_search=%{build_search} \

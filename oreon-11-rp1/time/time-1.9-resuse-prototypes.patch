@@ -1,0 +1,12 @@
+--- a/src/resuse.c
++++ b/src/resuse.c
+@@ -54,8 +54,7 @@
+ /* Prepare to measure a child process.  */
+ 
+ void
+-resuse_start (resp)
+-     RESUSE *resp;
++resuse_start (RESUSE *resp)
+ {
+ #if HAVE_WAIT3
+ #if HAVE_CLOCK_GETTIME

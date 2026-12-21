@@ -182,7 +182,11 @@ export CFLAGS='-fno-strict-aliasing %optflags'
         -Dbroadway_backend=true \
 %endif
         -Dbuiltin_immodules=wayland,waylandgtk \
-        -Dcolord=%{?with_colord:yes}%{!?with_colord:no} \
+%if 0%{?with_colord}
+        -Dcolord=yes \
+%else
+        -Dcolord=no \
+%endif
 %if 0%{?with_cloudproviders}
         -Dcloudproviders=true \
 %else
@@ -299,6 +303,11 @@ gtk-query-immodules-3.0-%{__isa_bits} --update-cache &>/dev/null || :
 %{_libdir}/pkgconfig/gdk-x11-3.0.pc
 %{_libdir}/pkgconfig/gtk+-3.0.pc
 %{_libdir}/pkgconfig/gtk+-unix-print-3.0.pc
+%{_libdir}/pkgconfig/gtk+-wayland-3.0.pc
+%{_libdir}/pkgconfig/gtk+-x11-3.0.pc
+%if 0%{?with_broadway}
+%{_libdir}/pkgconfig/gtk+-broadway-3.0.pc
+%endif
 %{_bindir}/gtk3-demo
 %{_bindir}/gtk3-icon-browser
 %{_bindir}/gtk-builder-tool

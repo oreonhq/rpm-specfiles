@@ -1,0 +1,12 @@
+--- a/libstdc++-v3/include/bits/stl_algobase.h
++++ b/libstdc++-v3/include/bits/stl_algobase.h
+@@ -2096,7 +2096,9 @@
+     inline _Iterator
+     __find_if(_Iterator __first, _Iterator __last, _Predicate __pred)
+     {
++#if !defined(__clang__)
+ #pragma GCC unroll 4
++#endif
+       while (__first != __last && !__pred(*__first))
+ 	++__first;
+       return __first;

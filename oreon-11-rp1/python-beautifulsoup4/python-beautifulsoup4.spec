@@ -7,7 +7,11 @@
 %oreon_bootstrap
 
 %bcond soupsieve 1
+%if %{with bootstrap}
+%bcond tests 0
+%else
 %bcond tests 1
+%endif
 
 Name:           python-beautifulsoup4
 Version:        4.15.0
@@ -19,16 +23,23 @@ Source0:        https://files.pythonhosted.org/packages/source/b/beautifulsoup4/
 Patch0:         0001-libxml2-seems-to-have-reverted-changes-done-in-2.13..patch
 Patch11:        beautifulsoup4-4.14-disable-soupsieve.patch
 BuildArch:      noarch
-%if %{with tests}
 BuildRequires: oreon-rpm-macros
+%if !%{with bootstrap}
+%if %{with tests}
 BuildRequires:  python3-html5lib
 BuildRequires:  python3-lxml
 %endif
+%endif
 BuildRequires:  python3-devel
+BuildRequires:  python3-typing-extensions
 BuildRequires:  python3-setuptools
 %if %{with soupsieve}
 BuildRequires:  python3-packaging
 BuildRequires:  python3-soupsieve
+%endif
+%if %{with tests}
+BuildRequires:  python3-tox
+BuildRequires:  python3-tox-current-env
 %endif
 
 %global _description %{expand:
@@ -72,7 +83,7 @@ Obsoletes:      python3-BeautifulSoup < 1:3.2.1-2
 %endif
 
 %generate_buildrequires
-%pyproject_buildrequires %{?with_tests: -t}
+%pyproject_buildrequires %{!?with_bootstrap:%{?with_tests: -t}}
 
 %build
 %pyproject_wheel

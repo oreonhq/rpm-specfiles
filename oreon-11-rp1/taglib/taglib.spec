@@ -56,6 +56,7 @@ BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-gcc-c++
 BuildRequires:  mingw64-zlib
+BuildRequires:  ninja-build
 %endif
 
 %description

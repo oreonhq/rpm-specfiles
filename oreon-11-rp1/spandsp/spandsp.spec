@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 3729c3c37cbaf4e619d4d2be8ed0074b3ef89d45949a2efcff85657f21250a20
+%global source0_hash 3dcdc611b8a119f1f26540d05e6279c4c1e5cd576271f6d45df431359fc190f9
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -12,7 +12,7 @@ Version:        0.0.6
 Release:        23%{?pre:.pre%{pre}}%{?dist}
 License:        LGPL-2.1-only AND GPL-2.0-only
 URL:            https://www.soft-switch.org
-Source0:	spandsp-%{version}%{?pre:pre%{pre}}-clean.tar.gz
+Source0:        https://deb.debian.org/debian/pool/main/s/spandsp/spandsp_%{version}+dfsg.orig.tar.xz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -55,7 +55,7 @@ Summary:        SpanDSP API documentation
 
 %prep
 %oreon_sha256
-%autosetup
+%autosetup -n spandsp-%{version}+dfsg
 
 %build
 autoreconf -f -v -i

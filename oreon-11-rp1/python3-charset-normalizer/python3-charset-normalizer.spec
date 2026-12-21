@@ -8,7 +8,7 @@
 
 Name: python3-charset-normalizer
 Version: 3.5.2
-Release: 1%{?dist}
+Release:        2%{?dist}
 Summary: Real first universal charset detector
 License: MIT
 URL: https://pypi.org/project/charset-normalizer/

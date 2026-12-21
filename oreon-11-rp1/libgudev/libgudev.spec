@@ -50,6 +50,7 @@ This package is necessary to build programs using %{name}.
 %prep
 %oreon_sha256
 %autosetup -p1
+sed -i "s/'-export-dynamic'/'-Wl,--export-dynamic'/" gudev/meson.build
 
 %build
 %if %{without bootstrap}

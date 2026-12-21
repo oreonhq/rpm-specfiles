@@ -11,7 +11,7 @@
 
 Name:             python-%{srcname}
 Version:          0.24.5
-Release:        %{autorelease}
+Release:        1%{?dist}
 Summary:          A libudev binding
 
 License:          LGPL-2.1-or-later
@@ -33,6 +33,9 @@ Summary:          A libudev binding
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:    python3-devel
+BuildRequires:  python3-setuptools
+BuildRequires:  python3-pip
+BuildRequires:  pyproject-rpm-macros
 
 Requires:         systemd-libs
 
@@ -61,9 +64,6 @@ integrating a pyudev monitor with the Qt5 main loop.
 %prep
 %oreon_sha256
 %autosetup -n %{srcname}-%{version}
-
-%generate_buildrequires
-%pyproject_buildrequires
 
 %build
 %pyproject_wheel

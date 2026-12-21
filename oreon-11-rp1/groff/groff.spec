@@ -78,7 +78,7 @@ Requires(preun): /usr/sbin/update-alternatives
 BuildRequires: gcc, gcc-c++
 BuildRequires:  oreon-rpm-macros
 BuildRequires: bison, texinfo
-BuildRequires: git
+BuildRequires: make
 BuildRequires: perl-generators
 BuildRequires: ghostscript
 %bcond_with image_tools
@@ -133,7 +133,6 @@ roff2html roff2pdf roff2ps roff2text roff2x (roff code converters).
 Summary: Parts of the groff formatting system that require X Windows System
 Requires: groff-base = %{version}-%{release}
 BuildRequires: libXaw-devel, libXmu-devel
-BuildRequires: make
 Provides: groff-gxditview = %{version}-%{release}
 Obsoletes: groff-gxditview < 1.20.1
 
@@ -157,13 +156,7 @@ language and documentation for creating PDF files.
 %prep
 %oreon_sha256
 
-%setup -q
-git init
-git config user.email packaging@oreonhq.com
-git config user.name "groff owner"
-git add .
-git commit -n -m "release %{version}"
-git am %{patches}
+%autosetup -p1
 
 for file in NEWS src/devices/grolbp/grolbp.1.man doc/webpage.ms \
                 contrib/mm/*.man contrib/mom/examples/{README.txt,*.mom,mom.vim}; do
@@ -402,6 +395,8 @@ fi
 %{_datadir}/%{name}/%{version}/tmac/pdfpic.tmac
 %{_datadir}/%{name}/%{version}/tmac/pic.tmac
 %{_datadir}/%{name}/%{version}/tmac/ps.tmac
+%{_datadir}/%{name}/%{version}/tmac/X.tmac
+%{_datadir}/%{name}/%{version}/tmac/Xps.tmac
 %{_datadir}/%{name}/%{version}/tmac/psatk.tmac
 %{_datadir}/%{name}/%{version}/tmac/psold.tmac
 %{_datadir}/%{name}/%{version}/tmac/pspic.tmac
@@ -491,8 +486,6 @@ fi
 %files x11
 # data
 %{_datadir}/%{name}/%{version}/font/devX*/
-%{_datadir}/%{name}/%{version}/tmac/X.tmac
-%{_datadir}/%{name}/%{version}/tmac/Xps.tmac
 %{_datadir}/X11/app-defaults/GXditview
 %{_datadir}/X11/app-defaults/GXditview-color
 %{_datadir}/%{name}/%{version}/font/FontMap-X11

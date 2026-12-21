@@ -12,7 +12,7 @@ Version:       5.3.128
 %global version_main      5.3
 %global version_dash_main 5-3
 %global version_dash      %{version_dash_main}-128
-Release:        %{autorelease}
+Release:        %{autorelease -b 2}
 Summary:       An implementation of the PGM reliable multicast protocol
 
 License:       LGPL-2.1-or-later
@@ -23,6 +23,8 @@ Patch2:        openpgm-02-checksum-arch.patch
 Patch3:        openpgm-03-pkgconfig.patch
 Patch6:        openpgm-configure-c99.patch
 Patch7:        openpgm-c99.patch
+Patch8:        openpgm-cpu-arch.patch
+Patch9:        openpgm-restrict-cxx.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -53,6 +55,8 @@ This package contains OpenPGM related development libraries and header files.
 %patch -P3 -p3
 %patch -P6 -p3
 %patch -P7 -p3
+%patch -P8 -p3
+%patch -P9 -p3
 dos2unix examples/getopt.c examples/getopt.h
 mv openpgm-5.2.pc.in openpgm-5.3.pc.in
 

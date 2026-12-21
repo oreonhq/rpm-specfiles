@@ -1,10 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9ea75af35c512f7e09e61c8c3af3997f13b4d43bb099cf43fcec470126b4041e
+%global source0_hash 0d3d1a7eba32d1477f36211fb527c2c75f60cb10f3ddc41fdb804fd94147b640
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+
+%bcond_with check
+
+%bcond qml %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global qt_module qttools
 
@@ -13,7 +17,7 @@
 
 Summary: Qt6 - QtTool components
 Name:    qt6-qttools
-Version: 6.11.2
+Version: 6.12.1
 Release: 1%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -22,10 +26,6 @@ Url:     http://www.qt.io
 %global  qt_version %(echo %{version} | cut -d~ -f1)
 
 Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
-
-Patch1: qdoc-support-newer-clang.patch
-
-Patch10: qttools-llvm22-qdoc-fixes.patch
 
 Source20: assistant.desktop
 Source21: designer.desktop
@@ -45,7 +45,9 @@ BuildRequires: /usr/bin/file
 BuildRequires: appstream
 BuildRequires: qt6-rpm-macros >= %{version}
 BuildRequires: qt6-qtbase-private-devel%{?_isa}
-BuildRequires: qt6-qtdeclarative-devel >= %{version}
+%if %{with qml}
+BuildRequires: qt6-qtdeclarative-devel >= %{version}-2
+%endif
 %{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 BuildRequires: clang-devel
 BuildRequires: llvm-devel
@@ -139,9 +141,6 @@ Requires: %{name}-common = %{version}-%{release}
 %oreon_sha256
 %setup -q -n %{qt_module}-everywhere-src-%{qt_version}
 
-%patch -P1 -p1 -b .llvm22
-%patch -P10 -p1 -b .llvm22-qdoc-fixes
-
 %build
 %cmake_qt6 \
   -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
@@ -153,11 +152,12 @@ Requires: %{name}-common = %{version}-%{release}
 %cmake_install
 
 rm -rf %{buildroot}%{_qt6_archdatadir}/objects-RelWithDebInfo
+rm -rf %{buildroot}%{_libdir}/objects-RelWithDebInfo
 
 desktop-file-install \
   --dir=%{buildroot}%{_datadir}/applications \
   --vendor="qt6" \
-  %{SOURCE20} %{SOURCE21} %{SOURCE22} %{SOURCE23}
+  %{SOURCE20} %{SOURCE21} %{SOURCE23}
 
 %if 0%{?metainfo}
 install -Dm0644 -t %{buildroot}%{_metainfodir} \
@@ -170,23 +170,42 @@ install -m644 -p -D src/assistant/assistant/images/assistant-128.png %{buildroot
 install -m644 -p -D src/designer/src/designer/images/designer.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/designer-qt6.png
 install -m644 -p -D src/qdbus/qdbusviewer/images/qdbusviewer.png %{buildroot}%{_datadir}/icons/hicolor/32x32/apps/qdbusviewer-qt6.png
 install -m644 -p -D src/qdbus/qdbusviewer/images/qdbusviewer-128.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/qdbusviewer-qt6.png
-for icon in src/linguist/linguist/images/icons/linguist-*-32.png ; do
-  size=$(echo $(basename ${icon}) | cut -d- -f2)
-  install -p -m644 -D ${icon} %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/linguist-qt6.png
-done
+mkdir -p %{buildroot}%{_datadir}/qt6/phrasebooks
+cp -a src/linguist/phrasebooks/*.qph %{buildroot}%{_datadir}/qt6/phrasebooks/
+if [ -e %{buildroot}%{_qt6_bindir}/linguist ] || [ -e %{buildroot}%{_bindir}/linguist ]; then
+  desktop-file-install \
+    --dir=%{buildroot}%{_datadir}/applications \
+    --vendor="qt6" \
+    %{SOURCE22}
+  for icon in src/linguist/linguist/images/icons/linguist-*-32.png ; do
+    size=$(echo $(basename ${icon}) | cut -d- -f2)
+    install -p -m644 -D ${icon} %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/linguist-qt6.png
+  done
+fi
 
-mkdir %{buildroot}%{_bindir}
+mkdir -p %{buildroot}%{_bindir}
 pushd %{buildroot}%{_qt6_bindir}
 for i in * ; do
+  [ -e "$i" ] || continue
   case "${i}" in
-   assistant|designer|lcheck|lconvert|linguist|lrelease|lrelease-pro|ltext2id|lupdate|lupdate-pro|pixeltool| \
-   qdbus|qdbusviewer| \
-   qtplugininfo|qdistancefieldgenerator|qdoc|qtdiag)
-      ln -v  ${i} %{buildroot}%{_bindir}/${i}-qt6
-      ln -sv ${i} ${i}-qt6
+   assistant|assistant6|designer|designer6|lcheck|lconvert|linguist|linguist6|lrelease|lrelease-pro|ltext2id|lupdate|lupdate-pro|pixeltool| \
+   qdbus|qdbus6|qdbusviewer|qdbusviewer6| \
+   qtplugininfo|qtplugininfo6|qdistancefieldgenerator|qdistancefieldgenerator6|qdoc|qdoc6|qtdiag|qtdiag6)
+      if [ ! -e "%{buildroot}%{_bindir}/${i}-qt6" ]; then
+        ln -v "$i" "%{buildroot}%{_bindir}/${i}-qt6"
+      fi
+      if [ ! -e "${i}-qt6" ]; then
+        ln -sv "$i" "${i}-qt6"
+      fi
       ;;
     *)
-      ln -v  ${i} %{buildroot}%{_bindir}/${i}
+      if [ "%{buildroot}%{_qt6_bindir}/$i" -ef "%{buildroot}%{_bindir}/$i" ]; then
+        continue
+      fi
+      if [ -e "%{buildroot}%{_bindir}/$i" ]; then
+        continue
+      fi
+      ln -v "$i" "%{buildroot}%{_bindir}/$i"
       ;;
   esac
 done
@@ -203,6 +222,7 @@ done
 popd
 
 %check
+%if %{with check}
 pushd %{buildroot}%{_datadir}/icons
 for RES in $(ls hicolor); do
   for APP in designer assistant linguist qdbusviewer; do
@@ -212,10 +232,12 @@ for RES in $(ls hicolor); do
   done
 done
 popd
+%endif
 
 %files
 %{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx
 %{_bindir}/qdbus-qt6
+%{_bindir}/qdbus6
 %{_qt6_bindir}/qdbus
 %{_qt6_bindir}/qdbus-qt6
 %{_qt6_libdir}/libQt6UiTools.so.6*
@@ -236,15 +258,18 @@ popd
 
 %files -n qt6-assistant
 %{_bindir}/assistant-qt6
+%{_bindir}/assistant6
 %{_qt6_bindir}/assistant*
 %{_datadir}/applications/*assistant.desktop
 %{_datadir}/icons/hicolor/*/apps/assistant*.*
 
 %files -n qt6-doctools
+%if %{with qml}
 %{_bindir}/qdoc*
 %{_qt6_bindir}/qdoc*
 %{_bindir}/qdistancefieldgenerator*
 %{_qt6_bindir}/qdistancefieldgenerator*
+%endif
 %{_qt6_libexecdir}/qhelpgenerator*
 %{_qt6_libexecdir}/qtattributionsscanner*
 
@@ -258,11 +283,7 @@ popd
 %endif
 
 %files -n qt6-linguist
-%{_bindir}/linguist*
-%{_qt6_bindir}/linguist*
 %{_datadir}/qt6/phrasebooks/*.qph
-%{_datadir}/applications/*linguist.desktop
-%{_datadir}/icons/hicolor/*/apps/linguist*.*
 %{_bindir}/lcheck*
 %{_bindir}/lconvert*
 %{_bindir}/lrelease*

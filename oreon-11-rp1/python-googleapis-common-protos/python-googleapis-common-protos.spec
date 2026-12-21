@@ -8,8 +8,6 @@
 
 %bcond tests 1
 
-%bcond_with bootstrap
-
 Name:           python-googleapis-common-protos
 Version:        1.75.5
 Release:        %{autorelease}
@@ -17,19 +15,18 @@ Summary:        Common protobufs used in Google APIs
 
 License:        Apache-2.0
 URL:            https://github.com/googleapis/google-cloud-python
-Source0:        %{pypi_source googleapis-common-protos}
+Source0:        %{pypi_source googleapis_common_protos}
 BuildArch:      noarch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  python3-devel
-
-BuildSystem:    pyproject
-BuildOption(install):  -l google
-%if %{without bootstrap}
-BuildOption(generate_buildrequires): -x grpc
-%endif
+BuildRequires:  python3-protobuf
 
 %if 0%{with tests}
 BuildRequires:  python3dist(pytest)
+%endif
+
+%if %{without bootstrap}
+BuildRequires:  python3dist(grpcio)
 %endif
 
 %global common_description %{expand:
@@ -45,6 +42,20 @@ Summary:        %{summary}
 %if %{without bootstrap}
 %pyproject_extras_subpkg -n python3-googleapis-common-protos grpc
 %endif
+
+%prep
+%oreon_sha256
+%autosetup -p1 -n googleapis_common_protos-%{version}
+
+%generate_buildrequires
+%pyproject_buildrequires %{!?with_bootstrap:-x grpc}
+
+%build
+%pyproject_wheel
+
+%install
+%pyproject_install
+%pyproject_save_files -l google
 
 %check
 %if %{with bootstrap}

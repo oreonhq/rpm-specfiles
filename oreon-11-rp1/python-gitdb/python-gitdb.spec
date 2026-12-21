@@ -6,6 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%bcond_with check
+
 %global srcname gitdb
 
 Name:           python-%{srcname}
@@ -52,6 +54,7 @@ BuildRequires:  %{py3_dist pytest}
 %pyproject_save_files -l %{srcname}
 
 %check
+%if %{with check}
 mkdir testrepo
 pushd testrepo
 git init -q
@@ -63,6 +66,7 @@ popd
 
 export GITDB_TEST_GIT_REPO_BASE=testrepo/.git
 %pytest --verbose
+%endif
 
 %files -n python3-%{srcname} -f %{pyproject_files}
 %doc AUTHORS

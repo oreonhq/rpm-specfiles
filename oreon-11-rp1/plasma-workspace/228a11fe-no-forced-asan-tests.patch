@@ -1,0 +1,122 @@
+From 228a11fe50cd77c4d8b7e70bfc8b15815a40673c Mon Sep 17 00:00:00 2001
+From: Nicolas Fella <nicolas.fella@gmx.de>
+Date: Sat, 14 Feb 2026 18:41:44 +0100
+Subject: [PATCH] Don't force-enable ASAN for some tests
+
+Some tests force-enable ASAN via LD_PRELOAD.
+
+This breaks running tests locally out of the box since we now get a non-zero exit code due to LSAN.
+
+Presumably this was done because CI builds KDE dependencies with ASAN, but qmltestrunner was built without.
+
+This has been addressed in CI by setting verify_asan_link_order=0
+---
+ appiumtests/applets/clipboarddeadlocktest.py                   | 1 -
+ appiumtests/applets/kicker/CMakeLists.txt                      | 3 +--
+ .../applets/notificationstest/test_8_job_notification.py       | 2 --
+ applets/keyboardindicator/plugin/autotests/CMakeLists.txt      | 3 +--
+ components/dbus/autotests/CMakeLists.txt                       | 3 +--
+ components/trianglemousefilter/CMakeLists.txt                  | 2 --
+ libkmpris/autotests/CMakeLists.txt                             | 3 +--
+ 7 files changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/appiumtests/applets/clipboarddeadlocktest.py b/appiumtests/applets/clipboarddeadlocktest.py
+index 6c7d742e3e..b45c352ebb 100755
+--- a/appiumtests/applets/clipboarddeadlocktest.py
++++ b/appiumtests/applets/clipboarddeadlocktest.py
+@@ -27,7 +27,6 @@ class ClipboardDeadlockTest(unittest.TestCase):
+         options.set_capability("app", f"python3 {os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clipboardtest', 'deadlocktestwindow.py')}")
+         options.set_capability("environ", {
+             "QT_QPA_PLATFORM": "wayland" if os.getenv("TEST_WITH_KWIN_WAYLAND", "1") != "0" else "xcb",
+-            "LD_PRELOAD": subprocess.check_output(["gcc", "-print-file-name=libasan.so"]).strip().decode(encoding="utf-8"),
+         })
+         options.set_capability("timeouts", {'implicit': 10000})
+         cls.driver = webdriver.Remote(command_executor='http://127.0.0.1:4723', options=options)
+diff --git a/appiumtests/applets/kicker/CMakeLists.txt b/appiumtests/applets/kicker/CMakeLists.txt
+index 90eba581b2..365f37ce78 100644
+--- a/appiumtests/applets/kicker/CMakeLists.txt
++++ b/appiumtests/applets/kicker/CMakeLists.txt
+@@ -5,7 +5,6 @@ add_test(
+     NAME kicker_favoritetest
+     COMMAND selenium-webdriver-at-spi-run ${CMAKE_CURRENT_SOURCE_DIR}/favoritetest.py --failfast
+ )
+-execute_process(COMMAND gcc -print-file-name=libasan.so OUTPUT_VARIABLE LIBASAN_PATH ECHO_OUTPUT_VARIABLE OUTPUT_STRIP_TRAILING_WHITESPACE)
+ set_tests_properties(kicker_favoritetest PROPERTIES
+     TIMEOUT 120
+-    ENVIRONMENT "LD_PRELOAD=${LIBASAN_PATH};USE_CUSTOM_BUS=1;KACTIVITYMANAGERD_PATH=${KDE_INSTALL_FULL_LIBEXECDIR}/kactivitymanagerd;QMLTEST_EXEC=$<TARGET_FILE:${QT_CMAKE_EXPORT_NAMESPACE}::qmltestrunner>")
++    ENVIRONMENT "USE_CUSTOM_BUS=1;KACTIVITYMANAGERD_PATH=${KDE_INSTALL_FULL_LIBEXECDIR}/kactivitymanagerd;QMLTEST_EXEC=$<TARGET_FILE:${QT_CMAKE_EXPORT_NAMESPACE}::qmltestrunner>")
+diff --git a/appiumtests/applets/notificationstest/test_8_job_notification.py b/appiumtests/applets/notificationstest/test_8_job_notification.py
+index 0a81fd4231..6d40c4705d 100755
+--- a/appiumtests/applets/notificationstest/test_8_job_notification.py
++++ b/appiumtests/applets/notificationstest/test_8_job_notification.py
+@@ -88,8 +88,6 @@ class TestJobNotification(NotificationsTestBase):
+         wait = WebDriverWait(self.driver, 10, ignored_exceptions=(NoSuchElementException, WebDriverException))
+ 
+         subprocess_env: dict[str, str] = os.environ.copy()
+-        if "KDECI_BUILD" in os.environ:
+-            subprocess_env["LD_PRELOAD"] = subprocess.check_output(["gcc", "-print-file-name=libasan.so"]).strip().decode(encoding="utf-8")
+ 
+         # Capture stderr to a temporary file so we can include it in failure
+         # messages when the subprocess exits unexpectedly (e.g. crashes).
+diff --git a/applets/keyboardindicator/plugin/autotests/CMakeLists.txt b/applets/keyboardindicator/plugin/autotests/CMakeLists.txt
+index 39d5c3a876..10f9dcb068 100644
+--- a/applets/keyboardindicator/plugin/autotests/CMakeLists.txt
++++ b/applets/keyboardindicator/plugin/autotests/CMakeLists.txt
+@@ -11,6 +11,5 @@ add_test(
+     NAME lockedtest
+     COMMAND selenium-webdriver-at-spi-run ${CMAKE_CURRENT_SOURCE_DIR}/lockedtest.py
+ )
+-execute_process(COMMAND gcc -print-file-name=libasan.so OUTPUT_VARIABLE LIBASAN_PATH ECHO_OUTPUT_VARIABLE OUTPUT_STRIP_TRAILING_WHITESPACE)
+ set_tests_properties(lockedtest PROPERTIES
+-    ENVIRONMENT "LD_PRELOAD=${LIBASAN_PATH};TEST_WITH_KWIN_WAYLAND=0;QML_EXEC=$<TARGET_FILE_DIR:Qt${QT_MAJOR_VERSION}::qmake>/qml")
++    ENVIRONMENT "TEST_WITH_KWIN_WAYLAND=0;QML_EXEC=$<TARGET_FILE_DIR:Qt${QT_MAJOR_VERSION}::qmake>/qml")
+diff --git a/components/dbus/autotests/CMakeLists.txt b/components/dbus/autotests/CMakeLists.txt
+index 5e12469ac3..3e3d59decf 100644
+--- a/components/dbus/autotests/CMakeLists.txt
++++ b/components/dbus/autotests/CMakeLists.txt
+@@ -19,5 +19,4 @@ add_test(
+     NAME dbuspropertiestest
+     COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/dbustestwrapper.py "dbuspropertiestest.qml"
+ )
+-execute_process(COMMAND gcc -print-file-name=libasan.so OUTPUT_VARIABLE LIBASAN_PATH ECHO_OUTPUT_VARIABLE OUTPUT_STRIP_TRAILING_WHITESPACE)
+-set_tests_properties(dbussignalwatchertest dbusmethodcalltest dbuspropertiestest PROPERTIES ENVIRONMENT "LD_PRELOAD=${LIBASAN_PATH};CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}/bin;QMLTEST_PATH=$<TARGET_FILE:${QT_CMAKE_EXPORT_NAMESPACE}::qmltestrunner>")
++set_tests_properties(dbussignalwatchertest dbusmethodcalltest dbuspropertiestest PROPERTIES ENVIRONMENT "CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}/bin;QMLTEST_PATH=$<TARGET_FILE:${QT_CMAKE_EXPORT_NAMESPACE}::qmltestrunner>")
+diff --git a/components/trianglemousefilter/CMakeLists.txt b/components/trianglemousefilter/CMakeLists.txt
+index d042e60586..b90d2946a8 100644
+--- a/components/trianglemousefilter/CMakeLists.txt
++++ b/components/trianglemousefilter/CMakeLists.txt
+@@ -30,7 +30,6 @@ target_link_libraries(trianglemousefilterplugin PRIVATE
+ ecm_finalize_qml_module(trianglemousefilterplugin)
+ 
+ if (BUILD_TESTING)
+-    execute_process(COMMAND gcc -print-file-name=libasan.so OUTPUT_VARIABLE LIBASAN_PATH ECHO_OUTPUT_VARIABLE OUTPUT_STRIP_TRAILING_WHITESPACE)
+     macro(qtquick_add_tests)
+         foreach(test ${ARGV})
+             add_test(NAME ${test}
+@@ -39,7 +38,6 @@ if (BUILD_TESTING)
+                             -input ${test}.qml
+                      WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+             )
+-            set_tests_properties(${test} PROPERTIES ENVIRONMENT "LD_PRELOAD=${LIBASAN_PATH}")
+         endforeach()
+     endmacro()
+ 
+diff --git a/libkmpris/autotests/CMakeLists.txt b/libkmpris/autotests/CMakeLists.txt
+index 2bb51cfcb5..c6f059a036 100644
+--- a/libkmpris/autotests/CMakeLists.txt
++++ b/libkmpris/autotests/CMakeLists.txt
+@@ -18,10 +18,9 @@ add_test(
+     NAME mprisdeclarativetest_MultiplexerModel
+     COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/mprisdeclarativetest.py "tst_MultiplexerModel.qml"
+ )
+-execute_process(COMMAND gcc -print-file-name=libasan.so OUTPUT_VARIABLE LIBASAN_PATH ECHO_OUTPUT_VARIABLE OUTPUT_STRIP_TRAILING_WHITESPACE)
+ set_tests_properties(
+     mprisdeclarativetest_Mpris2Model
+     mprisdeclarativetest_MultiplexerModel
+     PROPERTIES
+-        ENVIRONMENT "LC_ALL=en_US.UTF-8;LD_PRELOAD=${LIBASAN_PATH};CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}/bin;QMLTEST_PATH=$<TARGET_FILE:${QT_CMAKE_EXPORT_NAMESPACE}::qmltestrunner>"
++        ENVIRONMENT "LC_ALL=en_US.UTF-8;CMAKE_BINARY_DIR=${CMAKE_BINARY_DIR}/bin;QMLTEST_PATH=$<TARGET_FILE:${QT_CMAKE_EXPORT_NAMESPACE}::qmltestrunner>"
+ )
+-- 
+GitLab
+

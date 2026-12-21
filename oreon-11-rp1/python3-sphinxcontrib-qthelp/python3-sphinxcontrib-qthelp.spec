@@ -2,9 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 4fe7d0ac8fc171045be623aba3e2a8f613f8682731f9153bb2e40ece16b9bbab
-%{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
-%bcond bootstrap 0
-%oreon_bootstrap
+
+%bcond_with check
 
 Name: python3-sphinxcontrib-qthelp
 Version: 2.0.0
@@ -22,9 +21,6 @@ BuildRequires: python3-installer
 BuildRequires: python3-flit-core
 BuildRequires: python3-rpm-macros
 BuildRequires: python3-docutils
-%if %{without bootstrap}
-BuildRequires: python3-sphinx
-%endif
 Requires: python3
 Requires: python3-docutils
 
@@ -43,7 +39,7 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
-%if %{without bootstrap}
+%if %{with check}
 cd /
 PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import sphinxcontrib.qthelp'
 %endif

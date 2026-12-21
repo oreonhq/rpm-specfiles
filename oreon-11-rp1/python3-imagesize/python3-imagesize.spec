@@ -8,7 +8,7 @@
 
 Name: python3-imagesize
 Version: 2.0.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Get image size from headers (BMP/PNG/JPEG/JPEG2000/GIF/TIFF/SVG/Net...
 License: MIT
 URL: https://pypi.org/project/imagesize/
@@ -21,6 +21,8 @@ BuildRequires: python3-build
 BuildRequires: python3-installer
 BuildRequires: python3-setuptools
 Requires: python3
+Provides: python3dist(imagesize) = %{version}
+Provides: python3.15dist(imagesize) = %{version}
 
 %description
 Get image size from headers (BMP/PNG/JPEG/JPEG2000/GIF/TIFF/SVG/Net...

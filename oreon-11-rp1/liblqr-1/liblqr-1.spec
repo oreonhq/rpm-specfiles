@@ -14,6 +14,7 @@ License:        GPL-3.0-only
 URL:            http://liquidrescale.wikidot.com/
 Source0:        http://liblqr.wikidot.com/local--files/en:download-page/%{name}-%{version}.tar.bz2
 BuildRequires: oreon-rpm-macros
+BuildRequires: pkgconf
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  glib2-devel

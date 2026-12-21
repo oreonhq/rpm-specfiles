@@ -6,26 +6,17 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%global _lto_cflags %{nil}
 %{!?with_static: %global with_static 0}
 %bcond_with bundled_libpfm
-%ifarch %{arm}
-%{!?with_rdma: %global with_rdma 0}
-%else
-%{!?with_rdma: %global with_rdma 1}
-%endif
-%ifarch %{ix86}
-%{!?with_pcp: %global with_pcp (0 < 40 && 0 < 10)}
-%else
-%{!?with_pcp: %global with_pcp 1}
-%endif
 Summary: Performance Application Programming Interface
 Name: papi
 Version: 7.2.0
 Release: 1%{?dist}
 License: BSD-3-Clause
 Requires: papi-libs = %{version}-%{release}
-URL: http://icl.cs.utk.edu/papi/
-Source0: http://icl.cs.utk.edu/projects/papi/downloads/%{name}-%{version}.tar.gz
+URL: https://icl.utk.edu/papi/
+Source0: https://icl.utk.edu/projects/papi/downloads/%{name}-%{version}.tar.gz
 Patch1: papi-nostatic.patch
 Patch2: papi-avail-path-fix.patch
 Patch3: papi-revert-event-depr.patch
@@ -33,13 +24,11 @@ Patch4: papi-revert-arm-test.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: make
-BuildRequires: autoconf
 BuildRequires: doxygen
 BuildRequires: ncurses-devel
 BuildRequires: gcc-gfortran
 BuildRequires: kernel-headers >= 2.6.32
 BuildRequires: chrpath
-BuildRequires: lm_sensors-devel
 %if %{without bundled_libpfm}
 BuildRequires: libpfm-devel >= 4.13.0-1
 %if %{with_static}
@@ -47,13 +36,6 @@ BuildRequires: libpfm-static >= 4.6.0-1
 %endif
 %endif
 BuildRequires: net-tools
-%if  %{with_rdma}
-BuildRequires: rdma-core-devel
-BuildRequires: infiniband-diags-devel
-%endif
-%if %{with_pcp}
-BuildRequires: pcp-libs-devel
-%endif
 BuildRequires: perl-generators
 ExcludeArch: s390 s390x
 
@@ -118,22 +100,11 @@ the PAPI user-space libraries and interfaces.
 %global static_lib_config --with-static-lib=no
 %endif
 
-%if  %{with_rdma}
-  export PAPI_INFINIBAND_UMAD_ROOT=/usr
-%endif
-export PAPI_LMSENSORS_ROOT=/usr
-%if %{with_pcp}
-%global pcp_enable pcp
-export PAPI_PCP_ROOT=/usr
-%endif
-
 cd src
-autoconf
 %configure --with-perf-events \
 %{?libpfm_config} \
 %{?static_lib_config} \
---with-shared-lib=yes --with-shlib-tools \
---with-components="appio coretemp example infiniband lmsensors lustre micpower mx net %{?pcp_enable} rapl stealtime"
+--with-shared-lib=yes --with-shlib-tools
 
 DBG="" make %{?_smp_mflags}
 

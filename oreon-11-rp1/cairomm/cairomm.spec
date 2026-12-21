@@ -37,6 +37,8 @@ BuildRequires:  meson
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(sigc++-2.0)
 BuildRequires:  pkgconfig(fontconfig)
+BuildRequires:  fontconfig
+BuildRequires:  dejavu-fonts
 
 BuildRequires:  pkgconfig(cairo-ft)
 BuildRequires:  pkgconfig(cairo-pdf)
@@ -124,6 +126,7 @@ cp -rp examples %{buildroot}%{_docdir}/cairomm-%{apiver}/
 %{doxygen_unbundle_buildroot}
 
 %check
+fc-cache -f
 %meson_test
 
 %files

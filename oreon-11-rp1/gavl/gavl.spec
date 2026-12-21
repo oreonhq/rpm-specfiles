@@ -14,7 +14,6 @@ Summary:        A library for handling uncompressed audio and video data
 License:        GPL-3.0-or-later
 URL:            http://gmerlin.sourceforge.net/
 Source0:        http://downloads.sourceforge.net/gmerlin/gavl-%{version}.tar.gz
-Patch1:         gavl-1.1.1-system_libgdither.patch
 Patch2: gavl-configure-c99.patch
 Patch3: gavl-c99.patch
 
@@ -25,7 +24,6 @@ BuildRequires:  libtool
 BuildRequires:  doxygen
 
 BuildRequires:  libpng-devel >= 1.0.8
-BuildRequires:  libgdither-devel
 BuildRequires: make
 
 %description
@@ -48,7 +46,6 @@ developing applications that use %{name}.
 %prep
 %oreon_sha256
 %setup -q
-%patch -P1 -p1 -b .gdither
 %patch -P2 -p1
 %patch -P3 -p1
 
@@ -60,8 +57,7 @@ sh autogen.sh
 %build
 %configure \
   --disable-static \
-  --disable-cpu-clip \
-  --enable-libgdither
+  --disable-cpu-clip
 
 make %{?_smp_mflags}
 
