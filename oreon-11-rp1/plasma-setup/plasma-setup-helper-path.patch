@@ -1,0 +1,8 @@
+--- a/src/auth/CMakeLists.txt
++++ b/src/auth/CMakeLists.txt
+@@ -25,3 +25,5 @@
+ kauth_install_actions(org.kde.plasmasetup org.kde.plasmasetup.actions)
++set(KAUTH_HELPER_INSTALL_ABSOLUTE_DIR "${CMAKE_INSTALL_FULL_LIBEXECDIR}/kf6/kauth")
++set(KAUTH_HELPER_INSTALL_DIR "${KAUTH_HELPER_INSTALL_ABSOLUTE_DIR}")
+ install(TARGETS plasma-setup-auth-helper DESTINATION ${KAUTH_HELPER_INSTALL_DIR})
+ kauth_install_helper_files(plasma-setup-auth-helper org.kde.plasmasetup root)
