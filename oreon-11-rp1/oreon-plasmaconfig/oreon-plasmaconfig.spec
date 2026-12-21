@@ -8,13 +8,14 @@
 
 Name:           oreon-plasmaconfig
 Version:        11
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Oreon Plasma look-and-feel package
 
 License:        GPL-2.0-or-later
 URL:            https://oreonhq.com/
 Source0:        %{name}-%{version}.tar.gz
 Source1:        kdeglobals
+Source2:        kscreenlockerrc
 BuildArch:      noarch
 
 BuildRequires:  oreon-rpm-macros
@@ -53,10 +54,12 @@ JSON
 ln -s ../../../../backgrounds/oreon-day.jpg %{buildroot}%{_datadir}/wallpapers/Oreon11/contents/images/6000x3375.jpg
 ln -s ../../../../backgrounds/oreon-night.jpg %{buildroot}%{_datadir}/wallpapers/Oreon11/contents/images_dark/6000x3375.jpg
 install -D -m 0644 %{SOURCE1} %{buildroot}%{_sysconfdir}/xdg/kdeglobals
-%oreon_autosplit skip:%{_sysconfdir}/xdg/kdeglobals
+install -D -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/xdg/kscreenlockerrc
+%oreon_autosplit skip:%{_sysconfdir}/xdg/kdeglobals skip:%{_sysconfdir}/xdg/kscreenlockerrc
 
 %oreon_files
 %config(noreplace) %{_sysconfdir}/xdg/kdeglobals
+%config(noreplace) %{_sysconfdir}/xdg/kscreenlockerrc
 
 %changelog
 %autochangelog
