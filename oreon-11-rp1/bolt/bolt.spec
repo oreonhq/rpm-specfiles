@@ -32,12 +32,6 @@ BuildRequires: pkgconfig(systemd)
 %description
 Thunderbolt device manager
 
-%package devel
-Summary: Thunderbolt device manager
-Requires: bolt%{?_isa} = %{version}-%{release}
-
-%description devel
-Thunderbolt device manager
 
 %prep
 %oreon_sha256
@@ -58,12 +52,11 @@ find %{buildroot} -type f | while read -r f; do
     patchelf --remove-rpath "$f"
   fi
 done
-%oreon_filelist_devel
+%oreon_filelist
 
-%files -f %{_builddir}/%{name}.files
+%oreon_files
 %license COPYING
 
-%files devel -f %{_builddir}/%{name}-devel.files
 
 %changelog
 %autochangelog
