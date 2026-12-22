@@ -13,7 +13,7 @@ Release:        1%{?dist}
 Summary:        Universal backup, restore, and root protection for Oreon Linux
 License:        GPL-3.0-only
 URL:            https://oreonhq.com
-Source0:        https://git.oreonhq.com/oreonhq/%{name}/archive/%{commit}.tar.gz#/%{name}-%{commit}.tar.gz
+Source0:        https://tarballs.oreonhq.com/%{name}-%{version}.tar.gz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake >= 3.16
