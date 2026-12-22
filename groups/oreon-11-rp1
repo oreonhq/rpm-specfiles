@@ -108,7 +108,7 @@ packages: libsecret, gcr, adwaita-fonts, mozjs140, gjs, gnome-autoar, gnome-back
 [plasma-desktop]
 summary: the Plasma desktop environment and its session
 maintainer: sk1lld
-packages: plasma-login-manager, plasma-desktop, plasma-workspace, plasma-workspace-wallpapers, kwin, kscreenlocker, kglobalacceld, breeze, breeze-gtk, aurorae, milou, plasma-integration, plasma5support, systemsettings, kscreen, kinfocenter, powerdevil, plasma-nm, plasma-pa, xdg-desktop-portal-kde, kde-gtk-config, bluedevil, spectacle
+packages: plasma-login-manager, kde-cli-tools, plasma-desktop, plasma-workspace, plasma-workspace-wallpapers, kwin, kscreenlocker, kglobalacceld, breeze, breeze-gtk, aurorae, milou, plasma-integration, plasma5support, systemsettings, kscreen, kinfocenter, powerdevil, plasma-nm, plasma-pa, xdg-desktop-portal-kde, kde-gtk-config, bluedevil, spectacle
 
 [hyprland-desktop]
 summary: the Hyprland compositor and its libraries
