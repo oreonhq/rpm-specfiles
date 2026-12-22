@@ -35,7 +35,7 @@ and hardware driver suggestions with a Qt6 GUI.
 
 %prep
 %oreon_sha256
-%autosetup -n %{name}
+%autosetup -n %{name}-%{version}
 
 %build
 %cmake -DCMAKE_BUILD_TYPE=Release
