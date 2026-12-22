@@ -6,7 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond thinlto 1
+%bcond thinlto 0
 
 %global kverrel %{version}-%{release}.%{_target_cpu}
 %global kmoddir /lib/modules/%{kverrel}
@@ -152,7 +152,7 @@ Provides: installonlypkg(kernel)
 
 %description
 The kernel meta package. It pulls in the Linux kernel image and the modules
-that match it. This kernel is built with clang and ThinLTO.
+that match it. This kernel is built with clang.
 
 %package core
 Summary: The Linux kernel image
@@ -388,7 +388,6 @@ scripts/config --file %{kobj}/.config \
 %if %{with thinlto}
 scripts/config --file %{kobj}/.config \
     -d LTO_NONE -e LTO_CLANG_THIN \
-    -d RUST -e ANDROID_BINDER_IPC -e ANDROID_BINDERFS \
     --set-str DRM_PANIC_SCREEN user
 %endif
 %{kmake} olddefconfig
@@ -397,7 +396,7 @@ for opt in PREEMPT PREEMPT_DYNAMIC HZ_1000 TCP_CONG_BBR DEFAULT_BBR \
     ZSWAP_COMPRESSOR_DEFAULT_ZSTD ZRAM_DEF_COMP_ZSTD MODULE_COMPRESS_ZSTD \
     LRU_GEN LRU_GEN_ENABLED SCHED_CLASS_EXT DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES \
     TRANSPARENT_HUGEPAGE_MADVISE MODULE_SIG MODULE_SIG_ALL CPU_MITIGATIONS \
-    %{?with_thinlto:LTO_CLANG_THIN ANDROID_BINDER_IPC ANDROID_BINDERFS} %{!?with_thinlto:RUST}; do
+    RUST ANDROID_BINDER_IPC_RUST %{?with_thinlto:LTO_CLANG_THIN}; do
     grep -qx "CONFIG_$opt=y" %{kobj}/.config || { echo "CONFIG_$opt is not set" >&2; exit 1; }
 done
 grep -qx 'CONFIG_SYSTEM_TRUSTED_KEYS="certs/oreon-secureboot.pem"' %{kobj}/.config || { echo "CONFIG_SYSTEM_TRUSTED_KEYS is wrong" >&2; exit 1; }
