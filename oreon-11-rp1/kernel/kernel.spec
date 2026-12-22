@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1
+%global source0_hash 59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
