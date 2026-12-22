@@ -1,19 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global commit 7e59e8467ef94c2781617b8aa587d650aaabbd87
-%global source0_hash 6f2aff3232400b5603e4f11b3701591c8550d522f954511c7186929ba2464099
+%global source0_hash 839cfb5931e3f325efc9ae906d1760f8a3f49ba8e7d31f06e0c5b1d7e6e5137c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           oreon-system-manager
-Version:        1.0.3
+Version:        1.0.4
 Release:        1%{?dist}
 Summary:        Qt6 system manager for Oreon packages, repos, containers, and drivers
 License:        GPL-3.0-or-later
 URL:            https://oreonhq.com
-Source0:        https://git.oreonhq.com/oreonhq/%{name}/archive/%{commit}.tar.gz#/%{name}-%{commit}.tar.gz
+Source0:        https://tarballs.oreonhq.com/%{name}-%{version}.tar.gz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake >= 3.16
