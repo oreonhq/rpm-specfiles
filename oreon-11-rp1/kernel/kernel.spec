@@ -28,7 +28,7 @@
 %global tools_make %{__make} CC=%{__cc} HOSTCC=%{__cc} LD=%{__cc} ARCH=%{karch}
 %global perf_extra_opts CORESIGHT=1 ARCH=%{karch}
 %endif
-%global perf_make %{__make} %{?_smp_mflags} -C tools/perf V=1 CC=%{__cc} CXX=%{__cxx} HOSTCC=%{__cc} LD=%{__cc} CLANG=clang LDFLAGS="-Wl,-E" NO_PERF_READ_VDSO32=1 NO_PERF_READ_VDSOX32=1 WERROR=0 NO_LIBUNWIND=1 HAVE_CPLUS_DEMANGLE=1 NO_GTK2=1 NO_BIONIC=1 %{?perf_extra_opts} prefix=%{_prefix} PYTHON=%{__python3} PERF_VERSION=%{version} KBUILD_BUILD_TIMESTAMP="$(date -u -d @$SOURCE_DATE_EPOCH +%%F)"
+%global perf_make %{__make} %{?_smp_mflags} -C tools/perf V=1 CC=%{__cc} CXX=%{__cxx} HOSTCC=%{__cc} LD=%{__cc} CLANG=clang LDFLAGS="-Wl,-E" NO_PERF_READ_VDSO32=1 NO_PERF_READ_VDSOX32=1 WERROR=0 NO_LIBUNWIND=1 HAVE_CPLUS_DEMANGLE=1 NO_GTK2=1 NO_BIONIC=1 %{?perf_extra_opts} prefix=%{_prefix} PYTHON=%{__python3} PERF_VERSION=%{version} KBUILD_BUILD_TIMESTAMP="$(date -u -d @$SOURCE_DATE_EPOCH +%%F)" JDIR="$(dirname "$(dirname "$(readlink -f %{_bindir}/java)")")"
 %global libperf_make %{__make} %{?_smp_mflags} -C tools/lib/perf V=1 CC=%{__cc} HOSTCC=%{__cc} LD=%{__cc} EVENT_PARSE_VERSION=%{version}
 %ifarch aarch64
 %global libperf_make %{__make} %{?_smp_mflags} -C tools/lib/perf V=1 CC=%{__cc} HOSTCC=%{__cc} LD=%{__cc} EVENT_PARSE_VERSION=%{version} ARCH=%{karch}
