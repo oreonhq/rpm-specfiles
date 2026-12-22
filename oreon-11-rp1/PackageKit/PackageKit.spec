@@ -9,7 +9,7 @@
 
 Name: PackageKit
 Version: 1.4.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Package management service
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
 URL: https://github.com/PackageKit/PackageKit
@@ -39,6 +39,8 @@ BuildRequires: pkgconfig(libsystemd) >= 213
 BuildRequires: pkgconfig(systemd)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(vapigen)
+
+Requires: libdnf5-plugin-appstream%{?_isa}
 
 %description
 Package management service
