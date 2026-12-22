@@ -5,7 +5,7 @@
 
 Name:           clamav
 Version:        1.5.5
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Anti-virus toolkit for Unix
 License:        GPL-2.0-only
 URL:            https://www.clamav.net/
@@ -57,6 +57,7 @@ Headers and pkg-config files for building programs against libclamav.
 %package update
 Summary:        ClamAV virus database updater
 Requires:       %{name}-lib%{?_isa} = %{version}-%{release}
+%{?systemd_requires}
 
 %description update
 freshclam downloads and updates the ClamAV virus databases.
@@ -100,10 +101,7 @@ sed -e "s:^\(Example\):\# \1:" \
     -e "s:^#\(LocalSocket \)/run.*:\1/run/clamav/clamd.ctl:" \
     %{buildroot}%{_sysconfdir}/clamav/clamd.conf.sample > %{buildroot}%{_sysconfdir}/clamav/clamd.conf
 sed -e "s:^\(Example\):\# \1:" \
-    -e "s:^#\(PidFile\) .*:\1 /run/freshclam.pid:" \
     -e "s/^#\(DatabaseOwner .*\)/\1/" \
-    -e "s:^\#\(UpdateLogFile\) .*:\1 %{_localstatedir}/log/clamav/freshclam.log:" \
-    -e "s:^\#\(NotifyClamd\).*:\1 %{_sysconfdir}/clamav/clamd.conf:" \
     -e "s:^\#\(ScriptedUpdates\).*:\1 yes:" \
     -e "s/^#\(DatabaseDirectory .*\)/\1/" \
     %{buildroot}%{_sysconfdir}/clamav/freshclam.conf.sample > %{buildroot}%{_sysconfdir}/clamav/freshclam.conf
@@ -119,6 +117,7 @@ install -d %{buildroot}%{_sharedstatedir}/clamav %{buildroot}%{_localstatedir}/l
 %oreon_autosplit \
   skip:%{_sysconfdir}/clamav \
   lib:%{_libdir}/lib*.so.* \
+  lib:%{_sysusersdir}/clamav.conf \
   update:%{_bindir}/freshclam \
   update:%{_mandir}/man1/freshclam.1* \
   update:%{_mandir}/man5/freshclam.conf.5* \
@@ -127,19 +126,28 @@ install -d %{buildroot}%{_sharedstatedir}/clamav %{buildroot}%{_localstatedir}/l
 %oreon_files
 %license COPYING.txt
 %doc README.md NEWS.md
-%dir %{_sysconfdir}/clamav
-%{_sysconfdir}/clamav/certs/
 %config(noreplace) %{_sysconfdir}/clamav/clamd.conf
 %dir %attr(0755,clamav,clamav) %{_localstatedir}/log/clamav
 
 %oreon_files lib
 %license COPYING.txt
+%dir %{_sysconfdir}/clamav
+%{_sysconfdir}/clamav/certs/
+%dir %attr(0755,clamav,clamav) %{_sharedstatedir}/clamav
 
 %oreon_files -n %{name}-devel
 
 %oreon_files update
 %config(noreplace) %{_sysconfdir}/clamav/freshclam.conf
-%dir %attr(0755,clamav,clamav) %{_sharedstatedir}/clamav
+
+%post update
+%systemd_post clamav-freshclam.service
+
+%preun update
+%systemd_preun clamav-freshclam.service
+
+%postun update
+%systemd_postun_with_restart clamav-freshclam.service
 
 %changelog
 %autochangelog
