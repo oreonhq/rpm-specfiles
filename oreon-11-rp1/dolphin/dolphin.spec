@@ -9,7 +9,7 @@
 
 Name:           dolphin
 Version:        26.08.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        KDE file manager
 License:        GPL-2.0-or-later
 URL:            https://apps.kde.org/dolphin
@@ -43,6 +43,7 @@ BuildRequires:  phonon-devel
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  qt6-qtdeclarative-devel
 BuildRequires:  qt6-qtmultimedia-devel
+Requires:       kio-extras%{?_isa}
 
 %description
 Dolphin is the file manager for KDE Plasma.
