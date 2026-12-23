@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 2205241ffbfd8dbff6d92d5b504e80aa943b38a6c09bc2d1568eca824cd842f1
+%global source0_hash a21a169ecd9dc050228f37d9634aa79ebe0fb8e3d7def76ea0ecd9fa51018e15
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,7 +9,7 @@
 
 Name:           centrio-installer
 Version:        2.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Oreon live installer
 License:        GPL-2.0-or-later
 URL:            https://github.com/oreonhq/centrio
