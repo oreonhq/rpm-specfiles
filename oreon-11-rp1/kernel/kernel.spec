@@ -61,13 +61,14 @@
 %{nil}
 
 Name: kernel
-Version: 7.4
+Version: 7.4.0
 Release: 1%{?dist}
 Summary: The Linux kernel
 License: ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-or-later) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
 URL: https://www.kernel.org/
 ExclusiveArch: x86_64 aarch64
-Source0: https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-%{version}.tar.xz
+%global srcversion %{lua:print((rpm.expand("%{version}"):gsub("[.]0$", "")))}
+Source0: https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-%{srcversion}.tar.xz
 Source1: kernel-x86_64-oreon.config
 Source2: kernel-aarch64-oreon.config
 Source3: filtermods.py
@@ -359,7 +360,7 @@ kernel source.
 
 %prep
 %oreon_sha256
-%autosetup -p1 -n linux-%{version}
+%autosetup -p1 -n linux-%{srcversion}
 sed -i -e 's/^EXTRAVERSION =.*/EXTRAVERSION = -%{release}.%{_target_cpu}/' Makefile
 %py3_shebang_fix scripts/show_delta scripts/diffconfig scripts/bloat-o-meter scripts/jobserver-exec scripts/clang-tools tools Documentation
 
@@ -408,6 +409,11 @@ fi
 
 %build
 %{kmake} all
+kernel_release=$(cat %{kobj}/include/config/kernel.release)
+if [ "$kernel_release" != "%{kverrel}" ]; then
+    echo "Kbuild generated $kernel_release but the RPM expects %{kverrel}" >&2
+    exit 1
+fi
 %{__make} %{?_smp_mflags} -C tools/bpf/bpftool LLVM=1 ARCH=%{karch} bootstrap
 tools/bpf/bpftool/bootstrap/bpftool btf dump file %{kobj}/vmlinux format c > vmlinux.h
 
@@ -443,8 +449,8 @@ xz --compress --check=crc32 --lzma2=dict=1MiB --stdout < %{kobj}/Module.symvers 
 cp %{buildroot}%{kmoddir}/symvers.xz %{buildroot}/boot/symvers-%{kverrel}.xz
 dd if=/dev/zero of=%{buildroot}/boot/initramfs-%{kverrel}.img bs=1M count=40
 
-%{kmake} INSTALL_MOD_PATH=%{buildroot} KERNELRELEASE=%{kverrel} mod-fw= modules_install
-%{kmake} INSTALL_MOD_PATH=%{buildroot} KERNELRELEASE=%{kverrel} vdso_install
+%{kmake} INSTALL_MOD_PATH=%{buildroot} mod-fw= modules_install
+%{kmake} INSTALL_MOD_PATH=%{buildroot} vdso_install
 rm -rf %{buildroot}%{kmoddir}/vdso/.build-id
 %ifarch aarch64
 mkdir -p %{buildroot}/boot/dtb-%{kverrel}
