@@ -125,6 +125,7 @@ developing VLC plugins.
 %autosetup
 
 %build
+export BUILDCC=clang
 export LUAC=%{_bindir}/luac5.1
 %configure \
     --disable-static \
