@@ -9,10 +9,12 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
+%global __requires_exclude_from ^%{_prefix}/lib/golang/(src|test|misc|api|doc)/
+%global __provides_exclude_from ^%{_prefix}/lib/golang/(src|test|misc|api|doc)/
 
 Name:           golang
 Version:        1.26.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        The Go Programming Language
 License:        BSD-3-Clause
 URL:            https://go.dev/
@@ -56,7 +58,7 @@ cd src
 
 %install
 install -d -m 0755 %{buildroot}%{_prefix}/lib/golang
-cp -a api bin doc lib misc pkg src test VERSION go.env %{buildroot}%{_prefix}/lib/golang/
+cp -a api bin doc lib misc pkg src VERSION go.env %{buildroot}%{_prefix}/lib/golang/
 install -d -m 0755 %{buildroot}%{_bindir}
 ln -s ../lib/golang/bin/go %{buildroot}%{_bindir}/go
 ln -s ../lib/golang/bin/gofmt %{buildroot}%{_bindir}/gofmt
