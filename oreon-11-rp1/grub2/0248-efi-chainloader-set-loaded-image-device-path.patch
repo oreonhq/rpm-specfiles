@@ -18,26 +18,42 @@ The chainloader already builds the file's device path. Also point
 loaded_image->file_path and the LOADED_IMAGE_DEVICE_PATH protocol at it. The
 image's loader owns those fields and frees them with the EFI pool allocator, so
 save the originals and restore them before unloading the image if it returns.
-
-Signed-off-by: Mate Kukri <mate.kukri@canonical.com>
+Co-authored-by: Mate Kukri <mate.kukri@canonical.com>
+Signed-off-by: Artie Poole <stuart.poole@canonical.com>
+Reviewed-by: Andrew Hamilton <adhamilt@gmail.com>
+Reviewed-by: Peter Jones <pjones@redhat.com>
+Reviewed-by: Avnish Chouhan <avnish@linux.ibm.com>
+Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Reviewed-by: Pavel Valena <pvalena@redhat.com>
+Reviewed-by: Leo Sandoval <lsandova@redhat.com>
+Part-of: <https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/226>
 ---
- grub-core/loader/efi/chainloader.c | 68 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 62 insertions(+), 6 deletions(-)
+ grub-core/loader/efi/chainloader.c | 93 +++++++++++++++++++++++++++++---
+ 1 file changed, 87 insertions(+), 6 deletions(-)
 diff --git a/grub-core/loader/efi/chainloader.c b/grub-core/loader/efi/chainloader.c
-index fd18505..f42ce3d 100644
+index fd18505..bff66bf 100644
 --- a/grub-core/loader/efi/chainloader.c
 +++ b/grub-core/loader/efi/chainloader.c
-@@ -47,18 +47,44 @@ GRUB_MOD_LICENSE ("GPLv3+");
+@@ -47,18 +47,54 @@ GRUB_MOD_LICENSE ("GPLv3+");
  
  static grub_dl_t my_mod;
  
++#define GRUB_EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL_GUID \
++  { 0xbc62157e, 0x3e33, 0x4fec, \
++    { 0x99, 0x20, 0x2d, 0x3b, 0x36, 0xd7, 0x50, 0xdf } }
++
 +static grub_guid_t loaded_image_device_path_guid =
-+  { 0xbc62157e, 0x3e33, 0x4fec,
-+    { 0x99, 0x20, 0x2d, 0x3b, 0x36, 0xd7, 0x50, 0xdf } };
++  GRUB_EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL_GUID;
 +
 +struct grub_chainloader_context
 +{
 +  grub_efi_handle_t image_handle;
++  /*
++   * When non-NULL we overrode the loaded image's device path (because its
++   * loader left it NULL) and own this allocation. The originals are kept so
++   * they can be put back before the image is unloaded -- the image's loader
++   * owns those fields and frees them with the EFI pool allocator.
++   */
 +  grub_efi_device_path_t *file_path;
 +  grub_efi_device_path_t *saved_file_path;
 +  grub_efi_device_path_t *saved_device_path;
@@ -60,6 +76,7 @@ index fd18505..f42ce3d 100644
 +
 +      if (ctx->file_path != NULL)
 +	{
++	  /* Restore what the image's loader expects to free/uninstall. */
 +	  loaded_image->file_path = ctx->saved_file_path;
 +	  b->reinstall_protocol_interface (ctx->image_handle,
 +					   &loaded_image_device_path_guid,
@@ -76,7 +93,7 @@ index fd18505..f42ce3d 100644
    grub_dl_unref (my_mod);
    return GRUB_ERR_NONE;
  }
-@@ -66,7 +92,8 @@ grub_chainloader_unload (void *context)
+@@ -66,7 +102,8 @@ grub_chainloader_unload (void *context)
  static grub_err_t
  grub_chainloader_boot (void *context)
  {
@@ -86,7 +103,7 @@ index fd18505..f42ce3d 100644
    grub_efi_boot_services_t *b;
    grub_efi_status_t status;
    grub_efi_uintn_t exit_data_size;
-@@ -227,6 +254,7 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+@@ -227,6 +264,7 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
    grub_efi_uintn_t pages = 0;
    grub_efi_char16_t *cmdline = NULL;
    grub_efi_handle_t image_handle = NULL;
@@ -94,10 +111,18 @@ index fd18505..f42ce3d 100644
  
    if (argc == 0)
      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-@@ -416,6 +444,33 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+@@ -416,6 +454,48 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
        loaded_image->load_options_size = len;
      }
  
++  /*
++   * Set up the loader context. The verifier may have loaded this image with no
++   * device path (see grub-core/kern/efi/sb.c): both loaded_image->file_path and
++   * the LOADED_IMAGE_DEVICE_PATH protocol are left NULL. Images that walk their
++   * own device path then loop forever on it (notably Windows' bootmgfw.efi).
++   * Point both at the path we built, and remember the originals so
++   * grub_chainloader_unload() can put them back.
++   */
 +  ctx = grub_zalloc (sizeof (*ctx));
 +  if (ctx == NULL)
 +    goto fail;
@@ -108,27 +133,34 @@ index fd18505..f42ce3d 100644
 +      grub_efi_device_path_t *fp = file_path;
 +
 +      ctx->file_path = file_path;
-+      ctx->saved_file_path = loaded_image->file_path;
-+
++      /* loaded_image->file_path is the file path relative to device_handle. */
 +      while (fp != NULL
 +	     && (fp->type != GRUB_EFI_MEDIA_DEVICE_PATH_TYPE
 +		 || fp->subtype != GRUB_EFI_FILE_PATH_DEVICE_PATH_SUBTYPE))
 +	fp = GRUB_EFI_NEXT_DEVICE_PATH (fp);
 +      loaded_image->file_path = fp;
 +
-+      b->handle_protocol (image_handle, &loaded_image_device_path_guid,
-+			  (void **) &ctx->saved_device_path);
++      /* The LOADED_IMAGE_DEVICE_PATH protocol carries the full device path. */
++      status = b->handle_protocol (image_handle, &loaded_image_device_path_guid,
++				   (void **) &ctx->saved_device_path);
++      if (status != GRUB_EFI_SUCCESS)
++        {
++          grub_error (GRUB_ERR_BAD_FIRMWARE,
++                "missing protocol for loaded image device path");
++          loaded_image->file_path = NULL;
++          goto fail;
++        }
 +      b->reinstall_protocol_interface (image_handle,
 +				       &loaded_image_device_path_guid,
 +				       ctx->saved_device_path, file_path);
 +
-+      file_path = NULL;
++      file_path = NULL;  /* owned by ctx now; freed on unload */
 +    }
 +
    grub_file_close (file);
    grub_device_close (dev);
  
-@@ -423,7 +478,7 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+@@ -423,7 +503,7 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
    b->free_pages (address, pages);
    grub_free (file_path);
  
@@ -137,7 +169,7 @@ index fd18505..f42ce3d 100644
    return 0;
  
   fail:
-@@ -442,6 +497,7 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
+@@ -442,6 +522,7 @@ grub_cmd_chainloader (grub_command_t cmd __attribute__ ((unused)),
  
    grub_free (cmdline);
    grub_free (file_path);
