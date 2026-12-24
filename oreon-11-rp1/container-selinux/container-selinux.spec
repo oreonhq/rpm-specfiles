@@ -34,7 +34,9 @@ containerd, and podman.
 %make_build
 
 %install
-%make_install DESTDIR=%{buildroot}
+install -D -p -m 0644 container.pp.bz2 %{buildroot}%{_datadir}/selinux/packages/container.pp.bz2
+install -D -p -m 0644 container.if %{buildroot}%{_datadir}/selinux/devel/include/distributed/container.if
+install -D -p -m 0644 container_selinux.8 %{buildroot}%{_mandir}/man8/container_selinux.8
 
 %files
 %license LICENSE
