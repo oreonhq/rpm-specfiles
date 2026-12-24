@@ -23,6 +23,7 @@ BuildRequires:  extra-cmake-modules
 BuildRequires:  libgcrypt-devel
 BuildRequires:  pam-devel
 BuildRequires:  qt6-qtbase-devel
+BuildRequires:  kwallet-devel
 
 Requires:       kwallet
 Requires:       socat
