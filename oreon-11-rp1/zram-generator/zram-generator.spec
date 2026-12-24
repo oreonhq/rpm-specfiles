@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 9c82cd3db386e82fba2adfe01c3d09436c9e9cfe3ca8bb341d7eb882768c58af
+%global source1_hash 5e22a75057fba86229c60bf3374625396fad446f941f884d176021e44f775ccf
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -15,6 +16,7 @@ License:        MIT
 URL:            https://github.com/systemd/zram-generator
 Source0:        https://github.com/systemd/zram-generator/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        zram-generator.conf
+Source2:        %{name}-%{version}-vendor.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cargo
@@ -41,9 +43,12 @@ Default zram-generator configuration enabling compressed swap on zram0.
 
 %prep
 %oreon_sha256
+echo '%{source1_hash}  %{SOURCE2}' | sha256sum -c -
 %autosetup -p1
+tar -xf %{SOURCE2}
 
 %build
+%oreon_cargo_prep vendor
 %oreon_cargo_build
 
 %install
