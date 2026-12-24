@@ -29,7 +29,7 @@ multiple cores to the hilt when compressing data.
 %autosetup -p1
 
 %build
-%make_build CC=gcc CFLAGS="%{optflags}" LDFLAGS="%{?__global_ldflags}"
+%make_build CFLAGS="%{optflags}" LDFLAGS="%{?__global_ldflags}"
 
 %install
 install -D -p -m 0755 pigz %{buildroot}%{_bindir}/pigz
