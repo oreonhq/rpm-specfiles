@@ -28,7 +28,7 @@ and waits for it to exit while reaping zombies and forwarding signals.
 %autosetup -p1
 
 %build
-%cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+%cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_C_FLAGS="%{optflags} -Wno-error=strict-prototypes"
 %cmake_build
 
 %install
