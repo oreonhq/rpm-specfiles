@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash ca3a5b57e2c01759f5a00ad2a578d034c5370fae9aa7a6c3af5648b2fc802a92
-%global source1_hash 75e4683a12281cfe9d4a0ab7f740bc75e60e1a92a41a8bfb179719995211ea7d
+%global source1_hash b9c5af503c63119350b03e2ee1fa56a8cda7c1c244b1510333497d186d88398f
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
