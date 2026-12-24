@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 9e1dcd513e28fac99e7b47fec38ce4f1969a9a9693b80619e9009286e2d0d584
-%global source1_hash 48114cb64855c31c4a62baa3d71a4ffabf7de215294bf22ea54cf102ff052e4a
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -15,7 +14,6 @@ Summary:        CLI tool for spawning and running OCI containers
 License:        Apache-2.0
 URL:            https://github.com/opencontainers/runc
 Source0:        https://github.com/opencontainers/runc/archive/v%{version}/%{name}-%{version}.tar.gz
-Source1:        %{name}-%{version}-vendor.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  golang
@@ -33,9 +31,7 @@ OCI specification.
 
 %prep
 %oreon_sha256
-echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1
-tar -xf %{SOURCE1}
 
 %build
 GOFLAGS="-mod=vendor" %make_build BUILDTAGS="seccomp selinux" runc man
