@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 54f2de3e8d44b28fb1cf37fb049e3997c5564420e0292b4933b3ed8e8f2f1d77
+%global source0_hash 70f5897ae07b069b5267e26ea930866c9c8f4bada02f71cb21bbae846ab7f8c4
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           oreon-plasmaconfig
 Version:        11
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Oreon Plasma look-and-feel package
 
 License:        GPL-2.0-or-later
@@ -38,6 +38,7 @@ mkdir -p %{buildroot}%{_datadir}/wallpapers/Oreon11/contents/images
 mkdir -p %{buildroot}%{_datadir}/wallpapers/Oreon11/contents/images_dark
 cat > %{buildroot}%{_datadir}/wallpapers/Oreon11/metadata.json <<'JSON'
 {
+    "KPackageStructure": "Plasma/Wallpaper",
     "KPlugin": {
         "Authors": [
             {
