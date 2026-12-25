@@ -40,6 +40,7 @@ daemon and systemd unit files.
 %build
 export GOPATH=%{_builddir}/go
 export VERSION=%{version}
+export DOCKER_GITCOMMIT=docker-v%{version}
 export AUTO_GOPATH=1
 ./hack/make.sh dynbinary
 
