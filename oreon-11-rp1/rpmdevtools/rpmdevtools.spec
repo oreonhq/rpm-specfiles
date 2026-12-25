@@ -66,6 +66,7 @@ echo ".so man1/rpmdev-spectool.1" > %{buildroot}%{_mandir}/man1/spectool.1
 %{_bindir}/rpmelfsym
 %{_bindir}/rpmfile
 %{_bindir}/rpminfo
+%{_bindir}/rpmls
 %{_bindir}/rpmpeek
 %{_bindir}/rpmsodiff
 %{_bindir}/rpmsoname
