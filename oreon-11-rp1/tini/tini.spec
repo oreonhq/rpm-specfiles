@@ -26,6 +26,7 @@ and waits for it to exit while reaping zombies and forwarding signals.
 %prep
 %oreon_sha256
 %autosetup -p1
+sed -i 's/-Wl,-s//g' CMakeLists.txt
 
 %build
 %cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_C_FLAGS="%{optflags} -Wno-error=strict-prototypes"
