@@ -45,6 +45,7 @@ rpmdev-vercmp, rpmdev-bumpspec, and related tools.
 %prep
 %oreon_sha256
 %autosetup -p1
+grep -lF "%{_bindir}/python " * | xargs sed -i -e "s|%{_bindir}/python |%{_bindir}/python3 |"
 
 %build
 %configure
