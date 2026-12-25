@@ -17,6 +17,7 @@ URL:            https://github.com/systemd/zram-generator
 Source0:        https://github.com/systemd/zram-generator/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        zram-generator.conf
 Source2:        %{name}-%{version}-vendor.tar.xz
+Source3:        Cargo.lock
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cargo
@@ -46,6 +47,7 @@ Default zram-generator configuration enabling compressed swap on zram0.
 echo '%{source1_hash}  %{SOURCE2}' | sha256sum -c -
 %autosetup -p1
 tar -xf %{SOURCE2}
+cp -p %{SOURCE3} Cargo.lock
 
 %build
 %oreon_cargo_prep vendor
