@@ -8,7 +8,7 @@
 
 Name:           oreon-plasmaconfig
 Version:        11
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Oreon Plasma look-and-feel package
 
 License:        GPL-2.0-or-later
@@ -16,6 +16,7 @@ URL:            https://oreonhq.com/
 Source0:        %{name}-%{version}.tar.gz
 Source1:        kdeglobals
 Source2:        kscreenlockerrc
+Source3:        plasma_workspace.notifyrc
 BuildArch:      noarch
 
 BuildRequires:  oreon-rpm-macros
@@ -23,6 +24,7 @@ BuildRequires:  oreon-rpm-macros
 Requires:       plasma-workspace
 Requires:       oreon-backgrounds
 Requires:       ocean-sound-theme
+Requires:       breeze-gtk
 
 %description
 Oreon look-and-feel package for KDE Plasma.
@@ -56,11 +58,13 @@ ln -s ../../../../backgrounds/oreon-day.jpg %{buildroot}%{_datadir}/wallpapers/O
 ln -s ../../../../backgrounds/oreon-night.jpg %{buildroot}%{_datadir}/wallpapers/Oreon11/contents/images_dark/6000x3375.jpg
 install -D -m 0644 %{SOURCE1} %{buildroot}%{_sysconfdir}/xdg/kdeglobals
 install -D -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/xdg/kscreenlockerrc
-%oreon_autosplit skip:%{_sysconfdir}/xdg/kdeglobals skip:%{_sysconfdir}/xdg/kscreenlockerrc
+install -D -m 0644 %{SOURCE3} %{buildroot}%{_sysconfdir}/xdg/plasma_workspace.notifyrc
+%oreon_autosplit skip:%{_sysconfdir}/xdg/kdeglobals skip:%{_sysconfdir}/xdg/kscreenlockerrc skip:%{_sysconfdir}/xdg/plasma_workspace.notifyrc
 
 %oreon_files
 %config(noreplace) %{_sysconfdir}/xdg/kdeglobals
 %config(noreplace) %{_sysconfdir}/xdg/kscreenlockerrc
+%config(noreplace) %{_sysconfdir}/xdg/plasma_workspace.notifyrc
 
 %changelog
 %autochangelog
