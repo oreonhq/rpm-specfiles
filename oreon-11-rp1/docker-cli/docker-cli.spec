@@ -35,8 +35,12 @@ as portable, self-sufficient containers. This package provides the Docker CLI.
 
 %build
 export GOPATH=%{_builddir}/go
+mkdir -p ${GOPATH}/src/github.com/docker
+ln -sfn "$(pwd)" ${GOPATH}/src/github.com/docker/cli
 export DISABLE_WARN_OUTSIDE_CONTAINER=1
 export VERSION=%{version}
+export GITCOMMIT=v%{version}
+export CGO_ENABLED=0
 ./scripts/build/binary
 
 %install
