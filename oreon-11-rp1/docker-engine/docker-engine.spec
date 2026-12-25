@@ -20,6 +20,7 @@ BuildRequires:  golang
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  pkgconf
+BuildRequires:  nftables-devel
 BuildRequires:  systemd-rpm-macros
 
 Requires:       containerd
