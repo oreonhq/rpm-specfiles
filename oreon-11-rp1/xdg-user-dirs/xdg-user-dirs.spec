@@ -9,7 +9,7 @@
 
 Name: xdg-user-dirs
 Version: 0.20
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Manage well known user directories
 License: GPL-2.0-or-later
 URL: https://user-dirs.freedesktop.org
@@ -22,6 +22,9 @@ BuildRequires: meson
 BuildRequires: ninja-build
 BuildRequires: gettext
 BuildRequires: pkgconfig(systemd)
+BuildRequires: systemd-rpm-macros
+BuildRequires: libxslt
+BuildRequires: docbook-style-xsl
 
 %description
 Manage well known user directories like the desktop and documents folders
@@ -31,12 +34,21 @@ Manage well known user directories like the desktop and documents folders
 %autosetup -p1
 
 %build
-%oreon_meson -Ddocs=false
+%oreon_meson
 %oreon_meson_build
 
 %install
 %oreon_meson_install
 %oreon_filelist
+
+%post
+%systemd_user_post xdg-user-dirs.service
+
+%preun
+%systemd_user_preun xdg-user-dirs.service
+
+%postun
+%systemd_user_postun_with_reload xdg-user-dirs.service
 
 %files -f %{_builddir}/%{name}.files
 %license COPYING
