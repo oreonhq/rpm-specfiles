@@ -8,7 +8,7 @@
 %oreon_bootstrap
 
 Name:           root-protection
-Version:        2.1.0
+Version:        2.2.0
 Release:        1%{?dist}
 Summary:        Universal backup, restore, and root protection for Oreon Linux
 License:        GPL-3.0-only
