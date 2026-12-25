@@ -9,7 +9,7 @@
 
 Name:           solid
 Version:        6.32.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        KDE hardware integration and detection
 License:        LGPL-2.1-only OR LGPL-3.0-only
 URL:            https://invent.kde.org/frameworks/solid
@@ -30,6 +30,9 @@ BuildRequires:  pkgconfig(libimobiledevice-1.0)
 BuildRequires:  pkgconfig(libplist-2.0)
 BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(mount)
+
+Requires:       udisks2
+Requires:       upower
 
 %description
 Solid is a device integration framework for KDE. It provides a way to query
