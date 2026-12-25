@@ -36,12 +36,13 @@ the OpenCL C programming language.
 %autosetup -n llvm-project-%{version}.src -p1
 
 %build
-%cmake -S libclc -B build -G Ninja \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DLIBCLC_TARGETS_TO_BUILD="spirv-mesa3d-;spirv64-mesa3d-"
+cd libclc
+%cmake -DCMAKE_BUILD_TYPE=Release \
+    -DLIBCLC_TARGETS_TO_BUILD="all"
 %cmake_build
 
 %install
+cd libclc
 %cmake_install
 
 %files
