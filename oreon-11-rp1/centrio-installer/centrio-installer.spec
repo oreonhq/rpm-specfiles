@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 99a5fea7beb4b53d29375ee7e0a8fb88bfd8774810b0b489d52592a03e0f11c5
+%global source0_hash 3f4d5c97094c4f84206baf33df009658dc9947e1f58626461afbb775021a114f
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,7 +9,7 @@
 
 Name:           centrio-installer
 Version:        2.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Oreon live installer
 License:        GPL-2.0-or-later
 URL:            https://github.com/oreonhq/centrio
@@ -44,6 +44,7 @@ mkdir -p %{buildroot}%{_datadir}/centrio/ui
 mkdir -p %{buildroot}%{_datadir}/centrio/icons
 mkdir -p %{buildroot}%{_datadir}/centrio/locale
 mkdir -p %{buildroot}%{_datadir}/applications
+mkdir -p %{buildroot}%{_datadir}/icons/hicolor/scalable/apps
 mkdir -p %{buildroot}%{_sysconfdir}/sudoers.d
 
 install -p -m 0440 %{SOURCE2} %{buildroot}%{_sysconfdir}/sudoers.d/99-centrio-live
@@ -56,6 +57,7 @@ if [ -d locale ] && [ "$(ls -A locale)" ]; then
   cp -a locale/* %{buildroot}%{_datadir}/centrio/locale/
 fi
 install -p -m 0644 %{SOURCE1} %{buildroot}%{_datadir}/applications/
+install -p -m 0644 icons/centrio.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/centrio.svg
 %oreon_filelist
 
 %check
