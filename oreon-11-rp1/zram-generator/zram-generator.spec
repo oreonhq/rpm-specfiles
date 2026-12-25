@@ -50,6 +50,7 @@ tar -xf %{SOURCE2}
 cp -p %{SOURCE3} Cargo.lock
 
 %build
+export SYSTEMD_UTIL_DIR=%{_prefix}/lib/systemd
 %oreon_cargo_prep vendor
 %oreon_cargo_build
 
@@ -61,6 +62,7 @@ install -D -p -m 0644 %{SOURCE1} \
 install -d -m 0755 %{buildroot}%{_sysconfdir}/systemd/zram-generator.conf.d
 
 %check
+export SYSTEMD_UTIL_DIR=%{_prefix}/lib/systemd
 %oreon_cargo_test
 
 %files
