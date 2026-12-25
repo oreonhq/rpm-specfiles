@@ -40,9 +40,7 @@ with the host, sharing HOME, external storage, USB devices, audio, and X11.
 
 %files
 %license COPYING.md
-%doc README.md
 %{_bindir}/distrobox*
-%{_datadir}/applications/distrobox.desktop
 %{_datadir}/bash-completion/completions/distrobox*
 %{_datadir}/zsh/site-functions/_distrobox*
 %{_datadir}/icons/hicolor/*/apps/terminal-distrobox-icon.*
