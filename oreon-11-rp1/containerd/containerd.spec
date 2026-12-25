@@ -35,7 +35,7 @@ simplicity, robustness, and portability.
 GOFLAGS="-mod=vendor" %make_build
 
 %install
-%make_install PREFIX=%{buildroot}%{_prefix}
+%make_install PREFIX=%{_prefix}
 install -D -p -m 0644 containerd.service %{buildroot}%{_unitdir}/containerd.service
 
 %post
