@@ -20,6 +20,10 @@ BuildRequires:  oreon-rpm-macros
 BuildRequires:  help2man
 BuildRequires:  make
 BuildRequires:  python3-devel
+BuildRequires:  python3-rpm
+BuildRequires:  python3-progressbar2
+BuildRequires:  python3-requests
+BuildRequires:  perl-podlators
 
 Requires:       coreutils
 Requires:       curl
@@ -27,6 +31,9 @@ Requires:       diffutils
 Requires:       gawk
 Requires:       grep
 Requires:       python3
+Requires:       python3-rpm
+Requires:       python3-progressbar2
+Requires:       python3-requests
 Requires:       rpm-build
 Requires:       sed
 
@@ -46,9 +53,12 @@ rpmdev-vercmp, rpmdev-bumpspec, and related tools.
 %install
 %make_install
 
+ln -sr %{buildroot}%{_bindir}/rpmdev-spectool %{buildroot}%{_bindir}/spectool
+echo ".so man1/rpmdev-spectool.1" > %{buildroot}%{_mandir}/man1/spectool.1
+
 %files
 %license COPYING
-%doc README NEWS
+%doc NEWS
 %{_bindir}/rpmdev-*
 %{_bindir}/spectool
 %{_bindir}/rpmargs
@@ -62,6 +72,7 @@ rpmdev-vercmp, rpmdev-bumpspec, and related tools.
 %{_mandir}/man1/*
 %{_mandir}/man8/*
 %{_sysconfdir}/bash_completion.d/*
+%config(noreplace) %{_sysconfdir}/rpmdevtools/
 
 %changelog
 %autochangelog
