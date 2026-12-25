@@ -12,7 +12,7 @@
 %global with_radeonsi 1
 %global with_spirv_tools 1
 %global with_vmware 1
-%global with_vulkan_hw 0
+%global with_vulkan_hw 1
 %global with_r300 1
 %global with_r600 1
 %global with_opencl 0
