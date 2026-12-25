@@ -38,7 +38,8 @@ the OpenCL C programming language.
 %build
 cd libclc
 %cmake -DCMAKE_BUILD_TYPE=Release \
-    -DLIBCLC_TARGETS_TO_BUILD="all"
+    -DLLVM_DIR=%{_libdir}/cmake/llvm \
+    -DLLVM_DEFAULT_TARGET_TRIPLE="spirv64-unknown-unknown"
 %cmake_build
 
 %install
