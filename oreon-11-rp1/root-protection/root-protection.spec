@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global commit ed331c0b920fe1cd2600275b6c90c7939626e8ca
-%global source0_hash f4b26cd14ca5b8391192170dcc302e445bd03feb560a6c9c4ca33d504e3e86f6
+%global source0_hash 6b39e15fe2c212dd01c99fe0c817ba60334d7fb55948e1bb46702c03c51b2f3c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -47,7 +47,7 @@ snapshots. Protect root without making it immutable.
 
 %prep
 %oreon_sha256
-%autosetup -n %{name}
+%autosetup -n %{name}-%{version}
 
 %build
 %cmake -DORP_BUILD_GUI=ON -DORP_BUILD_TESTS=OFF
