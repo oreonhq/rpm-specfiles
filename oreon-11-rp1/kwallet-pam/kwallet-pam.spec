@@ -45,7 +45,7 @@ PAM module to automatically unlock KWallet using the login password.
 %files
 %license LICENSES/*
 %{_libdir}/security/pam_kwallet5.so
-%{_libexecdir}/pam_kwallet_init
+%{_libdir}/libexec/pam_kwallet_init
 %{_sysconfdir}/xdg/autostart/pam_kwallet_init.desktop
 %{_userunitdir}/plasma-kwallet-pam.service
 
