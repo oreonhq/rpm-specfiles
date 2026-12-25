@@ -8,7 +8,7 @@
 %oreon_bootstrap
 Name:           fmt
 Version:        12.2.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 
 License:        MIT
 Summary:        Small, safe and fast formatting library for C++
@@ -40,6 +40,7 @@ Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       %{name}-devel-static%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 # for usage with -DFMT_HEADER_ONLY
 Provides:       %{name}-static = %{?epoch:%{epoch}:}%{version}-%{release}
+Provides:       cmake(%{name}) = %{version}
 
 # This package replaces the old name of cppformat
 Provides:       cppformat-devel = %{?epoch:%{epoch}:}%{version}-%{release}
