@@ -9,7 +9,7 @@
 
 Name: udisks2
 Version: 2.11.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Disk management daemon and D-Bus interface
 License: GPL-2.0-or-later AND LGPL-2.0-or-later
 URL: https://github.com/storaged-project/udisks
@@ -19,8 +19,18 @@ Requires: libblockdev
 Requires: polkit
 Requires: dbus
 Requires: util-linux
+Requires: systemd-udev
+Recommends: btrfs-progs
+Recommends: dosfstools
+Recommends: e2fsprogs
+Recommends: exfatprogs
+Recommends: f2fs-tools
+Recommends: ntfs-3g
+Recommends: ntfsprogs
+Recommends: xfsprogs
 
 BuildRequires: oreon-rpm-macros
+BuildRequires: systemd-rpm-macros
 BuildRequires: gcc
 BuildRequires: glibc-devel
 BuildRequires: make
@@ -77,6 +87,15 @@ find %{buildroot} -type f | while read -r f; do
   fi
 done
 %oreon_filelist_devel
+
+%post
+%systemd_post udisks2.service
+
+%preun
+%systemd_preun udisks2.service
+
+%postun
+%systemd_postun_with_restart udisks2.service
 
 %files -f %{_builddir}/%{name}.files
 %license COPYING
