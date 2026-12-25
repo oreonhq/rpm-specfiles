@@ -125,7 +125,7 @@
 Name:           mesa
 Summary:        Mesa graphics libraries
 Version:        26.2.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        MIT AND BSD-3-Clause AND SGI-B-2.0
 URL:            https://mesa3d.org
 
@@ -198,8 +198,8 @@ BuildRequires:  xtensor-devel
 BuildRequires:  clang-devel
 BuildRequires:  pkgconfig(LLVMSPIRVLib)
 %endif
-%if 0%{?with_opencl} || 0%{?with_nvk} || 0%{?with_asahi} || 0%{?with_panfrost}
-BuildRequires:  pkgconfig(libclc)
+%if 0%{?with_opencl}
+BuildRequires:  libclc
 %endif
 %if 0%{?with_opencl} || 0%{?with_nvk}
 BuildRequires:  bindgen
@@ -319,7 +319,7 @@ Provides:       libgbm-devel%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 %package libOpenCL
 Summary:        Mesa OpenCL runtime library
 Requires:       (ocl-icd%{?_isa} or OpenCL-ICD-Loader%{?_isa})
-Requires:       libclc22%{?_isa}
+Requires:       libclc-spirv%{?_isa}
 Requires:       %{name}-libgbm%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       opencl-filesystem
 
