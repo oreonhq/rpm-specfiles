@@ -6,7 +6,7 @@
 %oreon_bootstrap
 
 Name:           orbscli
-Version:        1.0.6
+Version:        1.0.7
 Release:        1%{?dist}
 Summary:        Oreon Build Service Command Line Interface
 License:        GPL-3.0-or-later
