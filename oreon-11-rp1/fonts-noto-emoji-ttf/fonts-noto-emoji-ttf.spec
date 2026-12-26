@@ -7,7 +7,7 @@
 
 Name:           fonts-noto-emoji-ttf
 Version:        2.051
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Google Noto emoji fonts
 License:        OFL-1.1
 URL:            https://github.com/googlefonts/noto-emoji
@@ -18,6 +18,7 @@ BuildArch:      noarch
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  fonts-srpm-macros
 Requires:       fontconfig
+Provides:       google-noto-emoji-fonts = %{version}-%{release}
 
 %description
 Google Noto Color Emoji font.
