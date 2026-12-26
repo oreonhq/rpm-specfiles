@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash bde13d1c49be6f2467326a6e0b3919247471455d16eefc3c6be26c7d4baca36a
+%global source0_hash 099e338ee44e4e34817c8ecce5a88c591dc03a60abeb86f9180f0b89357821a8
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:          libdwarf
 Epoch:         1
-Version:       2.3.3
+Version:       2.3.4
 Release:       %{autorelease}
 Summary:       Library to access the DWARF Debugging file format 
 
