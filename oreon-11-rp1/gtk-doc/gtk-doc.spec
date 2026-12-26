@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 0e517a5f97069831181be177516bde8aa8b3922398f2bdb09e265d22aecadbc5
+%global source0_hash 2dfab35ba4568b979590af2a7694714ed964bffff0ae0e22a1b64e8d73ddbae0
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,9 +10,9 @@
 %global debug_package %{nil}
 
 Name:           gtk-doc
-Version:        1.36.1
-Release:        7%{?dist}
-%global major_minor 1.36
+Version:        1.37.1
+Release:        1%{?dist}
+%global major_minor 1.37
 Summary:        API documentation generation tool for GTK+ and GNOME
 License:        GPL-2.0-or-later AND GFDL-1.1-no-invariants-or-later
 URL:            https://gitlab.gnome.org/GNOME/gtk-doc/
