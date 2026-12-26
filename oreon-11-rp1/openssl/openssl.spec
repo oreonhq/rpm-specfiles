@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 50c17baf54cb008f6ce42d50deb4b28050a1aad711636cabd4b241c7e90cc2fd
+%global source0_hash cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -37,7 +37,7 @@ print(string.sub(hash, 0, 16))
 
 Summary: Utilities from the general purpose cryptography library with TLS implementation
 Name: openssl
-Version:        4.1.0
+Version:        4.1.1
 Release:        1%{?dist}
 Epoch: 1
 Source0:        https://www.openssl.org/source/openssl-%{version}.tar.gz
