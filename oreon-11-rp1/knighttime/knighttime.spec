@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b364a57af1a629d5e09c36a3c859075f8eafa2463201959548fbc362987d7c5f
+%global source0_hash 4a18703f9957bf451d0729bfd5d58eef1fe9f09c79003f59201db6f8a249bd73
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           knighttime
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Helpers for scheduling the dark-light cycle
 License:        LGPL-2.1-or-later
 URL:            https://invent.kde.org/plasma/knighttime
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
