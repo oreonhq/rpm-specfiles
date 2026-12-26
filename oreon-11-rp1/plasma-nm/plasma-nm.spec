@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash dd5e6e01efde63220110401f713165c77433ad7fb78664e3c94dc36bb4011554
+%global source0_hash 74111ea898fa1fc5f72c895f22a261d1c8c2a4990ba6b4991be7458258570ced
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma-nm
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Plasma NetworkManager integration
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/plasma-nm
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
