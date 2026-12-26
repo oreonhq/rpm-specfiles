@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5969f5a6bbf23a911db5dc1a44cc0ba6f341ce3af8edfe3374d75610b39a8d9d
+%global source0_hash 992ccbe561d4128250a0ebb6305688c0a8132829a1e7a86da7fd684249da04b3
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma-login-manager
-Version:        6.8.3
-Release:        2%{?dist}
+Version:        6.8.4
+Release:        1%{?dist}
 Summary:        Display manager for KDE Plasma
 License:        GPL-2.0-or-later AND MIT
 URL:            https://invent.kde.org/plasma/plasma-login-manager
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
