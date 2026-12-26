@@ -1,16 +1,16 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 91f88fc43abb36821a568c7fbb3f815e9baf946d5fe187928df279708d45e509
+%global source0_hash 0a400b745d61499acf28d91094ecd6123bbc893df5dcee835284d9a9eea17880
 
 %bcond_with check
 Name: vulkan-loader
-Version: 1.4.350.0
-Release: 2%{?dist}
+Version: 1.4.372
+Release: 1%{?dist}
 Summary: Vulkan ICD loader
 License: Apache-2.0
 URL: https://github.com/KhronosGroup/Vulkan-Loader
-Source0: %{url}/archive/refs/tags/vulkan-sdk-%{version}.tar.gz#/Vulkan-Loader-%{version}.tar.gz
+Source0: %{url}/archive/refs/tags/v%{version}.tar.gz#/Vulkan-Loader-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: cmake
@@ -40,7 +40,7 @@ Linker and pkg-config files for applications using Vulkan.
 
 %prep
 %oreon_sha256
-%autosetup -n Vulkan-Loader-vulkan-sdk-%{version}
+%autosetup -n Vulkan-Loader-%{version}
 
 %build
 %cmake \
