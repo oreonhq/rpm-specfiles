@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1a4fbe7589e814777ae76b64734ad80f4ecad22cd33a22682a2aaea4ae5375e7
+%global source0_hash 8abf4c52a1494031a50ba2e9627027dee21a0c8b146b83b4c913eec21d9782f5
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libgit2
-Version: 1.9.7
+Version: 2.0.0
 Release: 1%{?dist}
 Summary: C implementation of the Git core methods as a library with a solid API
 License: GPL-2.0-only WITH GCC-exception-2.0 AND MIT AND LicenseRef-Fedora-Public-Domain AND Apache-2.0 AND SSLeay-standalone AND BSD-2-Clause AND NCSA AND Unlicense
@@ -84,7 +84,7 @@ popd
 
 %files
 %license COPYING
-%{_libdir}/libgit2.so.1.9*
+%{_libdir}/libgit2.so.2.0*
 
 %files devel
 %doc AUTHORS docs examples README.md
