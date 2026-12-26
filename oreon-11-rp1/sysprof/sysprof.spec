@@ -1,20 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ff04139637785c841948862087a4323b981680d942296409321b574fcb282878
+%global source0_hash f2c8d9c5c8294ce3fdc8be7d9f4be56a72ed71522cb54987f1723a8cfd91637d
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 
 Name: sysprof
-Version: 49.0
-Release: 2%{?dist}
+Version: 51.0
+Release: 1%{?dist}
 %oreon_bootstrap
 %bcond tests %{without bootstrap}
 Summary: Static library for capturing profiling data
 License: GPL-3.0-or-later AND BSD-2-Clause
 URL: https://gitlab.gnome.org/GNOME/sysprof
-Source0: https://download.gnome.org/sources/sysprof/49/sysprof-%{version}.tar.xz
+Source0: https://download.gnome.org/sources/sysprof/51/sysprof-%{version}.tar.xz
 Patch0: sysprof-capture-tests.patch
 
 BuildRequires: oreon-rpm-macros >= 1-14
