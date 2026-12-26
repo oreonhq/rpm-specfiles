@@ -9,7 +9,7 @@
 
 Name:           libutempter
 Version:        1.2.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A privileged helper for utmp/wtmp updates
 License:        LGPL-2.1-or-later
 URL:            https://github.com/altlinux/libutempter
@@ -19,8 +19,10 @@ BuildRequires:  oreon-rpm-macros
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  binutils
+BuildRequires:  systemd-rpm-macros
 
 Requires(pre):  shadow-utils
+Provides:       group(utempter)
 
 %description
 This library provides interface for terminal emulators such as
@@ -37,12 +39,17 @@ the %{name} library.
 %prep
 %oreon_sha256
 %autosetup -n libutempter-%{version}-alt1
+cat > %{name}.sysusers.conf <<_EOF
+g utmp 22
+g utempter 35
+_EOF
 
 %build
 %make_build -C libutempter libdir=%{_libdir} libexecdir=%{_libexecdir} CFLAGS="%{optflags}" LDFLAGS="%{build_ldflags}"
 
 %install
 make -C libutempter install DESTDIR=%{buildroot} libdir=%{_libdir} libexecdir=%{_libexecdir} includedir=%{_includedir} mandir=%{_mandir}
+install -D -m0644 %{name}.sysusers.conf %{buildroot}%{_sysusersdir}/%{name}.conf
 
 %check
 nm -D --defined-only libutempter/libutempter.so | grep -q ' T utempter_add_record@@'
@@ -64,6 +71,7 @@ getent group utempter >/dev/null || groupadd -r -g 35 utempter
 %attr(2711,root,utempter) %{_libexecdir}/utempter/utempter
 %{_libdir}/libutempter.so.0
 %{_libdir}/libutempter.so.%{version}
+%{_sysusersdir}/%{name}.conf
 
 %files devel
 %{_includedir}/utempter.h
