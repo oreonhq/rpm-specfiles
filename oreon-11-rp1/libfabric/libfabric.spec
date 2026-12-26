@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 366000427e194d4ce22e272519b608afbebb1fc9915bcf5da924157a8a47fe10
+%global source0_hash 5de7687d2d097bcb79b7520d34cf5ebc111aa4b36e37c4266cbbd73750f39951
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %global __remake_config 0
 
 Name:           libfabric
-Version:        2.7.0
+Version:        2.8.0
 Release:        %{autorelease}
 Summary:        Open Fabric Interfaces
 
