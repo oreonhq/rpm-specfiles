@@ -1,7 +1,7 @@
-diff -up gsl-1.15/gsl-config.in.pom gsl-1.15/gsl-config.in
---- gsl-1.15/gsl-config.in.pom	2010-12-26 18:57:08.000000000 +0100
-+++ gsl-1.15/gsl-config.in	2011-05-09 08:33:05.000000000 +0200
-@@ -58,16 +58,16 @@ while test $# -gt 0; do
+diff -up gsl-2.9/gsl-config.in.pom gsl-2.9/gsl-config.in
+--- gsl-2.9/gsl-config.in.pom	2026-01-01 00:00:00.000000000 +0000
++++ gsl-2.9/gsl-config.in	2026-01-01 00:00:00.000000000 +0000
+@@ -60,16 +60,16 @@ while test $# -gt 0; do
  	;;
  
      --cflags)
@@ -10,7 +10,7 @@ diff -up gsl-1.15/gsl-config.in.pom gsl-1.15/gsl-config.in
         	;;
  
      --libs)
-         : ${GSL_CBLAS_LIB=-lgslcblas}
+         : ${GSL_CBLAS_LIB=@GSL_CBLAS_LIB@}
 -	echo @GSL_LIBS@ $GSL_CBLAS_LIB @GSL_LIBM@
 +	echo -lgsl $GSL_CBLAS_LIB -lm
         	;;
@@ -20,4 +20,4 @@ diff -up gsl-1.15/gsl-config.in.pom gsl-1.15/gsl-config.in
 +	echo -lgsl -lm
         	;;
      *)
- 	usage
+ 	usage 1

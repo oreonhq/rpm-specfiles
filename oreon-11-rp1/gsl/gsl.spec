@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 6a99eeed15632c6354895b1dd542ed5a855c0f15d9ad1326c6fe2b2c9e423190
-%global source1_hash 4e48a4bb62ae9ec40185d52b3691a963c9dac6a317290eb80985cdbadcdf4476
+%global source0_hash 9af74cd9f2dde82f36eb9bab12b6c56e408f2f635f56e0b117cb29ba6dd1b31e
+%global source1_hash 6fde71923f0980035b59d0d849dd1eb42122763b485739be2be1c8e8f67c448b
 %global source2_hash 754dbbaf2640bb8bc4fc3166918b9ba0f99ae438f5a6888e0ac8a082020eb9d6
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -12,7 +12,7 @@
 
 Summary: The GNU Scientific Library for numerical analysis
 Name: gsl
-Version: 2.8
+Version: 2.9
 Release: 1%{?dist}
 URL: https://www.gnu.org/software/gsl/
 VCS: git://git.savannah.gnu.org/gsl.git
