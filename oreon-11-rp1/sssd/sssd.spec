@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 449d2e69dfc7fbbadaf971514561482abdcabd08014ea942323a28862de9f328
+%global source0_hash ff63e45858e7ab669116348d0740670c9fcd86ced79665b0ade73f5c97b8c2a1
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -15,7 +15,7 @@
 %global mcpath %{sssdstatedir}/mc
 
 Name:           sssd
-Version:        2.13.2
+Version:        2.13.3
 Release:        1%{?dist}
 Summary:        System Security Services Daemon
 License:        GPL-3.0-or-later
