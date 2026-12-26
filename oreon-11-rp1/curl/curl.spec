@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5
+%global source0_hash fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -17,8 +17,8 @@
 
 Summary: A utility for getting files from remote servers (FTP, HTTP, and others)
 Name: curl
-Version:        8.23.0
-Release:        2%{?dist}
+Version:        8.24.0
+Release:        1%{?dist}
 License: curl
 Source0:        https://curl.se/download/curl-%{version}.tar.xz
 Source1:        curl-8.23.0.tar.xz.asc
@@ -28,7 +28,6 @@ Source1:        curl-8.23.0.tar.xz.asc
 Source2: mykey.asc
 
 Patch0001:        0001-prevent-multilib-conflicts-on-the-curl-config-script.patch
-Patch0003:        0003-conncache-poll-an-idle-connection-for-pending-input-.patch
 Patch0010:        0010-ci-setup-packit.patch
 Patch0011:        0011-test3300-wait-for-the-detached-worker-in-release-builds.patch
 
