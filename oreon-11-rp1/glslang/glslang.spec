@@ -1,16 +1,16 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash cda24ec765e6d2845d106b7caa593f34127195a88524cf87821ff0088fb6edec
+%global source0_hash c0e4fff6c3399ef024b01c26153763e31ac82306709c5fb02da43f37407d1e4c
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global sdkver 1.4.363.0
+%global sdkver 1.4.370.0
 
 Name:           glslang
-Version:        16.6.0
+Version:        16.7.0
 Release:        1%{?dist}
 Summary:        OpenGL and OpenGL ES shader front end and validator
 
