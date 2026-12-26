@@ -1,16 +1,16 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b
+%global source0_hash d1fda591467cdf06f61ccf977cafca726c23a383445cbf3c41c1ba2457d6af17
 %global debug_package %{nil}
 
 Name: tomlplusplus
-Version: 3.5.1
+Version: 3.5.2
 Release: 1%{?dist}
 Summary: Header-only TOML parser and serializer for C++17
 License: MIT
 URL: https://github.com/marzer/tomlplusplus
-Source0: https://github.com/marzer/tomlplusplus/archive/v3.5.1/tomlplusplus-3.5.1.tar.gz
+Source0: https://github.com/marzer/tomlplusplus/archive/v%{version}/tomlplusplus-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
@@ -24,7 +24,7 @@ toml++ is a TOML config file parser and serializer for C++17 and later.
 
 %prep
 %oreon_sha256
-%autosetup -n tomlplusplus-3.5.1 -p1
+%autosetup -n tomlplusplus-%{version} -p1
 
 %build
 %oreon_meson
