@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 267ac1ee1593c67884f3c9cb6566f72a92ca28353050fc9d087433c28c74a889
+%global source0_hash 7d1ca8bfa4f95460ff13f4e663efa78d35da3737aef67ba5fd051975d3fdb0f4
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %global pypi_name pyqt_builder
 
 Name:           PyQt-builder
-Version:        1.20.0
+Version:        1.22.0
 Release:        %{autorelease}
 Summary:        The PEP 517 compliant PyQt build system
 
