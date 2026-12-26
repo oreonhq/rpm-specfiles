@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 350d9415c59f7c3fa74e23985ad2d56423c6a168337368f672e2e362d8f295c8
+%global source0_hash dc40c20fbfc559629155980c58e71e3565a127775129715e765e6ec940f5b774
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,7 +10,7 @@
 
 Name:           ntfs-3g
 Epoch:          2
-Version:        2026.9.28
+Version:        2026.12.17
 Release:        1%{?dist}
 Summary:        Linux NTFS userspace driver
 License:        GPL-2.0-or-later
