@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e4be9eb6b6bafdbbf81f47f7163047215376e45e2dc786d0ea6181c930725ed9
+%global source0_hash 4f518afde3d7fd435346af7b368d2f73517f3d5f82647c962caf3f7bb8ff7078
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libXvMC
-Version:        1.0.14
-Release:        2%{?dist}
+Version:        1.0.15
+Release:        1%{?dist}
 Summary:        X.Org X11 libXvMC runtime library
 License:        MIT
 URL:            https://www.x.org
