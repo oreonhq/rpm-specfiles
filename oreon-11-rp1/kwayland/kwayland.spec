@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 00090254b86f1774e296b4dc7d69d073ee08efb75419c9b5d0955eeae0378a56
+%global source0_hash fa2a755774a1682bfb7f3ace23fbfe277b1295518d6c02a90aca75da2382abab
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kwayland
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Qt-style wrapper for the Wayland libraries
 License:        LGPL-2.1-only OR LGPL-3.0-only
 URL:            https://invent.kde.org/frameworks/kwayland
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
