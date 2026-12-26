@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ce5d555049afbf2162125e1d6ae75a4b9a3ebfa8f87043f94a0a44472da96cb4
+%global source0_hash 99a6068dded808cf3daccdb2204086ede978024b6083c465f123100f2858260c
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kde-gtk-config
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        GTK settings synchronization for Plasma
 License:        GPL-2.0-only OR GPL-3.0-only
 URL:            https://invent.kde.org/plasma/kde-gtk-config
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
