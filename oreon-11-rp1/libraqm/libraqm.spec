@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4d76a358358d67c5945684f2f10b3b08fb80e924371bf3ebf8b15cd2e321d05d
+%global source0_hash 3d0add115f7d4a9410d3377462ed3c05e86342193ef984183e4380e3787b2d4c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:				libraqm
-Version:			0.10.1
+Version:			0.11.0
 Release:			1%{?dist}
 License:			MIT
 Summary:			Complex Textlayout Library
