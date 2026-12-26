@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b9436b3e1a8be76fbd4823dc884f90596ab7c6ac5e1867a305e66ffccfb31a92
+%global source0_hash 36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -124,8 +124,8 @@
 
 Name:           mesa
 Summary:        Mesa graphics libraries
-Version:        26.2.6
-Release:        2%{?dist}
+Version:        26.3.3
+Release:        1%{?dist}
 License:        MIT AND BSD-3-Clause AND SGI-B-2.0
 URL:            https://mesa3d.org
 
