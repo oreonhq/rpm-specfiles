@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 3a6065c07b118c08d0c7b7b85a265ecb050a8cfc91eeb360890d768a51b4cce9
+%global source0_hash 3e76b6840a74ad2392cf03bfa16ca21209ed555e1c50c7bc193821c9c209053b
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %global udevdir %(pkg-config --variable=udevdir udev)
 
 Name:           libinput
-Version:        1.32.0
+Version:        1.33.1
 Release:        1%{?dist}
 Summary:        Input device library
 
