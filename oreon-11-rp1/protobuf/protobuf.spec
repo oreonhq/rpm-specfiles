@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 440848dffa209beb8a04e41cc352762e44f8e91342b2a43aab6af9b30713c2f6
+%global source0_hash 8925a1372fbf57fdacf5968eb957f8f0812b25bbe4a683021cee06ce1073fad7
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -12,17 +12,17 @@
 
 Summary:        Protocol Buffers - Google's data interchange format
 Name:           protobuf
-Version:        33.5
-%global so_version 33
-Release:        2%{?dist}
+Version:        37.1
+%global so_version 37
+Release:        1%{?dist}
 
 %global version_protoc %{version}
-%global version_cpp 6.%{version}
+%global version_cpp 7.%{version}
 %global version_csharp 3.%{version}
 %global version_java 4.%{version}
 %global version_javascript 3.%{version}
-%global version_objectivec 4.%{version}
-%global version_php 4.%{version}
+%global version_objectivec 5.%{version}
+%global version_php 5.%{version}
 %global version_ruby 4.%{version}
 
 License:        BSD-3-Clause AND MIT
@@ -34,7 +34,6 @@ Source4:        protoc.1
 
 Patch:          protobuf-6.31.1-system-gtest.patch
 
-Patch:          protobuf-6.35.5-upb-fix-big-endian.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
