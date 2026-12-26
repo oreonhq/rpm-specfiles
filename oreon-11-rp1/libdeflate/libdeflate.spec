@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash bba03fffc5538576213675ce6968fcff6ce2e67d82e4d5febea2d05f9f13cf85
+%global source0_hash ba2050017be82bac2b18b0bb0e27f1991fc2365cbe5ad5582e05371c617ab1cb
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,7 +10,7 @@
 %bcond mingw_utils 0
 
 Name:          libdeflate
-Version:       1.26
+Version:       1.27
 Release:        %{autorelease}
 Summary:       Fast implementation of DEFLATE, gzip, and zlib
 
