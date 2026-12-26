@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9af07d55281059542f20c5b411db668643543174e51ac71f53f7ac839164f285
+%global source0_hash a4e354935de55083a7c52a81ee245bd439af96d216362dbf9c996970fc2230ce
 
 %{!?configure_options: %global configure_options %{nil}}
 %bcond_without cma
@@ -24,7 +24,7 @@
 %endif
 
 Name: ucx
-Version: 1.19.0
+Version: 1.23.0
 Release: 1%{?dist}
 Summary: UCX is a communication library implementing high-performance messaging
 
@@ -32,7 +32,6 @@ License: BSD-3-Clause AND MIT AND CC-PDDC AND (BSD-3-Clause OR Apache-2.0)
 
 URL: http://www.openucx.org
 Source0:        https://github.com/openucx/%{name}/releases/download/v%{version}/ucx-%{version}.tar.gz
-Patch: Avoid-build-failure.patch
 
 BuildRoot: %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
 Prefix: %{_prefix}
@@ -115,7 +114,6 @@ Provides header files and examples for developing with UCX.
 %prep
 %oreon_sha256
 %setup -q
-%patch -P0 -p1
 sed -i 's@-lhsakmt@@' config/m4/rocm.m4
 
 sed -i 's@-Werror@@' config/m4/compiler.m4
