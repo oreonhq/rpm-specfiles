@@ -1,0 +1,46 @@
+--- a/src/Makefile.am
++++ b/src/Makefile.am
+@@ -73,7 +73,7 @@
+ libfyaml_la_CPPFLAGS = $(AM_CPPFLAGS) $(INTERNAL_INCLUDES)
+ libfyaml_la_CFLAGS = $(AM_CFLAGS)
+ libfyaml_la_LDFLAGS = -no-undefined $(AM_LDFLAGS) $(AM_LIBLDFLAGS) \
+-		      -version $(LIBTOOL_VERSION)
++		      -version-info $(LIBTOOL_VERSION)
+ libfyaml_la_LIBADD = $(LIBM)
+ 
+ # blake3 section
+--- a/src/Makefile.in
++++ b/src/Makefile.in
+@@ -731,7 +731,7 @@
+ 	-I$(top_srcdir)/src/blake3 $(am__append_13)
+ libfyaml_la_CFLAGS = $(AM_CFLAGS) $(am__append_14) $(am__append_16)
+ libfyaml_la_LDFLAGS = -no-undefined $(AM_LDFLAGS) $(AM_LIBLDFLAGS) \
+-	-version $(LIBTOOL_VERSION) $(am__append_15) $(am__append_17)
++	-version-info $(LIBTOOL_VERSION) $(am__append_15) $(am__append_17)
+ libfyaml_la_LIBADD = $(LIBM) libb3portable.la $(am__append_2) \
+ 	$(am__append_4) $(am__append_6) $(am__append_8) \
+ 	$(am__append_12)
+--- a/test/libfyaml-test.c
++++ b/test/libfyaml-test.c
+@@ -46,8 +46,10 @@
+ 
+ void libfyaml_case_allocator(struct fy_check_suite *cs);
+ 
++#if defined(HAVE_STATIC) && HAVE_STATIC
+ void libfyaml_case_parser(struct fy_check_suite *cs);
+ void libfyaml_case_thread(struct fy_check_suite *cs);
++#endif
+ void libfyaml_case_fuzzing(struct fy_check_suite *cs);
+ 
+ struct fy_check_suite *libfyaml_suite(int argc, char **argv)
+@@ -64,8 +66,10 @@
+ 	libfyaml_case_emit_bugs(cs);
+ 	libfyaml_case_parse_bugs(cs);
+ 	libfyaml_case_allocator(cs);
++#if defined(HAVE_STATIC) && HAVE_STATIC
+ 	libfyaml_case_parser(cs);
+ 	libfyaml_case_thread(cs);
++#endif
+ 	libfyaml_case_fuzzing(cs);
+ 
+ 	return cs;

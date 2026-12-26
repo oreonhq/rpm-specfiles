@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash dac2b0af7b757b32a4fa7c6493d85d0f7dea6effd20ae4352570b6a450b9e5fb
+%global source0_hash a59cc3331e2eb903ec36933ad52a45888041cac31e44f553a00511131242c483
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libfyaml
-Version: 0.9.4
+Version: 0.9.6
 Release: 1%{?dist}
 Summary: Complete YAML parser and emitter
 License: MIT AND GPL-2.0-only AND BSD-2-Clause
@@ -16,7 +16,7 @@ URL: https://github.com/pantoniou/libfyaml
 Source0: %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 Source1: LICENSE-GPL-2.0
 Source2: LICENSE-BSD-2-Clause
-Patch0: libfyaml-0.9.4-version-and-tests.patch
+Patch0: libfyaml-0.9.6-version-and-tests.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: libtool
