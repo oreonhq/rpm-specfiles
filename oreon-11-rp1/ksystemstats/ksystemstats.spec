@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7126e4174d064e48652e95d2f534daffb03b439c78b16385ed350616efa812e0
+%global source0_hash 393a014fc24f6d9093e4ff1170f9d4de3667fd1ee367f9ac17ff2d55b9fdb1f0
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           ksystemstats
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        KDE plugin-based system monitoring daemon
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            https://invent.kde.org/plasma/ksystemstats
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
