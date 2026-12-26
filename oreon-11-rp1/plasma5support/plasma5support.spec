@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e97329a0b0d200df15ec30cbf14c8572c72869eef65629a96e8cb3706361d105
+%global source0_hash 85004fe6883270e3ed319c64671f81f5cb96d6adee6b7ef94f9f5e528ad03a1b
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma5support
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Support components for porting from KF5 to KF6
 License:        LGPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/plasma5support
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
