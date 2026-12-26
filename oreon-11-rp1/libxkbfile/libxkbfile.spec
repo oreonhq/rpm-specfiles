@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a9b63eea997abb9ee6a8b4fbb515831c841f471af845a09de443b28003874bec
+%global source0_hash 7f71884e5faf56fb0e823f3848599cf9b5a9afce51c90982baeb64f635233ebf
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libxkbfile
-Version: 1.1.3
-Release: 2%{?dist}
+Version: 1.2.0
+Release: 1%{?dist}
 Summary: XKB file library
 License: MIT
 URL: https://www.x.org
