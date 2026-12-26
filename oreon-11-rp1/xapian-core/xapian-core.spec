@@ -45,7 +45,7 @@ find %{buildroot} -name '*.la' -delete
 rm -rf %{buildroot}%{_docdir}/xapian-core
 
 %check
-make -j1 check
+AUTOMATED_TESTING=1 make -j1 check
 
 %ldconfig_scriptlets
 
@@ -53,7 +53,6 @@ make -j1 check
 %license COPYING
 %doc AUTHORS NEWS README
 %{_bindir}/copydatabase
-%{_bindir}/quest
 %{_bindir}/simpleexpand
 %{_bindir}/simpleindex
 %{_bindir}/simplesearch
@@ -63,12 +62,12 @@ make -j1 check
 %{_bindir}/xapian-delve
 %{_bindir}/xapian-metadata
 %{_bindir}/xapian-progsrv
+%{_bindir}/xapian-quest
 %{_bindir}/xapian-replicate
 %{_bindir}/xapian-replicate-server
 %{_bindir}/xapian-tcpsrv
 %{_libdir}/libxapian.so.*
 %{_mandir}/man1/copydatabase.1*
-%{_mandir}/man1/quest.1*
 %{_mandir}/man1/xapian-*.1*
 %{_datadir}/xapian-core/
 
