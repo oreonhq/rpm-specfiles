@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 0bf30151fe8d9d2fb59b57f6630739dfbbd16417dee69ec57d43b37335bd649a
+%global source0_hash 8ce6fec464c309d6413869b19bc7bc6e80491c36c9a7cb0bd03332712d5d2381
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
 
 Name: udisks2
-Version: 2.11.0
-Release: 2%{?dist}
+Version: 2.12.1
+Release: 1%{?dist}
 Summary: Disk management daemon and D-Bus interface
 License: GPL-2.0-or-later AND LGPL-2.0-or-later
 URL: https://github.com/storaged-project/udisks
