@@ -1,9 +1,9 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1d40ca017ea51c533cf9fd5cbde5b5fe7ae248291ddf2af99d4c17cf8e13017d
-%global source1_hash 1e0077a4fd2960a7d2f4c9e49d6ba7bb891cac2d1be36d7e8e47aa97a9d1039b
-%global source2_hash 73eda44b867b898c3266db6b0c31c1641a7b6ca6e46914c43508e780a7d56d66
+%global source0_hash 638c1dae7e37e45afea21aa217dc667ad7cf57acc66cdf652c074f1e0e5ad6d2
+%global source1_hash 6aee68285f0e7b7bf77d3656bc6568820c6f15704860fc0922def357d40ebeff
+%global source2_hash 8acdc45234b5b54795a30db80a66e87ceaa274a90f198fcfb373d985160c5ffe
 %global source3_hash eeab592db2861a6c94d592a48456cf59945d31483ce94a6bc4d3a4e318049ba3
 %global source4_hash 3be62c864dcdd8b925e92f6a5b15a7a039819e04a6b3cf088827f08cf2cc07bf
 %global source5_hash 9c37d1629d0befdc713cb2afae0c60f05931d0335a144d4227d91d8385a6dfb1
@@ -51,7 +51,7 @@
 %endif
 
 Name:           opencv
-Version:        4.13.0
+Version:        5.1.0
 %global javaver %(foo=%{version}; echo ${foo//./})
 %global majorver %(foo=%{version}; a=(${foo//./ }); echo ${a[0]} )
 %global minorver %(foo=%{version}; a=(${foo//./ }); echo ${a[1]} )
@@ -79,7 +79,6 @@ Patch0:         opencv-4.1.0-install_3rdparty_licenses.patch
 Patch1:         opencv-vtk.patch
 Patch3:         opencv.python.patch
 Patch4:         Fix-macro-definition-for-Power10-architecture.patch
-Patch5:         opencv-ffmpeg9.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -355,7 +354,6 @@ popd &>/dev/null
 %patch -P 0 -p1 -b .install_3rdparty_licenses
 %patch -P 3 -p1 -b .python_install_binary
 %patch -P 4 -p1 -b .ppc_macro
-%patch -P 5 -p1 -b .ffmpeg9
 
 pushd %{name}_contrib-%{version}
 %patch -P 1 -p1 -b .vtk
