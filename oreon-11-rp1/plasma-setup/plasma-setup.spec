@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 12c3562051fe099521b47f408633c649c8d96cc726f1629a81129ec12f895657
+%global source0_hash 5184f6f0e7f813832b317801847eff98b7ea1cdcd70654263bd0869a331fda96
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma-setup
-Version:        6.8.3
-Release:        5%{?dist}
+Version:        6.8.4
+Release:        1%{?dist}
 Summary:        Initial setup wizard for KDE Plasma
 License:        GPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/plasma-setup
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 Patch0:         plasma-setup-qtgui-qmldep.patch
 Patch1:         plasma-setup-wallpaper.patch
 Patch2:         plasma-setup-helper-path.patch
