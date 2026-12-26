@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e32e074d79159f584c3098de550a2de46142049234602dffd50596c574816e5b
+%global source0_hash 5e276ef81c74d4dc3202e6b36f9080d8a2eb44408ec5a7f8f77fc116ca6c8c67
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma-integration
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Qt platform theme integration plugins for Plasma
 License:        LGPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/plasma-integration
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
