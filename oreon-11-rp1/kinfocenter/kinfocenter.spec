@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f14e80ce9c634ed5316dba727e3216ef734c7f0827dd2140596215009ba31a03
+%global source0_hash 42a806cf7c70a0c8c205d9a77664596f554c4003027a2718d2939057b51198a0
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kinfocenter
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Utility providing information about your system
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            https://invent.kde.org/plasma/kinfocenter
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
