@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7f367545bca69aa96897628f82f0f04d4b66b3bcb36cb978b9bb952c4b4c428d
-%global source1_hash 3b487b6411451931cc0a663786da3076fe407e03058ec160408b1a240d2f6ba3
+%global source0_hash 1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355
+%global source1_hash 418eae53b6eb16852fe14799e044a27f1c696ac79a6c3bf5bc123c1e7ef9324
 %global source2_key_fpr 81F5E2832BD2545A1897B713AA99442FB680B620
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -57,7 +57,7 @@
 
 %bcond varlink %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
-%global samba_version 4.25.1
+%global samba_version 4.25.4
 
 %global samba_release %autorelease
 
