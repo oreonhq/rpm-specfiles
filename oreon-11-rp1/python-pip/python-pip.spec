@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash fb51108c23d88269d37da5813d97b5b27395c824b751ba1141a5cf408bcdd658
+%global source0_hash 473560fcf21033b6f9f5cf30429c1a3f9da3839bcc85bb3b7c2e15c819ea03fe
 %global source1_hash e147c0549f27767ba362f9da434eab9c5dc0045d5304feb602a0af001089fc51
 %global source3_hash e7a0304069ea895172e3c7bb703292e992c5d1555dd1233ab7b5621b5b69e62c
 
@@ -12,13 +12,13 @@
 %bcond man %{without bootstrap}
 
 %global srcname pip
-%global base_version 26.3
+%global base_version 26.3.1
 %global upstream_version %{base_version}%{?prerel}
 %global python_wheel_name %{srcname}-%{upstream_version}-py3-none-any.whl
 
 Name:           python-%{srcname}
-Version:        26.3
-Release:        2%{?dist}
+Version:        26.3.1
+Release:        1%{?dist}
 Summary:        A tool for installing and managing Python packages
 
 # We bundle a lot of libraries with pip, which itself is under MIT license.
