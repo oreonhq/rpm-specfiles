@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e518cd97483706a252e95e60312a22d23dec6f5e7673af6f5bde719c3a9ca7f4
+%global source0_hash 1d5b4eadb355abebc73007431040802697331f50800b301369dcdbe1435ecd80
 %global source1_hash 6d56f9a847e850ada288d653eae57b2516640761c10d179f274d054551d80a38
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -19,7 +19,7 @@
 %bcond_without qt6
 
 Name:           gstreamer1-plugins-good
-Version:        1.28.9
+Version:        1.28.10
 Release:        1%{?dist}
 Summary:        GStreamer plugins with good code and licensing
 
