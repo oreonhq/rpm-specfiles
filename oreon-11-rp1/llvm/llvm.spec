@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e
-%global source42_hash ba08a070d4ad120913b60254968f051bf497195b06a065155edb83e8e59e9425
+%global source0_hash 3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433
+%global source42_hash b52e577badb9114d8397054aaf1b2a62a9357c50c626c4c23197f8b7aa3d606f
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -17,7 +17,7 @@ BuildRequires: oreon-rpm-macros
 #region version
 %global maj_ver 23
 %global min_ver 1
-%global patch_ver 5
+%global patch_ver 8
 #global rc_ver rc3
 
 %bcond_with snapshot_build
@@ -394,8 +394,8 @@ end
 #region packages
 #region main package
 Name:		%{pkg_name_llvm}
-Version:        23.1.5
-Release:        4%{?dist}
+Version:        23.1.8
+Release:        1%{?dist}
 Summary:	The Low Level Virtual Machine
 
 License:	Apache-2.0 WITH LLVM-exception OR NCSA
@@ -408,10 +408,10 @@ Source42:        https://github.com/llvm/llvm-project/releases/download/llvmorg-
 %endif
 %else
 Source0:        https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/llvm-project-%{version}.src.tar.xz
-Source1:        llvm-project-23.1.5.src.tar.xz.sig
+Source1:        llvm-project-23.1.8.src.tar.xz.sig
 %if %{build_docs} == 0
 Source42:        https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/llvm_man_pages-%{version}.tar.xz
-Source43:        llvm_man_pages-23.1.5.tar.xz.sig
+Source43:        llvm_man_pages-23.1.8.tar.xz.sig
 %endif
 %endif
 Source6: release-keys.asc
