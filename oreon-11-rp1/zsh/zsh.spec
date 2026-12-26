@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81
-%global source1_hash 34cf9126224befeacf9cbd654f75362bd2c0afd5c4e08672b7eafee81173592d
+%global source0_hash 460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26
+%global source1_hash b8ea45bc2b021a3c2786a5389aa8ed2de44c2d045b162b3ea1ec3ef982698457
 %global source2_hash b6333e75a019034d2869333adb56387a56bbec8ffb2056f7f3b721b2fc7acc2e
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,7 +10,7 @@
 
 Summary: Powerful interactive shell
 Name: zsh
-Version: 5.9.2
+Version: 5.9.3
 Release: %{autorelease}
 License: MIT-Modern-Variant AND ISC AND GPL-2.0-only
 URL: http://zsh.sourceforge.net/
