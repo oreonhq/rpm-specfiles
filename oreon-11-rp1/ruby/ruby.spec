@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a8057adb39f51ad6dc3106237504c93dd792bb515837b4fe7817ae21ed7e51f4
+%global source0_hash 8376efd7f7bc01d7ab3af91da06f84eac2116092a06f1d01123eef4c0aba0236
 %global source10_hash 206284a08ad798e61f86d7ca3e376718d52c0bc944626b2349266f239f820587
 %global source11_hash c64ff16d9788119805cbc6a3f4b6d87cc22417c2d25976a3330de136896b5469
 %global source12_hash bf538ca6d367ff5b0d85a87fdb5c0c6038f2cd1308a0eeba07476caa02d22f35
@@ -12,11 +12,11 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global major_minor_version 4.0
-%global ruby_abi 4.0.0
+%global major_minor_version 4.1
+%global ruby_abi 4.1.0
 %global ruby_arch %{_arch}-%{_target_os}
-%global rubygems_version 4.0.20
-%global bundler_version 4.0.20
+%global rubygems_version 4.1.4
+%global bundler_version 4.1.4
 
 %global ruby_libdir %{_libdir}/ruby/%{ruby_abi}
 %global ruby_libarchdir %{ruby_libdir}/%{ruby_arch}
@@ -29,8 +29,8 @@
 %global gem_extdir_mri %{_libdir}/gems/ruby
 
 Name:           ruby
-Version:        4.0.9
-Release:        3%{?dist}
+Version:        4.1.0
+Release:        1%{?dist}
 %{lua:rpm.define("ruby_version " .. rpm.expand("%{version}"))}
 Summary:        Ruby programming language interpreter
 License:        (Ruby OR BSD-2-Clause) AND BSD-2-Clause AND BSD-3-Clause AND MIT AND Unicode-3.0 AND CC0-1.0 AND Zlib AND ISC
@@ -49,7 +49,6 @@ Source12:       https://rubygems.org/downloads/rspec-expectations-3.13.6.gem
 Source13:       https://rubygems.org/downloads/rspec-mocks-3.13.9.gem
 Source14:       https://rubygems.org/downloads/rspec-support-3.13.8.gem
 Source15:       https://rubygems.org/downloads/diff-lcs-1.6.2.gem
-Patch0:         ruby-4.0.9-always-noinline-ec.patch
 
 BuildRequires:  gcc
 BuildRequires:  make
