@@ -1,20 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash cfb851d648d634622ed7df686110678ecd915bc893f0dda5a59a4f94c4258807
+%global source0_hash b6be40330dcdc09e84ff2597c443801a90f80c2a6ace0d23f7e1b6a7bc16c106
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma-discover
-Version:        6.8.3
-Release:        2%{?dist}
+Version:        6.8.4
+Release:        1%{?dist}
 Summary:        KDE Plasma application manager
 License:        (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)
 URL:            https://apps.kde.org/discover
-Source0:        https://download.kde.org/stable/plasma/6.8.3/discover-%{version}.tar.xz
-Patch0:         0001-pk-wait-for-packagekitd-roles-before-fetching-local-package-details.patch
+Source0:        https://download.kde.org/stable/plasma/6.8.4/discover-%{version}.tar.xz
 
 Provides:       discover = %{version}-%{release}
 
