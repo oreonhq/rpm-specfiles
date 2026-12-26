@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 976d259288c40cd285771f77d09eff3d02514511d5677ecfcfb53be5013317e2
+%global source0_hash 8cb9e1952fa7dc362a31cce97a6c4586de22edf042de427121a8d4919d77e724
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libopenmpt
-Version: 0.8.10
+Version: 0.8.11
 Release: 1%{?dist}
 
 %global tar_root %{name}-%{version}+release.autotools
