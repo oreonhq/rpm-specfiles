@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash bdd3c491e74a2c4b1afa3c8074edfbf8b024b6584c945e56ed9f3a28254c80f1
+%global source0_hash 95b6b1c64b0d4f4d0af56bffacf65477620d1320bc6ff2af8c41af93e71e5c01
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma-activities
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Core components for the KDE Activity Manager
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND (LGPL-2.1-only OR LGPL-3.0-only)
 URL:            https://invent.kde.org/plasma/plasma-activities
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
