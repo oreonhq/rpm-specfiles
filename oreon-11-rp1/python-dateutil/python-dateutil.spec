@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3
+%global source0_hash d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,8 +9,8 @@
 %global modname dateutil
 
 Name:           python-%{modname}
-Version:        2.9.0.post0
-Release:        2%{?dist}
+Version:        4.0.0
+Release:        1%{?dist}
 Epoch:          1
 Summary:        Powerful extensions to the standard datetime module
 
@@ -27,19 +27,15 @@ Source10:       https://files.pythonhosted.org/packages/source/m/markupsafe/mark
 Provides:  deprecated()
 
 # Allow setuptools-scm dependency greater than v8.0
-Patch:        relax-setuptools_scm-requires.patch
 
 # Fix dateutil module import in sphinx config file
-Patch:        fix-sphinx-import.patch
 
 # Remove ctypes mock from sphinx config file
 # seems to be incompatible with Python 3.15
 # https://github.com/dateutil/dateutil/issues/1472
-Patch:        remove-ctypes-mock.patch
 
 # Fix test compatibility with pytest >= 9.1 (non-Collection parametrize)
 # https://github.com/dateutil/dateutil/pull/1523
-Patch:        fix-pytest-9.1-parametrize.patch
 
 # when bootstrapping dateutil-freezegun, we cannot run tests
 %bcond tests 0
@@ -71,10 +67,10 @@ BuildRequires: (python3dist(tomli) if python3-devel < 3.11)
 BuildRequires: pyproject-rpm-macros
 BuildRequires: python3dist(packaging)
 BuildRequires: python3dist(pip) >= 19
-BuildRequires: python3dist(setuptools)
-BuildRequires: python3dist(setuptools-scm)
-BuildRequires: python3dist(six) >= 1.5
-BuildRequires: python3dist(wheel)
+BuildRequires: python3dist(hatchling) >= 1.27
+BuildRequires: python3dist(hatch-vcs) >= 0.4
+BuildRequires: python3dist(hatch-fancy-pypi-readme) >= 24.1
+BuildRequires: python3dist(tzdata)
 
 %description %_description
 
