@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e80090087eddc7f823ac5647e290288e890bd6d2372aaeaa24ff17cecd0480a9
+%global source0_hash 12488ead5a326a2d120009f86038fce64d71b9b0a88b7f35f0f61a9016f2eec4
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           signon-kwallet-extension
-Version:        26.08.3
+Version:        26.12.0
 Release:        1%{?dist}
 Summary:        KWallet integration for signond
 License:        LGPL-2.0-or-later
