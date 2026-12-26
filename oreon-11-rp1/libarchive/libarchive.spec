@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 900fe9fc7237c2b04f090f3c3648de8fe597525771f5035016537ce2d667d12b
+%global source0_hash 6f7a14d9988277aa115ef9b6c83a4aaae8e0ff0aa5861ed1e743dbd81f4d7454
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,7 +9,7 @@
 %bcond_without check
 
 Name:           libarchive
-Version:        3.8.11
+Version:        3.8.12
 Release:        1%{?dist}
 Summary:        A library for handling streaming archive formats
 
