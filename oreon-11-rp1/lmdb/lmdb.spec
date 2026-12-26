@@ -14,8 +14,6 @@ Summary: Lightning Memory-Mapped Database
 License: OLDAP-2.8
 URL: https://www.symas.com/lmdb
 
-Provides: liblmdb.so.0()(64bit)
-Provides: liblmdb.so.0.0.0()(64bit)
 Source0: https://github.com/LMDB/lmdb/archive/refs/tags/LMDB_%{version}.tar.gz#/lmdb-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
@@ -39,15 +37,12 @@ Headers and libraries for %{name}.
 %autosetup -n lmdb-LMDB_%{version} -p1
 
 %build
-%make_build -C libraries/liblmdb CC="%{__cc}" CFLAGS="%{optflags}" \
-    LDFLAGS="%{build_ldflags} -Wl,-soname,liblmdb.so.0"
+%make_build -C libraries/liblmdb CC="%{__cc}" XCFLAGS="%{optflags}" \
+    LDFLAGS="%{build_ldflags}"
 
 %install
 %make_install -C libraries/liblmdb prefix=%{_prefix} libdir=%{_libdir} mandir=%{_mandir}
 rm -f %{buildroot}%{_libdir}/liblmdb.a
-mv %{buildroot}%{_libdir}/liblmdb.so %{buildroot}%{_libdir}/liblmdb.so.0.0.0
-ln -s liblmdb.so.0.0.0 %{buildroot}%{_libdir}/liblmdb.so.0
-ln -s liblmdb.so.0 %{buildroot}%{_libdir}/liblmdb.so
 
 mkdir -p %{buildroot}%{_libdir}/pkgconfig
 cat > %{buildroot}%{_libdir}/pkgconfig/lmdb.pc <<'EOF'
@@ -70,11 +65,8 @@ EOF
 %files
 %license libraries/liblmdb/LICENSE
 %doc libraries/liblmdb/CHANGES libraries/liblmdb/intro.doc
-%{_bindir}/mdb_copy
-%{_bindir}/mdb_dump
-%{_bindir}/mdb_load
-%{_bindir}/mdb_stat
-%{_libdir}/liblmdb.so.0*
+%{_bindir}/mdb_*
+%{_libdir}/liblmdb.so.1*
 %{_mandir}/man1/mdb_*.1*
 
 %files devel
