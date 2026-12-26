@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9665594d137fb08a1117518c25551e0ede1687197cf353a4fdc78d27e1073568
+%global source0_hash 0ecedd6d9a560b330503bef15791b77954fa46b7123203d91e463330b61959ba
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,7 +11,7 @@
 %global pypi_name prettytable
 
 Name:           python-%{pypi_name}
-Version:        3.10.0
+Version:        3.19.0
 Release:        %{autorelease}
 Summary:        Python library to display tabular data in tables
 
