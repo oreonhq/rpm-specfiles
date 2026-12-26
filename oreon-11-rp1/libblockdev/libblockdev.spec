@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 65ef9a37babd44b85b8ff9b273f90f9f7d5f8ff7b0c76a8edb69240325fd83f4
+%global source0_hash 9c21338257746cd00c25fcf5975716d016b6d43bfde20ee21f254cbf7d0d2742
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libblockdev
-Version:        3.4.0
+Version:        3.6.0
 Release:        1%{?dist}
 Summary:        Library for manipulating block devices
 License:        LGPL-2.1-or-later
