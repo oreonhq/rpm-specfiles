@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 21a9fa95043631db5331ad9202d8c7e7475f7d8d94fdf92c01624563c88502b4
+%global source0_hash 47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 %global nspr_version 4.39.0
-%global nss_version 3.133.0
+%global nss_version 3.135.0
 # NOTE: To avoid NVR clashes of nspr* packages:
 # - reset %%{nspr_release} to 1, when updating %%{nspr_version}
 # - increment %%{nspr_version}, when updating the NSS part only
@@ -72,7 +72,7 @@ rpm.define(string.format("nss_release_tag NSS_%s_RTM",
 Summary:          Network Security Services
 Name:             nss
 Version:          %{nss_version}
-Release:          %{nss_release}%{?dist}
+Release:          1%{?dist}
 License:          MPL-2.0
 URL:              https://www.mozilla.org/projects/security/pki/nss/
 Requires:         nspr >= %{nspr_version}
@@ -166,7 +166,6 @@ Patch100:         nspr-config-pc.patch
 Patch101:         nspr-gcc-atomics.patch
 Patch71:          nss-3.127-disable-dtls13-clientcert-test.patch
 Patch72:          nss-3.133-fipstest-self-tests-ran.patch
-Patch73:          nss-3.133-httpserv-unused-set.patch
 
 %description
 Network Security Services (NSS) is a set of libraries designed to
