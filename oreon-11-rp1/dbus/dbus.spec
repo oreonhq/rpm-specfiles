@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d08b05526c2cb7966a5fb79210d6112b1aca3d135f315c1b302e14b4b0297dac
+%global source0_hash b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -26,7 +26,7 @@ BuildRequires: oreon-rpm-macros
 
 Name:    dbus
 Epoch:   1
-Version:        1.16.4
+Version:        1.16.6
 Release:        1%{?dist}
 Summary: D-BUS message bus
 
@@ -35,7 +35,7 @@ Summary: D-BUS message bus
 License: (AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
 URL:     https://www.freedesktop.org/wiki/Software/dbus/
 Source0:        https://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.xz
-Source1:        dbus-1.16.4.tar.xz.asc
+Source1:        dbus-1.16.6.tar.xz.asc
 # gpg --keyserver keyring.debian.org --recv-keys DA98F25C0871C49A59EAFF2C4DE8FF2A63C7CC90
 # gpg --export --export-options export-minimal > gpgkey-DA98F25C0871C49A59EAFF2C4DE8FF2A63C7CC90.gpg
 Source2: gpgkey-DA98F25C0871C49A59EAFF2C4DE8FF2A63C7CC90.gpg
