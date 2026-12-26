@@ -1,22 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8396370c5e35c889bc61a154591f26ba5e0417818446f6c8d81bf2e661eced99
+%global source0_hash d8105a3d0c978c64f51fdef7c3c15c45b1a1122f67e818c2ebf35ffd5f262a8d
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Summary:         A library for handling different graphics file formats
 Name:            netpbm
-Version:         11.14
+Version:         11.16.10
 Release:         %{autorelease}
 License:         BSD-3-Clause AND GPL-2.0-only AND LGPL-2.1-or-later AND GPL-3.0-or-later AND IJG AND MIT AND NTP AND PostgreSQL AND LicenseRef-MIT-CRL-Xim AND LicenseRef-Public-Domain
 URL: http://netpbm.sourceforge.net/
-Source0:         netpbm-%{version}.tar.xz
-Patch1:          netpbm-security-code.patch
+Source0:         https://distfiles.gentoo.org/pub/dev/ceamac@gentoo.org/media-libs/netpbm/netpbm-%{version}.tar.xz
 Patch2:          netpbm-ppmfadeusage.patch
 Patch3:          netpbm-CVE-2017-2587.patch
-Patch4:          netpbm-python3.patch
 Patch5:          netpbm-time.patch
 Patch6:          netpbm-gcc4.patch
 Patch7:          netpbm-bmptopnm.patch
@@ -24,14 +22,9 @@ Patch8:          netpbm-CAN-2005-2471.patch
 Patch9:          netpbm-xwdfix.patch
 Patch10:         netpbm-multilib.patch
 Patch11:         netpbm-glibc.patch
-Patch12:         netpbm-docfix.patch
 Patch13:         netpbm-pamtojpeg2k.patch
-Patch14:         netpbm-manfix.patch
-Patch15:         netpbm-jasper.patch
 Patch16:         netpbm-libdir-so.patch
-Patch17:         netpbm-c99.patch
 Patch18:         netpbm-shlib-ldflags.patch
-Patch19:         netpbm-remove-pgmtexture.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
