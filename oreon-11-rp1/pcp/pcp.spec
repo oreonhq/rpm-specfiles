@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 2026f6abf7adf927cf24a416d93381b740a3f0668c82af2d645af7d958db9c3a
+%global source0_hash a95089dbf82c9621e09ba832d5acd481a170422ca57b6394d50914782b91222a
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:    pcp
-Version: 7.2.2
+Version: 7.2.4
 Release: 1%{?dist}
 Summary: System-level performance monitoring and performance management
 License: GPL-2.0-or-later AND LGPL-2.1-or-later AND CC-BY-3.0
@@ -16,7 +16,6 @@ URL:     https://pcp.io
 Source0: https://github.com/performancecopilot/pcp/archive/refs/tags/%{version}.tar.gz
 ExcludeArch: %{ix86}
 
-Patch1: pcp-libbpf.patch
 Patch2: pcp-bpftool.patch
 Patch3: pcp-getdomainname-export.patch
 Patch4: pcp-qt-includes.patch
