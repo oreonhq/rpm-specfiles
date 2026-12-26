@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5ba807e38a6bcb7c3c96a166485e270c5017aaa6b166f0440dc4b2badf6e6167
+%global source0_hash 963130f248a8282fc5caa3cb65b1dada8cd6092229b08976839a24c9ee5a5f74
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -20,8 +20,8 @@
 
 Name:           ImageMagick
 Epoch:          1
-Version:        7.1.2.36
-Release:        2%{?dist}
+Version:        7.1.2.39
+Release:        1%{?dist}
 Summary:        An X application for displaying and manipulating images
 
 %global VER %(foo=%{version}; echo ${foo:0:5})
