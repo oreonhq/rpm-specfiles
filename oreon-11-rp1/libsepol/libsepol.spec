@@ -1,18 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 79f3d2c88f44b7eb5cf54d9792e03232297e17f97a179163f2750099a00f164d
+%global source0_hash cbbbf484ae5f1f8c7ece2b044bf0122e9502684eb4a061f52a8ca2b49e402e63
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 Summary: SELinux binary policy manipulation library
 Name: libsepol
-Version:        3.11
+Version:        3.12.1
 Release:        1%{?dist}
 License: LGPL-2.1-or-later
-Source0:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/libsepol-%{version}.tar.gz
-Source1:        libsepol-3.11.tar.gz.asc
+Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/libsepol-%{version}.tar.gz
+Source1:        libsepol-3.12.1.tar.gz.asc
 Source2:        bachradsusi.gpg
 URL: https://github.com/SELinuxProject/selinux/wiki
 # $ cd selinux
