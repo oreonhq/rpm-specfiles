@@ -9,7 +9,7 @@
 
 Name:           root-protection
 Version:        2.2.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Universal backup, restore, and root protection for Oreon Linux
 License:        GPL-3.0-only
 URL:            https://oreonhq.com
@@ -75,7 +75,11 @@ systemctl enable root-protection-initramfs.service >/dev/null 2>&1 || true
 systemctl start --no-block root-protection-initramfs.service >/dev/null 2>&1 || true
 if [ -x /usr/bin/root-protection ]; then
   /usr/bin/root-protection set general.enabled=true >/dev/null 2>&1 || true
-  /usr/bin/root-protection enable >/dev/null 2>&1 || true
+  if [ -d /run/systemd/system ] && [ -x /usr/bin/systemd-run ]; then
+    /usr/bin/systemd-run --no-block --collect --quiet --property=Nice=10 --property=IOSchedulingClass=best-effort --property=IOSchedulingPriority=7 /usr/bin/root-protection enable >/dev/null 2>&1 || true
+  else
+    /usr/bin/root-protection enable >/dev/null 2>&1 || true
+  fi
 fi
 if [ -x /usr/libexec/root-protection/fix-grub-layout ]; then
   /usr/libexec/root-protection/fix-grub-layout >/dev/null 2>&1 || true
