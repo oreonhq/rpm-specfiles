@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 47653e376554adbb617d2f1da15394b6a163264e2410c2bff3581347a14890e3
+%global source0_hash 84b1493efe967e85070c69e78b04dc55edc5c5718f9d6b77929762cb2abed278
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,7 +10,7 @@
 %bcond_with check
 
 Name:           ragel
-Version:        6.11
+Version:        7.0.4
 Release:        1%{?dist}
 Summary:        Finite state machine compiler
 License:        GPL-2.0-or-later
@@ -24,6 +24,7 @@ BuildRequires:  automake
 BuildRequires:  autoconf
 BuildRequires:  libtool
 BuildRequires:  make
+BuildRequires:  colm-devel
 
 %description
 Ragel compiles executable finite state machines from regular languages.
@@ -33,21 +34,22 @@ Ragel compiles executable finite state machines from regular languages.
 %autosetup -p1
 
 %build
-export CXXFLAGS="%{optflags} -std=gnu++98"
 %configure
 %make_build
 
 %install
 %make_install
+rm -f %{buildroot}%{_libdir}/*.la %{buildroot}%{_libdir}/*.a
 install -D -p -m 644 ragel.vim %{buildroot}%{_datadir}/vim/vimfiles/syntax/ragel.vim
 
 %check
-ragel/ragel -v
+src/ragel -v
 
 %files
 %license COPYING
-%doc README ChangeLog CREDITS
+%doc README
 %{_bindir}/ragel
+%{_libdir}/libragel.so*
 %{_mandir}/man1/ragel.1*
 %{_datadir}/vim/vimfiles/syntax/ragel.vim
 
