@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash eac15b82b5ba5ed0648af580221eb74657394f7fe768e966d9e9ebb27435429f
+%global source0_hash 3b744c991c2ae9ba80e09a8b73cdbbfe50ef01fa396303757aefe07ccf600d9a
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libmpdclient
-Version:        2.22
+Version:        2.28
 Release:        1%{?dist}
 Summary:        Client library for the Music Player Daemon
 License:        BSD-2-Clause AND BSD-3-Clause
