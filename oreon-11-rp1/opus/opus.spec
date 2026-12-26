@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b7637334527201fdfd6dd6a02e67aceffb0e5e60155bbd89175647a80301c92c
+%global source0_hash 6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
 %global source1_hash 41caac5240a4a22661efd0031d5b7aee48f3c0bde3b2cdcee8165932e485f98c
 %global source2_hash 86abdb8c0fa1b0b6e1b9c1f324163ca152a8d2d9debd10461da3d56438489ecd
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -11,7 +11,7 @@
 %bcond_with mingw
 
 Name:     opus
-Version:  1.6
+Version:  1.6.1
 Release:        %{autorelease}
 Summary:  An audio codec for use in low-delay speech and audio communication
 License:  BSD-3-Clause AND BSD-2-Clause
