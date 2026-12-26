@@ -12,7 +12,7 @@
 %global with_radeonsi 1
 %global with_spirv_tools 1
 %global with_vmware 1
-%global with_vulkan_hw 0
+%global with_vulkan_hw 1
 %global with_r300 1
 %global with_r600 1
 %global with_opencl 0
@@ -125,7 +125,7 @@
 Name:           mesa
 Summary:        Mesa graphics libraries
 Version:        26.2.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        MIT AND BSD-3-Clause AND SGI-B-2.0
 URL:            https://mesa3d.org
 
@@ -133,6 +133,15 @@ URL:            https://mesa3d.org
 
 Source0:        https://archive.mesa3d.org/mesa-%{ver}.tar.xz
 Source1:        Mesa-MLAA-License-Clarification-Email.txt
+
+%if 0%{?with_nvk}
+Source10:       https://static.crates.io/crates/paste/1.0.14/download#/paste-1.0.14.tar.gz
+Source11:       https://static.crates.io/crates/proc-macro2/1.0.86/download#/proc-macro2-1.0.86.tar.gz
+Source12:       https://static.crates.io/crates/quote/1.0.35/download#/quote-1.0.35.tar.gz
+Source13:       https://static.crates.io/crates/rustc-hash/2.1.1/download#/rustc-hash-2.1.1.tar.gz
+Source14:       https://static.crates.io/crates/syn/2.0.87/download#/syn-2.0.87.tar.gz
+Source15:       https://static.crates.io/crates/unicode-ident/1.0.12/download#/unicode-ident-1.0.12.tar.gz
+%endif
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  meson >= 1.3.0
@@ -198,8 +207,8 @@ BuildRequires:  xtensor-devel
 BuildRequires:  clang-devel
 BuildRequires:  pkgconfig(LLVMSPIRVLib)
 %endif
-%if 0%{?with_opencl} || 0%{?with_nvk} || 0%{?with_asahi} || 0%{?with_panfrost}
-BuildRequires:  pkgconfig(libclc)
+%if 0%{?with_opencl}
+BuildRequires:  libclc
 %endif
 %if 0%{?with_opencl} || 0%{?with_nvk}
 BuildRequires:  bindgen
@@ -319,7 +328,7 @@ Provides:       libgbm-devel%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 %package libOpenCL
 Summary:        Mesa OpenCL runtime library
 Requires:       (ocl-icd%{?_isa} or OpenCL-ICD-Loader%{?_isa})
-Requires:       libclc22%{?_isa}
+Requires:       libclc-spirv%{?_isa}
 Requires:       %{name}-libgbm%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       opencl-filesystem
 
@@ -368,6 +377,16 @@ The drivers with support for the Vulkan API.
 cp %{SOURCE1} docs/
 
 %if 0%{?with_nvk}
+mkdir subprojects/packagecache/
+tar -xf %{SOURCE10} -C subprojects/packagecache/
+tar -xf %{SOURCE11} -C subprojects/packagecache/
+tar -xf %{SOURCE12} -C subprojects/packagecache/
+tar -xf %{SOURCE13} -C subprojects/packagecache/
+tar -xf %{SOURCE14} -C subprojects/packagecache/
+tar -xf %{SOURCE15} -C subprojects/packagecache/
+for d in subprojects/packagecache/*-*; do
+    echo '{"files":{}}' > $d/.cargo-checksum.json
+done
 cat > Cargo.toml <<_EOF
 [package]
 name = "mesa"
@@ -383,19 +402,13 @@ paste = "$(grep ^directory subprojects/paste*.wrap | sed 's|.*-||')"
 syn = { version = "$(grep ^directory subprojects/syn*.wrap | sed 's|.*-||')", features = ["clone-impls"] }
 rustc-hash = "$(grep ^directory subprojects/rustc-hash*.wrap | sed 's|.*-||')"
 _EOF
-%cargo_prep
-
-%generate_buildrequires
-%cargo_generate_buildrequires
+%cargo_prep -v subprojects/packagecache
 %endif
 
 
 %build
 export RUSTFLAGS="%build_rustflags"
-
 %if 0%{?with_nvk}
-export MESON_PACKAGE_CACHE_DIR="%{cargo_registry}/"
-
 rewrite_wrap_file() {
   sed -e "/source.*/d" -e "s/^directory = ${1}-.*/directory = $(basename ${MESON_PACKAGE_CACHE_DIR:-subprojects/packagecache}/${1}-*)/" -i subprojects/${1}*.wrap
 }

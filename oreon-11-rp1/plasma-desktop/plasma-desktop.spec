@@ -9,7 +9,7 @@
 
 Name:           plasma-desktop
 Version:        6.8.3
-Release:        4%{?dist}
+Release:        6%{?dist}
 Summary:        KDE Plasma Desktop
 License:        GPL-2.0-only AND LGPL-2.1-only
 URL:            https://invent.kde.org/plasma/plasma-desktop
@@ -85,6 +85,9 @@ Requires:       kde-cli-tools
 Requires:       fonts-hack-ttf
 Requires:       fonts-noto
 Requires:       fonts-noto-emoji-ttf
+Requires:       bluez
+Requires:       bluedevil
+Requires:       xdg-user-dirs
 
 %description
 The Plasma Desktop workspace, shell, and configuration modules.

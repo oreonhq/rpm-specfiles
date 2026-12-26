@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global commit ed331c0b920fe1cd2600275b6c90c7939626e8ca
-%global source0_hash f4b26cd14ca5b8391192170dcc302e445bd03feb560a6c9c4ca33d504e3e86f6
+%global source0_hash 9621e6acc5f70632befb839d4235ec3164dc854757648754f1b6c85e9cc9b1d1
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           root-protection
-Version:        2.1.0
-Release:        1%{?dist}
+Version:        2.2.0
+Release:        2%{?dist}
 Summary:        Universal backup, restore, and root protection for Oreon Linux
 License:        GPL-3.0-only
 URL:            https://oreonhq.com
@@ -47,7 +47,7 @@ snapshots. Protect root without making it immutable.
 
 %prep
 %oreon_sha256
-%autosetup -n %{name}
+%autosetup -n %{name}-%{version}
 
 %build
 %cmake -DORP_BUILD_GUI=ON -DORP_BUILD_TESTS=OFF
@@ -75,7 +75,11 @@ systemctl enable root-protection-initramfs.service >/dev/null 2>&1 || true
 systemctl start --no-block root-protection-initramfs.service >/dev/null 2>&1 || true
 if [ -x /usr/bin/root-protection ]; then
   /usr/bin/root-protection set general.enabled=true >/dev/null 2>&1 || true
-  /usr/bin/root-protection enable >/dev/null 2>&1 || true
+  if [ -d /run/systemd/system ] && [ -x /usr/bin/systemd-run ]; then
+    /usr/bin/systemd-run --no-block --collect --quiet --property=Nice=10 --property=IOSchedulingClass=best-effort --property=IOSchedulingPriority=7 /usr/bin/root-protection enable >/dev/null 2>&1 || true
+  else
+    /usr/bin/root-protection enable >/dev/null 2>&1 || true
+  fi
 fi
 if [ -x /usr/libexec/root-protection/fix-grub-layout ]; then
   /usr/libexec/root-protection/fix-grub-layout >/dev/null 2>&1 || true

@@ -6,7 +6,7 @@
 %oreon_bootstrap
 
 Name:           orbscli
-Version:        1.0.5
+Version:        1.0.7
 Release:        1%{?dist}
 Summary:        Oreon Build Service Command Line Interface
 License:        GPL-3.0-or-later
@@ -29,6 +29,8 @@ Requires:       python3dist(click) >= 8.1
 Requires:       python3dist(httpx) >= 0.26
 Requires:       python3dist(packaging)
 Requires:       git
+Requires:       patch
+Requires:       rpmdevtools
 
 %description
 Interacts with Oreon Build Service and helps with maintenance.

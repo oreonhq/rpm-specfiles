@@ -9,11 +9,12 @@
 
 Name: PackageKit
 Version: 1.4.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Package management service
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
 URL: https://github.com/PackageKit/PackageKit
 Source0: https://github.com/PackageKit/PackageKit/archive/refs/tags/v%{version}.tar.gz
+Patch0: 0001-polkit-allow-admin-package-management.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
@@ -41,6 +42,7 @@ BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(vapigen)
 
 Requires: libdnf5-plugin-appstream%{?_isa}
+Requires: polkit
 
 %description
 Package management service
