@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9e1dcd513e28fac99e7b47fec38ce4f1969a9a9693b80619e9009286e2d0d584
+%global source0_hash 16e797f1f03e17847156f897a5818aed80a68d567480e96350ab7e696af84ad8
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
 
 Name:           runc
-Version:        1.4.2
+Version:        1.6.1
 Release:        1%{?dist}
 Summary:        CLI tool for spawning and running OCI containers
 License:        Apache-2.0
