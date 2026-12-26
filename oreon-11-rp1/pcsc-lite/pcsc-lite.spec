@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 23b1c644ab4f13269d3a9ff26734f473f622deff6ed60492171a9a25f603f078
-%global source1_hash 3514d024fdc7ac6847329ace20c934917354b7663314e60084c9011b2c6ca797
+%global source0_hash 388142b5908763afacbe8fff25f50f025c30a45697e1314e0a113f2e7e6eee4d
+%global source1_hash 1c772cda5dd7d322b5b3094a3143fe007095f7d8e395f101b89222aaad434eaa
 %global source2_hash 204e5824015b70baa1da46a58aa3b2be53e67e03848e180006c82edca387c6da
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -17,7 +17,7 @@
 %endif
 
 Name:           pcsc-lite
-Version:        2.5.4
+Version:        2.5.5
 Release:        1%{?dist}
 Summary:        PC/SC Lite smart card framework and applications
 
