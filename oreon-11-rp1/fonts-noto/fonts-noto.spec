@@ -7,7 +7,7 @@
 
 Name:           fonts-noto
 Version:        2026.10.01
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Google Noto fonts
 License:        OFL-1.1
 URL:            https://github.com/notofonts/notofonts.github.io
@@ -21,6 +21,8 @@ BuildRequires:  oreon-rpm-macros
 BuildRequires:  fonts-srpm-macros
 BuildRequires:  unzip
 Requires:       fontconfig
+Provides:       google-noto-sans-fonts = %{version}-%{release}
+Provides:       google-noto-serif-fonts = %{version}-%{release}
 
 %description
 Google Noto TrueType font families.
