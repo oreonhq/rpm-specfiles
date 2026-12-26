@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d900f175e39fbc0dfd8632f7c70606e10f79903ee4171d199aa777dfa3a396e2
+%global source0_hash dc86cc0ce71cc76f8b9bdab1dbdab4c2d3ca467444d483f4135fe4e7ee9e7dec
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: upower
-Version: 1.91.5
+Version: 1.91.6
 Release: 1%{?dist}
 Summary: Power management service
 License: GPL-2.0-or-later
