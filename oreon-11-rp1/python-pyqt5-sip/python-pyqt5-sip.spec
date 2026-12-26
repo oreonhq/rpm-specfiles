@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b94f0c7cf8f6335adb90aab1981756c94e1250854dbcc209271ba8c058c4ddbb
+%global source0_hash c62db22bf7ef3a82e196f01276e103523128b3ebbd5c8240811cb4bc4d609aee
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -13,7 +13,7 @@
 %global _sip_api %{_sip_api_major}.%{_sip_api_minor}
 
 Name:           python-%{pkg_name}
-Version:        12.20.1
+Version:        12.20.2
 Release:        1%{?dist}
 Summary:        The sip module support for PyQt5
 License:        BSD-2-Clause
