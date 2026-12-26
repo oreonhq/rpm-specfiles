@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 912afa237510ae542a7733998eb18a12bcda35ab6729c8e2ddb43e8d0ebab007
-%global source1_hash c4c2b6f9f39a62146c5c52e52ce8843086bc6373c7e8a1b2ce0f80bcbe734913
+%global source0_hash 26e4cfaaf37ef924b453079fcc08ef5deb612caf6579b11fe29ebedd6f60d93d
+%global source1_hash 7380d49d7e68da17315d032349a18afbcc9c633cd22842267bbaade237ebdaa0
 %global source2_hash e88528311b8fc3c0acb520ac6c46f598a44b777239c75078827e02ed388b88e6
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -11,7 +11,7 @@
 %global source2_key_fpr 9147A339719518EE9011BCB54793916113084025
 
 Name:            libtalloc
-Version:         2.5.0
+Version:         2.6.0
 Release:         1%{?dist}
 Summary:         The talloc library
 License:         LGPL-3.0-or-later
@@ -20,7 +20,6 @@ URL:             https://talloc.samba.org/
 Source0:        https://www.samba.org/ftp/talloc/talloc-%{version}.tar.gz
 Source1:        https://www.samba.org/ftp/talloc/talloc-%{version}.tar.asc
 Source2:        talloc.keyring
-Patch0:         talloc-2.5.0-lld-version-script.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: make
