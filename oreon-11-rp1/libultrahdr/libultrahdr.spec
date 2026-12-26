@@ -1,22 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 2114acffc98c7abe5a7162e4cc6eb089f87bdfb7e4b330d91f24ac0375aa3c6f
+%global source0_hash aa8d193bb887c348c419780511dd03b374f4e07af8812b6d3f80c8537cf1ef2c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global gitdate       20251202
-%global commit        8cbc983d2f6c2171af5cbcdb8801102f83fe92ab
-%global short_commit  %(c="%{commit}"; echo ${c:0:7})
 
 Name:           libultrahdr
-Version:        1.4.0^%{gitdate}git%{short_commit}
+Version:        2.0.2
 Release:        %{autorelease}
 Summary:        Reference codec for the Ultra HDR format
 License:        Apache-2.0 AND BSD-3-Clause
 URL:            https://github.com/google/libultrahdr
-Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
+Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch1:         remove-platform-and-architecture-detection-logic.patch
 Patch2:         use-system-gtest.patch
 
