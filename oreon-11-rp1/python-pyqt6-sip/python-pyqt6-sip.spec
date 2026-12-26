@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 2cd55f575cde208c398d6cfdecc5a13394ed2afb54226210c50e3a6df7c3a997
+%global source0_hash a71f0dee08c8a89399bb7c1573de04a54a8c72eeef14cc21385b8a3c11976efa
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -13,7 +13,7 @@
 %global _sip_api %{_sip_api_major}.%{_sip_api_minor}
 
 Name:           python-%{pkg_name}
-Version:        13.13.0
+Version:        13.13.2
 Release:        %{autorelease}
 Summary:        The sip module support for PyQt6
 
