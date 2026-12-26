@@ -8,7 +8,7 @@
 
 Name: python3-werkzeug
 Version: 3.1.9
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: The comprehensive WSGI web application library
 License: BSD-3-Clause
 URL: https://pypi.org/project/werkzeug/
@@ -22,6 +22,7 @@ BuildRequires: python3-build
 BuildRequires: python3-installer
 BuildRequires: python3-flit-core
 BuildRequires: python3-markupsafe
+Provides: python3dist(werkzeug) = %{version}
 Requires: python3
 Requires: python3-markupsafe
 
