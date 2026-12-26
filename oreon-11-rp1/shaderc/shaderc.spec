@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b0f73c2f50df5f24e78fae6d04f1e95131c65ea3ea13fd8998a317a5d632a51f
+%global source0_hash bd9da3e86f6b36d3ad38daf8571066324fb424e112bf24de137617b0688992cd
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global glslang_version b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc
+%global glslang_version a990be083b48bd2357fe0c2db553ca92ac125494
 
 Name:           shaderc
-Version:        2026.4
+Version:        2026.5
 Release:        %{autorelease}
 Summary:        Collection of tools, libraries, and tests for Vulkan shader compilation
 
