@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d7a146d2917eb8b5cc95276dbf0e3d03c7464d2b19c1675357857c989301dbb4
+%global source0_hash 772ce7a97c07c2db4c957c93af7ab4dff4bd3037772836b6afbcd0974023b3d6
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 
 Summary:        GUI toolkit for Tcl
 Name:           tk
-Version:        9.0.4
+Version:        9.1.0
 %global major %(echo %{version} | cut -d. -f1-2)
 Release:        1%{?dist}
 License:        TCL
