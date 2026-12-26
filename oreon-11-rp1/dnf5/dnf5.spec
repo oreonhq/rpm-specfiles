@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 09f279af798d01073873affb61d7d0ed999f0297e6491b7ffb84c6d755680292
+%global source0_hash fd40a9bbdea78c098735944b1bb91336be0af87f8cca46042de4beb683ef178d
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -67,7 +67,7 @@
 %endif
 
 Name:           dnf5
-Version:        5.4.8.0
+Version:        5.4.10.0
 Release:        1%{?dist}
 Summary:        Command-line package manager
 License:        GPL-2.0-or-later
