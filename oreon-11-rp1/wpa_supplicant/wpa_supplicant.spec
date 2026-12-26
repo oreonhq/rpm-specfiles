@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 08e23937e16d0155e55cab2b51f51fbe10d80a1aa91c4e15442645059b737ef6
+%global source0_hash 69355cba5418b1beefbb0ab1dee8516ad863b19abab942b22535b6cd113012c5
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -12,7 +12,7 @@
 Summary: WPA/WPA2/IEEE 802.1X Supplicant
 Name: wpa_supplicant
 Epoch: 1
-Version: 2.12
+Version: 2.12.2
 Release: 1%{?dist}
 License: BSD-3-Clause
 Source0:        https://w1.fi/releases/%{name}-%{version}.tar.gz
