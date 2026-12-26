@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ce50fc533ac02f489a2b183a0c156672c376ecb2091b1127bc7efba2975fff27
+%global source0_hash 98b2b03bdd951e643512e34d3da528c1a7af85d4d2fead61512c3f5a89a3b944
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -15,7 +15,7 @@
 %bcond pytest_localserver %[ %{undefined el10} && %{undefined el9} ]
 
 Name:           python-google-auth
-Version:        2.59.1
+Version:        2.63.7
 Release:        1%{?dist}
 Epoch:          1
 Summary:        Google Authentication Library
