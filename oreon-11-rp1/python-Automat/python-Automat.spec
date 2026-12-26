@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b34227cf63f6325b8ad2399ede780675083e439b20c323d376373d8ee6306d88
+%global source0_hash 0017591a5477066e90d26b0e696ddc143baafd87b588cfac8100bc6be9634de0
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@ Automat is a library for concise, idiomatic Python expression of finite-state
 automata (particularly deterministic finite-state transducers).}
 
 Name:           python-%{srcname}
-Version:        24.8.1
+Version:        25.4.16
 Release:        %{autorelease}
 Summary:        Self-service finite-state machines for the programmer on the go
 
