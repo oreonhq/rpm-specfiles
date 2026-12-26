@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ec54e6b2d163daf5288cab20ccc7043823dc0e2a3fa431eb2499d7945fa820bb
+%global source0_hash 8f18f37ea125fc27e0bf5db7f7c8cc05f936a50de184b5297eabbe52a5bd966e
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma-keyboard
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Plasma on-screen keyboard
 License:        GPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/plasma-keyboard
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
