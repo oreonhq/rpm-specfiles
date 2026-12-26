@@ -1,20 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 77b6bc606fe0c2b25ef0dd4c400ed508c12fda82dd4420eba3f9e00ce64206c4
-%global source1_hash fafb4fd202d113992c009d46e6358e70076167e62a5baeb377fe813033a2655e
+%global source0_hash 5f79886f95fbca86b16cae5a1a639e0316ab9a5cce7a26cab479310ac7d57f30
+%global source1_hash 188f7dce0c5d1392252a50eb49ab878852a367029c0d78af4129c99584b19a5c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global commit0 6fe718c31a45fe25151362a72ef041c3a1047cbd
+%global commit0 7bb4d0f409b4f8087e1a978f67f508d6fe9f2e7f
 %global date 20260512
 %global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
-%global cl_hpp_ver 2026.05.29
+%global cl_hpp_ver 2026.12.21
 
 Name:           opencl-headers
 Version:        3.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        OpenCL (Open Computing Language) header files
 
 License:        Apache-2.0
