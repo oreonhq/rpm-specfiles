@@ -1,23 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash de7106b6bfaf495d6865c7dd7ac6ca1381bd12e0d81405ea81e7f2167263d932
+%global source0_hash 3302109c93b7befbffa3cfe8bceb4355f19dea0ee7dcb5f33710b1648bf6645c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           jbigkit
-Version:        2.1
+Version:        2.2
 Release:        1%{?dist}
 Summary:        JBIG1 lossless image compression tools
 
 License:        GPL-2.0-or-later
 URL:            http://www.cl.cam.ac.uk/~mgk25/jbigkit/
 Source0:        http://www.cl.cam.ac.uk/~mgk25/download/jbigkit-%{version}.tar.gz
-Patch0:         jbigkit-2.1-shlib.patch
-Patch1:         jbigkit-2.0-warnings.patch
-Patch2:         jbigkit-ldflags.patch
-Patch3:         jbigkit-covscan.patch
+Patch0:         jbigkit-2.2-shared_lib.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -58,7 +55,7 @@ formats.
 
 %prep
 %oreon_sha256
-%autosetup -n jbigkit-2.1 -S git
+%autosetup -n jbigkit-%{version} -S git
 
 %build
 %set_build_flags
@@ -98,8 +95,8 @@ make test CC="%{__cc}" CFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}"
 %license COPYING
 
 %files libs
-%{_libdir}/libjbig.so.2.1
-%{_libdir}/libjbig85.so.2.1
+%{_libdir}/libjbig.so.%{version}
+%{_libdir}/libjbig85.so.%{version}
 %doc ANNOUNCE TODO CHANGES
 %license COPYING
 
