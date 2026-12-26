@@ -1,22 +1,21 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 2624f967068427edc94f3979edae3571bb077063f5bc231f737776da527bf467
+%global source0_hash 2c47e781e9c51962bb4b37e5f016aa975f39be016d880878c5778215a737e551
 
 %bcond blake3 1
 %bcond stemming 0
 
 Summary: Utilities to generate, maintain and access the AppStream database
 Name: appstream
-Version: 1.1.3
-Release: 5%{?dist}
+Version: 1.2.4
+Release: 1%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
 URL: https://github.com/ximion/appstream
 Source0: https://www.freedesktop.org/software/appstream/releases/AppStream-%{version}.tar.xz
 Source1: AppStream-%{version}.tar.xz.asc
 # Matthias Klumpp release key
 Source2: gpgkey-D33A3F0CA16B0ACC51A60738494C8A5FBF4DECEB.gpg
-Patch0: appstream-1.1.3-fontconfig-orthography.patch
 
 BuildRequires: oreon-rpm-macros >= 1-24
 BuildRequires: cmake
