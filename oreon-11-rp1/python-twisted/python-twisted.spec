@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 582b295218032f3d76745a1c1cee4937bb419318516a5b8d848be8dfc5767684
+%global source0_hash ae51308119307016aa68f418a46408b3adc4459aa2211e3aafcdb3a3677c6543
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@ It contains a web server, numerous chat clients, chat servers, mail servers
 and more.}
 
 Name:           python-%{srcname}
-Version:        26.4.0
+Version:        26.10.0
 Release:        %{autorelease}
 Summary:        Twisted is a networking engine written in Python
 
@@ -24,9 +24,8 @@ License:        MIT
 URL:            http://twistedmatrix.com/
 VCS:            https://github.com/twisted/twisted
 Source0:        %vcs/archive/%{srcname}-%{version}/%{srcname}-%{version}.tar.gz
-Patch:          python-twisted-26.4.0-disable-tests.patch
+Patch:          python-twisted-26.10.0-disable-tests.patch
 Patch:          0001-Fix-Python-3.15-compatibility-issues.patch
-Patch:          0002-Replace-OpenSSL-crypto-X509Req-with-pyca-cryptography-CSR.patch
 
 BuildArch:      noarch
 
