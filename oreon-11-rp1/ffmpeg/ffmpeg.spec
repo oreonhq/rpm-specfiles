@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+%global source0_hash 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
 %global source20_hash d831ced769261fbedb11458be9def56a19039ddba20f72f280aeaa5703f9de64
 %global source21_hash 27ac5df4666f3a91cf8304065f988d50d5a229e560b038b4cb780f6cc69fd047
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -80,7 +80,7 @@
 Name:           ffmpeg
 %global pkg_name %{name}%{?pkg_suffix}
 
-Version:        9.0.2
+Version:        9.1
 Release:        1%{?dist}
 Summary:        A complete solution to record, convert and stream audio and video
 License:        GPL-3.0-or-later
