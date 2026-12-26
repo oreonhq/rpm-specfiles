@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 73501d76471781d1205c6f8e094cadbe9d65443de34246a218a1a802771a9d45
+%global source0_hash a98c73fd3b958110c092a69094d87992bcb72a420d14ad778993d5727c0cdfd4
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           qqc2-breeze-style
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Breeze-inspired style for Qt Quick Controls 2
 License:        LGPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/qqc2-breeze-style
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
