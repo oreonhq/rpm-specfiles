@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global commit ed331c0b920fe1cd2600275b6c90c7939626e8ca
-%global source0_hash 9621e6acc5f70632befb839d4235ec3164dc854757648754f1b6c85e9cc9b1d1
+%global source0_hash ba6b632079eaa837fc28446263278ea6a13997d24d91bd7fdbe82d7b4f613b48
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           root-protection
-Version:        2.2.0
-Release:        2%{?dist}
+Version:        2.2.1
+Release:        1%{?dist}
 Summary:        Universal backup, restore, and root protection for Oreon Linux
 License:        GPL-3.0-only
 URL:            https://oreonhq.com
