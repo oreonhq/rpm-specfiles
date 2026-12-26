@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 24a0b7d8079a2dbbc90753c0d8bc812040d052acce2302e69a97c5d873b313b8
+%global source0_hash b736c311057f2b426eb465d4e7867da4eb4e76d69be27f45bfa359189f97c0b0
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -18,8 +18,8 @@
 %define _lto_cflags %{nil}
 
 Name:           DirectX-Headers
-Version:        1.619.5
-Release:        2%{?dist}
+Version:        1.721.2
+Release:        1%{?dist}
 Summary:        Official Direct3D 12 headers
 
 License:        MIT
