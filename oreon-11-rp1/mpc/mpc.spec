@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 382959c3bfa2765b5346232438650491b822a16607ff5699178aa1386e3878d4
+%global source0_hash 5994b855611f1dcd40f91791a2c3e29214d77e5726bc57625eea4e68aa774c88
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 Name:             mpc
 Summary:          Command-line client for MPD
-Version:        0.35
+Version:        0.36
 Release:        1%{?dist}
 
 License:          GPL-2.0-or-later
