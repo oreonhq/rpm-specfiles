@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4c5815ba910cabf26df08d449ca2909daf4538c9899aa7f7fadc61229d3488a9
+%global source0_hash 46f0067bccd7be2c28f88b8bca775172b9e52fb6fc1280b44ca8bb831433fef9
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           pkcs11-helper
-Version:        1.30.0
-Release:        2%{?dist}
+Version:        1.31.0
+Release:        1%{?dist}
 Summary:        Helper library for multiple PKCS#11 providers
 License:        GPL-2.0-only OR BSD-3-Clause
 URL:            https://github.com/OpenSC/pkcs11-helper
