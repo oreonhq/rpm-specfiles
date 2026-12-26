@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7f4a9daa7bc050d8350ee4d5feb207121e31988de0c9883478d9fbde55bed927
+%global source0_hash 538b1c48faa05aa0c2d5775c95e39399963f7f76e4109396302aa49ef9414b95
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libkexiv2
-Version:        26.08.3
+Version:        26.12.0
 Release:        1%{?dist}
 Summary:        KDE wrapper around exiv2
 License:        GPL-2.0-or-later
 URL:            https://invent.kde.org/graphics/libkexiv2
-Source0:        https://download.kde.org/stable/release-service/26.08.3/src/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/release-service/26.12.0/src/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
