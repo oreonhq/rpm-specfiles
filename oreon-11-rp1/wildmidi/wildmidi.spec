@@ -1,22 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 2164396d5fe80153fd2af9764fcd991883d06fbf1fdfd96efbc99eed21ed1a2f
+%global source0_hash 7a8e1948419ab53bca5f4e1c39f8e52ec1f9159fa77021d576b9abb6d6e452a6
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           wildmidi
-Version:        0.5.0
+Version:        0.5.2
 Release:        1%{?dist}
 Summary:        Softsynth midi player
 License:        GPL-3.0-or-later
 URL:            https://github.com/Mindwerks/wildmidi
 Source0:        https://github.com/Mindwerks/%{name}/archive/%{name}-%{version}.tar.gz
 
-Patch0:         293.patch
 
-Patch1:         294.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
