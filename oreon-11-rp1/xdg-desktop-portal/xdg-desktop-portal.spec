@@ -1,10 +1,10 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d4879ddb3d65ff1a8f19187497e6f13dc5d267bcac404a5d501218be355753d3
+%global source0_hash f2e13b816eccca84d3986fc4cd7fd64234fdd2a2d13b45f76e6ccde30a257473
 
 Name: xdg-desktop-portal
-Version: 1.22.1
+Version: 1.22.2
 Release: 1%{?dist}
 Summary: Desktop integration portal for sandboxed applications
 License: LGPL-2.1-or-later
