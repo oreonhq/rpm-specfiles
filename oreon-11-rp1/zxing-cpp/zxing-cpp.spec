@@ -56,9 +56,7 @@ sed -r -i '/cmake/d' wrappers/python/pyproject.toml
 sed -i 's/pybind11\[global\]/pybind11/' wrappers/python/pyproject.toml
 
 %generate_buildrequires
-pushd wrappers/python &>/dev/null
-%pyproject_buildrequires -r
-popd &>/dev/null
+%pyproject_buildrequires -d wrappers/python -r
 
 %build
 %cmake \
