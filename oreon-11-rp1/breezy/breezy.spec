@@ -1,20 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 01932bc4f7e4c15f6b57b208224e78490d3f4af777869aaeb877a965637c8095
-%global source1_hash 6e17bc14313bf3ff12c3cc6008571befd91a7102eac49cd92384712f4c4ead1c
+%global source0_hash 754b07b62046ddd03925ee8b110155a9a55cca20c10c483583676527966c71e4
+%global source1_hash 7ca4cf27e4e1f2debc28f6c7e1fedb0aaf6645af8517ce80a11e9f1d1e6602c6
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: breezy
-Version: 3.3.25
+Version: 3.3.26
 Release: 1%{?dist}
 Summary: Friendly distributed version control system
 License: GPL-2.0-or-later
 URL: https://pypi.org/project/breezy/
-Source0: https://files.pythonhosted.org/packages/e4/31/8b72e0d4588dac3b0c09fb31844bddf51c512be445f733fa55c640c46fa5/breezy-3.3.25.tar.gz
-Source1: breezy-3.3.25-vendor.tar.xz
+Source0: https://files.pythonhosted.org/packages/ab/12/9b9553863e02da1751fca5f84c151c202dc6f7380767c5cf62619313c3aa/breezy-3.3.26.tar.gz
+Source1: https://tarballs.oreonhq.com/breezy-%{version}-vendor.tar.xz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: python3-devel
@@ -53,7 +53,7 @@ Friendly distributed version control system
 %prep
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
-%autosetup -n breezy-3.3.25
+%autosetup -n breezy-%{version}
 tar -xf %{SOURCE1}
 %oreon_cargo_prep vendor
 
