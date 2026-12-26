@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e889ac9c7e8a6bdfc31972bf1f1254b84882cb52931608bada62e8febbf0270b
+%global source0_hash 40ec5f0bab13a217ffae7aab0c450f1f798761e91fb185051b5211925c9da11a
 %global source1_hash fcf578674426bdbde39adf076ce0ff10f0e8c2f88413128096a63f8292414d1e
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,7 +10,7 @@
 %bcond_without static
 
 Name:           sdl12-compat
-Version:        1.2.76
+Version:        1.2.78
 Release:        1%{?dist}
 Summary:        SDL 1.2 runtime compatibility library using SDL 2.0
 License:        Zlib AND (MIT-0 OR Unlicense OR CC0-1.0) AND MIT AND LicenseRef-Oreon-Public-Domain
