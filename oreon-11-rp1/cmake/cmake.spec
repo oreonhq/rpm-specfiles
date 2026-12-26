@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 424352d6133e8455e020da787008e8dc67abb18820af3532572ab35657e49213
+%global source0_hash 643d30d1e939eaf827a9a8c4f1ec3ff67c2f6df9f8b90dc523f2c37eb545a2a7
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -61,8 +61,8 @@ Name:           %{orig_name}%{?name_suffix}
 %global with_bundled_cppdap 1
 %endif
 %bcond test 0
-Version:        4.5.0
-Release:        4%{?dist}
+Version:        4.5.2
+Release:        1%{?dist}
 Summary:        Cross-platform make system
 
 # most sources are BSD
