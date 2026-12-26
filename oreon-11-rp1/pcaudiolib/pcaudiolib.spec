@@ -1,18 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 699a5a347b1e12dc5b122e192e19f4db01621826bf41b9ebefb1cbc63ae2180b
+%global source0_hash 86edb75048eec7fcd8d74f9568f051d50b4781982215095b96ba9c2c9c7c159b
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           pcaudiolib
-Version:        1.1
+Version:        1.3
 Release:        1%{?dist}
 Summary:        Portable C Audio Library
 
 License:        GPL-3.0-or-later
-URL:            https://github.com/rhdunn/pcaudiolib
+URL:            https://github.com/espeak-ng/pcaudiolib
 Source0:        %{url}/archive/%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
