@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 53675e98fa83b48201d24f7bfbcaeaa1b51496b8b19ff969785856bdeb196af3
+%global source0_hash 7e500061eed734c55d74c786998e7562e55b1aaa72a2dff8ce3130b4c5b832d5
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -18,7 +18,7 @@
 
 Summary: Library providing support for "XML Signature" and "XML Encryption" standards
 Name: xmlsec1
-Version: 1.3.11
+Version: 1.3.13
 Release:        %{autorelease}
 Epoch: 1
 License: MIT
