@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 0779bd4f00175ff2f722f9dc43b542bea3bc606ed079e7099fa8a18627c2ddc9
+%global source0_hash eacc03355e911d7b03fbc7ba34a33ea8c7d7f416511cb25d580d6a0a7dcd058b
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -17,7 +17,7 @@
 Name:      %{libname}
 Summary:   Client library for AMQP
 License:   MIT
-Version:   0.18.1
+Version:   0.18.2
 Release:   1%{?dist}
 %forgemeta
 URL:       %{forgeurl}
