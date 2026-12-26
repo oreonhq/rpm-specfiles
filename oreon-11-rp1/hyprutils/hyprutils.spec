@@ -1,16 +1,16 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f8097938eee51ef82db73ff884f5b0780c251ef1a3c3ea28da0c19d2408013db
+%global source0_hash 99003c2402a7be3a1bc0895e2b19cd9d177a5d995e42f649343245a4c49373cb
 %global debug_package %{nil}
 
 Name: hyprutils
-Version: 0.14.4
+Version: 0.14.5
 Release: 1%{?dist}
 Summary: Small C++ library for utilities used across the Hypr ecosystem
 License: BSD-3-Clause
 URL: https://github.com/hyprwm/hyprutils
-Source0: https://github.com/hyprwm/hyprutils/archive/v0.14.4/hyprutils-0.14.4.tar.gz
+Source0: https://github.com/hyprwm/hyprutils/archive/v%{version}/hyprutils-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
