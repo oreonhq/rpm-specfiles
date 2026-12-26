@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b7324cbe86e767b65f26f467ed8b12ad80e124e3ccb89076855c98e43a9eddd4
+%global source0_hash 87336eba53b4acfe917424ab5d500d2b0054d9f5148d35c2273ccf2cfb712f0d
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           nasm
-Version:        3.01
-Release:        4%{?dist}
+Version:        3.02
+Release:        1%{?dist}
 Summary:        The Netwide Assembler
 License:        BSD-2-Clause
 URL:            https://www.nasm.us/
