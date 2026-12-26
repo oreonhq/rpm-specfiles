@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7274daae2ccfac64f79752443ee797d80e550f33beabebd5ed93bcc989a56f53
+%global source0_hash 3f300afcdf28a365760449ddadc41551c6882d4df8ed2afe0ee6622468b66748
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           baloo-widgets
-Version:        26.08.3
+Version:        26.12.0
 Release:        1%{?dist}
 Summary:        KDE Baloo widgets
 License:        LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only)
 URL:            https://community.kde.org/Baloo
-Source0:        https://download.kde.org/stable/release-service/26.08.3/src/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/release-service/26.12.0/src/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
