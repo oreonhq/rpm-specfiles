@@ -79,7 +79,7 @@ BuildRequires: bzip2-devel >= 0.9.0c-2
 BuildRequires: lua-devel >= 5.1
 BuildRequires: lua-rpm-macros
 BuildRequires: libcap-devel
-BuildRequires: libacl-devel%{?_isa}
+BuildRequires: libacl-devel
 %if %{with xz}
 BuildRequires: xz-devel >= 4.999.8
 %endif
