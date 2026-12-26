@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9dcfdf4ca357caa6557c04bf6e215c1ef4784d5711ab246c5400b49863a3f61b
+%global source0_hash 6b0c9598144375f79c1883112abb443e9d665fe3d30bc82d14a425864d0a10c4
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           perl-XS-Parse-Keyword
-Version:        0.51
+Version:        0.52
 Release:        1%{?dist}
 Summary:        XS functions for writing pluggable Perl keywords
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
