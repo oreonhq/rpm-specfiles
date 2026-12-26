@@ -70,10 +70,13 @@ BuildRequires: libselinux-devel
 BuildRequires: libselinux-utils
 BuildRequires: make
 BuildRequires: openssl-devel
+%if %{without bootstrap}
 BuildRequires: strace
+%endif
 BuildRequires: systemd-devel
 BuildRequires: texinfo
 
+%if %{without bootstrap}
 # For gpg verification of source tarball
 BuildRequires: gnupg2
 
@@ -94,6 +97,7 @@ BuildRequires: python3-inotify
 
 # needed by i18n test-cases
 BuildRequires: glibc-all-langpacks
+%endif
 BuildRequires:  oreon-rpm-macros
 
 Requires: %{name}-common = %{version}-%{release}
@@ -141,7 +145,9 @@ including documentation and translations.
 %prep
 %oreon_sha256
 
+%if %{without bootstrap}
 %oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data %{SOURCE0}
+%endif
 %autosetup -N
 
 # will be regenerated in the build directories
@@ -218,11 +224,13 @@ done
 # Get the list of supported utilities
 cp %SOURCE50 .
 
+%if %{without bootstrap}
 %check
 for type in separate single; do
   test $type = 'single' && subdirs='SUBDIRS=.' # Only check gnulib once
   (cd $type && make check %{?_smp_mflags} $subdirs)
 done
+%endif
 
 %install
 for type in separate single; do
