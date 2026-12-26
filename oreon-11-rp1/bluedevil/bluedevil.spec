@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 52c3bdbe75f986b796fabf326c4414a07d0fecb5fb066844c5673c0b91fbb36b
+%global source0_hash f8c62e6cb25c35b6b0fafb9bd555347742d9966b570ffd7cfe2c15f57280b967
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,12 +10,12 @@
 %bcond_with check
 
 Name:           bluedevil
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Plasma Bluetooth integration
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/bluedevil
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
