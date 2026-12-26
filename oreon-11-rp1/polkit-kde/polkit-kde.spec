@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 59abbe4c339966f5961daf0f7151b29b67d749c4f7e78e821af287ea96cab4b3
+%global source0_hash c0a36d7864ce08d8e34f11c910c933afb1f0374e7add85dc6bf1852c1d9277a1
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,7 +10,7 @@
 %global base_name polkit-kde-agent-1
 
 Name:           polkit-kde
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        PolicyKit integration for KDE Desktop
 License:        GPL-2.0-or-later AND CC0-1.0
