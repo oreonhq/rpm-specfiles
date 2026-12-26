@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ad3576d689221a39dc728f0e0dc02ca7bb6a0d724c9a77fd1bfa1e9af83be900
-%global source1_hash e33484cfcb06069c0e1fdf5224286ec0972bf402c0699b9bbb4fc00937a7ef02
+%global source0_hash c064ead03e4dde78afdeb121fe0b644d25c550444cf903fbdc537f1a78f3ef74
+%global source1_hash 5755b96fba8e05e97b0c2fd79e907f751a6ccb7a3361c9a576777421f2eabc8d
 %global source2_hash 0f6afe1c35bf4207f3ed53f7155267e1c333108fc7f262f21c9b14c3712a8476
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,7 +10,7 @@
 
 Summary: X.Org X11 libXpm runtime library
 Name: libXpm
-Version: 3.5.19
+Version: 3.5.20
 Release:        %{autorelease}
 License: MIT AND X11-distribute-modifications-variant
 URL: https://www.x.org
