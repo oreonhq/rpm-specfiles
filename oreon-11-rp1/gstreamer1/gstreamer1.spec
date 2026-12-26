@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 6dbf744f583131a34845cc641e803843766a9ba80ce00378a9043fd6d8d5fb38
+%global source0_hash 041320e1889a998af84084546dbc4028d977727c4b9e247e67b6716dc0e597f8
 %global source1_hash ccf26099c6413e2d4acc3bc22ad75c4e0954d09965ea47c888b5374705f881ba
 %global source2_hash 340f3a82ccd5f005e503a498b67df82d731cccf8d7eeb4d5627a62d443785b37
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -18,7 +18,7 @@
 %bcond_with unwind
 
 Name:           gstreamer1
-Version:        1.28.9
+Version:        1.28.10
 Release:        1%{?dist}
 Summary:        GStreamer streaming media framework runtime
 
