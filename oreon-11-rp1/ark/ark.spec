@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 97063f4f714ceb76ce02b9ed806c3177216b3a39f6ddd05980d2dbb3f8c7ca7a
+%global source0_hash 09bf4fb6e0a5624c20de58c15fcbfce9e9d55ae5df9daeed289a253cea4dd463
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           ark
-Version:        26.08.3
+Version:        26.12.0
 Release:        1%{?dist}
 Summary:        KDE archive manager
 License:        GPL-2.0-or-later
 URL:            https://apps.kde.org/ark
-Source0:        https://download.kde.org/stable/release-service/26.08.3/src/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/release-service/26.12.0/src/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
