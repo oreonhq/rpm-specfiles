@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c20492bc8ebb96c87fa2e52a0926e1cda8cde95d66145e018ac713fed5da38cf
+%global source0_hash d0fd005b1c4bdefdc7f4810c944854475579cd0d64dfdb4aca45203d8744eca8
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,11 +9,11 @@
 
 %global _lto_cflags %{nil}
 
-%global gs_tag 10080
+%global gs_tag 10081
 %global urw_fontdir %{_fontbasedir}/urw-base35
 
 Name:           ghostscript
-Version:        10.08.0
+Version:        10.08.1
 Release:        1%{?dist}
 Summary:        Interpreter for PostScript language and PDF
 License:        AGPL-3.0-or-later AND MIT AND Apache-2.0
