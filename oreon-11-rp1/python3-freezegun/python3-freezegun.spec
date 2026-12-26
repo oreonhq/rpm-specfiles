@@ -8,7 +8,7 @@
 
 Name: python3-freezegun
 Version: 1.5.5
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Let your Python tests travel through time
 License: Apache-2.0
 URL: https://pypi.org/project/freezegun/
@@ -24,6 +24,7 @@ BuildRequires: python3-setuptools
 BuildRequires: python3-dateutil
 BuildRequires: python3-six
 BuildRequires: python3-rpm-macros
+Provides: python3dist(freezegun) = %{version}
 Requires: python3
 Requires: python3-dateutil
 
