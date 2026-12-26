@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 486d5e32b3627926476a9a472f9792e4d7fe4e89c962473f1296183f76c6b032
+%global source0_hash b53ea98ecd8f5faeb0243aa51e9890ebe2e3350c7c1fbb32b5704cea08d95f29
 %global source100_hash 20f9b1f3e2119798aaffb04b17c8640b41224e5bb95e912517ac0db1bd26e4a9
 %global source101_hash 820071ccb7ea42a9b0a5e12e2a7d44d8d677eec0c56b31b917ad8fc585c790f9
 %global source102_hash 98b8833bfe2b9069c487b4c38c2ad266eb809e6d4e25852da0f1241d635c6ce5
@@ -11,10 +11,10 @@
 %global source106_hash 5655fb5fc907b508b7b3f48c66a345172dc37b3338f437b2a2843d40d6291149
 %global source107_hash 79928eae0f1d1c8a77ac48796801cc72af5fbb568d0d9764f00d9aee38c04371
 %global source108_hash c889f20624141128b6332d5ce7acb9fceff3c7ad2ff87e40057435b58b89ed43
-%global source2_hash cd8b49614408b43bd45d90e3e98d69e24eea632ff42ac3bfb8bca68bc31e377f
-%global source3_hash 0513f0f40af63bd05dc789cacc334ab6cec27cc89db596557cb2dfe8919463e4
+%global source2_hash 40ba505a3c8e0d56f10ad5b95c05d54138228ff521cff22393276bb67188dfc3
+%global source3_hash 3de3a199400eea7a766091aeb96c4b84c86266ad1f933f9933bbb7c359e727fe
 %global source4_hash b7e13f0b4259e80c3070b583c2f39e53153085a6918718b1c710caf7037572b0
-%global source5_hash dc305e20c9fa80822322271b50aa2ffa917bf4fd3973bcec52bfc28dc32c5927
+%global source5_hash 49535f3c3370004309da50194c09bbfc528d4702424dd46e7d56a278a3dfc15d
 %global source6_hash e4718352754df1393b8792b631338aa8562f390e8160783e365454bc11d96328
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -22,11 +22,11 @@
 
 %global cpp_std 17
 
-%global envoy_api_commit 4de3c74cf21a9958c1cf26d8993c55c6e0d28b49
+%global envoy_api_commit 005c18a923f166a793a1c227171398dab883cc5d
 %global envoy_api_url https://github.com/envoyproxy/data-plane-api
 %global envoy_api_dir data-plane-api-%{envoy_api_commit}
 
-%global googleapis_commit fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0
+%global googleapis_commit 2193a2bfcecb92b92aad7a4d81baa428cafd7dfd
 %global googleapis_url https://github.com/googleapis/googleapis
 %global googleapis_dir googleapis-%{googleapis_commit}
 
@@ -34,7 +34,7 @@
 %global opencensus_proto_url https://github.com/census-instrumentation/opencensus-proto
 %global opencensus_proto_dir opencensus-proto-%{opencensus_proto_version}
 
-%global xds_commit 3a472e524827f72d1ad621c4983dd5af54c46776
+%global xds_commit ee656c7534f5d7dc23d44dd611689568f72017a6
 %global xds_url https://github.com/cncf/xds
 %global xds_dir xds-%{xds_commit}
 
@@ -56,15 +56,15 @@
 %bcond gdb                 0
 
 Name:           grpc
-Version:        1.75.1
+Version:        1.86.1
 Release:        %{autorelease}
 Summary:        High performance, open source universal RPC framework
 
 %global srcversion %{version}
 %global pyversion %{version}
 
-%global c_so_version 50
-%global cpp_so_version 1.75
+%global c_so_version 59
+%global cpp_so_version 1.86
 
 License:        Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND MIT
 URL:            https://www.grpc.io
