@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4fa7dd82cf8c800df59c9a288c90299b1657ff1ecfc3f5cc00287c5dbf5e27a9
+%global source0_hash a69f28bfc245608781205e912faae437c2b2165773afa4e7b979d77447a69dd2
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %bcond_with tests
 
 Name:           python-setuptools_scm
-Version:        10.2.1
+Version:        10.3.4
 Release:        %{autorelease}
 Summary:        Blessed package to manage your versions by SCM tags
 
