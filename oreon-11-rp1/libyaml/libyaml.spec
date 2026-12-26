@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c642ae9b75fee120b2d96c712538bd2cf283228d2337df2cf2988e3c02678ef4
+%global source0_hash 0c39256b8be0fc689f5c7bfdea1bc9f3fb1fd648468fd3cc6fd375e09ffb6f13
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -11,7 +11,7 @@
 %global with_mingw 1
 
 Name:       libyaml
-Version:        0.2.5
+Version:        0.2.7
 Release:        1%{?dist}
 Summary:    YAML 1.1 parser and emitter written in C
 
