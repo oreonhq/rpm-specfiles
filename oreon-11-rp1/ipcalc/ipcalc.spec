@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 321be92964228cf2ef876b2e91455ac6c69b9751bf2d54a00e8873f9caf86e8a
-%global source1_hash 31e6f3d6808fc356e044681df9530a4cb1a042f7ccd0492c93ba24c2f248137f
+%global source0_hash 66f028b0735091326ec109f2310997125f76c689aa682e0c6a0fcdeffbe5bd9d
+%global source1_hash 5eddfaa1bebfc66763edf97b13a0da0268a6cb801a42c0b8546effc9742b182a
 %global source2_hash 5ca3e88cf1e2f4dbbebe8b3de120a6643b4e01c27fca2784e70c3bbc5bfc71a2
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: ipcalc
-Version: 1.2.0
+Version: 1.2.1
 Release:        %{autorelease}
 Summary: IP network address calculator
 License: GPL-2.0-or-later
