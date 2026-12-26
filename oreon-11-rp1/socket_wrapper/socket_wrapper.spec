@@ -1,20 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8b0f4d6c2ae7f5f0f475f03fad5496cadb8cb57914a811616599092cd830b56e
+%global source0_hash c28e091b8804fa3668c7408ef81120656e45809d28de1da6f4d87e08e6a6df55
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           socket_wrapper
-Version:        1.5.2
+Version:        1.5.3
 Release:        1%{?dist}
 Summary:        A library passing all socket communications through Unix sockets
 License:        BSD-3-Clause
 URL:            https://cwrap.org/
 Source0:        https://ftp.samba.org/pub/cwrap/%{name}-%{version}.tar.gz
-Source1:        socket_wrapper-1.5.2.tar.gz.asc
+Source1:        socket_wrapper-1.5.3.tar.gz.asc
 Source2:        socket_wrapper.keyring
 Patch0:         socket_wrapper-unfortified-headers.patch
 
