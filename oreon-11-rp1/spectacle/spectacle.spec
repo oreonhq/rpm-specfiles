@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 2c412a5e3bd4ecfc5a0a251acb04876030acc6224e08973b0d980d3611b4cb59
+%global source0_hash 4418a8b7e0fafcbf3360c9d431804be812abb22ee6f3e5eacba94c5a611db419
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           spectacle
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Screenshot capture utility
 License:        GPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/spectacle
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
