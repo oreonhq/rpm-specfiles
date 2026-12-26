@@ -1,20 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210
+%global source0_hash 10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
-Version:        9.12
+Version:        9.13
 Release:        1%{?dist}
 # some used parts of gnulib are under various variants of LGPL
 License: GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
 Url:     https://www.gnu.org/software/coreutils/
 Source0:        https://mirror.cs.odu.edu/gnu/coreutils/coreutils-%{version}.tar.xz
-Source1:        coreutils-9.12.tar.xz.sig
+Source1:        coreutils-9.13.tar.xz.sig
 # From https://savannah.gnu.org/project/release-gpgkeys.php?group=coreutils&download=1
 # which is linked as project keyring on https://savannah.gnu.org/projects/coreutils
 Source2: coreutils-keyring.gpg
@@ -44,11 +44,9 @@ Patch104:        coreutils-df-direct.patch
 
 # env,printenv: only quote when outputting to terminals
 # https://github.com/coreutils/coreutils/commit/782a1e5b
-Patch200:        coreutils-9.12-env-quote-fix.patch
 
 # regex: check for glibc greek locale bug 20381
 # https://github.com/coreutils/gnulib/commit/acc1d91810
-Patch201:        coreutils-9.12-gnulib-regex-greek.patch
 
 # (sb) lin18nux/lsb compliance - multibyte functionality patch
 Patch800:        coreutils-i18n.patch
