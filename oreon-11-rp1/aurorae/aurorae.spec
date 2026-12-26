@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash cb9f38c36f32587a2821ec539974243d85f9c82909b8e4618b8fffd33761d299
+%global source0_hash 6d91de8d57fdbbc52848aeda4338a5f7b1cd08b674e586dd42b28cf4952fd526
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           aurorae
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Themeable window decoration for KWin
 License:        GPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/aurorae
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
