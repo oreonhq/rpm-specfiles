@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396
+%global source0_hash 03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 Name:           glib2
-Version:        2.90.1
-Release:        2%{?dist}
+Version:        2.90.3
+Release:        1%{?dist}
 Summary:        A library of handy utility functions
 
 License:        LGPL-2.1-or-later
