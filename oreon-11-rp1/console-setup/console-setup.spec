@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 2042e268b085ad900f2f9863715d67fadb95b8994554f10d407fc14f224b73ae
+%global source0_hash fecf825efc2968edba6a39c76f95c3f133bb8b79b1f30b5ffc52eb109258ea7e
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:		console-setup
-Version:	1.249
-Release:	2%{?dist}
+Version:	1.250
+Release:	1%{?dist}
 Summary:	Tools for configuring the console using X Window System key maps
 
 License:	GPL-2.0-or-later AND MIT AND LicenseRef-Oreon-Public-Domain
