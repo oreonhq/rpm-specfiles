@@ -1,11 +1,11 @@
-%global source0_hash ace8726d6a3f95769dd3c8614d4c0a432ce756bd60ab12584b2d13280db471f1
+%global source0_hash 42c4a8da0068870c16a06cfc4396e3162859317815d7129df98fd4efd35ed88c
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kactivitymanagerd
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        System service to manage user activities and track usage patterns
 License:        GPL-2.0-only OR GPL-3.0-only
