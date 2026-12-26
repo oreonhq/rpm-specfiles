@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 03e084b994cbeffc8c3dd13303b2cb805f44d8f2c3b79f7690d7e3fc7f6215ad
+%global source0_hash 196c4bf9380463a3b40eb82c7dbf8a8b6a954987b4abbefe55467c215996eb7e
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libepubgen
-Version:        0.1.1
+Version:        0.1.2
 Release:        1%{?dist}
 Summary:        EPUB generator for librevenge
 License:        MPL-2.0
