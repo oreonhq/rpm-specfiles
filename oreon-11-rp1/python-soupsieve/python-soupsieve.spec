@@ -51,10 +51,9 @@ Summary:        %{summary}
 %oreon_sha256
 %autosetup -n soupsieve-%{version}
 
-sed -i -e '/coverage/d' -e '/pytest-cov/d' requirements/tests.txt
 
 %generate_buildrequires
-%pyproject_buildrequires %{?with_tests:-r requirements/tests.txt}
+%pyproject_buildrequires
 
 %build
 %pyproject_wheel
