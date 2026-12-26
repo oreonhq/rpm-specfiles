@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d7d695716ea101a76dbfccc2b97c07058b9caaa7bbbf8ad96a3ba6fcee84a109
+%global source0_hash e3eb79c27aee104ae8e69bca5f1e1e0265b32803051b1947d7352b412f4e23d4
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           xdg-desktop-portal-kde
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Qt/KF6 backend for xdg-desktop-portal
 License:        LGPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/xdg-desktop-portal-kde
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
