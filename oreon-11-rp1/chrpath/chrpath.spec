@@ -16,6 +16,8 @@ URL:            https://tracker.debian.org/pkg/chrpath
 Source0:        https://deb.debian.org/debian/pool/main/c/chrpath/chrpath_%{version}.orig.tar.gz
 
 BuildRequires:  oreon-rpm-macros
+BuildRequires:  autoconf
+BuildRequires:  automake
 BuildRequires:  gcc
 BuildRequires:  make
 
@@ -26,9 +28,11 @@ is supported.
 
 %prep
 %oreon_sha256
-%autosetup -n chrpath-%{version}
+%autosetup -n chrpath
 
 %build
+sed -i 's/AM_CONFIG_HEADER/AC_CONFIG_HEADERS/' configure.ac
+autoreconf -fi
 %configure
 %make_build
 
