@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 61fe412dd34b6d95197feb9dbfb6a6e2c749197b67287b2f75925ec257bb41ae
+%global source0_hash 0e2e1e903838c6b2bfaade93724a1c69545ac6bef98a1cfa57c9ac49bc60f15b
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,14 +9,13 @@
 %bcond tests 0
 
 Name:           python-httpx
-Version:        0.28.1
+Version:        0.29.0
 Release:        %{autorelease}
 Summary:        Next-generation HTTP client for Python
 
 License:        BSD-3-Clause
 URL:            https://github.com/encode/httpx
 Source0:        %{url}/archive/%{version}/httpx-%{version}.tar.gz
-Patch:          %{url}/pull/3773.patch
 BuildArch:      noarch
 
 BuildRequires: oreon-rpm-macros

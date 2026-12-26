@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 623be9429f64fa2165bfc5957c6a642ec309c5cf23c0d53855c99f7591922297
+%global source0_hash 152995040083fff50aab77be76e674efe1dab32958e03deb37f8cbd06efb0e5a
 %global source5_hash edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -9,7 +9,7 @@
 %oreon_bootstrap
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
-Version:        4.20.3
+Version:        4.21.1
 Release:        1%{?dist}
 Epoch: 2
 License: BSD-3-Clause AND GPL-2.0-or-later
@@ -33,8 +33,6 @@ Source7: passwd.pamd
 # Force C locale before regcomp() and regexec()
 # Fixes bogus invalid hash results in Turkish
 Patch:        0001-Force-C-locale-before-regcomp-regexec.patch
-Patch:        0002-nscd-flush-cache-takes-a-string.patch
-
 ### Dependencies ###
 Requires: audit-libs >= 1.6.5
 Requires: libselinux >= 1.25.2-1

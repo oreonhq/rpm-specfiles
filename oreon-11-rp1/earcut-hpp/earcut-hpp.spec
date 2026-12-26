@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 70c00e90811950b2c3d973ecfd46010680b946f7952306ffa2785c0368fe2db0
+%global source0_hash a463486e007fe52ec75d7a4b319c26f6e1646865e15353f56804f32acde32522
 %global source1_hash 5d72947e603df0eb87f99e7ecdbd72fd7c291c68e96a92e9bdbfd896b41ceeba
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -11,13 +11,12 @@
 
 Name:           earcut-hpp
 Summary:        Fast, header-only polygon triangulation
-Version:        3.2.4
+Version:        3.2.5
 Release:        %{autorelease}
 License:        ISC
 URL:            https://github.com/mapbox/earcut.hpp
 Source0:        %{url}/archive/v%{version}/earcut.hpp-%{version}.tar.gz
 Source1:        https://github.com/mapbox/earcut/archive/v%{version}/earcut-%{version}.tar.gz
-Patch0:         136.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++

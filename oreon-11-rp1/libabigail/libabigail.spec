@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d34ea7c4b150f61e22edb1d16157e12c43fd18f8e8f09abce053d82ccaf92e06
+%global source0_hash 90486c23e5e46135340435bcdbd1d8a8a1a92c1a86c234f6fd109d48c62d4048
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -15,19 +15,13 @@
 %global tarball_name %{name}-%{version}
 
 Name: libabigail
-Version: 3.0
+Version: 3.1
 Release: 1%{?dist}
 Summary: Set of ABI analysis tools
 
 License: Apache-2.0 WITH LLVM-exception
 URL: https://sourceware.org/libabigail/
 Source0: https://mirrors.kernel.org/sourceware/libabigail/%{tarball_name}.tar.xz
-Patch1: 0001-default-reporter-Fix-segfault-on-added-deleted-iface.patch
-Patch2: 0002-dwarf-reader-Canonicalize-void-type.patch
-Patch3: 0003-corpus-Record-pointer-to-member-sub-types-as-reachab.patch
-Patch4: 0004-dwarf-reader-Remove-unfortunate-debugging-artifact.patch
-Patch5: 0005-hash-dwarf-reader-reader-writer-Handle-decl-only-enu.patch
-
 BuildRequires: oreon-rpm-macros
 BuildRequires: git
 BuildRequires: libbpf-devel

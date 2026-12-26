@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f3f70c4af173cc93d05070a9d412efe3ef5889bdf4ac32298e2c0d9ae1350559
+%global source0_hash 73dd5d5c7e67993d33de0930df5189bd5cb8883d8e3c81ab7866b1370f029eb3
 %global source1_hash 49d3bbef87c2cf21e49479e044dd7cd4fc7457d551266914e86d9a45c2b3d984
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,7 +9,7 @@
 
 %global majorversion 1
 %global minorversion 6
-%global microversion 11
+%global microversion 12
 
 %global apiversion   0.3
 %global spaversion   0.2
@@ -58,7 +58,7 @@
 Name:           pipewire
 Summary:        Media Sharing Server
 Version:        %{majorversion}.%{minorversion}.%{microversion}
-Release:        %{baserelease}%{?snapdate:.%{snapdate}git%{shortcommit}}%{?dist}
+Release:        1%{?dist}
 License:        MIT
 URL:            https://pipewire.org/
 %if 0%{?snapdate}
@@ -67,8 +67,6 @@ Source0:        https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/%{git
 Source0:        https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/%{version}/pipewire-%{version}.tar.gz
 %endif
 Source1:        pipewire.sysusers
-
-Patch0001:	0001-spa-libcamera-device-0.8-compatibility.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang

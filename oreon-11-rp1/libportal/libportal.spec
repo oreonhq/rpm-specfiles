@@ -1,16 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash de801ee349ed3c255a9af3c01b1a401fab5b3fc1c35eb2fd7dfb35d4b8194d7f
+%global source0_hash abb9e452a1c372133bd3eb8f0bb30d07b2d0a8fb02001c4155cf287555db4040
 
 Name: libportal
-Version: 0.9.1
+Version: 0.11.0
 Release: 1%{?dist}
 Summary: Flatpak portal library
 License: LGPL-3.0-or-later
 URL: https://github.com/flatpak/libportal
 Source0: https://github.com/flatpak/libportal/releases/download/%{version}/libportal-%{version}.tar.xz
-Patch0: 796053d2eebe4532aad6bd3fd80cdf3b197806ec.patch
 Patch1: pid_t.patch
 
 BuildRequires: oreon-rpm-macros

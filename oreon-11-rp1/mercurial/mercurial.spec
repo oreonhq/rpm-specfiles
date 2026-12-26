@@ -1,20 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 85839e0f39e6cb893a88932aa36ef661759f3c5c5de4551ad26bd9df53cb71a2
+%global source0_hash 925cae0dda1a97406ef999e53c92a1d18ef375add42e2d35415bf48115a31799
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: mercurial
-Version: 7.2.4
+Version: 7.2.6
 Release: 1%{?dist}
 Summary: Fast scalable distributed SCM
 License: GPL-2.0-or-later
 URL: https://www.mercurial-scm.org/
 Source0: https://www.mercurial-scm.org/release/mercurial-%{version}.tar.gz
-Patch0: mercurial-tls13-setup.patch
-
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
 BuildRequires: make

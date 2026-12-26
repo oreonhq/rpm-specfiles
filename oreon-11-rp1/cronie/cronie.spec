@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f1da374a15ba7605cf378347f96bc8b678d3d7c0765269c8242cfe5b0789c571
+%global source0_hash 5092c8604390df268965495198a809e7c76577156d747355cfe3ee2c6535d70b
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -13,7 +13,7 @@
 
 Summary:   Cron daemon for executing programs at set times
 Name:      cronie
-Version:        1.7.2
+Version:        1.8.0
 Release:        1%{?dist}
 License:   GPL-2.0-or-later AND BSD-3-Clause AND BSD-2-Clause AND ISC AND LGPL-2.1-or-later
 URL:       https://github.com/cronie-crond/cronie
@@ -31,8 +31,6 @@ Patch:        move_parsing_code.patch
 # https://github.com/cronie-crond/cronie/pull/206
 Patch:        crontab-fix-backup-failure.patch
 # https://github.com/cronie-crond/cronie/pull/210
-Patch:        forward-XDG_SESSION_CLASS-to-PAM-for-session-classification.patch
-
 Requires:  dailyjobs
 
 %if %{with selinux}

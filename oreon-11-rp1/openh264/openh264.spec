@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 558544ad358283a7ab2930d69a9ceddf913f4a51ee9bf1bfb9e377322af81a69
+%global source0_hash 5178775c8b440073e70920e97d195efff721c0e56d0a78cc82c919e95d54924d
 %global source1_hash 6698c9f0fa21e940542a0e7e45c88df078ef19ab35d6ad59eccaeae4e696f322
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -13,7 +13,7 @@
 %global __provides_exclude_from ^%{_libdir}/mozilla/plugins/
 
 Name:           openh264
-Version:        2.6.0
+Version:        2.7.0
 Release:        1%{?dist}
 Summary:        H.264 codec library
 
@@ -21,8 +21,6 @@ License:        BSD-2-Clause
 URL:            https://www.openh264.org/
 Source0:        https://github.com/cisco/openh264/archive/v%{version}/openh264-%{version}.tar.gz
 Source1:        https://github.com/mozilla/gmp-api/archive/%{commit1}/gmp-api-%{shortcommit1}.tar.gz
-
-Patch0:         0001-Update-shared-lib-version-for-meson-3860.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -58,7 +56,6 @@ browsers.
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %setup -q
-%patch -P 0 -p1
 
 tar -xf %{S:1}
 mv gmp-api-%{commit1} gmp-api

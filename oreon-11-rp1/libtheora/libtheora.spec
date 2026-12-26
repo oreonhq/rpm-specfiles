@@ -1,23 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f36da409947aa2b3dcc6af0a8c2e3144bc19db2ed547d64e9171c59c66561c61
+%global source0_hash ebdf77a8f5c0a8f7a9e42323844fa09502b34eb1d1fece7b5f54da41fe2122ec
 
 %bcond_with devel_docs
 %global _lto_cflags %{nil}
 
 Name:           libtheora
 Epoch:          1
-Version:        1.1.1
+Version:        1.2.0
 Release:        1%{?dist}
 Summary:        Theora Video Compression Codec
 License:        BSD-3-Clause
 URL:            http://www.theora.org
 Source0:        http://downloads.xiph.org/releases/theora/%{name}-%{version}.tar.xz
-Patch0:         libtheora-1.1.1-fix-pp_sharp_mod-calc.patch
-Patch1:         libtheora-1.1.1-libpng16.patch
-Patch2:         libtheora-1.1.1-libm.patch
-
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: make
@@ -71,9 +67,6 @@ with theora bitstreams.
 %prep
 %oreon_sha256
 %setup -q
-%patch -P0 -p1
-%patch -P1 -p0 -b .libpng16
-%patch -P2 -p1
 
 %build
 cp -f "$(automake --print-libdir)/config.guess" "$(automake --print-libdir)/config.sub" .

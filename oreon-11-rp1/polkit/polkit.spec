@@ -1,25 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9b7bc16f086479dcc626c575976568ba4a85d34297a750d8ab3d2e57f6d8b988
+%global source0_hash 6edb06bf1448e49e428f9597a97af6a05d62146dd0b58f86eeaebcee3f5ecfaa
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Summary: An authorization framework
 Name: polkit
-Version: 127
+Version: 128
 Release: 1%{?dist}
 License: LGPL-2.0-or-later
 URL: https://github.com/polkit-org/polkit
 Source0:        https://github.com/polkit-org/polkit/archive/refs/tags/%{version}.tar.gz#/polkit-127.tar.gz
 Source1: polkit.sysusers
-
-Patch1: 0001-polkit-agent-helper-service-simplify-sandbox-rules.patch
-Patch2: 0002-agent-helper-Send-standard-error-to-journal.patch
-Patch3: 0004-polkitsubject-Fix-GVariant-ref-leak-for-pidfd-withou.patch
-Patch4: 0005-Aisle-www.aisle.com-reported-an-issue-with-unsanitiz.patch
-Patch5: 0006-Add-Kazakh-translation.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
