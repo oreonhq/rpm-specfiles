@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 0a545e953cc049bf5bcf4ee467306a2f113a75110edf59e61248873101cd26c1
+%global source0_hash 2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d
 %global source1_hash c26a772ba2cb52829759db4636c67ca318e1dd95c19254488353ed9021f366cc
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -25,8 +25,8 @@
 %bcond check 1
 
 Name:           libavif
-Version:        1.3.0
-Release:        2%{?dist}
+Version:        1.4.2
+Release:        1%{?dist}
 Summary:        Library for encoding and decoding .avif files
 
 License:        BSD-2-Clause AND IJG AND Apache-2.0 AND BSD-3-Clause
