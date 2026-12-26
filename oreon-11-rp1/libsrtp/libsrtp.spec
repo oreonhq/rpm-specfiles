@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ef5569220749529d778013aae1178391d972570a2b4f7288dda22effa875b07c
+%global source0_hash dd658603493bfca0c66acee174c9655083a267f56f69d92a9d931300eb21b059
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:		libsrtp
-Version:	2.8.1
+Version:	2.8.3
 Release:	1%{?dist}
 Summary:	An implementation of the Secure Real-time Transport Protocol (SRTP)
 License:	BSD-3-Clause
