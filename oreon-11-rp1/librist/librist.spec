@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 84e413fa9a1bc4e2607ecc0e51add363e1bc5ad42f7cc5baec7b253e8f685ad3
+%global source0_hash 5c0f9f9327c0947eedd965016f9c4987cdf96e621153c74da38d8dc40c65deb2
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,7 +11,7 @@
 %bcond_with tests
 
 Name:           librist
-Version:        0.2.11
+Version:        0.2.21
 Release:        1%{?dist}
 Summary:        Library for Reliable Internet Stream Transport (RIST) protocol
 
@@ -19,8 +19,6 @@ License:        BSD-2-Clause and ISC
 URL:            https://code.videolan.org/rist/librist
 Source0:        %{url}/-/archive/v%{version}/librist-v%{version}.tar.gz
 
-Patch0:         gcc16-fix-const-correctness.patch
-Patch1:         nettle-4-aes.patch
 Patch2:         nettle-4-sha256.patch
 
 BuildRequires: oreon-rpm-macros
