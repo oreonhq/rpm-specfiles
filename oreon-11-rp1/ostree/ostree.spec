@@ -1,11 +1,11 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 164b8226aea6a0e6601036de02a5e3b62307bae25890ed557fb4e19020bd5974
+%global source0_hash d21add5ffaabfdbacfe267be3d6dfefb739935f07ae8e105ff0d3c1c32c6efb9
 
 %bcond_with check
 Name: ostree
-Version: 2026.6
+Version: 2026.8
 Release: 1%{?dist}
 Summary: Operating system and container binary deployment
 License: LGPL-2.0-or-later
