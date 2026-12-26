@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a3348c2102dd91962290007d7c293b467bb1b0cd89f086f24bb97b9b653a9804
-%global source1_hash 96a779315297ed18bce15d0d9231ada3d235394c0558c5d87c50e31c1af3663d
+%global source0_hash 25a42ef83b89f24686aea4f6ef83c245c507100a3733543512dad468209d819b
+%global source1_hash 186b31463e836aa2cb39499cf722e8ec1d1b2429132fbb17b58656a5ef866fe4
 %global source2_hash a59d47f3092bf0026a982b90a18d9b99c4a089c7651544d398a403947d198b9c
 %global source3_hash d4e6977b8dfe8ca1213f6f8d039c27eee1092ad6fa7bd67d98a1a4935f3f45b5
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -45,7 +45,7 @@
 %bcond_with java
 
 Name:          gdal
-Version:       3.13.3
+Version:       3.13.4
 Release:       1%{?dist}
 Summary:       GIS file format library
 License:       MIT
