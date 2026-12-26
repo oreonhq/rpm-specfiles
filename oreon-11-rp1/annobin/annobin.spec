@@ -1,10 +1,10 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 01b06e2dba0e2635544fb8b301eda1105da36d63131054a42bb230b378d6d2c3
+%global source0_hash a68fa48d2c1796ae9a90229b8f949a8a4abc072e2c2a225207dd958fa09ca0da
 
 Name: annobin
-Version: 13.33
+Version: 13.34
 Release: 1%{?dist}
 Summary: Binary hardening annotation tools
 License: GPL-3.0-or-later AND LGPL-2.0-or-later AND GFDL-1.3-or-later
