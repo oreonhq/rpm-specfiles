@@ -19,7 +19,9 @@ Source2:        signature_key.asc
 Patch1:        libgpg-error-1.29-multilib.patch
 
 BuildRequires: gcc
+%if %{without bootstrap}
 BuildRequires: gnupg2
+%endif
 BuildRequires: gawk, gettext, autoconf, automake, gettext-devel, libtool
 BuildRequires: texinfo
 BuildRequires: gettext-autopoint
@@ -45,7 +47,9 @@ contains files necessary to develop applications using libgpg-error.
 %prep
 %oreon_sha256
 
+%if %{without bootstrap}
 %oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data %{SOURCE0}
+%endif
 %autosetup -p1
 
 autoreconf -f
