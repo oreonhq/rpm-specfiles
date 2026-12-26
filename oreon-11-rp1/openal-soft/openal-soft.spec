@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7efd383d70508587fbc146e4c508771a2235a5fc8ae05bf6fe721c20a348bd7c
+%global source0_hash fb27e5839aa11f0e5b9d33756965291fad5d6909ab928ea1f796f4a1a6877894
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           openal-soft
-Version:        1.24.2
+Version:        1.25.2
 Release:        %{autorelease}
 Summary:        Software implementation of the OpenAL 3D audio API
 
