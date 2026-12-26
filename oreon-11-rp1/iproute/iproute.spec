@@ -1,10 +1,10 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5c1789d290bba048a6135ed1ab81b0402dd0fb528d1f1421765c42b1fc3d6289
+%global source0_hash 4aeec92e1997e8a01ed67dd3677f243dd8c4342f972e82e7cd57dfdad92ec250
 
 Name:           iproute
-Version:        7.3.0
+Version:        7.4.0
 Release:        1%{?dist}
 Summary:        Advanced IP routing and network configuration tools
 License:        GPL-2.0-or-later AND NIST-PD
