@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 38f841ce44e80c40b682a5323b4f3ebc6e339b6071965bc1c705a17d46ab2fc8
+%global source0_hash 77ce3bf07f067926ca039596cd3d08b84cd3e114f05bde31a1c6e4e7fd729453
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,7 +10,7 @@
 
 Name:          openapv
 Release:        %{autorelease}
-Version:       1.1.3.0
+Version:       1.1.4.0
 Summary:       Open Advanced Professional Video Codec
 License:       BSD-3-Clause
 URL:           https://github.com/AcademySoftwareFoundation/openapv
