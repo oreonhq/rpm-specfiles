@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash aa050cfb1005d6f806dc347bb11bc583d5360dd11d51b4501f6328aa7b26d370
+%global source0_hash b97fd9e0d7dc188b3f1f52bc09ac2896d07c0f69dfe445789fae29ffce83b910
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma-desktop
-Version:        6.8.3
-Release:        6%{?dist}
+Version:        6.8.4
+Release:        1%{?dist}
 Summary:        KDE Plasma Desktop
 License:        GPL-2.0-only AND LGPL-2.1-only
 URL:            https://invent.kde.org/plasma/plasma-desktop
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
