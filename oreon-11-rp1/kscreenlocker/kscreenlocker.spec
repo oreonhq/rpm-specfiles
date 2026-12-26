@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 03c61481bb8934c6beaf8f8dd986d2679c0f59f8336e548d85f0872b767edf01
+%global source0_hash e8fac565c4d97a2805ebb89991f8fc67329bad74f4999cb3c722fe5848875393
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kscreenlocker
-Version:        6.8.3
-Release:        2%{?dist}
+Version:        6.8.4
+Release:        1%{?dist}
 Summary:        Secure lock screen architecture for Plasma
 License:        GPL-2.0-or-later AND (GPL-2.0-only OR GPL-3.0-only)
 URL:            https://invent.kde.org/plasma/kscreenlocker
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 Patch0:         kscreenlocker-pam-wrapper-cmake.patch
 Source1:        kde.pam
 
