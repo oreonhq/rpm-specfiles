@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 0a288114e5f44e31987042c79aecff1ffad53a8154b8ec971c24a69a80f81f77
+%global source0_hash 2ac31f26600776db6d9cd79b3fcd272263faebac7eb85fb2f33c7141b8486060
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: xkbcomp
-Version: 1.4.7
+Version: 1.5.0
 Release: 1%{?dist}
 Summary: XKB keymap compiler
 License: MIT
