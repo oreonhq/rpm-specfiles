@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 3dda3c9ab1e287f15028c010a66ab7145fa855dfa62763538f341e70b4d10abd
+%global source0_hash e07abf20ce8f95850c280132e1f61ad400fc1f4011b7fac698a503de6aab6733
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           soundtouch
-Version:        2.4.0
+Version:        2.4.1
 Release:        1%{?dist}
 Summary:        Audio Processing library for changing Tempo, Pitch and Playback Rates
 License:        LGPL-2.1-or-later
