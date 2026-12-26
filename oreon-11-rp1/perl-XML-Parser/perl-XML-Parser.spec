@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a358fd7c49f5e27717a644a9102bd21dc7fc25a415983279c59b1580e2b62a58
+%global source0_hash d9ff14ec95b1437c28e98767a5999d294f5e37f07447b72c0932d30ab1e74311
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           perl-XML-Parser
-Version:        2.59
-Release:        4%{?dist}
+Version:        2.61
+Release:        1%{?dist}
 Summary:        Perl module for parsing XML documents
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/XML-Parser
