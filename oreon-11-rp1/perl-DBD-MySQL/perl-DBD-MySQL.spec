@@ -1,4 +1,4 @@
-%global source0_hash 4f48541ff15a0a7405f76adc10f81627c33996fbf56c95c26c094444c0928d78
+%global source0_hash fada24c4d36bc289f6238f277467fa037f7cafe9a17b4c90fdc5a24a36db5cbc
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -15,7 +15,7 @@
 
 
 Name:           perl-DBD-MySQL
-Version:        4.050
+Version:        4.055
 Release:        1%{?dist}
 Summary:        A MySQL interface for Perl
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -26,10 +26,7 @@ Source2:        test-clean.t
 Source3:        testrules.yml
 Source4:        test-env.sh
 Patch0:         DBD-mysql-4.050-no-dot-inc.patch
-Patch1:         DBD-mysql-4.050-fix-float-type-conversion.patch
 Patch2:         DBD-mysql-4.050-fix-for-MariaDB-10.3.13-with-zerofil.patch
-Patch3:         DBD-mysql-3620fe064550cd00d466f660c973b56148c772ba.patch
-Patch4:         DBD-mysql-a3f01420715fa140cf7758d6e971015f927acfc9.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires:  coreutils
