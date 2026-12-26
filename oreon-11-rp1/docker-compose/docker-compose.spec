@@ -1,21 +1,21 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 32cc81d0a79004c10c6c30052ad96d0a8a72c7e22412aa80da1f8f4c468d3dc1
-%global source1_hash b0d416d8a049bcd871eae6371d6908b36551302eb346820e69adc4dcb6f67aa5
+%global source0_hash 5ed75d95a0aface6495a2aefc0a46c1fb56d0889abdf0840dc02c372a2ae7430
+%global source1_hash 56a9fae9c8368db150fca6bbc70bd390d1a57ce694aaf06df3be61cbd3179383
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
 
 Name:           docker-compose
-Version:        5.1.1
+Version:        5.8.1
 Release:        1%{?dist}
 Summary:        Define and run multi-container applications with Docker
 License:        Apache-2.0
 URL:            https://github.com/docker/compose
 Source0:        https://github.com/docker/compose/archive/v%{version}/compose-%{version}.tar.gz
-Source1:        compose-%{version}-vendor.tar.xz
+Source1:        https://tarballs.oreonhq.com/compose-%{version}-vendor.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  golang
