@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1412a21b943c6e1db834ee2d74145aad20b3f62b12152d475613b8241d9cde10
+%global source0_hash 26173531494e2da8661f59fde227449bbe447c1b5f88f78b416643be185d100b
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libspiro
-Version:        20240903
+Version:        20261208
 Release:        1%{?dist}
 Summary:        Library to simplify the drawing of beautiful curves
 
