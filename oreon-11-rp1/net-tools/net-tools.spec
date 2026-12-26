@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4c2653b5f16b277dd6f1459e3e56c55e8bb19ed8cf2b5e60f6174ead3bbede0e
+%global source0_hash b262435a5241e89bfa51c3cabd5133753952f7a7b7b93f32e08cb9d96f580d69
 %global source1_hash 29b272ddfc73c34a091845b6cc4dfebdd2599dec9401c74d9b2f670c4a744115
 %global source2_hash 6cc8e674198cd95904365fbb6b7f9e88df3e9bb0f104a9ef1a57ca718fb721bd
 %global source3_hash f6fa7fb86f55d4b7a6c4da437b6fb521efe8a4614b4b8c52c7b5159a07ae21ad
@@ -15,19 +15,18 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global checkout 20160912git
 
 %bcond remove_german_man8 1
 %bcond remove_french_man8 1
 
 Summary: Basic networking tools
 Name: net-tools
-Version: 2.0
-Release: 0.79.%{checkout}%{?dist}
+Version: 2.10
+Release: 1%{?dist}
 License: GPL-2.0-or-later
 URL: http://sourceforge.net/projects/net-tools/
 
-Source0: net-tools-%{version}.%{checkout}.tar.xz
+Source0: https://downloads.sourceforge.net/project/net-tools/net-tools-%{version}.tar.xz
 Source1: net-tools-config.h
 Source2: net-tools-config.make
 Source3: ether-wake.c
@@ -38,21 +37,11 @@ Source7: iptunnel.8
 Source8: ipmaddr.8
 Source9: arp-ethers.service
 
-Patch1: net-tools-cycle.patch
 
-Patch2: net-tools-man.patch
 
-Patch3: net-tools-linux48.patch
 
 Patch20: ether-wake-interfaces.patch
 
-Patch21: net-tools-ifconfig-EiB.patch
-Patch22: net-tools-timer-man.patch
-Patch23: net-tools-interface-name-len.patch
-Patch24: net-tools-correct-exit-code.patch
-Patch25: net-tools-spelling-error.patch
-Patch26: net-tools-route-inet6-output.patch
-Patch27: net-tools-iface-name-too-long.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -85,10 +74,7 @@ echo '%{source6_hash}  %{SOURCE6}' | sha256sum -c -
 echo '%{source7_hash}  %{SOURCE7}' | sha256sum -c -
 echo '%{source8_hash}  %{SOURCE8}' | sha256sum -c -
 echo '%{source9_hash}  %{SOURCE9}' | sha256sum -c -
-%setup -q -c
-%patch -P1 -p1 -b .cycle
-%patch -P2 -p1 -b .man
-%patch -P3 -p1 -b .linux48
+%setup -q
 
 cp %SOURCE1 ./config.h
 cp %SOURCE2 ./config.make
@@ -100,13 +86,6 @@ cp %SOURCE7 ./man/en_US
 cp %SOURCE8 ./man/en_US
 
 %patch -P20 -p1 -b .interfaces
-%patch -P21 -p1 -b .ifconfig-EiB
-%patch -P22 -p1 -b .timer-man
-%patch -P23 -p1 -b .interface-name-len
-%patch -P24 -p1 -b .exit-codes
-%patch -P25 -p1 -b .spelling
-%patch -P26 -p1 -b .inet6-output
-%patch -P27 -p1 -b .iface-name-too-long
 
 touch ./config.h
 
