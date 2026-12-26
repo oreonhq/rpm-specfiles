@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9
+%global source0_hash 7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789
 %global source2_hash 7b44485541eefe7cecb8bcf30682904bb6c3d70aae21bbfffc5fca742cb6f56f
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -12,7 +12,7 @@
 Summary:	LZMA compression utilities
 Name:		xz
 Epoch:		1
-Version:        5.8.4
+Version:        5.8.5
 Release:        1%{?dist}
 
 # liblzma - 0BSD
@@ -22,7 +22,7 @@ License:	0BSD AND GPL-2.0-or-later AND LicenseRef-Oreon-Public-Domain
 
 # official upstream release
 Source0:        https://github.com/tukaani-project/xz/releases/download/v%{version}/xz-%{version}.tar.gz
-Source1:        xz-5.8.4.tar.gz.sig
+Source1:        xz-5.8.5.tar.gz.sig
 Source2:        https://tukaani.org/misc/lasse_collin_pubkey.txt
 
 Source100:	colorxzgrep.sh
