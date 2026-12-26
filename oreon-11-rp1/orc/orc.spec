@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash cb1bfd4f655289cd39bc04642d597be9de5427623f0861c1fc19c08d98467fa2
+%global source0_hash 4aeb97aea2b58224029dc2b23d7d064cfa990cb4fb8c4da440bcbe9c95bc5d2d
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:		orc
-Version:	0.4.41
+Version:	0.4.44
 Release:	1%{?dist}
 Summary:	The Oil Run-time Compiler
 
