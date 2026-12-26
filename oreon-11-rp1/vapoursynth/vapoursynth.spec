@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash cb7ea3c75431176f8ce1f466e1c1fff7ffdacdd2d397be8fabc2d467194ab5a6
+%global source0_hash 8994fbcfa2fcaa5dc94109e547060521f60829a0899747e98e351bed72bd9611
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:       vapoursynth
-Version:    79
+Version:    82
 Release:        %{autorelease}
 Summary:    Video processing framework with simplicity in mind
 License:    LGPL-2.1-only
@@ -15,7 +15,6 @@ URL:        http://www.vapoursynth.com
 
 Source0:    https://github.com/%{name}/%{name}/archive/R%{version}/%{name}-R%{version}.tar.gz
 Patch0:     %{name}-vsscript-soversion.patch
-Patch1:     %{name}-float16-native-check.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
