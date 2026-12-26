@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 90f74bc1fbf78a6c56b3c4a082a05103b3a56bb17bca1a27e052ea11723292dc
+%global source0_hash 893f708a0bf4b5529d555ffcee390e940e932fcf90261f682604475a76cd0247
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,7 +10,7 @@
 %bcond gtest 0
 
 Name:           snappy
-Version:        1.2.2
+Version:        1.3.1
 Release:        1%{?dist}
 Summary:        Fast compression and decompression library
 
