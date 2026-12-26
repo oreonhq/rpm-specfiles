@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 501f66c667225d53791b97e1d7cf85ab764c297d04881f60f38f451c4b0ee1be
+%global source0_hash 6b845d352c6d7887d8d134c43d86850d40f5dcee11ad1675c18197ae4d869d42
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -18,7 +18,7 @@
 %endif
 
 Name:           libseccomp
-Version:        2.6.1
+Version:        2.6.2
 Release:        1%{?dist}
 Summary:        Enhanced seccomp library
 
