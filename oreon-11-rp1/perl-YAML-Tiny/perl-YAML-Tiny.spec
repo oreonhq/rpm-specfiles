@@ -1,14 +1,14 @@
-%global source0_hash a8d584394cf069bf8f17cba3dd5099003b097fce316c31fb094f1b1c171c08a3
+%global source0_hash b6675c2a8a07bc0e82e3b2626ceb17b55e1329f29802de7a5149dd26ab189eee
 
 %{bcond_with perl_YAML_Tiny_enables_JSON_MaybeX_test}
 
 Name:           perl-YAML-Tiny
-Version:        1.76
-Release:        4%{?dist}
+Version:        1.78
+Release:        1%{?dist}
 Summary:        Read/Write YAML files with as little code as possible
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/YAML-Tiny
-Source0:        https://www.cpan.org/modules/by-module/YAML/YAML-Tiny-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/E/ET/ETHER/YAML-Tiny-1.78.tar.gz
 
 
 
