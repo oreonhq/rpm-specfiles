@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b01ca8b6fe7d53dfc1b3fe642a6ede28e8cc8a98526a041f7a485a15f9c34e7b
+%global source0_hash 7e6864d90bfe764fd5073593c47aa8cdf0197e9491aafe2d30b6779c4d3f7188
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -12,7 +12,7 @@
 Incremental is a small library that versions your Python projects.}
 
 Name:           python-%{srcname}
-Version:        24.7.2
+Version:        24.11.0
 Release:        %{autorelease}
 Summary:        It versions your Python projects
 
