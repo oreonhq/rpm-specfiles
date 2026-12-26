@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5a71ab7a48c668ef912fcfdbec046949087019f8dd7fb967445d36fbeb778350
+%global source0_hash 553944a95d4ffedab13745a16a9fa552394f05b273b4a8318b11b0d456b23159
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 Name: hwdata
 Summary: Hardware identification and configuration data
-Version:        0.413
+Version:        0.414
 Release:        1%{?dist}
 License: GPL-2.0-or-later
 Source0:        https://github.com/vcrhonek/hwdata/archive/v%{version}.tar.gz
