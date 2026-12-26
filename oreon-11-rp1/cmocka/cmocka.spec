@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 39f92f366bdf3f1a02af4da75b4a5c52df6c9f7e736c7d65de13283f9f0ef416
+%global source0_hash 84303d93cff31654a52deb500b2593dac188abd4420bafa9cf7ed346670368c1
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: cmocka
-Version: 2.0.2
-Release: 2%{?dist}
+Version: 2.0.5
+Release: 1%{?dist}
 Summary: Unit testing framework for C
 License: Apache-2.0
 URL: https://cmocka.org/
