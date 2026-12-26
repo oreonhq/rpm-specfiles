@@ -1,18 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 392f4801409aad9c4f1b77745f179952fd6264e4c8bd0fc1bc45dfa6807bf6d0
+%global source0_hash 392a1bdee677e72186fa1bebca50231bc66a3c266ea3288a8aec5f2ff61e0074
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global commit 04fd3caa1e8267e4d95c806cad901181728e1006
+%global commit fb1379425b16e58dcbdda7be0f8604a7f5cdce78
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           spirv-headers
 Version:        1.5.5
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Header files from the SPIR-V registry
 
 License:        MIT
