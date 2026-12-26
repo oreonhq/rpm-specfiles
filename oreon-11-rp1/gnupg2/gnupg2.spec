@@ -53,7 +53,7 @@ URL:     https://www.gnupg.org/
 
 BuildRequires: gcc
 BuildRequires: bzip2-devel
-BuildRequires: curl-devel
+BuildRequires: libcurl-devel
 BuildRequires: docbook-utils
 BuildRequires: gettext
 %if %{without bootstrap}
