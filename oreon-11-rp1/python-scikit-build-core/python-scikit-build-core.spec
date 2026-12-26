@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7893709119c5ab1be75cd10442383132c9433b9f104dacef5185949efbea7974
+%global source0_hash 551b512ec95dcaf83d9b7cbdbf75f3c48a32f957a0c276a278acbe026c1639d3
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,7 +11,7 @@
 %global pypi_name scikit_build_core
 
 Name:           python-scikit-build-core
-Version:        1.1.2
+Version:        1.2.1
 Release:        1%{?dist}
 Summary:        Build backend for CMake based projects
 License:        Apache-2.0
