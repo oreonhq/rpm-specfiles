@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b6a96fda7de54772266e7073af93e7528e6a6626c59b94ac4bd214a7d40cb495
+%global source0_hash 7f5a4f8be459737148bee311f6063781d7e51363591ac877aefbc71004506741
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -17,7 +17,7 @@ features offered by PostgreSQL.
 
 Summary:	%{sum}
 Name:		python-%{srcname}
-Version:	2.9.12
+Version:	2.9.13
 Release:	1%{?dist}
 License:	LGPL-3.0-or-later WITH openvpn-openssl-exception
 Url:		https://www.psycopg.org/
