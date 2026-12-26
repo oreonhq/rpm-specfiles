@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 69ec8883d887a426c6402440b200fa53c41e9da8e098333369f2388d3559e856
+%global source0_hash f22469fab6ae4256449ab13929566a8ecd555e15d06728682a8acf47f79460f5
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libqrtr-glib
-Version: 1.2.2
+Version: 1.4.0
 Release: 1%{?dist}
 Summary: Support library to use and manage the QRTR (Qualcomm IPC Router) bus.
 License: LGPL-2.1-or-later
