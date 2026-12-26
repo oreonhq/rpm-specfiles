@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5d265f3499b588681825d8093177830707b7035ad866b17189a3a6ab6dade0ff
+%global source0_hash ba11ae7035ec4b0caf2c489b20d5aa2abb1cf001a7e65b0fa2fbac86908c643b
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 %global xver 9
-%global yver 0
+%global yver 1
 %global majorver %{xver}.%{yver}
 
 Name:           tcl
-Version:        %{majorver}.4
-Release:        2%{?dist}
+Version:        %{majorver}.0
+Release:        1%{?dist}
 Epoch:          1
 Summary:        Tool Command Language, pronounced tickle
 License:        TCL AND GPL-3.0-or-later WITH Bison-exception-2.2 AND BSD-3-Clause
