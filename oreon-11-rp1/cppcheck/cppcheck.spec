@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d74945deb2d50393430e07596b766f8a779512c7f60dac2a30ea64e059ece57b
+%global source0_hash 1d28cafa6605cb3cab438ba5f0437148ffc08686aa171fb662b7e1875f682618
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %global with_rules 1
 
 Name:           cppcheck
-Version:        2.22.0
+Version:        2.23.1
 Release:        1%{?dist}
 Summary:        Tool for static C/C++ code analysis
 License:        GPL-3.0-or-later
