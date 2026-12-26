@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 3f984e2d960c252ee6353ef639807379c7d1bb2777fecedd047943209c52ffcb
+%global source0_hash 3e2038802b7317ffdd11d43282e92447dd8586bb564561b95e3273879d27f918
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma-workspace
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        KDE Plasma Workspace
 License:        MIT AND GPL-3.0-only AND LGPL-3.0-only
 URL:            https://invent.kde.org/plasma/plasma-workspace
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 Patch0:         228a11fe-no-forced-asan-tests.patch
 
 BuildRequires:  oreon-rpm-macros
