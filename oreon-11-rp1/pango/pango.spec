@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a
+%global source0_hash bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: pango
-Version: 1.58.2
+Version: 1.58.3
 Release: 1%{?dist}
 Summary: System for layout and rendering of international text
 License: LGPL-2.1-or-later
