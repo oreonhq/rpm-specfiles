@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c7a866fc34ed29a3b10af627a4b9b1dc2433313ca6e959f0ae4feb132047ed72
+%global source0_hash 71db0e44a1d4c2dd024ebad44ca67129cc1e2892e4861df466764749d5ef8642
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %bcond tests 1
 
 Name:           python-googleapis-common-protos
-Version:        1.75.5
+Version:        1.76.0
 Release:        %{autorelease}
 Summary:        Common protobufs used in Google APIs
 
