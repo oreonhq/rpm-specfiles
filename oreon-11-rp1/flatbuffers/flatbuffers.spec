@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f81c3162b1046fe8b84b9a0dbdd383e24fdbcf88583b9cb6028f90d04d90696a
+%global source0_hash e08a67d118193cde575ad720f8c153984cfa2309971343cf7196612e689cb301
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -15,10 +15,10 @@
 %bcond py_tests %{with python}
 
 Name:           flatbuffers
-Version:        25.12.19
+Version:        26.12.11
 # so version follows the project version, see
 # https://github.com/google/flatbuffers/issues/7759
-%global so_version 25.12.19
+%global so_version 26.12.11
 Release:        1%{?dist}
 Summary:        Memory efficient serialization library
 
