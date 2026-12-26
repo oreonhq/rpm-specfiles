@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 90dab90b8084eb57c35ae2b1d0b70c8e5138ace6023b22c60a5a400f586f63b2
+%global source0_hash cbf1722005834f9a35d2154c8030a20a948da03c5299d6aa33dbca82ea43a04a
 %global source2_hash e54b09a439647e006b4831eec9785cbaaf3e07ab371c3a6ee6a68e1bdb9fbc6b
 %global source10_hash 21bc47f96cf0eb535e532697dce4cdfdbc91f59223bdc00d8495d191888c5fe8
 
@@ -12,7 +12,7 @@
 
 %global _lto_cflags %{nil}
 Name:           rust
-Version:        1.100.0
+Version:        1.101.0
 Release:        1%{?dist}
 Summary:        The Rust Programming Language
 License:        (Apache-2.0 OR MIT) AND (Artistic-2.0 AND BSD-3-Clause AND ISC AND MIT AND MPL-2.0 AND Unicode-3.0)
@@ -120,7 +120,7 @@ end}
 end}
 
 Source0:        https://static.rust-lang.org/dist/rustc-%{version}-src.tar.xz
-Source1:        rustc-1.100.0-src.tar.xz.asc
+Source1:        rustc-1.101.0-src.tar.xz.asc
 Source2:        https://static.rust-lang.org/rust-key.gpg.ascii
 
 Source10:        https://github.com/WebAssembly/wasi-libc/archive/wasi-sdk-34/wasi-libc-wasi-sdk-34.tar.gz
@@ -128,7 +128,6 @@ Source10:        https://github.com/WebAssembly/wasi-libc/archive/wasi-sdk-34/wa
 # Sources for bootstrap_arches are inserted by lua below
 
 # By default, rust tries to use "rust-lld" as a linker for some targets.
-Patch1:        0001-Use-lld-provided-by-system.patch
 
 # Set a substitute-path in rust-gdb for standard library sources.
 Patch2:        rustc-1.99.0-rust-gdb-substitute-path.patch
@@ -150,10 +149,8 @@ Patch6:        rustc-1.99.0-unbundle-sqlite.patch
 Patch7:        0001-only-copy-rustlib-into-stage0-sysroot.patch
 
 # This patch enables `-Zcf-protection=return` for SHSTK by default
-Patch8:        0001-Enable-SHSTK-by-default-on-x86_64-unknown-linux-gnu.patch
 
 # Ensure llvm worker threads have sufficient stack space. Backport of #163289.
-Patch9:        0001-Ensure-llvm-worker-threads-have-sufficient-stack-spa.patch
 
 Patch10:       0001-link-linux-gnu-with-system-lld.patch
 
@@ -681,7 +678,6 @@ truncate --no-create --size=0 %{wasi_libc_dir}/dlmalloc/src/*.c
 # especially for betas where the tarball is unversioned.
 test "$(cut -d' ' -f1 ./version)" = "%{lua: print((rpm.expand('%version'):gsub('~', '-'))) }"
 
-%patch -P1 -p1
 %patch -P2 -p1
 %patch -P3 -p1
 %patch -P4 -p1
@@ -692,8 +688,6 @@ test "$(cut -d' ' -f1 ./version)" = "%{lua: print((rpm.expand('%version'):gsub('
 %patch -P6 -p1
 %endif
 %patch -P7 -p1
-%patch -P8 -p1
-%patch -P9 -p1
 %patch -P10 -p1
 
 %if %with disabled_libssh2
