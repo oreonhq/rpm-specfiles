@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 30ac523adfc118b51d2b2e7bad8a0ddb31370dfe2700c7f10ca224f36ccf81e0
+%global source0_hash cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           python-cachetools
-Version:        8.0.2
+Version:        8.0.5
 Release:        %{autorelease}
 Summary:        Extensible memoizing collections and decorators
 
