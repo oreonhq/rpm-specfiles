@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7ac42301e896b1ebe3c654634780c82baa7cb70df8554e683ff89f7c2643eb8b
+%global source0_hash 4319a1c0941d8f6613246d107943a153b54cc0cfc55ae40ab735a1fe253b915e
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libplist
-Version:        2.7.0
+Version:        2.9.0
 Release:        1%{?dist}
 Summary:        Library for handling Apple binary and XML property lists
 License:        LGPL-2.1-or-later
