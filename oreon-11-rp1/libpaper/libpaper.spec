@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1e330571690191874eca415ec76889dd11bab9887a2302d6a3665cd081c4d77b
+%global source0_hash 882b1c7636052fc9a318caa20292b35616b588824b70e7053018262b29b1409a
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libpaper
-Version:        2.2.8
+Version:        2.3.0
 Release:        1%{?dist}
 Summary:        Library and tools for handling paper characteristics
 License:        MIT AND GPL-3.0-or-later AND GPL-2.0-only
