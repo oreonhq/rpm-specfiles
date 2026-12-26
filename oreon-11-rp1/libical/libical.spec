@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash cd486bb3ece8256c34f1a236e174992c66ecb46b592a65f3f55d24d49eb66a5d
+%global source0_hash 7f3769bc420694630b81bd0a49a7031efabaca78d6b797afd276ab8f045b1e58
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,7 +10,7 @@
 
 Summary:	Reference implementation of the iCalendar data type and serialization format
 Name:		libical
-Version:	4.0.8
+Version:	4.0.9
 Release:	%{autorelease}
 License:	LGPL-2.1-only OR MPL-2.0
 URL:		https://libical.github.io/libical/
