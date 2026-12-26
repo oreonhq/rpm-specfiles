@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c06d7efe860dbe9687cf637dacd5d6bea50de054533057df77d6f638a4587bbd
+%global source0_hash dd797682cdf31234515649d2ea3d289c3ab519af3fbcd58938f483de9a64dd9d
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: opencsd
-Version: 1.8.4
+Version: 1.9.0
 Release: 1%{?dist}
 Summary: An open source CoreSight(tm) Trace Decode library
 License: BSD-3-Clause
