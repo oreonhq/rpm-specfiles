@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 73d419c6e20e874adaa4019372cbd097eecf4d276e13f27ec5e67d35c0bd203c
+%global source0_hash a486a071e7bac9034a0c406d7b50940b2f7f51ebea95a875fbed8a18ac1c1adc
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -11,12 +11,12 @@
 
 Summary: SELinux library and simple utilities
 Name: libselinux
-Version:        3.11
+Version:        3.12.1
 Release:        1%{?dist}
 License: LicenseRef-Oreon-Public-Domain
 # https://github.com/SELinuxProject/selinux/wiki/Releases
-Source0:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/libselinux-%{version}.tar.gz
-Source1:        libselinux-3.11.tar.gz.asc
+Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/libselinux-%{version}.tar.gz
+Source1:        libselinux-3.12.1.tar.gz.asc
 Source2:        bachradsusi.gpg
 Source3: selinuxconlist.8
 Source4: selinuxdefcon.8
@@ -27,9 +27,6 @@ Url: https://github.com/SELinuxProject/selinux/wiki
 # $ i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
 Patch0001:        0001-Use-SHA-2-instead-of-SHA-1.patch
-Patch0002:        0002-libselinux-Replace-PyString_FromString-with-PyUnicod.patch
-Patch0003:        0003-libselinux-restorecon_xattr-reset-dir_xattr_list-on-.patch
-Patch0004:        0004-Add-support-for-UTF-8-in-file-context-specifications.patch
 # Patch list end
 BuildRequires: gcc make
 BuildRequires: ruby-devel ruby libsepol-static >= %{libsepolver} swig pcre2-devel

@@ -1,4 +1,4 @@
-From cbaf1040c655bd544eedca3b8e070720dfc3b2be Mon Sep 17 00:00:00 2001
+From b621ef71f2276ad675a8bffd1479d5a37408167c Mon Sep 17 00:00:00 2001
 From: Petr Lautrbach <plautrba@redhat.com>
 Date: Fri, 30 Jul 2021 14:14:37 +0200
 Subject: [PATCH] Use SHA-2 instead of SHA-1
@@ -13,28 +13,36 @@ The use of SHA-1 in RHEL9 is deprecated
  libselinux/man/man3/selinux_restorecon.3      |  18 +-
  .../man/man3/selinux_restorecon_xattr.3       |   2 +-
  libselinux/src/Makefile                       |   2 +-
- libselinux/src/label_file.c                   |  46 +--
- libselinux/src/label_internal.h               |  18 +-
+ libselinux/src/label_file.c                   |  86 ++---
+ libselinux/src/label_file.h                   |   2 +-
+ libselinux/src/label_internal.h               |  10 +-
  libselinux/src/label_support.c                |  17 +-
- libselinux/src/selinux_restorecon.c           |  48 ++-
+ libselinux/src/selinux_restorecon.c           |  49 ++-
  libselinux/src/sha1.c                         | 284 -----------------
  libselinux/src/sha1.h                         |  68 ----
  libselinux/src/sha256.c                       | 294 ++++++++++++++++++
  libselinux/src/sha256.h                       |  89 ++++++
+ libselinux/tests/test_android_specfiles.c     |   2 +-
+ libselinux/tests/test_descendant_oom.c        |   6 +-
+ libselinux/tests/test_digest_inputs.c         |   2 +-
+ libselinux/tests/test_match_limit.c           |   6 +-
+ libselinux/tests/test_restorecon_digest.c     |   2 +-
+ libselinux/tests/test_substitution_hash.c     |   8 +-
+ .../tests/test_substitution_restorecon.c      |  12 +-
  libselinux/utils/selabel_digest.c             |  26 +-
  .../selabel_get_digests_all_partial_matches.c |  28 +-
- 17 files changed, 501 insertions(+), 455 deletions(-)
+ 25 files changed, 538 insertions(+), 491 deletions(-)
  delete mode 100644 libselinux/src/sha1.c
  delete mode 100644 libselinux/src/sha1.h
  create mode 100644 libselinux/src/sha256.c
  create mode 100644 libselinux/src/sha256.h
 
 diff --git a/libselinux/include/selinux/label.h b/libselinux/include/selinux/label.h
-index 05e1fd569980..0e683ff2ad3c 100644
+index 994b3c9cf0a1..dc136d3589b5 100644
 --- a/libselinux/include/selinux/label.h
 +++ b/libselinux/include/selinux/label.h
-@@ -123,13 +123,13 @@ extern int selabel_lookup_best_match_raw(struct selabel_handle *rec, char **con,
- 					 int type);
+@@ -129,13 +129,13 @@ extern int selabel_lookup_best_match_raw(struct selabel_handle *handle,
+ 					 const char **aliases, int type);
  
  /**
 - * selabel_digest - Retrieve the SHA1 digest and the list of specfiles used to
@@ -51,7 +59,7 @@ index 05e1fd569980..0e683ff2ad3c 100644
   * @num_specfiles: number of specfiles in the list.
   *
 diff --git a/libselinux/include/selinux/restorecon.h b/libselinux/include/selinux/restorecon.h
-index 6680589ec659..c8356de9ebeb 100644
+index 34ba0f43a26c..46fcfb611f67 100644
 --- a/libselinux/include/selinux/restorecon.h
 +++ b/libselinux/include/selinux/restorecon.h
 @@ -43,8 +43,8 @@ extern int selinux_restorecon_parallel(const char *pathname,
@@ -84,7 +92,7 @@ index 56a008f00df0..5f7c42533d0e 100644
  with the number of entries in
  .IR num_specfiles .
 diff --git a/libselinux/man/man3/selabel_open.3 b/libselinux/man/man3/selabel_open.3
-index 0e03e1be111e..14ab888d2e03 100644
+index fa71d27c3482..9df777cdfcf9 100644
 --- a/libselinux/man/man3/selabel_open.3
 +++ b/libselinux/man/man3/selabel_open.3
 @@ -69,7 +69,7 @@ is used; a custom validation function can be provided via
@@ -97,7 +105,7 @@ index 0e03e1be111e..14ab888d2e03 100644
  .BR selabel_digest (3)
  .
 diff --git a/libselinux/man/man3/selinux_restorecon.3 b/libselinux/man/man3/selinux_restorecon.3
-index 9bcd3d42bb45..3f283c4f4273 100644
+index bafa86a29768..1b1fd58b9d70 100644
 --- a/libselinux/man/man3/selinux_restorecon.3
 +++ b/libselinux/man/man3/selinux_restorecon.3
 @@ -36,7 +36,7 @@ If this is a directory and the
@@ -138,7 +146,7 @@ index 9bcd3d42bb45..3f283c4f4273 100644
  extended attribute as described in the
  .B NOTES
  section.
-@@ -179,7 +179,7 @@ for fetching the ignored (skipped) error count after
+@@ -194,7 +194,7 @@ for fetching the ignored (skipped) error count after
  or
  .BR selinux_restorecon_parallel (3)
  completes with success. In case any errors were skipped during the file tree
@@ -147,7 +155,7 @@ index 9bcd3d42bb45..3f283c4f4273 100644
  .IR security.sehash
  extended attribute.
  .sp
-@@ -197,7 +197,7 @@ Use this option when relabeling untrusted directories that might
+@@ -212,7 +212,7 @@ Use this option when relabeling untrusted directories that might
  contain hard links to files owned by others.
  .RE
  .sp
@@ -156,7 +164,7 @@ index 9bcd3d42bb45..3f283c4f4273 100644
  above is the default behavior. It is possible to change this by first calling
  .BR selabel_open (3)
  and not enabling the
-@@ -260,7 +260,7 @@ To improve performance when relabeling file systems recursively (e.g. the
+@@ -275,7 +275,7 @@ To improve performance when relabeling file systems recursively (e.g. the
  .B SELINUX_RESTORECON_RECURSE
  flag is set)
  .BR selinux_restorecon ()
@@ -165,7 +173,7 @@ index 9bcd3d42bb45..3f283c4f4273 100644
  .BR selabel_get_digests_all_partial_matches (3)
  to an extended attribute named
  .IR security.sehash
-@@ -282,7 +282,7 @@ Should any of the specfile entries have changed, then when
+@@ -297,7 +297,7 @@ Should any of the specfile entries have changed, then when
  .BR selinux_restorecon ()
  is run again with the
  .B SELINUX_RESTORECON_RECURSE
@@ -188,7 +196,7 @@ index c56326814b94..098c840fc59b 100644
  .BR selabel_open (3)
  must be called specifying the required
 diff --git a/libselinux/src/Makefile b/libselinux/src/Makefile
-index 9ecdbd4d0af8..fde55cd681c2 100644
+index 4decb198f57f..ee121abf2cba 100644
 --- a/libselinux/src/Makefile
 +++ b/libselinux/src/Makefile
 @@ -130,7 +130,7 @@ DISABLE_FLAGS+= -DNO_MEDIA_BACKEND -DNO_DB_BACKEND -DNO_X_BACKEND \
@@ -201,10 +209,79 @@ index 9ecdbd4d0af8..fde55cd681c2 100644
  endif
  
 diff --git a/libselinux/src/label_file.c b/libselinux/src/label_file.c
-index 0c0499eb0365..938a0e2a5fb3 100644
+index 52f65dd0fc23..3019e83b9ee2 100644
 --- a/libselinux/src/label_file.c
 +++ b/libselinux/src/label_file.c
-@@ -2244,7 +2244,7 @@ static struct lookup_result *lookup_common(struct selabel_handle *rec,
+@@ -1588,49 +1588,49 @@ static void closef(struct selabel_handle *rec);
+ 
+ static const char *const opt_suffixes[] = { "homedirs", "local" };
+ 
+-static void hash_spec_tree(Sha1Context *hash, const struct spec_node *node)
++static void hash_spec_tree(Sha256Context *hash, const struct spec_node *node)
+ {
+ 	for (uint32_t i = 0; i < node->literal_specs_num; i++) {
+ 		const struct literal_spec *s = &node->literal_specs[i];
+-		Sha1Update(hash, s->regex_str, strlen(s->regex_str) + 1);
+-		Sha1Update(hash, &s->file_kind, sizeof(s->file_kind));
+-		Sha1Update(hash, &s->inputno, sizeof(s->inputno));
+-		Sha1Update(hash, s->lr.ctx_raw, strlen(s->lr.ctx_raw) + 1);
++		Sha256Update(hash, s->regex_str, strlen(s->regex_str) + 1);
++		Sha256Update(hash, &s->file_kind, sizeof(s->file_kind));
++		Sha256Update(hash, &s->inputno, sizeof(s->inputno));
++		Sha256Update(hash, s->lr.ctx_raw, strlen(s->lr.ctx_raw) + 1);
+ 	}
+ 	for (uint32_t i = 0; i < node->regex_specs_num; i++) {
+ 		const struct regex_spec *s = &node->regex_specs[i];
+-		Sha1Update(hash, &s->lineno, sizeof(s->lineno));
+-		Sha1Update(hash, s->regex_str, strlen(s->regex_str) + 1);
+-		Sha1Update(hash, &s->file_kind, sizeof(s->file_kind));
+-		Sha1Update(hash, &s->inputno, sizeof(s->inputno));
+-		Sha1Update(hash, s->lr.ctx_raw, strlen(s->lr.ctx_raw) + 1);
++		Sha256Update(hash, &s->lineno, sizeof(s->lineno));
++		Sha256Update(hash, s->regex_str, strlen(s->regex_str) + 1);
++		Sha256Update(hash, &s->file_kind, sizeof(s->file_kind));
++		Sha256Update(hash, &s->inputno, sizeof(s->inputno));
++		Sha256Update(hash, s->lr.ctx_raw, strlen(s->lr.ctx_raw) + 1);
+ 	}
+ 	for (uint32_t i = 0; i < node->children_num; i++)
+ 		hash_spec_tree(hash, &node->children[i]);
+ }
+ 
+-static void hash_substitutions(Sha1Context *hash,
++static void hash_substitutions(Sha256Context *hash,
+ 			       const struct selabel_sub *subs, uint32_t num)
+ {
+ 	for (uint32_t i = 0; i < num; i++) {
+-		Sha1Update(hash, subs[i].src, subs[i].slen + 1);
+-		Sha1Update(hash, subs[i].dst, subs[i].dlen + 1);
++		Sha256Update(hash, subs[i].src, subs[i].slen + 1);
++		Sha256Update(hash, subs[i].dst, subs[i].dlen + 1);
+ 	}
+ }
+ 
+ static void gen_substitution_digest(struct saved_data *data)
+ {
+-	Sha1Context hash;
+-	SHA1_HASH result;
++	Sha256Context hash;
++	SHA256_HASH result;
+ 	static const char domain[] = "selabel-substitution-inputs-v1";
+ 	static const char separator[] = "distribution substitutions";
+-	Sha1Initialise(&hash);
+-	Sha1Update(&hash, domain, sizeof(domain));
++	Sha256Initialise(&hash);
++	Sha256Update(&hash, domain, sizeof(domain));
+ 	hash_spec_tree(&hash, data->root);
+ 	hash_substitutions(&hash, data->subs, data->subs_num);
+-	Sha1Update(&hash, separator, sizeof(separator));
++	Sha256Update(&hash, separator, sizeof(separator));
+ 	hash_substitutions(&hash, data->dist_subs, data->dist_subs_num);
+-	Sha1Finalise(&hash, &result);
++	Sha256Finalise(&hash, &result);
+ 	memcpy(data->substitution_digest, result.bytes, sizeof(result.bytes));
+ }
+ 
+@@ -2552,7 +2552,7 @@ static struct lookup_result *lookup_common(struct selabel_handle *rec,
  
  /*
   * Returns true if the digest of all partial matched contexts is the same as
@@ -213,7 +290,7 @@ index 0c0499eb0365..938a0e2a5fb3 100644
   * digest will always be returned. The caller must free any returned digests.
   */
  static bool get_digests_all_partial_matches(struct selabel_handle *rec,
-@@ -2253,40 +2253,40 @@ static bool get_digests_all_partial_matches(struct selabel_handle *rec,
+@@ -2561,40 +2561,40 @@ static bool get_digests_all_partial_matches(struct selabel_handle *rec,
  					    uint8_t **xattr_digest,
  					    size_t *digest_len)
  {
@@ -268,7 +345,16 @@ index 0c0499eb0365..938a0e2a5fb3 100644
  		return true;
  
  	return false;
-@@ -2307,22 +2307,22 @@ static bool hash_all_partial_matches(struct selabel_handle *rec,
+@@ -2610,7 +2610,7 @@ static bool hash_all_partial_matches(struct selabel_handle *rec,
+ 	assert(digest);
+ 	struct saved_data *data = rec->data;
+ 	if (substitution_affected(data, key)) {
+-		memcpy(digest, data->substitution_digest, SHA1_HASH_SIZE);
++		memcpy(digest, data->substitution_digest, SHA256_HASH_SIZE);
+ 		return true;
+ 	}
+ 
+@@ -2620,22 +2620,22 @@ static bool hash_all_partial_matches(struct selabel_handle *rec,
  		return false;
  	}
  
@@ -299,12 +385,25 @@ index 0c0499eb0365..938a0e2a5fb3 100644
  
  	free_lookup_result(matches);
  	return true;
+diff --git a/libselinux/src/label_file.h b/libselinux/src/label_file.h
+index 785c22d3d2a9..c6d69d615349 100644
+--- a/libselinux/src/label_file.h
++++ b/libselinux/src/label_file.h
+@@ -168,7 +168,7 @@ struct saved_data {
+ 
+ 	/* Number of file specifications */
+ 	uint64_t num_specs;
+-	uint8_t substitution_digest[SHA1_HASH_SIZE];
++	uint8_t substitution_digest[SHA256_HASH_SIZE];
+ 
+ 	struct mmap_area *mmap_areas;
+ 
 diff --git a/libselinux/src/label_internal.h b/libselinux/src/label_internal.h
-index 4ff39d96f9f5..dd426a824cab 100644
+index 3a3301e8c99e..b20a854aa20c 100644
 --- a/libselinux/src/label_internal.h
 +++ b/libselinux/src/label_internal.h
-@@ -13,7 +13,7 @@
- #include <stdio.h>
+@@ -14,7 +14,7 @@
+ #include <stdbool.h>
  #include <selinux/selinux.h>
  #include <selinux/label.h>
 -#include "sha1.h"
@@ -312,7 +411,7 @@ index 4ff39d96f9f5..dd426a824cab 100644
  
  #if defined(ANDROID) || defined(__APPLE__)
  // Android and Mac do not have fgets_unlocked()
-@@ -41,19 +41,19 @@ int selabel_service_init(struct selabel_handle *rec,
+@@ -42,15 +42,15 @@ int selabel_service_init(struct selabel_handle *rec,
   */
  
  /*
@@ -324,24 +423,16 @@ index 4ff39d96f9f5..dd426a824cab 100644
   */
 -#define DIGEST_SPECFILE_SIZE SHA1_HASH_SIZE
 +#define DIGEST_SPECFILE_SIZE SHA256_HASH_SIZE
- #define DIGEST_FILES_MAX 8
+ #define DIGEST_FILES_INITIAL 8
  struct selabel_digest {
 -	unsigned char *digest; /* SHA1 digest of specfiles */
--	unsigned char *hashbuf; /* buffer to hold specfiles */
--	size_t hashbuf_size; /* buffer size */
--	size_t specfile_cnt; /* how many specfiles processed */
--	char **specfile_list; /* and their names */
-+	unsigned char *digest;	/* SHA256 digest of specfiles */
-+	unsigned char *hashbuf;	/* buffer to hold specfiles */
-+	size_t hashbuf_size;	/* buffer size */
-+	size_t specfile_cnt;	/* how many specfiles processed */
-+	char **specfile_list;	/* and their names */
- };
- 
- extern int digest_add_specfile(struct selabel_digest *digest, FILE *fp,
-@@ -101,7 +101,7 @@ struct selabel_handle {
- 	 */
- 	char *spec_file;
++	unsigned char *digest; /* SHA256 digest of specfiles */
+ 	unsigned char *hashbuf; /* buffer to hold specfiles */
+ 	size_t hashbuf_size; /* buffer size */
+ 	size_t specfile_cnt; /* how many specfiles processed */
+@@ -104,7 +104,7 @@ struct selabel_handle {
+ 	size_t spec_files_len;
+ 	char **spec_files;
  
 -	/* ptr to SHA1 hash information if SELABEL_OPT_DIGEST set */
 +	/* ptr to SHA256 hash information if SELABEL_OPT_DIGEST set */
@@ -349,10 +440,10 @@ index 4ff39d96f9f5..dd426a824cab 100644
  };
  
 diff --git a/libselinux/src/label_support.c b/libselinux/src/label_support.c
-index cc5c279e88fa..aea5ed19b45a 100644
+index c712afcc72c9..4291b06c77c9 100644
 --- a/libselinux/src/label_support.c
 +++ b/libselinux/src/label_support.c
-@@ -131,28 +131,27 @@ int read_spec_entries(char *line_buf, size_t nread, const char **errbuf,
+@@ -214,28 +214,27 @@ int read_spec_entries(char *line_buf, size_t nread, const char **errbuf,
  /* Once all the specfiles are in the hash_buf, generate the hash. */
  void digest_gen_hash(struct selabel_digest *digest)
  {
@@ -390,10 +481,10 @@ index cc5c279e88fa..aea5ed19b45a 100644
  	digest->hashbuf = NULL;
  }
 diff --git a/libselinux/src/selinux_restorecon.c b/libselinux/src/selinux_restorecon.c
-index b34d8e60bb5b..d48d5a83ed6e 100644
+index 73f66435a50f..24aaccc55d11 100644
 --- a/libselinux/src/selinux_restorecon.c
 +++ b/libselinux/src/selinux_restorecon.c
-@@ -38,7 +38,7 @@
+@@ -42,7 +42,7 @@
  #include "callbacks.h"
  #include "selinux_internal.h"
  #include "label_file.h"
@@ -402,7 +493,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  
  static struct selabel_handle *fc_sehandle = NULL;
  static bool selabel_no_digest;
-@@ -360,7 +360,7 @@ static uint64_t exclude_non_seclabel_mounts(void)
+@@ -364,7 +364,7 @@ static uint64_t exclude_non_seclabel_mounts(void)
  static int add_xattr_entry(const char *directory, bool delete_nonmatch,
  			   bool delete_all)
  {
@@ -411,7 +502,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  	size_t i, digest_len = 0;
  	int rc;
  	enum digest_result digest_result;
-@@ -385,15 +385,15 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
+@@ -389,15 +389,15 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
  	}
  
  	/* Convert entry to a hex encoded string. */
@@ -430,7 +521,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  
  	digest_result = match ? MATCH : NOMATCH;
  
-@@ -414,7 +414,7 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
+@@ -418,7 +418,7 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
  	/* Now add entries to link list. */
  	new_entry = malloc(sizeof(struct dir_xattr));
  	if (!new_entry) {
@@ -439,7 +530,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  		goto oom;
  	}
  	new_entry->next = NULL;
-@@ -422,11 +422,17 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
+@@ -426,11 +426,17 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
  	new_entry->directory = strdup(directory);
  	if (!new_entry->directory) {
  		free(new_entry);
@@ -459,7 +550,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  
  	new_entry->result = digest_result;
  
-@@ -437,7 +443,7 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
+@@ -441,7 +447,7 @@ static int add_xattr_entry(const char *directory, bool delete_nonmatch,
  		dir_xattr_last->next = new_entry;
  		dir_xattr_last = new_entry;
  	}
@@ -468,7 +559,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  	return 0;
  
  oom:
-@@ -891,6 +897,11 @@ err:
+@@ -898,6 +904,11 @@ err:
  	goto out1;
  }
  
@@ -480,7 +571,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  /*
   * Returns true if the digest of all partial matched contexts is the same as
   * the one saved by setxattr. Otherwise returns false and sets @have_digest
-@@ -898,7 +909,7 @@ err:
+@@ -905,7 +916,7 @@ err:
   * relabeling this directory.
   */
  static bool check_context_match_for_dir(const char *pathname,
@@ -489,7 +580,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  					bool *have_digest)
  {
  	bool status;
-@@ -918,8 +929,8 @@ static bool check_context_match_for_dir(const char *pathname,
+@@ -925,8 +936,8 @@ static bool check_context_match_for_dir(const char *pathname,
  
  	/* Save digest of all matched contexts for the current directory. */
  	if (calculated_digest) {
@@ -500,7 +591,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  		*have_digest = true;
  	}
  
-@@ -934,7 +945,7 @@ struct walk_level {
+@@ -941,7 +952,7 @@ struct walk_level {
  	dev_t dev;
  	ino_t ino;
  	size_t pathlen;
@@ -509,7 +600,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  	bool write_digest;
  };
  
-@@ -1227,7 +1238,7 @@ static int walk_next(struct rest_state *state, int *ent_fd, int *rd_fd,
+@@ -1302,7 +1313,7 @@ static int walk_next(struct rest_state *state, int *ent_fd, int *rd_fd,
  			    !state->skipped_errors &&
  			    fsetxattr(dirfd(top->dirp),
  				      RESTORECON_PARTIAL_MATCH_DIGEST,
@@ -518,7 +609,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  				selinux_log(SELINUX_ERROR,
  					    "Could not set digest on %s: %m\n",
  					    state->pathbuf);
-@@ -1398,7 +1409,7 @@ static void *selinux_restorecon_thread(void *arg)
+@@ -1475,7 +1486,7 @@ static void *selinux_restorecon_thread(void *arg)
  				continue;
  			}
  
@@ -527,7 +618,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  			bool have_digest = false;
  
  			if (descend && state->setrestorecondigest &&
-@@ -1430,7 +1441,7 @@ static void *selinux_restorecon_thread(void *arg)
+@@ -1508,7 +1519,7 @@ static void *selinux_restorecon_thread(void *arg)
  						&state->stack[state->depth - 1];
  
  					memcpy(wl->digest, digest,
@@ -536,10 +627,11 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
  					wl->write_digest = true;
  				}
  			}
-@@ -1768,6 +1779,11 @@ static int selinux_restorecon_common(const char *pathname_orig,
- 	if (state.saved_errno)
- 		goto out;
+@@ -1868,6 +1879,12 @@ static int selinux_restorecon_common(const char *pathname_orig,
+ 	}
  
+ 	error = state.error;
++
 +	/*
 +	 * Note: Digest writing now happens in walk_pop() during traversal,
 +	 * not at the end. This FTS-based code is obsolete.
@@ -547,7 +639,7 @@ index b34d8e60bb5b..d48d5a83ed6e 100644
 +
  	skipped_errors = state.skipped_errors;
  
- out:
+ 	if (state.flags.progress && state.flags.mass_relabel)
 diff --git a/libselinux/src/sha1.c b/libselinux/src/sha1.c
 deleted file mode 100644
 index 279625ee177f..000000000000
@@ -1307,8 +1399,185 @@ index 000000000000..406ed869cd82
 +        uint32_t            BufferSize,     // [in]
 +        SHA256_HASH*        Digest          // [in]
 +    );
+diff --git a/libselinux/tests/test_android_specfiles.c b/libselinux/tests/test_android_specfiles.c
+index 6658635027e3..2314d7d73a3f 100644
+--- a/libselinux/tests/test_android_specfiles.c
++++ b/libselinux/tests/test_android_specfiles.c
+@@ -165,7 +165,7 @@ int main(void)
+ 							       h, &hash,
+ 							       &length, &files,
+ 							       &count) == 0);
+-						assert(hash && length == 20 &&
++						assert(hash && length == 32 &&
+ 						       count == 1 &&
+ 						       !strcmp(files[0], path));
+ 					}
+diff --git a/libselinux/tests/test_descendant_oom.c b/libselinux/tests/test_descendant_oom.c
+index 4cfb8249f7ac..aa5d4d42cb18 100644
+--- a/libselinux/tests/test_descendant_oom.c
++++ b/libselinux/tests/test_descendant_oom.c
+@@ -12,7 +12,7 @@
+ static void *live[128];
+ static unsigned calls, outstanding, fail_at, cases;
+ static bool active;
+-static uint8_t cached[20];
++static uint8_t cached[32];
+ 
+ void *__real_malloc(size_t size);
+ void __real_free(void *ptr);
+@@ -80,7 +80,7 @@ static struct selabel_handle *open_rules(const char *file, const char *rules,
+ 
+ static void check(struct selabel_handle *h, const char *path, unsigned first)
+ {
+-	uint8_t healthy[20], digest[20], sentinel[20];
++	uint8_t healthy[32], digest[32], sentinel[32];
+ 	memset(sentinel, 0xa5, sizeof(sentinel));
+ 	/* Warm regex caches before tracking result-list ownership. */
+ 	assert(selabel_hash_all_partial_matches(h, path, healthy));
+@@ -162,7 +162,7 @@ int main(void)
+ 		}
+ 		struct selabel_handle *h = open_rules(
+ 			file, "/audit/blank/deep/leaf <<none>>\n", jit);
+-		uint8_t digest[20];
++		uint8_t digest[32];
+ 		errno = ENOMEM;
+ 		assert(!selabel_hash_all_partial_matches(h, "/audit/b",
+ 							 digest));
+diff --git a/libselinux/tests/test_digest_inputs.c b/libselinux/tests/test_digest_inputs.c
+index ba0fcef5875c..86afcfa121cd 100644
+--- a/libselinux/tests/test_digest_inputs.c
++++ b/libselinux/tests/test_digest_inputs.c
+@@ -115,7 +115,7 @@ int main(void)
+ 			size_t len, num;
+ 			assert(selabel_digest(h, &hash, &len, &files, &num) ==
+ 			       0);
+-			assert(len == 20 && num == n + 4 * extras &&
++			assert(len == 32 && num == n + 4 * extras &&
+ 			       files[num] == NULL);
+ 			assert(selabel_lookup_raw(h, &context, "/probe", 0) ==
+ 			       0);
+diff --git a/libselinux/tests/test_match_limit.c b/libselinux/tests/test_match_limit.c
+index aa7465f5079f..5838728088e5 100644
+--- a/libselinux/tests/test_match_limit.c
++++ b/libselinux/tests/test_match_limit.c
+@@ -19,7 +19,7 @@ static int injected;
+ static char recorded[128];
+ static char root[] = "/tmp/selinux-match-limit-XXXXXX";
+ static char fc[256];
+-static unsigned char cached[20];
++static unsigned char cached[32];
+ static long filesystem;
+ static unsigned digest_writes;
+ 
+@@ -186,7 +186,7 @@ static void real_limits(unsigned jit)
+ static void hashes(unsigned jit)
+ {
+ 	char key[128] = "/audit/", rules[512];
+-	unsigned char hash[20], sentinel[20];
++	unsigned char hash[32], sentinel[32];
+ 	memset(key + 7, 'a', 34);
+ 	key[41] = '\0';
+ 	memset(sentinel, 0xa5, sizeof(sentinel));
+@@ -238,7 +238,7 @@ static void error_paths(unsigned jit)
+ 			   "/alias system_u:object_r:alias_t:s0\n",
+ 			   jit);
+ 	for (unsigned i = 0; i < sizeof(errors) / sizeof(errors[0]); i++) {
+-		unsigned char digest[20];
++		unsigned char digest[32];
+ 		char *context = NULL;
+ 		const char *aliases[] = { "/alias", NULL };
+ 		injected = errors[i];
+diff --git a/libselinux/tests/test_restorecon_digest.c b/libselinux/tests/test_restorecon_digest.c
+index 53a5cbefc226..96197f2348d7 100644
+--- a/libselinux/tests/test_restorecon_digest.c
++++ b/libselinux/tests/test_restorecon_digest.c
+@@ -20,7 +20,7 @@ static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+ static pthread_cond_t release = PTHREAD_COND_INITIALIZER;
+ static bool block_relabel, fail_relabel, ready;
+ static unsigned int pending, attempts, barriers, writes;
+-static unsigned char digest[20];
++static unsigned char digest[32];
+ static bool stored;
+ static bool nested;
+ 
+diff --git a/libselinux/tests/test_substitution_hash.c b/libselinux/tests/test_substitution_hash.c
+index 393eb139ae7c..bd95f05cd736 100644
+--- a/libselinux/tests/test_substitution_hash.c
++++ b/libselinux/tests/test_substitution_hash.c
+@@ -36,7 +36,7 @@ int main(void)
+ 			put(subs, rules[r]);
+ 			if (r == 3)
+ 				put(dist, "/intermediate /\n");
+-			uint8_t hashes[4][3][20];
++			uint8_t hashes[4][3][32];
+ 			for (unsigned v = 0; v < 4; v++) {
+ 				if (v == 3) {
+ 					FILE *fp = fopen(subs, "a");
+@@ -76,10 +76,10 @@ int main(void)
+ 			}
+ 			for (unsigned k = 0; k < 3; k++) {
+ 				assert((memcmp(hashes[0][k], hashes[1][k],
+-					       20) != 0) == (k < 2));
+-				assert(!memcmp(hashes[1][k], hashes[2][k], 20));
++					       32) != 0) == (k < 2));
++				assert(!memcmp(hashes[1][k], hashes[2][k], 32));
+ 				assert((memcmp(hashes[2][k], hashes[3][k],
+-					       20) != 0) == (k < 2));
++					       32) != 0) == (k < 2));
+ 			}
+ 			assert(unlink(fc) == 0 && unlink(subs) == 0);
+ 			if (r == 3)
+diff --git a/libselinux/tests/test_substitution_restorecon.c b/libselinux/tests/test_substitution_restorecon.c
+index 2f9406db9755..0bcb7687d967 100644
+--- a/libselinux/tests/test_substitution_restorecon.c
++++ b/libselinux/tests/test_substitution_restorecon.c
+@@ -18,7 +18,7 @@
+ 
+ static struct entry {
+ 	ino_t ino;
+-	unsigned char hash[20];
++	unsigned char hash[32];
+ } entries[16];
+ static unsigned nentries, attempts;
+ static ino_t target;
+@@ -74,14 +74,14 @@ ssize_t __wrap_getxattr(const char *path, const char *name, void *value,
+ 			size_t size)
+ {
+ 	struct stat sb;
+-	assert(!strcmp(name, "security.sehash") && size >= 20);
++	assert(!strcmp(name, "security.sehash") && size >= 32);
+ 	assert(stat(path, &sb) == 0);
+ 	assert(pthread_mutex_lock(&lock) == 0);
+ 	for (unsigned i = 0; i < nentries; i++) {
+ 		if (entries[i].ino == sb.st_ino) {
+-			memcpy(value, entries[i].hash, 20);
++			memcpy(value, entries[i].hash, 32);
+ 			assert(pthread_mutex_unlock(&lock) == 0);
+-			return 20;
++			return 32;
+ 		}
+ 	}
+ 	assert(pthread_mutex_unlock(&lock) == 0);
+@@ -93,7 +93,7 @@ int __wrap_fsetxattr(int fd, const char *name, const void *value, size_t size,
+ {
+ 	struct stat sb;
+ 	(void)flags;
+-	assert(!strcmp(name, "security.sehash") && size == 20);
++	assert(!strcmp(name, "security.sehash") && size == 32);
+ 	assert(fstat(fd, &sb) == 0);
+ 	assert(pthread_mutex_lock(&lock) == 0);
+ 	unsigned i;
+@@ -103,7 +103,7 @@ int __wrap_fsetxattr(int fd, const char *name, const void *value, size_t size,
+ 		assert(nentries < 16);
+ 		entries[nentries++].ino = sb.st_ino;
+ 	}
+-	memcpy(entries[i].hash, value, 20);
++	memcpy(entries[i].hash, value, 32);
+ 	assert(pthread_mutex_unlock(&lock) == 0);
+ 	return 0;
+ }
 diff --git a/libselinux/utils/selabel_digest.c b/libselinux/utils/selabel_digest.c
-index 2c395db6f84f..77c1b1131e31 100644
+index 689ca7f47c5f..402f4d163fca 100644
 --- a/libselinux/utils/selabel_digest.c
 +++ b/libselinux/utils/selabel_digest.c
 @@ -13,8 +13,8 @@ static __attribute__((__noreturn__)) void usage(const char *progname)
@@ -1322,7 +1591,7 @@ index 2c395db6f84f..77c1b1131e31 100644
  		"-B  Use base specfiles only (valid for \"-b file\" only).\n\t"
  		"-i  Do not request a digest.\n\t"
  		"-f  Optional file containing the specs (defaults to\n\t"
-@@ -63,12 +63,12 @@ int main(int argc, char **argv)
+@@ -70,12 +70,12 @@ int main(int argc, char **argv)
  	int rc, opt, validate = 0;
  	char *baseonly = NULL, *file = NULL, *digest = (char *)1;
  	char **specfiles = NULL;
@@ -1337,7 +1606,7 @@ index 2c395db6f84f..77c1b1131e31 100644
  
  	struct selabel_handle *hnd;
  	struct selinux_opt selabel_option[] = { { SELABEL_OPT_PATH, file },
-@@ -138,7 +138,7 @@ int main(int argc, char **argv)
+@@ -145,7 +145,7 @@ int main(int argc, char **argv)
  		return -1;
  	}
  
@@ -1346,7 +1615,7 @@ index 2c395db6f84f..77c1b1131e31 100644
  			    &num_specfiles);
  
  	if (rc) {
-@@ -153,19 +153,19 @@ int main(int argc, char **argv)
+@@ -160,19 +160,19 @@ int main(int argc, char **argv)
  		goto err;
  	}
  
@@ -1371,7 +1640,7 @@ index 2c395db6f84f..77c1b1131e31 100644
  	printf("calculated using the following specfile(s):\n");
  
  	if (specfiles) {
-@@ -204,7 +204,7 @@ int main(int argc, char **argv)
+@@ -211,7 +211,7 @@ int main(int argc, char **argv)
  
  		if (validate) {
  			ret = snprintf(cmd_ptr, cmd_rem,
@@ -1380,7 +1649,7 @@ index 2c395db6f84f..77c1b1131e31 100644
  			if (ret < 0 || (size_t)ret >= cmd_rem) {
  				fprintf(stderr,
  					"Could not format validate command\n");
-@@ -212,12 +212,12 @@ int main(int argc, char **argv)
+@@ -219,12 +219,12 @@ int main(int argc, char **argv)
  				goto err;
  			}
  
@@ -1486,5 +1755,5 @@ index 0552ef0f58df..649e8b7aa0a2 100644
  		}
  		default:
 -- 
-2.54.0
+2.56.1
 
