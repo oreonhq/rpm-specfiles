@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash dd17ab2e9a04fd79d39d853f599cbc852062ddb9ab52a4ddeb4176fd8b302964
+%global source0_hash cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -12,12 +12,12 @@
 
 Summary: Utility for secure communication and data storage
 Name:    gnupg2
-Version:        2.4.9
-Release:        2%{?dist}
+Version:        2.5.25
+Release:        1%{?dist}
 
 License: CC0-1.0 AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later AND (BSD-3-Clause OR LGPL-3.0-or-later OR GPL-2.0-or-later) AND CC-BY-4.0 AND MIT
 Source0:        https://gnupg.org/ftp/gcrypt/gnupg/gnupg-%{version}.tar.bz2
-Source1:        gnupg-2.4.9.tar.bz2.sig
+Source1:        gnupg-2.5.25.tar.bz2.sig
 Source2:        signature_key.asc
 Source3: gnupg2.sh
 Source4: gnupg2.csh
@@ -26,34 +26,25 @@ Source4: gnupg2.csh
 Patch1:        gnupg-2.4.7-secmem.patch
 # non-upstreamable patch adding file-is-digest option needed for Copr
 # https://dev.gnupg.org/T1646
-Patch2:        gnupg-2.4.7-file-is-digest.patch
 # Disable brainpool tests as they are not built into our libgcrypt
 # Disable MD160 in FIPS mode (#879047)
 Patch3:        gnupg-2.4.7-fips-algo.patch
 # CVE-2026-24882: Stack-based buffer overflow in tpm2daemon allows arbitrary code execution
 # https://dev.gnupg.org/T8045
-Patch4:        gnupg-2.4.9-tpm2daemon.patch
 
 # Patches from FreePG:
 # https://gitlab.com/freepg/gnupg/-/tree/main/STABLE-BRANCH-2-4-freepg
 Patch20:        0002-gpg-accept-subkeys-with-a-good-revocation-but-no-sel.patch
-Patch21:        0003-gpg-allow-import-of-previously-known-keys-even-witho.patch
 Patch22:        0004-tests-add-test-cases-for-import-without-uid.patch
 Patch23:        0005-gpg-drop-import-clean-from-default-keyserver-import-.patch
-Patch24:        0006-Do-not-use-OCB-mode-even-if-AEAD-OCB-key-preference-.patch
-Patch25:        0007-Revert-the-introduction-of-the-RFC4880bis-draft-into.patch
-Patch26:        0008-avoid-systemd-deprecation-warning.patch
-Patch27:        0009-Add-systemd-support-for-keyboxd.patch
 Patch28:        0010-Ship-sample-systemd-unit-files.patch
 Patch29:        0011-el-gamal-default-to-3072-bits.patch
 Patch30:        0012-gpg-default-digest-algorithm-SHA512.patch
 Patch31:        0013-gpg-Prefer-SHA-512-and-SHA-384-in-personal-digest.patch
 Patch32:        0018-Avoid-simple-memory-dumps-via-ptrace.patch
 Patch34:        0029-Add-keyboxd-systemd-support.patch
-Patch35:        0033-Support-large-RSA-keygen-in-non-batch-mode.patch
 
 # Fixes for issues found in Coverity scan - reported upstream
-Patch40:        gnupg-2.4.7-coverity.patch
 
 # add a root certificate bundle due to changes in ca-certificates (#2380121)
 Patch45:        gnupg-2.4.8-ca-certificates-bundle.patch
@@ -236,27 +227,18 @@ package contains the GnuPG Web Key Service client and server.
 %setup -q -n gnupg-%{version}
 
 %patch 1 -p1 -b .secmem
-%patch 2 -p1 -b .file-is-digest
 %patch 3 -p1 -b .fips
-%patch 4 -p1 -b .tpm2d
 
 %patch 20 -p1 -b .good_revoc
-%patch 21 -p1 -b .prev_known_key
 %patch 22 -p1 -b .test_missing_uid
 %patch 23 -p1 -b .import-clean
-%patch 24 -p1 -b .do-not-use-OCB
-%patch 25 -p1 -b .revert-rfc4880bis
-%patch 26 -p1 -b .systemd-deprecation
-%patch 27 -p1 -b .systemd-keybox
 %patch 28 -p1 -b .systemd-units
 %patch 29 -p1 -b .elgamal-3k
 %patch 30 -p1 -b .default-sha512
 %patch 31 -p1 -b .prefer-sha512
 %patch 32 -p1 -b .dump-ptrace
 %patch 34 -p1 -b .keyboxd-units
-%patch 35 -p1 -b .large-rsa
 
-%patch 40 -p1 -b .coverity
 %patch 45 -p1 -b .cert-bundle
 
 # pcsc-lite library major: 0 in 1.2.0, 1 in 1.2.9+ (dlopen()'d in pcsc-wrapper)
