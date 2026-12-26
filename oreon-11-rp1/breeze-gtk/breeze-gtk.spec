@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9b96db2c0dd1a6ca018f9bb1cea4ed0947f140cd30f2106d9652448202e47c50
+%global source0_hash 1b5fbce74f5f651fd837a6cca390a406f7f794e3200d7980ab575b61cb79ea60
 %undefine _debugsource_packages
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -9,12 +9,12 @@
 %oreon_bootstrap
 
 Name:           breeze-gtk
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Breeze widget theme for GTK applications
 License:        CC0-1.0
 URL:            https://invent.kde.org/plasma/breeze-gtk
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
