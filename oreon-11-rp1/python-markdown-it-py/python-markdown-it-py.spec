@@ -1,7 +1,7 @@
 %global source0_hash none
 
 Name:           python-markdown-it-py
-Version:        4.2.0
+Version:        4.4.0
 Release:        %autorelease
 # Fill in the actual package summary to submit package to Fedora
 Summary:        Python port of markdown-it. Markdown parsing, done right!
@@ -11,7 +11,6 @@ Summary:        Python port of markdown-it. Markdown parsing, done right!
 License:        MIT
 URL:            https://github.com/executablebooks/markdown-it-py
 Source:         %{pypi_source markdown_it_py}
-Patch0:         markdown-it-py-flit-core-4.patch
 
 BuildArch:      noarch
 
