@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7b249cb02b867a6bf0b09b2ddea1e774e783b67770af5de7733aa2190e56a680
+%global source0_hash 776a2ece02c8b68890425b92648402b5adb2087c66fef718dca813b02b90bd0a
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kaccounts-integration
-Version:        26.08.3
+Version:        26.12.0
 Release:        1%{?dist}
 Summary:        KDE integration for Accounts-SSO and SignOn-SSO
 License:        GPL-2.0-or-later
