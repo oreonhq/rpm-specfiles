@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1d850d5a871559abf641d6e6b63bb86047e4cb26f3ad144597c2c64b3cff7231
+%global source0_hash 4e935f8d23df7f4a77eec1d84b200ea862c051fc08c6981316d73b882e9689c2
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,7 +10,7 @@
 
 Name:    libnvme
 Summary: Linux-native nvme device management library
-Version: 1.16.2
+Version: 1.17.1
 Release: 1%{?dist}
 License: LGPL-2.1-or-later
 URL:     https://github.com/linux-nvme/libnvme
