@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 18f471f131c1d55ccc02fa09565d870030c6ce92f737b89fe1b3849941ebb303
+%global source0_hash db7aa8129d942ab176391eb8e175f7bf514fedf738adf7a757e85025bbf28796
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libtatsu
-Version:        1.1.1
+Version:        1.2.0
 Release:        1%{?dist}
 Summary:        Library to communicate with Apple's Tatsu Signing Server
 License:        LGPL-2.1-or-later
