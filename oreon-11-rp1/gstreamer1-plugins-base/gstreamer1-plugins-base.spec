@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c1fda668b520e6aef763c0eb962c032c9fe52bce322e8b00c69b4e9e847bddc1
+%global source0_hash b8794b37bf24ab961444a32e4584d80718ef46f6172b5894a1cff472703520ab
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -12,7 +12,7 @@
 %global         majorminor      1.0
 
 Name:           gstreamer1-plugins-base
-Version:        1.28.9
+Version:        1.28.10
 Release:        1%{?dist}
 Summary:        GStreamer streaming media framework base plugins
 
