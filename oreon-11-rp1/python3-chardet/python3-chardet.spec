@@ -1,18 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1b3b6ff479a8c414bc3fa2c0852995695c4a026dcd6d0633b2dd092ca39c1cf7
+%global source0_hash 6151f924ce02ecd5309740338e8b20968dfdc275ddaa2aa7fc8541ef2c208935
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: python3-chardet
-Version: 5.2.0
+Version: 7.8.0
 Release: 1%{?dist}
 Summary: Universal character encoding detector
 License: LGPL-2.1-or-later
 URL: https://pypi.org/project/chardet/
-Source0: https://files.pythonhosted.org/packages/f3/0d/f7b6ab21ec75897ed80c17d79b15951a719226b9fababf1e40ea74d69079/chardet-5.2.0.tar.gz
+Source0: https://files.pythonhosted.org/packages/56/25/a608572652722e09ece8dcc078b86ecb4a6d21d5b6e8cec99c76ff5c38cf/chardet-7.8.0.tar.gz
 BuildArch: noarch
 
 BuildRequires: oreon-rpm-macros
