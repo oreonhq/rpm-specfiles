@@ -1,11 +1,11 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9e1443a40a72a30272cbc3196d020a6b2e26937111c83e59e101e82e1e3b4fef
+%global source0_hash 309b1acdd82cf7da0d43c2d4b6d995a41f8764dec9df7f214acdd741199bbf3c
 %global _lto_cflags %{nil}
 
 Name: bind
-Version: 9.20.30
+Version: 9.20.32
 Release: 1%{?dist}
 Summary: DNS server and utilities
 License: MPL-2.0
