@@ -1,9 +1,9 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 6b027b396cfdea32343515ada5ea08a18b7c2366de3ac1a105b2e37d83c938ab
+%global source0_hash 8ccc273c58d8ec901f86a6eb4cd1cf258b4c7e83826d92f2c10190893b5d98c5
 %global source3_hash 736b467530f916737b7031310ccb21d8218c6229e61e8e160cd1d3458cd543a8
-%global source5_hash 2f04c5619fc27480558a8369cbe208b4aca1e5ae4131955a9e72a8208e1adb3e
+%global source5_hash 295ebb349e19078ce66f3d5e7a2466c9a14f4e836700a38b28751c490e07fc2f
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -29,7 +29,7 @@ print(string.sub(hash, 0, 16))
 }
 
 Name:           fips-provider
-Version:        1.5.3
+Version:        1.5.5
 Release:        1%{?dist}
 Summary:        A FIPS provider built from the Kryoptic project
 
@@ -39,16 +39,15 @@ License: Apache-2.0 AND (Apache-2.0 OR MIT) AND BSD-3-Clause AND GPL-3.0-or-late
 URL:            https://github.com/latchset/kryoptic
 Source0:        https://github.com/latchset/kryoptic/releases/download/v%{version}/kryoptic-%{version}.tar.gz
 %if %{with gpgcheck}
-Source1:        kryoptic-1.5.3.tar.gz.asc
+Source1:        kryoptic-1.5.5.tar.gz.asc
 Source2:        simo_oreon.asc
 %endif
 Source3:        https://github.com/openssl/openssl/releases/download/openssl-4.0.2/openssl-4.0.2.tar.gz
 Source4:        fips-hmacify.sh
-Source5:        kryoptic-%{version}-vendor.tar.xz
+Source5:        https://tarballs.oreonhq.com/kryoptic-%{version}-vendor.tar.xz
 Source6:        kryoptic-%{version}-Cargo.lock
 
 Patch105:        0001-Remove-bundled-rusqlite-from-fips-feature.patch
-Patch106:        548.patch
 Patch200:        openssl-4.0.2-kryoptic.patch
 
 BuildRequires:  oreon-rpm-macros
