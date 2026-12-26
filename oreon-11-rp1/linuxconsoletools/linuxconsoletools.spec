@@ -1,10 +1,10 @@
-%global source0_hash 4da29745c782b7db18f5f37c49e77bf163121dd3761e2fc7636fa0cbf35c2456
+%global source0_hash 805fa9ed6e588fcf2b08e88a4583a7786f3df2255837a7d78e9468cf1fd81885
 
 %global udevdir %(pkg-config --variable=udevdir udev)
 
 Name:           linuxconsoletools
-Version:        1.8.1
-Release:        11%{?dist}
+Version:        1.9.0
+Release:        1%{?dist}
 Summary:        Tools for connecting joysticks & legacy devices to the kernel's input subsystem
 License:        GPL-2.0-or-later
 URL:            http://sourceforge.net/projects/linuxconsole/
