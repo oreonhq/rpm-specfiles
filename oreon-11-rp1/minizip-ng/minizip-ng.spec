@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 85417229bb0cd56403e811c316150eea1a3643346d9cec7512ddb7ea291b06f2
+%global source0_hash 71af7b9799856d8b03619df3949e9c1be9703f8de0795af71399ba283cb27aac
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@
 %global minizip_ng_obsoletes 3.0.7-5
 
 Name:           minizip-ng
-Version:        4.1.0
+Version:        4.2.2
 Release:        %{autorelease}
 Summary:        Minizip-ng contrib in zlib-ng with the latest bug fixes and advanced features
 
