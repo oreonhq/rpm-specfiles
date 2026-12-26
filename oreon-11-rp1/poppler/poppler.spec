@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb
+%global source0_hash 1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024
 %global source1_hash 2e355a9de298e5ced4245258193c126e16ea5cfb0c937aeb276754e9fff249ac
 %global poppler_test 0ef006dca68d2206387eca1d36ae06733812e387
 
@@ -10,7 +10,7 @@
 %oreon_bootstrap
 
 Name: poppler
-Version: 26.11.0
+Version: 26.12.0
 Release: 1%{?dist}
 Summary: PDF rendering library
 License: GPL-2.0-or-later
