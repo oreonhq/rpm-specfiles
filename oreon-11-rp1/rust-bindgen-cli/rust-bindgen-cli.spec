@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8a408c0fcb20bf7bd4ceaf4bf990e223e3543a04b84d2394f3edeee29a0e87e2
-%global source1_hash b991a0b4a9682e48b037cc6e8f214828270dff8bb93e436e71b4395fd84cdbcd
+%global source0_hash 5622e043625b6d1f32c84f53699690a44d1419e657879de26eb252699f5ebb7c
+%global source1_hash d65c64039d4c2a14e67c1770d9d2266b3c02749b90ebceb86f57aa2214d18690
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,13 +11,13 @@
 %global crate bindgen-cli
 
 Name: rust-bindgen-cli
-Version: 0.72.1
+Version: 0.73.2
 Release: 1%{?dist}
 Summary: Generates Rust FFI bindings to C and C++ libraries
 License: BSD-3-Clause AND Apache-2.0 AND ISC AND MIT AND Unicode-3.0 AND (Apache-2.0 OR MIT) AND (Unlicense OR MIT)
 URL: https://crates.io/crates/bindgen-cli
 Source0: https://crates.io/api/v1/crates/bindgen-cli/%{version}/download#/bindgen-cli-%{version}.crate
-Source1: bindgen-cli-%{version}-vendor.tar.xz
+Source1: https://tarballs.oreonhq.com/bindgen-cli-%{version}-vendor.tar.xz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
