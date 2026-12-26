@@ -1,12 +1,12 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3
+%global source0_hash 4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c
 
 %{?mingw_package_header}
 
 Name: mingw-zlib
-Version: 1.3.2
+Version: 1.4
 Release: 1%{?dist}
 Summary: MinGW Windows zlib compression library
 License: Zlib
