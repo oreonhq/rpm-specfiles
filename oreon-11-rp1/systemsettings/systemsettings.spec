@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 0b4f536509aa030bac53230a625320ec56ea7bb418c27e4a093399cfbf8ce9e6
+%global source0_hash 08e5995f07aa7cf534f68816b98eea6ee2d2dafcc8dcef2bc0556c9079a3b404
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           systemsettings
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        KDE System Settings
 License:        GPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/systemsettings
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
