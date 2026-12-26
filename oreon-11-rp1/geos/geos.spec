@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d5e5192a686d065eaed082de14dd26244c5c8e02bff16b2c6cce3265f648e00e
+%global source0_hash 8eb6dc2ea78b00c2f5109c6b0dba9e028c60bad42d7b1b0cc9952b12dc71f571
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %bcond_with mingw
 
 Name:          geos
-Version:       3.15.0
+Version:       3.15.1
 Release:       1%{?dist}
 Summary:       GEOS is a C++ port of the Java Topology Suite
 
