@@ -54,7 +54,7 @@ async APIs, and support for both HTTP/1.1 and HTTP/2.
 %prep
 %oreon_sha256
 %autosetup -n httpx-%{version} -p1
-sed -i 's/rich>=10,<14/rich>=10/' pyproject.toml
+sed -i 's/rich>=10,<15/rich>=10/' pyproject.toml
 
 %generate_buildrequires
 %pyproject_buildrequires -x brotli,cli,http2,socks
