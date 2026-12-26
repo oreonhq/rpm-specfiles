@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 683fed08a844ad012196381e40badf80c0bbe4962959761416d41c9e67d77ec7
+%global source0_hash 90da509d3f0e5d4c6457ab1046a32c986a8e0785ab899086df1cffbcc2220954
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,7 +9,7 @@
 %global _vpath_srcdir build/meson
 
 Name:           lz4
-Version:        1.11.1
+Version:        1.12.0
 Release:        1%{?dist}
 Summary:        Extremely fast compression algorithm
 
