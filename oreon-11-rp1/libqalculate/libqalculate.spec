@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 85a17abe83461f1b9a1eba15b4bf610363c772bf886aa9cb743e9b6d1002c46d
+%global source0_hash 354ddd2ced6dc04f9c8d8d022da94a5efd4d58a8d4af604479ec6346c5acf22f
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libqalculate
-Version:        5.12.0
+Version:        5.13.2
 Release:        1%{?dist}
 Summary:        Multi-purpose desktop calculator library
 License:        GPL-2.0-or-later
