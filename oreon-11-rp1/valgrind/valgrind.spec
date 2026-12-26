@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9f7a18d128f05d3a80fea53e6953f34aad7200a425ceaee46099a8a798a7dd9c
+%global source0_hash 7e3b7a78a2a98bb66152568307c6ada34fa792f5a284d4b684b8dabae508edcb
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,8 +11,8 @@
 
 Summary: Dynamic analysis tools to detect memory or thread bugs and profile
 Name: valgrind
-Version: 3.28.0
-Release: 4%{?dist}
+Version: 3.28.1
+Release: 1%{?dist}
 Epoch: 1
 License: GPL-3.0-or-later AND bzip2-1.0.6 AND (GPL-3.0-or-later AND LGPL-2.0-or-later) AND (GPL-3.0-or-later AND ISC) AND (GPL-3.0-or-later AND Unlicense) AND (GPL-3.0-or-later AND Zlib) AND (GPL-3.0-or-later WITH GCC-exception-2.0) AND (LGPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-3.0-or-later AND BSD-3-Clause) AND (GPL-3.0-or-later AND (MIT OR NCSA)) AND CMU-Mach AND (GPL-3.0-or-later AND X11 AND BSD-3-Clause) AND X11 AND (GPL-2.0-or-later WITH Autoconf-exception-generic) AND (GPL-3.0-or-later WITH Autoconf-exception-generic-3.0) AND FSFULLR AND FSFAP AND FSFUL AND FSFULLRWD
 URL: https://www.valgrind.org/
@@ -25,8 +25,6 @@ Patch1: valgrind-3.9.0-cachegrind-improvements.patch
 Patch2: valgrind-3.9.0-ldso-supp.patch
 Patch3: valgrind-3.26.0-some-stack-protector.patch
 Patch4: valgrind-3.26.0-some-Wl-z-now.patch
-Patch5: valgrind-3.28.0-check.patch
-Patch6: valgrind-3.28.0-gdb-fsbase.patch
 Patch7: valgrind-3.28.0-aarch64-skip-broken-regtests.patch
 Patch8: valgrind-3.28.0-varinfo5-clang.patch
 
