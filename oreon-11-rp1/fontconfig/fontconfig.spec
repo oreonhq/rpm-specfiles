@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4f7b554a38cdf78c033f666c8871f3749e14a094f65a07f630c91ed0b43d35e3
+%global source0_hash 95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,8 +10,8 @@
 %global freetype_version 2.9.1
 
 Name: fontconfig
-Version: 2.18.3
-Release: 2%{?dist}
+Version: 2.18.4
+Release: 1%{?dist}
 Summary: Font configuration and customization library
 License: HPND AND LicenseRef-Fedora-Public-Domain AND Unicode-DFS-2016
 URL: https://fontconfig.org
