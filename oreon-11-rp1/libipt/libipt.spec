@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: BSD-3-Clause
 
-%global source0_hash e27a71b6023288d7a5658b99f65d5a9f2c9aea9813092a913a8070a784ea999e
+%global source0_hash 2d40ff176748da690f6cc69214361898f2a224b82de6ca79ddd01ec45c97e175
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libipt
-Version: 2.2.1
-Release: 3%{?dist}
+Version: 2.2.2
+Release: 1%{?dist}
 Summary: Intel Processor Trace decoder library
 License: BSD-3-Clause
 URL: https://github.com/intel/libipt
