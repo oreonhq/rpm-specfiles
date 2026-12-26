@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23
+%global source0_hash 8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: pygobject3
-Version: 3.58.1
+Version: 3.58.2
 Release: 1%{?dist}
 Summary: Python bindings for GObject
 License: LGPL-2.1-or-later
