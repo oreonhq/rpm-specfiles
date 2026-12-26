@@ -1,19 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 3c6daa671fecfbc35f92a9385b563d65f50dfc6bdc8b4805f9ef46c0d035a926
+%global source0_hash 23979226b47db204b80eb3358fa49bd27322a239dc109b51bcdebb91548e818e
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           perl-Bit-Vector
-Version:        7.4
+Version:        7.5
 Release:        1%{?dist}
 Summary:        Efficient bit vector, set of integers and "big int" math library
 License:        ( GPL-2.0-or-later OR Artistic-1.0-Perl ) AND LGPL-2.0-or-later
 URL:            https://metacpan.org/release/Bit-Vector
 Source0:        https://cpan.metacpan.org/authors/id/S/ST/STBEY/Bit-Vector-%{version}.tar.gz
-Patch0:         0001-Fix-bool-detection.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
@@ -63,7 +62,6 @@ with "%{_libexecdir}/%{name}/test".
 %prep
 %oreon_sha256
 %setup -q -n Bit-Vector-%{version} 
-%patch -P0 -p1
 chmod -c 644 examples/*.pl
 perl -MConfig -pi -e 's|^#!.*perl\b|$Config{startperl}|' \
     examples/{benchmk{1,2,3},primes,SetObject}.pl
