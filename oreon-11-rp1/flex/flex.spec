@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5b3d69694b28bbbe74563a3075fadfceae0c9f8ac2a092b1aaee5a70e067cdcd
+%global source0_hash 418b74589bac73cfedf49730422a8ec6bc20f68ff564e9e65aa9a8873f18f0bc
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,7 +10,7 @@
 
 Summary: A tool for generating scanners (text pattern recognizers)
 Name: flex
-Version:        2.7.17
+Version:        2.7.26
 Release:        1%{?dist}
 
 # An SPDX license string check done against flex-2.6.4 using fossology
