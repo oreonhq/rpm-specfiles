@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a8dbf8b8c8ee427ff6ad1d99116502feaf59440af1adb893caf60a6576826cf4
+%global source0_hash 0344a7f4dee60cb59aa3898537db71e704657e7ed5d1ab3d4abf21f15c8a6cdd
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,8 +9,8 @@
 %bcond_with mingw
 
 Name:          tesseract
-Version:       5.5.4
-Release:       2%{?dist}
+Version:       5.5.6
+Release:       1%{?dist}
 Summary:       Raw OCR Engine
 
 License:       Apache-2.0
