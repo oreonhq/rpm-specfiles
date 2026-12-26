@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f590407fc51badb351973fc1333ee33111f05ec83a8f954fd8cf0c5e30439806
+%global source0_hash 1b0aebe7283b79ff46bc0a06ee21faf65b4d0b304632cbc855721c25583d8ea3
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:       recode
-Version:    3.7.15
+Version:    3.7.17
 Release:    1%{?dist}
 Summary:    Conversion between character sets and surfaces
 License:    GPL-3.0-or-later AND LGPL-3.0-or-later AND BSD-2-Clause AND LicenseRef-OFSFDL
