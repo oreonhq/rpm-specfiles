@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e929ad9dd8aeebb9c6269dbde523b80a7aeedb853855eb326e28fc3f9e6d71c2
+%global source0_hash 960f769992343107917b85f73513ac3e1701928014532faa50b6085436ec5e0b
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kate
-Version:        26.08.3
+Version:        26.12.0
 Release:        1%{?dist}
 Summary:        KDE advanced text editor
 License:        LGPL-2.1-or-later
 URL:            https://apps.kde.org/kate
-Source0:        https://download.kde.org/stable/release-service/26.08.3/src/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/release-service/26.12.0/src/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
