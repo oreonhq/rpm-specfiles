@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 80cb62e62defeee67ea1885a6f72d97ac81404f8fde9cded62fb51524808a30c
+%global source0_hash f2d7d19d8ae965723bf28d39325c29b1eee4c2f7529adbd8a5853017014e0c20
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,7 +10,7 @@
 
 Name:    tbb
 Summary: The Threading Building Blocks library abstracts low-level threading details
-Version: 2023.2.0
+Version: 2023.3.0
 Release: 1%{?dist}
 License: Apache-2.0 AND BSD-3-Clause
 URL:     https://uxlfoundation.github.io/oneTBB/
