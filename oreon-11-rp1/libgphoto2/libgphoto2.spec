@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c55504e725cf44b6ca67e1cd7504ad36dc98d7a0469a9e8d627fd0fb3848aa1d
+%global source0_hash 5df9e774eb4ab6087a193afff84dcafe9f666e3443fe29e73e6779f659ff7f28
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -12,7 +12,7 @@
 %global port_version 0.12.2
 
 Name:           libgphoto2
-Version:        2.5.33
+Version:        2.5.34
 Release:        1%{?dist}
 Summary:        Library for accessing digital cameras
 License:        GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later AND BSD-3-Clause AND IJG-short AND (MIT OR Unlicense)
@@ -21,10 +21,6 @@ URL:            http://www.gphoto.org/
 Source0:        http://downloads.sourceforge.net/gphoto/%{name}-%{version}.tar.bz2
 Patch1:         gphoto2-pkgcfg.patch
 Patch2:         gphoto2-device-return.patch
-Patch3:         0001-merge-music-players.h-from-libmtp.patch
-Patch4:         gphoto2-const-strings.patch
-Patch5:         gphoto2-directory-const.patch
-Patch6:         gphoto2-print-camera-list-const.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
