@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 17bb18b3ae953ab54b23026291ecea2579b028597b56c281a752c8ed66dd1a58
+%global source0_hash 204397b3bdb604f675f196701136891aad757484945b76a69d6545819d07c903
 %global source1_hash 2aa293bacba88b77f2ac4ff1facf02720eaf8bca6688fadc08d86bdf9e88fb39
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,7 +9,7 @@
 
 Summary: PyQt6 is Python bindings for Qt6
 Name:    python-pyqt6
-Version: 6.12.1
+Version: 6.12.2
 Release: 1%{?dist}
 License: gpl-3.0-only
 Url:     http://www.riverbankcomputing.com/software/pyqt/
