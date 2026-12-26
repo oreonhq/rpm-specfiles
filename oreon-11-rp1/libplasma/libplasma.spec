@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 76f081f2d96c7dccf1f29fa0a301572d0115b0c5bec1b32ede0fea4a45c254c4
+%global source0_hash 2d935997e8475a825b7e47f48dfe47eee82e097c56f28e970951d46eb3e96254
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libplasma
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Foundational libraries and tools for Plasma workspaces
 License:        LGPL-2.1-or-later AND GPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/libplasma
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
