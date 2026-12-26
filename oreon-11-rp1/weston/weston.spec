@@ -1,18 +1,17 @@
-%global source0_hash b47216b3530da76d02a3a1acbf1846a9cd41d24caa86448f9c46f78f20b6e0ac
+%global source0_hash 49dd87d18cb229384264d2f69cb5a51f14f61a111e9227bfedb91b3ca8c39643
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           weston
-Version:        14.0.2
+Version:        16.0.2
 Release:        1%{?dist}
 Summary:        Reference implementation of a Wayland compositor
 License:        MIT
 URL:            https://wayland.freedesktop.org
 Source0:        https://gitlab.freedesktop.org/wayland/weston/-/releases/%{version}/downloads/%{name}-%{version}.tar.xz
 
-Patch0:         libdisplay-info-0.3.0.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  meson
