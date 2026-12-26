@@ -1,18 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 3dcdc611b8a119f1f26540d05e6279c4c1e5cd576271f6d45df431359fc190f9
+%global source0_hash 644668f459dde4ac5de8e8652fc557b7a50a256fdb7993fa689e9ed8ae64d49e
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           spandsp
 Summary:        A DSP library for telephony
-Version:        0.0.6
-Release:        23%{?pre:.pre%{pre}}%{?dist}
+Version:        3.1.2
+Release:        1%{?dist}
 License:        LGPL-2.1-only AND GPL-2.0-only
-URL:            https://www.soft-switch.org
-Source0:        https://deb.debian.org/debian/pool/main/s/spandsp/spandsp_%{version}+dfsg.orig.tar.xz
+URL:            https://github.com/freeswitch/spandsp
+Source0:        https://github.com/freeswitch/spandsp/archive/refs/tags/v%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -55,7 +55,7 @@ Summary:        SpanDSP API documentation
 
 %prep
 %oreon_sha256
-%autosetup -n spandsp-%{version}+dfsg
+%autosetup -n spandsp-%{version}
 
 %build
 autoreconf -f -v -i
