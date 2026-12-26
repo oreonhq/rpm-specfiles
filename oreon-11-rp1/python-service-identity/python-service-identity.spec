@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b8683ba13f0d39c6cd5d625d2c5f65421d6d707b013b375c355751557cbe8e09
+%global source0_hash 6358c52882c96e66ac4a55eb3a72c7dd4a70763f8cc6fa4e70abde2656f4bf3b
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,7 +10,7 @@
 %bcond docs 0
 
 Name:           python-service-identity
-Version:        24.2.0
+Version:        26.1.0
 Release:        %{autorelease}
 Summary:        Service identity verification for pyOpenSSL & cryptography
 License:        MIT
