@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 928c2f18d350a91443fe8024ad01ce2c6009e9c551e0a73e797fc567f119137d
+%global source0_hash 918238f0f68360f4b101138fe83f458a2b10851403de45f330b384acdfc6630d
 %global source1_hash c40ceff8dafeab533e9bf31bb1dbeb15f97d7d99fc49c06a1852c7ab4ec533f1
 %global source3_hash 2acaeda51628ea81b01876497dc4c84fe056317391262cab92e9dd40b0721e74
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -13,7 +13,7 @@
 
 Summary:        A high-performance implementation of MPI
 Name:           mpich
-Version:        5.0.2
+Version:        5.0.3
 Release:        %{autorelease -b 2}
 License:        mpich2
 URL:            https://www.mpich.org/
