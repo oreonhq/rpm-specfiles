@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 2082ad2c38f438aa89ddc3028d52b312e8242ad9e678b63c0af107746264c11d
+%global source0_hash ecb3e6694df477e2e787a389f2c90559f56740166441e87c860e280a733be552
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %bcond tests 0
 
 Name:           python-soupsieve
-Version:        2.8.3
+Version:        4.1.6
 Release:        %{autorelease}
 Summary:        CSS selector library
 
