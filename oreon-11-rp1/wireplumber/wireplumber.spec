@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f9454eae3a5a6ca903c05ead2a7e47d7d3957fb0ffac3ebb11d92842603ae80f
+%global source0_hash b5da3bbcd2c4f5cbb2527533718403b4414fd4c3e7a334cc2e4f5f5da3ee97aa
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           wireplumber
-Version:        0.5.19
-Release:        2%{?dist}
+Version:        0.5.21
+Release:        1%{?dist}
 Summary:        Session and policy manager implementation for PipeWire
 License:        MIT
 URL:            https://pipewire.pages.freedesktop.org/wireplumber
