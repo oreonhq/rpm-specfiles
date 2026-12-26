@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 56c932549852cddcfafdab3820b0200c7742675be92179e59e6215b340e26467
+%global source0_hash 5630c24cdeb33b131612f7eb4b1a9934234754f9f388ff8617458d0be6f239a1
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -26,13 +26,12 @@
 %endif
 
 Name:           fftw
-Version:        3.3.10
-Release:        2%{?dist}
+Version:        3.3.11
+Release:        1%{?dist}
 Summary:        A Fast Fourier Transform library
 License:        GPL-2.0-or-later AND MIT AND BSD-2-Clause
 URL:            http://www.fftw.org
 Source0:        http://www.fftw.org/fftw-%{version}.tar.gz
-Patch1:         fix_autotools_build.patch
 Patch2:         fftw-quad-clang.patch
 
 BuildRequires: oreon-rpm-macros
