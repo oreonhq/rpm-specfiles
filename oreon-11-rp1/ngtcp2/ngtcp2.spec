@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7804aa0fa1c39942ba322a90805824c37231f7675b08d0c3cc4332858a7b085e
+%global source0_hash 47a45831928b84f6829834326820b25ecc5728a4971dd1b0cbd7dd4aed99c4d7
 %global source3_hash daa20426ead1f0061c74a967ac566787c723411a7d726f5dec75faa2e2ee926e
 %global source4_hash 7b399eee49aea00d96c0dda004de62eb2b5e9058097da08474f66c3efae951cb
 %global source5_hash 2986a52218eea0a2268437e35895aebb448c380478655144c2b9a135582da14b
@@ -15,7 +15,7 @@
 %bcond CHECK 1
 
 Name:           ngtcp2
-Version:        1.26.0
+Version:        1.27.0
 Release:        1%{?dist}
 Summary:        Implementation of RFC 9000 QUIC protocol
 
@@ -24,7 +24,7 @@ URL:            https://github.com/ngtcp2/ngtcp2
 VCS:            git:%{url}.git
 Source0:        https://github.com/ngtcp2/ngtcp2/releases/download/v%{version}/ngtcp2-%{version}.tar.xz
 Patch0:         ngtcp2-addr-memcpy.patch
-Source1:        ngtcp2-1.26.0.tar.xz.asc
+Source1:        ngtcp2-1.27.0.tar.xz.asc
 Source2:        tatsuhiro-t.asc
 # Release does not contain all parts to build documentation
 # https://github.com/ngtcp2/ngtcp2/pull/1404
