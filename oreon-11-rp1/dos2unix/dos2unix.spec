@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 669ee27120ae71589f638fe3a167d6ea54f8633f5ab1b282551bd7a7c9510dfa
-%global source1_hash 446a8bd3d417a6c1d332a261abe9c7ae41501dfbd8a7e800e388032868c7f876
+%global source0_hash 2f45beb650f3e84c3b8ae7f284d250c270166d0e1bba5a023e1cc64e1f6c4232
+%global source1_hash c4343a35125fd2e92ab6b9e056ac4494e1a4795eb1133439fa60f87727a615f4
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Summary: Text file format converters
 Name: dos2unix
-Version: 7.5.7
+Version: 7.5.8
 Release: 1%{?dist}
 License: BSD-3-Clause
 URL: https://waterlander.net/dos2unix/
