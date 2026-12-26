@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash dcf579d8a949f4cbf56820529d48f200382a48ea12855ffded7c16a189353cd7
+%global source0_hash 1971a88810afa93f9b82699e6c4a948664edef5aa91b19f1ffacb98b7093c588
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -173,7 +173,7 @@
 
 Summary: Library providing a simple virtualization API
 Name: libvirt
-Version: 12.9.0
+Version: 12.10.0
 Release: 1%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND OFL-1.1
 URL: https://libvirt.org/
