@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ab4d9cd7f3e58060091d2b24972223d6401675f11c49b65abf4f6ef31dea22ff
+%global source0_hash 7ec48cf2a818266a31f8c38cb4c986c689f7776605de83b352a55e7281bea70f
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -11,13 +11,13 @@
 
 Name:           cups
 Epoch:          1
-Version:        2.4.20
-Release:        9%{?dist}
+Version:        2.4.21
+Release:        1%{?dist}
 Summary:        CUPS printing system
 License:        Apache-2.0 WITH LLVM-exception
 URL:            https://openprinting.github.io/cups/
 Source0:        https://github.com/OpenPrinting/cups/releases/download/v%{version}/cups-%{version}-source.tar.gz
-Source1:        cups-2.4.20-source.tar.gz.sig
+Source1:        cups-2.4.21-source.tar.gz.sig
 Source2:        gpgkey-7082A0A50A2E92640F3880E0E4522DCC9B246FF7.gpg
 Source3:        cups-lpd.socket
 Source4:        cups-lpd@.service
