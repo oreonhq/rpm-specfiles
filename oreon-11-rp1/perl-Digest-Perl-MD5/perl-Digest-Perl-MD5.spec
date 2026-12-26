@@ -1,10 +1,10 @@
-%global source0_hash 7100cba1710f45fb0e907d8b1a7bd8caef35c64acd31d7f225aff5affeecd9b1
+%global source0_hash 718e41717fb82a9ab3f0809d211fddcdbdef91dc198887d82b88723aa54afcd5
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           perl-Digest-Perl-MD5
-Version:        1.9
+Version:        1.91
 Release:        1%{?dist}
 Summary:        Perl implementation of the MD5 algorithm
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
