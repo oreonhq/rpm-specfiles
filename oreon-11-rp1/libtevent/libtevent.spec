@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e53b1ac288d017d66dde0471cd429a806168ecf07179d7f019572d7a7e05f0d6
-%global source1_hash 1b9dfa04b6cb111b4cbd477155be5a675981ed545cc75cf1832961917a83a8d4
+%global source0_hash ffe5eff04c26fba4f710942635a4e520f9000c96cf1ad0c7cab16a516d93c852
+%global source1_hash 73ffff0a56477a06aec400d3f135b909d48a61e1f39eb1d23ceca9296cfaf2b2
 %global source2_hash ed9f4581a67da5504487610acc1ceae1c8a934f90d900d65bb94f6e54e6a60f0
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -11,7 +11,7 @@
 %global talloc_version 2.5.0
 
 Name:           libtevent
-Version:        0.17.2
+Version:        0.17.4
 Release:        1%{?dist}
 Summary:        The tevent library
 License:        LGPL-3.0-or-later
@@ -19,7 +19,6 @@ URL:            http://tevent.samba.org/
 Source0:        https://www.samba.org/ftp/tevent/tevent-%{version}.tar.gz
 Source1:        https://www.samba.org/ftp/tevent/tevent-%{version}.tar.asc
 Source2:        tevent.keyring
-Patch0:         tevent-no-undefined-local-symbols.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: docbook-style-xsl
