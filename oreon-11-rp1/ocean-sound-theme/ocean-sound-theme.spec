@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f13f85e49cac35be429c50e95b21ce281f4a6bba02ecd006a073adcd4f299ab8
+%global source0_hash a2751f8f9140de381422751d3407f812e1e7221800f227d05604337061ded63b
 %global debug_package %{nil}
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -9,12 +9,12 @@
 %oreon_bootstrap
 
 Name:           ocean-sound-theme
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Ocean sound theme for KDE Plasma
 License:        CC-BY-SA-4.0
 URL:            https://invent.kde.org/plasma/ocean-sound-theme
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
