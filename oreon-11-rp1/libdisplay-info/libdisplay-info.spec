@@ -1,16 +1,16 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 6ae77cd937f9cf7d1321d35c116062c4911e8447010a6a713ac4286f7a9d5987
+%global source0_hash 43b180baa143e2035654759d84e2b2f5ee77d5fe817c423838c7fe59c0d68459
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global sover 3
+%global sover 4
 
 Name:           libdisplay-info
-Version:        0.3.0
+Version:        0.4.0
 Release:        1%{?dist}
 Summary:        EDID and DisplayID library
 
