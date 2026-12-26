@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash dceeb6c0028fdb6734471eb07c0cd2aae706ccaecab45965ee83f11c8d3b1f62
+%global source0_hash 8d79028ea6cc131da5eab099a5d95a998d43c6779956fffe3b455040911076da
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %global srcname smmap
 
 Name:           python-%{srcname}
-Version:        5.0.1
+Version:        6.0.0
 Release:        1%{?dist}
 Summary:        Sliding window memory map manager
 
