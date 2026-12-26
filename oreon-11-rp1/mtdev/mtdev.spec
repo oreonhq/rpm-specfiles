@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 15d7b28da8ac71d8bc8c9287c2045fd174267bc740bec10cfda332dc1204e0e0
+%global source0_hash a107adad2101fecac54ac7f9f0e0a0dd155d954193da55c2340c97f2ff1d814e
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,12 +9,12 @@
 %global tarball mtdev
 
 Name:           mtdev
-Version:        1.1.6
+Version:        1.1.7
 Release:        1%{?dist}
 Summary:        Multitouch Protocol Translation Library
 License:        MIT
 URL:            http://bitmath.org/code/mtdev/
-Source0:        mtdev-%{version}.tar.bz2
+Source0:        https://bitmath.org/code/mtdev/mtdev-%{version}.tar.bz2
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
