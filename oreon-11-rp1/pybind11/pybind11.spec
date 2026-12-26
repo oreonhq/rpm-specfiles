@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 74b6a2c2b4573a400cafb6ecbf60c98df300cd3d0041296b913d02b2cbbb2676
+%global source0_hash ef712655692a2e9bf7bb7874c022564a45f91d847ddee987e720cd9e28849665
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,7 +11,7 @@
 %bcond optional_tests 0
 
 Name:    pybind11
-Version: 3.0.4
+Version: 3.1.0
 Release:        %{autorelease}
 Summary: Seamless operability between C++11 and Python
 License: BSD-3-Clause
