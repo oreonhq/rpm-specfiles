@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash baddd0306ae2e86e9ec28d3de5439e514643e80b3735e43bd0fbb426d73304de
+%global source0_hash c896ea5f201836334cb426eb1dcc15c3285829f921add6c76795b8b8405eab1f
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %bcond_with perl_TimeDate_enables_optional_test
 
 Name:           perl-TimeDate
-Version:        2.35
+Version:        2.40
 Epoch:          1
 Release:        1%{?dist}
 Summary:        A Perl module for time and date manipulation
