@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 6101c1aa00ff933d1b65ee5d167f76e8d71b9ac5b378b0111277723ebda7c163
+%global source0_hash 41178e50c07c5c2d33e6852b7eca50a45124a492872fc0cad6ad056cb4e6f9d3
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -18,7 +18,7 @@
 
 Summary: Qt6 - WebEngine component
 Name:    qt6-%{qt_module}
-Version: 6.11.2
+Version: 6.140.1
 Release: %{autorelease}
 
 License: LGPL-2.1-only AND LGPL-3.0-only AND GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -29,14 +29,12 @@ Url:     http://qt.io
 %if 0%{?unstable}
 Source0: https://download.qt.io/development_releases/qt/%{majmin}/%{qt_version}/submodules/%{qt_module}-everywhere-src-%{qt_version}-%{prerelease}.tar.xz
 %else
-Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
+Source0: https://download.qt.io/official_releases/qtwebengine/%{majmin}/%{version}/src/%{qt_module}-everywhere-src-%{version}.tar.xz
 %endif
 Patch0:  01-toolchain.patch
 Patch1:  02-extra-gn.patch
 Patch2:  03-gn-bootstrap.patch
-Patch3:  05-missing-gn-deps.patch
 Patch4:  qtwebengine-6.11.0-gcc17.patch
-Patch5:  qtwebengine-6.11.2-CVE-2026-111943.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: cmake
