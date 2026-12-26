@@ -1,18 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 81a81ec695fb0c7901407defaa1d2f7973617154cf27ba74e3a7ab8e64436094
-%global source1_hash 88d2b6ccf64d7cc524db18b124461e744cda67e86b7d677f8bdc83172dd4e73a
+%global source0_hash a89fd70efbad6a08c7dbed8d4872e3af30170d9e5ca9dc7906523be95b4e692d
+%global source1_hash 4584016fcfad8f684b8b2bf7b14b656002f0fa22508186798d9a9bad0f7e013f
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%global majorversion 18
+%global majorversion 19
 %global obsoletes_version %( echo $(( %majorversion + 1 )) )
 
 Summary: PostgreSQL client library
 Name: libpq
-Version: %{majorversion}.4
+Version: %{majorversion}.0
 Release: 1%{?dist}
 
 License: PostgreSQL
