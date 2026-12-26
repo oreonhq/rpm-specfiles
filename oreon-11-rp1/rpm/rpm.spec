@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f520810d27c74bf1c5d8b8885845c61e0c845f62d33e68b02e020633a8b62fe3
+%global source0_hash 9ae1074c9a2888d616b40ddbaa1477683914b76d05a02e9671f59b3e09b844ad
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -28,7 +28,7 @@
 
 %define rpmhome /usr/lib/rpm
 
-%global rpmver 6.1.0
+%global rpmver 6.1.1
 #global snapver rc1
 %global baserelease 1
 %global sover 10
@@ -38,8 +38,8 @@
 
 Summary: The RPM package management system
 Name: rpm
-Version:        6.1.0
-Release:        3%{?dist}
+Version:        6.1.1
+Release:        1%{?dist}
 Url: https://rpm.org/
 License: GPL-2.0-or-later
 Source0:        http://ftp.rpm.org/releases/rpm-6.1.x/rpm-%{version}.tar.bz2
