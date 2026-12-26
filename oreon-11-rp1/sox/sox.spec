@@ -1,16 +1,16 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 895e81fc7710e5bc02000bf337ef5f90171fa7ebfeb27575f3a2709e2be6329b
+%global source0_hash 2c73d570e64910b38442aa58c65077a352150fb8848a8eed2d934244e50e7f59
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 %global forgeurl    https://codeberg.org/sox_ng/sox_ng
-%global commit      6edd3b3ae204908101a8c1bd54903971e0393b4d
+%global commit      28f583492f80d307150102fb0b8e6b2db20fdd46
 
 Name:           sox
-Version:        14.9.0
+Version:        14.9.0.2
 Summary:        Audio processing utility
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-only AND BSD-3-Clause AND MIT
 
@@ -25,8 +25,6 @@ Release:        1%{?dist}
 
 URL:            %{forgeurl}
 Source0:        %{forgesource}
-Patch0:         opus-format-security.patch
-Patch1:         sox-fix-curl-argv-overflow.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
