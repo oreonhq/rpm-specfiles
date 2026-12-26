@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4ba07e0fba341e3b16740fd227282bbb7098b856eafab6ee2d20140cff4d77c0
+%global source0_hash edb1f1c35f37ad6a8e67d3ce0cf9c06d176da33bf1b6e1f1751e502b8e2a6d20
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           python-tox
-Version:        4.67.21
+Version:        4.71.1
 Release:        %{autorelease}
 Summary:        tox is a generic virtualenv management and test command line tool
 License:        MIT
