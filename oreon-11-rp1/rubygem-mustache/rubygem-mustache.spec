@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 90891fdd50b53919ca334c8c1031eada1215e78d226d5795e523d6123a2717d0
+%global source0_hash 75bdfeaa17e4af168fae2c262867b2992087aef39d8580965cb90d37a7d093c2
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %global gem_name mustache
 
 Name: rubygem-%{gem_name}
-Version: 1.1.1
+Version: 1.1.3
 Release: 1%{?dist}
 Summary: Mustache is a framework-agnostic way to render logic-free views
 License: MIT
