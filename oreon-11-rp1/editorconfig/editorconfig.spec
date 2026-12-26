@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ab9f897a90fb36cfc34e5b67221e55ab0e3119b3512de8e31029d376c6bab870
+%global source0_hash 9d8b420b56a969ea3cf784861c72d26fa0e158fa1494d732df2c8a1480d36a5c
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -9,7 +9,7 @@
 
 
 Name:           editorconfig
-Version:        0.12.10
+Version:        0.12.11
 Release:        1%{?dist}
 Summary:        EditorConfig core C library
 License:        BSD-2-Clause
