@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a44aa32511a1ce842e8c6adac972f268d662d736650cff6c86360112c4dd2681
+%global source0_hash 3e74b305d1b6a649ccd1184d6c9222cc7f4365c1d01b0369114573b9b761fbea
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libksysguard
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        KDE system monitor library
 License:        LGPL-2.1-or-later AND (GPL-2.0-only OR GPL-3.0-only)
 URL:            https://invent.kde.org/plasma/libksysguard
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
