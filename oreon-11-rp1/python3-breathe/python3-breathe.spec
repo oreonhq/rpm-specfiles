@@ -8,7 +8,7 @@
 
 Name: python3-breathe
 Version: 5.1.0
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: Sphinx Doxygen renderer
 License: BSD License
 URL: https://pypi.org/project/breathe/
@@ -27,6 +27,7 @@ BuildRequires: graphviz
 BuildRequires: web-assets
 BuildRequires: spdlog
 BuildRequires: xapian-core
+Provides: python3dist(breathe) = %{version}
 Requires: python3
 Requires: python3-sphinx
 Requires: doxygen
