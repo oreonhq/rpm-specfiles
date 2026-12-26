@@ -9,7 +9,7 @@
 
 Name: python-tzdata
 Version: 2026.5
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: IANA time zone data for Python
 License: Apache-2.0
 URL: https://github.com/python/tzdata
@@ -24,6 +24,7 @@ BuildRequires: python3-setuptools
 BuildRequires: python3-wheel
 
 Provides: python3-tzdata = %{version}-%{release}
+Provides: python3dist(tzdata) = %{version}
 Requires: python3
 
 %description
