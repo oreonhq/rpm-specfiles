@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ae0ef90b90f6af38b54f1fe6d58662ec33b3cb4b8391958a62416d654231727b
+%global source0_hash 17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %bcond tests 1
 
 Name:           python-wcwidth
-Version:        0.9.2
+Version:        0.9.6
 Release:        %{autorelease}
 Summary:        Measures number of Terminal column cells of wide-character codes
 
