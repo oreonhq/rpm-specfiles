@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9b81bfceef7fa9d02f9872e56a786f343dc58ef4b5713dce0d5c416e5b84cefa
-%global source1_hash ac9f615c661372d32c83819b4302c1478910a26ae11dbaf2bead07d7e9ac982d
+%global source0_hash 5f5767f431e7f97b0c1b5d66151e132254ce8c62906c13bdc284b22b915ac55d
+%global source1_hash 2fcc6496ca66330b8939b49fb23e090512b77b38913eac63c6e8a0a2d461acdf
 %global source2_hash 3ac69dbb7dfcd4f5e1898596f966586786c7a943574955256f51aea3613855e2
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -13,12 +13,12 @@
 
 Summary: SELinux policy compiler
 Name: checkpolicy
-Version: 3.11
+Version: 3.12.1
 Release: 1%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
 VCS: git:https://github.com/SELinuxProject/selinux.git
-Source0: https://github.com/SELinuxProject/selinux/releases/download/%{version}/checkpolicy-%{version}.tar.gz
-Source1: https://github.com/SELinuxProject/selinux/releases/download/%{version}/checkpolicy-%{version}.tar.gz.asc
+Source0: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/checkpolicy-%{version}.tar.gz
+Source1: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/checkpolicy-%{version}.tar.gz.asc
 Source2: https://github.com/bachradsusi.gpg
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
