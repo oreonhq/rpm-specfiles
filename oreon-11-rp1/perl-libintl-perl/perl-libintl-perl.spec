@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash a49b08d56813789e5f03289a3f949459eafe9e40a1a9fc066c42c90009a322cf
+%global source0_hash 13bb091d6377bef16e587ec96a3b6c6c7e4f4b531367effb6bf5daa8bf0dd554
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           perl-libintl-perl
-Version:        1.37
-Release:        2%{?dist}
+Version:        1.38
+Release:        1%{?dist}
 Summary:        Perl interface to gettext
 License:        GPL-3.0-or-later
 URL:            https://metacpan.org/release/libintl-perl
