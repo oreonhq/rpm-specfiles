@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 2f2069554305c9659dd4a2b4eb10c7aeab97e52e89cfeeda07f0c0c43d19ee80
+%global source0_hash ccb549da4ec19317a04e68c9a3603553503743b8deee0e0613e0cb06c87ed6bc
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
 
 Name:           docker-buildx
-Version:        0.31.1
+Version:        0.39.1
 Release:        1%{?dist}
 Summary:        Docker CLI plugin for extended build capabilities with BuildKit
 License:        Apache-2.0
