@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 68477027e6d3310669f98aaef15393bfcd9b2823d7a7f00a6f1d91a3c971ae64
-%global source1_hash 4ad89609c7cfc1faf3ee60cf2c78560bf89d409ccad84ed96e0fce1faf663542
+%global source0_hash 9e459f91268bc97daa6ccd49f3f96cfd1189e52d072cca66cb685c6bdf3d7516
+%global source1_hash 63af7394905e2f48f62077e8599760ea27eaa92b019c8fac883ce23cec0acf0b
 %global source2_hash 0cdba4240cac049e5fdd6cff8cf2785c9fb2d69563f414b3d57c1324c42215b1
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,7 +10,7 @@
 
 Name:           pyxattr
 Summary:        Extended attributes library wrapper for Python
-Version:        0.7.2
+Version:        0.9.0
 Release:        1%{?dist}
 License:        LGPL-2.1-or-later
 URL:            https://pyxattr.k1024.org/
