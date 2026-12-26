@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 370b45b5e05a91960df0aeb9c9481ae05846aab92ab2d4ec66945a0da4216888
+%global source0_hash 1749b71f2df795ed4823ff42bb1c46bc98a67d82db6450030736e5a404d75c47
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libwacom
-Version:        2.20.0
+Version:        2.20.1
 Release:        1%{?dist}
 Summary:        Tablet Information Client Library
 Requires:       %{name}-data
