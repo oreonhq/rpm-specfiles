@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5013dcef9136f6f861e6529fca578af50c1f52a39219027fb5aff652d1371a04
+%global source0_hash 9e15633566bf262f052a7cd5b873538df83477b966ac5c7ca9705b2d0bad9570
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -11,7 +11,7 @@
 %global with_mingw 0
 
 Name:    libsoup3
-Version: 3.8.1
+Version: 3.8.2
 Release: 1%{?dist}
 Summary: Soup, an HTTP library implementation
 
