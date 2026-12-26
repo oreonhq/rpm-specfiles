@@ -1,20 +1,20 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7a85413f2bc354f4f8aa832b718af122e48965e9e0eb9012ee659c13c6385c93
+%global source0_hash d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 Name: libgpg-error
-Version:        1.61
+Version:        1.62
 Release:        1%{?dist}
 Summary: Library for error values used by GnuPG components
 URL: https://www.gnupg.org/related_software/libgpg-error/
 License: LGPL-2.1-or-later AND (BSD-3-Clause OR LGPL-2.1-or-later) AND FSFULLR AND GPL-2.0-or-later
 
 Source0:        https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-%{version}.tar.bz2
-Source1:        libgpg-error-1.61.tar.bz2.sig
+Source1:        libgpg-error-1.62.tar.bz2.sig
 Source2:        signature_key.asc
 Patch1:        libgpg-error-1.29-multilib.patch
 
