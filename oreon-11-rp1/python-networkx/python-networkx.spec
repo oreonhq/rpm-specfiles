@@ -1,4 +1,4 @@
-%global source0_hash e12df70fc51003f7d19e93220ff9ab919033056e658a38d1520532ece7af6fda
+%global source0_hash 41b53397dd99965dce78feefe320b493b135ab883e18a8f93b14e8c1387e8a50
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -6,7 +6,7 @@
 %global giturl https://github.com/networkx/networkx
 
 Name:           python-networkx
-Version:        3.6.1
+Version:        3.7
 Release:        1%{?dist}
 Summary:        Creates and Manipulates Graphs and Networks
 License:        BSD-3-Clause
