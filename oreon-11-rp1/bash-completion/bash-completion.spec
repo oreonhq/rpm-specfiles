@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 88bcf85124f77f74f2f2f8bcd16ac4382d807a827ede742a64940c7116aea33f
+%global source0_hash 2cd4103fedb5ab801d5dcee45fecc894a5452a76c9d4986039692b2f8899829f
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -13,14 +13,14 @@
 %define upstream_version 2.18.0
 
 Name:           bash-completion
-Version:        2.18
+Version:        2.19.0
 Release:        1%{?dist}
 Epoch:          1
 Summary:        Programmable completion for Bash
 
 License:        GPL-2.0-or-later
 URL:            https://github.com/scop/bash-completion
-Source0:        https://github.com/scop/bash-completion/releases/download/%{version}.0/bash-completion-%{version}.0.tar.xz
+Source0:        https://github.com/scop/bash-completion/releases/download/%{version}/bash-completion-%{version}.tar.xz
 
 BuildArch:      noarch
 %if %{with tests}
@@ -49,7 +49,7 @@ This package contains development files for %{name}.
 %prep
 %oreon_sha256
 
-%autosetup -n %{name}-%{upstream_version} -p1
+%autosetup -n %{name}-%{version} -p1
 
 %build
 # Needed for rfkill patch as it modifies Makefile.am
