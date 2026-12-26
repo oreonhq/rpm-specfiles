@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8531678502451c2cf04248cda45c8b4645e19fcfb63e6a7ec2549641c47bb392
+%global source0_hash 26cc300d0259b694fa228502a51e5cda9c9897d6a82389fb93ce7a261511708d
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           game-music-emu
-Version:        0.6.5
+Version:        0.6.6
 Release:        1%{?dist}
 Provides:       libgme%{?_isa} = %{version}-%{release}
 Summary:        Video game music file emulation/playback library
