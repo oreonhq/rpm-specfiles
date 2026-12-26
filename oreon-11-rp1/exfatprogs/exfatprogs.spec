@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d745a0e7f97e1c36fad97148062ba4c496724e212d6075ff3129355d9054e218
+%global source0_hash 7f2c8aa42e8c416326573e3b77f4c9984917d037a2158d24123f88d412956680
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           exfatprogs
-Version:        1.4.3
+Version:        1.4.5
 Release:        1%{?dist}
 Summary:        Userspace utilities for exFAT filesystems
 License:        GPL-2.0-only
