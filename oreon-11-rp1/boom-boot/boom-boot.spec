@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash aa8980c9e33fa6130d678233bea71afa25f2d041186e19b6513f093de7d74a53
+%global source0_hash a80efc4ad3309ba0ff1285d26b1d232853756d0b1a8fdb4ab9e2c8a29bf38333
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           boom-boot
-Version:        1.6.8
+Version:        1.6.9
 Release:        1%{?dist}
 Summary:        Libraries and tools for managing BootLoader Specification entries
 License:        Apache-2.0
