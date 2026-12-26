@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de
+%global source0_hash 56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -57,11 +57,11 @@ URL: https://www.python.org/
 
 #  WARNING  When rebasing to a new Python version,
 #           remember to update the python3-docs package as well
-%global general_version %{pybasever}.2
+%global general_version %{pybasever}.3
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
-Version:        3.15.2
-Release:        2%{?dist}
+Version:        3.15.3
+Release:        1%{?dist}
 License: Python-2.0.1
 
 # The PYC magic number, see Include/internal/pycore_magic_number.h
@@ -456,7 +456,6 @@ Patch466:        00466-downstream-only-lower-xml_combined_version-threshold-for-
 # 00486 # 1a2c71465a24c72fd06c7839e7cbd2d17ddf4ebc
 # gh-148646: Add --enable-prebuilt-jit-stencils configure flag
 Patch486:        00486-gh-148646-add---enable-prebuilt-jit-stencils-configure-flag.patch
-Patch487:        00487-gh-154643-only-use-_Py_STDC_VERSION-when-defined.patch
 
 # (New patches go here ^^^)
 #
