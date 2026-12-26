@@ -1,18 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 6b6d47ab0f35fe1c09bda0c62821c8d97a0cbe7f6e9404b338df7bde0182c4f4
+%global source0_hash 656452e4e5894091b8f8c7b67609b954d4be8526037b3c7fbb56ea121950e707
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           policycoreutils
-Version:        3.11
-Release:        3%{?dist}
+Version:        3.12.1
+Release:        1%{?dist}
 Summary:        SELinux policy core utilities
 License:        GPL-2.0-or-later
 URL:            https://github.com/SELinuxProject/selinux
-Source0:        %{url}/releases/download/%{version}/selinux-%{version}.tar.gz
+Source0:        %{url}/releases/download/v%{version}/selinux-%{version}.tar.gz
 Source1:        selinux-autorelabel
 Source2:        selinux-autorelabel.service
 Source3:        selinux-autorelabel-mark.service
