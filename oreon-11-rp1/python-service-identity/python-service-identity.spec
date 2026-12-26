@@ -56,7 +56,7 @@ This is the documentation package for %{name}.
 %autosetup -p1 -n service_identity-%{version}
 
 %generate_buildrequires
-%pyproject_buildrequires %{?with_tests:-x tests,idna} %{?with_docs:-x docs}
+%pyproject_buildrequires %{?with_tests:-g tests -x idna} %{?with_docs:-g docs}
 
 %build
 %pyproject_wheel
