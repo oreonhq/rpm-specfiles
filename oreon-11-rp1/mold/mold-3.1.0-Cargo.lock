@@ -15,6 +15,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
 
 [[package]]
+name = "bitflags"
+version = "2.13.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+
+[[package]]
 name = "blake3"
 version = "1.8.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -25,6 +31,15 @@ dependencies = [
  "cfg-if",
  "constant_time_eq",
  "cpufeatures",
+]
+
+[[package]]
+name = "block-buffer"
+version = "0.12.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+dependencies = [
+ "hybrid-array",
 ]
 
 [[package]]
@@ -57,6 +72,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
+name = "const-oid"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
+
+[[package]]
 name = "constant_time_eq"
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -64,9 +85,9 @@ checksum = "3d52eff69cd5e647efe296129160853a42795992097e8af39800e1060caeea9b"
 
 [[package]]
 name = "cpp_demangle"
-version = "0.5.1"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0667304c32ea56cb4cd6d2d7c0cfe9a2f8041229db8c033af7f8d69492429def"
+checksum = "9b0fa7b695ebf7023a5af95490233db9d2987c212ce56ec1cf831763f9deaf80"
 dependencies = [
  "cfg-if",
 ]
@@ -115,6 +136,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "61803da095bee82a81bb1a452ecc25d3b2f1416d1897eb86430c6159ef717c17"
 
 [[package]]
+name = "crypto-common"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+dependencies = [
+ "hybrid-array",
+]
+
+[[package]]
+name = "digest"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+dependencies = [
+ "block-buffer",
+ "const-oid",
+ "crypto-common",
+]
+
+[[package]]
 name = "either"
 version = "1.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -138,8 +179,7 @@ version = "1.1.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb"
 dependencies = [
- "crc32fast",
- "libz-sys",
+ "zlib-rs",
 ]
 
 [[package]]
@@ -171,6 +211,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "hybrid-array"
+version = "0.4.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
+dependencies = [
+ "typenum",
+]
+
+[[package]]
+name = "itoa"
+version = "1.0.18"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+
+[[package]]
 name = "jobserver"
 version = "0.1.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -187,24 +242,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
 
 [[package]]
-name = "libmimalloc-sys"
-version = "0.1.49"
+name = "libz-rs-sys"
+version = "0.6.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a45a52f43e1c16f667ccfe4dd8c85b7f7c204fd5e3bf46c5b0db9a5c3c0b8e9"
+checksum = "434324ee61a8e4a05dd3fdf03d51c073ea7fdaf5a35b2ca33c4ca9f3f37def4a"
 dependencies = [
- "cc",
-]
-
-[[package]]
-name = "libz-sys"
-version = "1.1.29"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "85bc9657773828b90eeb625adff10eeac83cc21bbfd8e23a03eaa8a33c9e28d9"
-dependencies = [
- "cc",
- "libc",
- "pkg-config",
- "vcpkg",
+ "zlib-rs",
 ]
 
 [[package]]
@@ -223,212 +266,308 @@ dependencies = [
 ]
 
 [[package]]
-name = "mimalloc"
-version = "0.1.52"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2d4139bb28d14ad1facf21d5eb8825051b326e172d216b39f6d31df53cc97862"
+name = "mold"
+version = "3.1.0"
 dependencies = [
- "libmimalloc-sys",
+ "mold-coff-x86_64",
+ "mold-elf",
+ "mold-elf-arm32",
+ "mold-elf-arm32be",
+ "mold-elf-arm64",
+ "mold-elf-arm64be",
+ "mold-elf-i386",
+ "mold-elf-loongarch32",
+ "mold-elf-loongarch64",
+ "mold-elf-m68k",
+ "mold-elf-ppc32",
+ "mold-elf-ppc64v1",
+ "mold-elf-ppc64v2",
+ "mold-elf-riscv32",
+ "mold-elf-riscv32be",
+ "mold-elf-riscv64",
+ "mold-elf-riscv64be",
+ "mold-elf-s390x",
+ "mold-elf-sh4",
+ "mold-elf-sh4be",
+ "mold-elf-sparc64",
+ "mold-elf-x86_64",
+ "mold-macho",
+ "mold-macho-arm64",
+ "mold-macho-x86_64",
+ "mold-mimalloc",
+ "mold-tests",
 ]
 
 [[package]]
-name = "mold"
-version = "3.0.0"
+name = "mold-coff"
+version = "3.1.0"
 dependencies = [
  "blake3",
  "bstr",
- "cc",
- "cpp_demangle",
  "crc32fast",
+ "hashbrown",
+ "libc",
+ "memchr",
+ "mold-common",
+ "msvc-demangler",
+ "portable-atomic",
+ "rayon",
+]
+
+[[package]]
+name = "mold-coff-x86_64"
+version = "3.1.0"
+dependencies = [
+ "mold-coff",
+]
+
+[[package]]
+name = "mold-common"
+version = "3.1.0"
+dependencies = [
+ "bstr",
+ "cpp_demangle",
  "flate2",
  "getrandom",
  "hashbrown",
  "libc",
- "libz-sys",
+ "libz-rs-sys",
  "memchr",
  "memmap2",
  "portable-atomic",
  "rayon",
  "rustc-demangle",
- "uuid",
  "xxhash-rust",
+ "zlib-rs",
  "zstd",
 ]
 
 [[package]]
-name = "mold-cli"
-version = "3.0.0"
+name = "mold-elf"
+version = "3.1.0"
 dependencies = [
- "mimalloc",
- "mold",
- "mold-target-arm32",
- "mold-target-arm32be",
- "mold-target-arm64",
- "mold-target-arm64be",
- "mold-target-i386",
- "mold-target-loongarch32",
- "mold-target-loongarch64",
- "mold-target-m68k",
- "mold-target-ppc32",
- "mold-target-ppc64v1",
- "mold-target-ppc64v2",
- "mold-target-riscv32",
- "mold-target-riscv32be",
- "mold-target-riscv64",
- "mold-target-riscv64be",
- "mold-target-s390x",
- "mold-target-sh4",
- "mold-target-sh4be",
- "mold-target-sparc64",
- "mold-target-x86_64",
- "mold-tests",
+ "blake3",
+ "bstr",
+ "cc",
+ "crc32fast",
+ "getrandom",
+ "hashbrown",
+ "libc",
+ "memchr",
+ "mold-common",
+ "portable-atomic",
+ "rayon",
+ "uuid",
+ "xxhash-rust",
 ]
 
 [[package]]
-name = "mold-target-arm32"
-version = "3.0.0"
+name = "mold-elf-arm32"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-arm32be"
-version = "3.0.0"
+name = "mold-elf-arm32be"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-arm64"
-version = "3.0.0"
+name = "mold-elf-arm64"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-arm64be"
-version = "3.0.0"
+name = "mold-elf-arm64be"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-i386"
-version = "3.0.0"
+name = "mold-elf-i386"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-loongarch32"
-version = "3.0.0"
+name = "mold-elf-loongarch32"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-loongarch64"
-version = "3.0.0"
+name = "mold-elf-loongarch64"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-m68k"
-version = "3.0.0"
+name = "mold-elf-m68k"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-ppc32"
-version = "3.0.0"
+name = "mold-elf-ppc32"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-ppc64v1"
-version = "3.0.0"
+name = "mold-elf-ppc64v1"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-ppc64v2"
-version = "3.0.0"
+name = "mold-elf-ppc64v2"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-riscv32"
-version = "3.0.0"
+name = "mold-elf-riscv32"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-riscv32be"
-version = "3.0.0"
+name = "mold-elf-riscv32be"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-riscv64"
-version = "3.0.0"
+name = "mold-elf-riscv64"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-riscv64be"
-version = "3.0.0"
+name = "mold-elf-riscv64be"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-s390x"
-version = "3.0.0"
+name = "mold-elf-s390x"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-sh4"
-version = "3.0.0"
+name = "mold-elf-sh4"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-sh4be"
-version = "3.0.0"
+name = "mold-elf-sh4be"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-sparc64"
-version = "3.0.0"
+name = "mold-elf-sparc64"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
 ]
 
 [[package]]
-name = "mold-target-x86_64"
-version = "3.0.0"
+name = "mold-elf-x86_64"
+version = "3.1.0"
 dependencies = [
- "mold",
+ "mold-elf",
+]
+
+[[package]]
+name = "mold-macho"
+version = "3.1.0"
+dependencies = [
+ "hashbrown",
+ "libc",
+ "memchr",
+ "mold-common",
+ "portable-atomic",
+ "rayon",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "uuid",
+ "xxhash-rust",
+]
+
+[[package]]
+name = "mold-macho-arm64"
+version = "3.1.0"
+dependencies = [
+ "mold-macho",
+]
+
+[[package]]
+name = "mold-macho-x86_64"
+version = "3.1.0"
+dependencies = [
+ "mold-macho",
+]
+
+[[package]]
+name = "mold-mimalloc"
+version = "3.7.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "845ae0ffbbb0cb92c43a7012ed9302281efa6785f6d6f051c4f7b55c9dad5fe2"
+dependencies = [
+ "mold-mimalloc-sys",
+ "rustversion",
+]
+
+[[package]]
+name = "mold-mimalloc-sys"
+version = "3.7.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "32605ea2597af92030b16b4fff288fb341f0a7ce3fc75c2a66c667a062683911"
+dependencies = [
+ "cc",
+ "rustversion",
 ]
 
 [[package]]
 name = "mold-tests"
-version = "3.0.0"
+version = "3.1.0"
 dependencies = [
  "libc",
+ "serde_json",
+]
+
+[[package]]
+name = "msvc-demangler"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fbeff6bd154a309b2ada5639b2661ca6ae4599b34e8487dc276d2cd637da2d76"
+dependencies = [
+ "bitflags",
+ "itoa",
 ]
 
 [[package]]
@@ -500,6 +639,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b74b56ffa8bb2830709a538c2cbcae9aa062db0d2a42563bfb09bdaae44020eb"
 
 [[package]]
+name = "rustversion"
+version = "1.0.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "serde"
+version = "1.0.229"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+dependencies = [
+ "serde_core",
+]
+
+[[package]]
 name = "serde_core"
 version = "1.0.229"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -520,6 +674,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "serde_json"
+version = "1.0.151"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+dependencies = [
+ "itoa",
+ "memchr",
+ "serde",
+ "serde_core",
+ "zmij",
+]
+
+[[package]]
+name = "sha1"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
+dependencies = [
+ "cfg-if",
+ "cpufeatures",
+ "digest",
+]
+
+[[package]]
+name = "sha2"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "446ba717509524cb3f22f17ecc096f10f4822d76ab5c0b9822c5f9c284e825f4"
+dependencies = [
+ "cfg-if",
+ "cpufeatures",
+ "digest",
+]
+
+[[package]]
 name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -537,6 +726,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "typenum"
+version = "1.20.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+
+[[package]]
 name = "unicode-ident"
 version = "1.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -552,16 +747,22 @@ dependencies = [
 ]
 
 [[package]]
-name = "vcpkg"
-version = "0.2.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
-
-[[package]]
 name = "xxhash-rust"
 version = "0.8.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aee1b19627c7c60102ab80d3a9cbe18de90bfe03bfa6c3715447681f0e8c8af6"
+
+[[package]]
+name = "zlib-rs"
+version = "0.6.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b268e58e7c693d7c271f93ffc4ba3b380412554231c85bf61ca7af91042a4112"
+
+[[package]]
+name = "zmij"
+version = "1.0.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[package]]
 name = "zstd"

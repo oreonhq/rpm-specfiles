@@ -1,9 +1,9 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1dee837e227b0c3f2661def602ef8ddc0b889ae5b1d28c1ddec5f29e08e5ceb5
-%global source1_hash a8e67431172d5bfc61b6704288a94abf941ba6e4860001c9d008cb401ff28ad4
-%global source2_hash 3da16118bea951f6a68fca956ef25dbc52605ddcd7070c6fbcfedd39dabfcb20
+%global source0_hash 316190e9f5cb3d022f530fd745da2f969d6fcbdc922c7fbd25416f0e608fb399
+%global source1_hash 637ac92dcf9d11c86f49098a0e19b2eda4ccee10cda29fbe5d4226daf9c67704
+%global source2_hash 5c307394b37418a727e87b93151c89f49e4c838175e2e0c8d2c5bf32abea02b9
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -15,7 +15,7 @@
 %endif
 
 Name:           mold
-Version:        3.0.0
+Version:        3.1.0
 Release:        %{autorelease}
 Summary:        A Modern Linker
 
@@ -36,11 +36,9 @@ License:        %{shrink:
 }
 URL:            %{forgeurl}
 Source0:        %{forgeurl}/archive/%{tag}/%{name}-%{version}.tar.gz
-Source1:        mold-%{version}-vendor.tar.xz
+Source1:        https://tarballs.oreonhq.com/mold-%{version}-vendor.tar.xz
 Source2:        mold-%{version}-Cargo.lock
 
-Patch:          0001-Update-cpp_demangle-to-0.5.1.patch
-Patch:          0002-Adjust-dependencies-for-Fedora-Linux.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
