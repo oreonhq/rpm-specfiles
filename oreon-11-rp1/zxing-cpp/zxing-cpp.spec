@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 02078ae15f19f9d423a441f205b1d1bee32349ddda7467e2c84e8f08876f8635
+%global source0_hash 0eedf11b78ec465538c5b168b27fcfcdf702cf6b554e054c8127ceeb7f97f503
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           zxing-cpp
-Version:        2.2.1
+Version:        3.2.2
 Release:        %{autorelease}
 Summary:        C++ port of the ZXing ("Zebra Crossing") barcode scanning library
 
@@ -89,7 +89,7 @@ popd
 
 %files
 %license LICENSE
-%{_libdir}/libZXing.so.3
+%{_libdir}/libZXing.so.4
 %{_libdir}/libZXing.so.%{version}
 
 %files devel
