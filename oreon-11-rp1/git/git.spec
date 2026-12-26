@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f
-%global source1_hash b5aeebc4779030742cfb2f599572fc7adb38041a20b6048df4f6b0272be58ab0
+%global source0_hash e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725
+%global source1_hash 6a1fab3c5e1d6ce6e02c7611792b92668053329a7f5f422194a31b298b3623d3
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -54,8 +54,8 @@ BuildRequires: oreon-rpm-macros
 %global _package_note_file  %{_builddir}/%{name}-%{real_version}/.package_note-%{name}-%{version}-%{release}.%{_arch}.ld
 
 Name:           git
-Version:        2.56.1
-Release:        2%{?dist}
+Version:        2.98.0
+Release:        1%{?dist}
 Summary:        Fast Version Control System
 License:        BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT
 URL:            https://git-scm.com/
