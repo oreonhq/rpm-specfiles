@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9ee495877e7edb77e0782d8f5523088e22a1c80e95a14c91edefb49b0e84a95c
+%global source0_hash ca518ea59b8640691cda7dbb5ece3f3006c784a468640fc1bfa8cb18c8d9f9b3
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           python-pyproject-api
-Version:        1.12.7
+Version:        1.14.2
 Release:        %{autorelease}
 Summary:        API to interact with the python pyproject.toml based projects
 License:        MIT
