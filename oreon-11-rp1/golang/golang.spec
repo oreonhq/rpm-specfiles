@@ -1,9 +1,9 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1c646875d0aa8799133184ed57cf79ff24bdefe8c8820470602a9d3d6d9192b8
-%global bootstrap_amd64_hash 2b2cfc7148493da5e73981bffbf3353af381d5f93e789c82c79aff64962eb556
-%global bootstrap_arm64_hash 9d89a3ea57d141c2b22d70083f2c8459ba3890f2d9e818e7e933b75614936565
+%global source0_hash 72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779
+%global bootstrap_amd64_hash 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+%global bootstrap_arm64_hash 6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -13,8 +13,8 @@
 %global __provides_exclude_from ^%{_prefix}/lib/golang/(src|test|misc|api|doc)/
 
 Name:           golang
-Version:        1.26.3
-Release:        2%{?dist}
+Version:        1.27.5
+Release:        1%{?dist}
 Summary:        The Go Programming Language
 License:        BSD-3-Clause
 URL:            https://go.dev/
