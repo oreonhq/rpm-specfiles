@@ -1,12 +1,12 @@
-%global source0_hash 9e290179fd1ab8574f7a2297baf015ea4fef3703a99d48798f61ec9347b4905b
+%global source0_hash 0731694542ec57aead9f20259ba678f74e5602e655b1833eef3e9336f47298e8
 
 Name:		perl-CPAN-Requirements-Dynamic
-Version:	0.002
-Release:	3%{?dist}
+Version:	0.003
+Release:	1%{?dist}
 Summary:	Dynamic prerequisites in meta files
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:		https://metacpan.org/release/CPAN-Requirements-Dynamic
-Source0:	https://cpan.metacpan.org/modules/by-module/CPAN/CPAN-Requirements-Dynamic-%{version}.tar.gz
+Source0:	https://cpan.metacpan.org/authors/id/L/LE/LEONT/CPAN-Requirements-Dynamic-0.003.tar.gz
 BuildArch:	noarch
 # Build
 BuildRequires:	coreutils
