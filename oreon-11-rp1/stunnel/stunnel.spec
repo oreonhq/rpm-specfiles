@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8e7438ccd6b3a2ab05182d0846e112a56a7f557ecdee40de07bf67820008bef7
+%global source0_hash 986a39247ba6531a2c5c460cd2f74beb15160e8f3ce452c37ba3622444701ff2
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           stunnel
-Version:        5.82
+Version:        5.83
 Release:        1%{?dist}
 Summary:        TLS offloading and load-balancing proxy
 License:        GPL-2.0-or-later WITH stunnel-exception
