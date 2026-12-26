@@ -1,21 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb
+%global source0_hash 9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           lame
-Version:        4.0
+Version:        4.1
 Release:        %{autorelease}
 Summary:        Free MP3 audio compressor
 License:        LGPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            http://lame.sourceforge.net/
 Source0:        https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
-Patch1:         %{name}-noexecstack.patch
-Patch2:         libmp3lame-symbols.patch
-Patch3:         frontend-utf8.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
