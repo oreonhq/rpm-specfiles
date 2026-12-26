@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c72d451babc36b0b784ba8e2bad02dd52e416f21a89b7372444ec28afc772ea7
+%global source0_hash bcbb0ae9a6c2b28f79d8b33a656d411d042cf8436046bb0e66779f0695ea8210
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kwallet-pam
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        KWallet PAM integration
 License:        LGPL-2.1-or-later
