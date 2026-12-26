@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1cb83e4f702e60b8211ab5ec4c2afbab1b1dec80209456a7d2faf7584ed225ea
+%global source0_hash 758dc7d6fb44b9a2812a2884cacc6d19227dd3258d165357381a752cfa94f4b2
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,7 +10,7 @@
 
 Summary: Displays where a particular program in your path is located
 Name: which
-Version:        2.25
+Version:        2.26
 Release:        1%{?dist}
 License: GPL-3.0-only
 Url: https://savannah.gnu.org/projects/which/
