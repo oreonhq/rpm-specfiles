@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8d73851ba561f81b9aa27bba53157a59d9eeaa548fd82f0c9c2167b5a7c4a65d
+%global source0_hash 9183717f72c2a937fead2a5819b5d6f400c38b1345e73fa389a456d20d586a16
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           dolphin
-Version:        26.08.3
-Release:        2%{?dist}
+Version:        26.12.0
+Release:        1%{?dist}
 Summary:        KDE file manager
 License:        GPL-2.0-or-later
 URL:            https://apps.kde.org/dolphin
-Source0:        https://download.kde.org/stable/release-service/26.08.3/src/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/release-service/26.12.0/src/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
