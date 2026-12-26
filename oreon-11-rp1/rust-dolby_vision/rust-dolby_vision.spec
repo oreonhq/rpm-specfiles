@@ -1,9 +1,9 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 533d9f32336f4d03822e87fcee32277fd4a52e3f1278549bf42c8b28e3b0f798
-%global source1_hash 2d408a2a1515419d075cd686be0f635d7d5f2b3f2b84f9e6744d60c25ff777e5
-%global source2_hash 2fbeca5263e64787d568bef0da43a4d3125196c43057084ad5fa8a000ebbb37e
+%global source0_hash a69c9dc08a829eb0292d12259a9ab679c4ccdccbf6f02798e3cf35fbed75192f
+%global source1_hash 12e9640c4a48cf02df4aa1b9fc7e9aa22477c7e4b9398c325d0bb70db2a2bcb3
+%global source2_hash be21423a9c690398adad1534694b1d75a40c64ccab9703e5e9f5599e70c76d91
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -13,7 +13,7 @@
 %global crate dolby_vision
 
 Name:           rust-dolby_vision
-Version:        3.3.2
+Version:        3.5.0
 Release:        %{autorelease}
 Summary:        Dolby Vision metadata parsing and writing
 
@@ -21,9 +21,8 @@ License:        MIT
 URL:            https://crates.io/crates/dolby_vision
 Source0:        https://static.crates.io/crates/%{crate}/%{crate}-%{version}.crate
 Source1:        %{crate}-%{version}-Cargo.lock
-Source2:        %{crate}-%{version}-vendor.tar.xz
+Source2:        https://tarballs.oreonhq.com/%{crate}-%{version}-vendor.tar.xz
 Patch:          dolby_vision-fix-metadata.diff
-Patch10:        dolby_vision-a8e639d.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
