@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ce7ebdc9789ae51f3e7d26b5408de7395ddea0950d5d73568ed9565f5fae4d4c
+%global source0_hash 158b78704e09462c58668cd47b2e97678d4e0e1f41b5e6407cdd9d85e54e5619
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -29,7 +29,7 @@
 %global dnf_conflict 2.8.8
 
 Name:           librepo
-Version:        1.22.0
+Version:        1.22.1
 Release:        1%{?dist}
 Summary:        Repodata downloading library
 
