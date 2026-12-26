@@ -1,8 +1,8 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f
-%global source1_hash 776200b5c71f8c0168c0e89d8fb78103623dc15e284e9daf0a0eceb4e43d5533
+%global source0_hash 60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
+%global source1_hash e90cc6e9bce77d1003d7e4a82311adb53416f242b88d8eb857bbb7931de7e97a
 %global source10_hash 0ee36c0330b7273f46deda3e98bd8e5ecf891f4a40854ac1fd0817f31d1e2953
 %global source2_hash a93347116e97b14d8d0ad66709b889f21eedede2388f661b1db95274bc2ef52a
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -21,7 +21,7 @@
 %bcond_without xscrnsaver
 
 Name:           SDL3
-Version:        3.4.20
+Version:        3.4.22
 Release:        1%{?dist}
 Summary:        Cross-platform multimedia library
 License:        Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 OR MIT)
