@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: OLDAP-2.8
 
-%global source0_hash 7d55c3cbc1ef55f9b0076d3ddb16d0d9996d05b9caa7ca889ce10430ac677b90
+%global source0_hash 17e4cb8e80874fccc1ff6f7d5fdb62f029624967d001ff40c47c0fb7a5b42d7d
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: lmdb
-Version: 0.9.36
-Release: 2%{?dist}
+Version: 1.0.2
+Release: 1%{?dist}
 Summary: Lightning Memory-Mapped Database
 License: OLDAP-2.8
 URL: https://www.symas.com/lmdb
