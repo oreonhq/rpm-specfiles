@@ -67,7 +67,6 @@ Patch0:        pcre2-10.10-Fix-multilib.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
-BuildRequires:  coreutils
 BuildRequires:  gcc
 BuildRequires:  gnupg2
 BuildRequires:  libtool
