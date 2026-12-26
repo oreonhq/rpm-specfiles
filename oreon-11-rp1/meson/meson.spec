@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 64731a3a08ae94837e480f866cb1a2be9b12b9010899317f1db097ce5281a52a
+%global source0_hash 2802b90493d30db0b390894c691694ef630e7aa7e7d2a0783cf361f080fc74bd
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -12,8 +12,8 @@
 %bcond docs %{without bootstrap}
 
 Name:           meson
-Version:        1.12.1
-Release:        2%{?dist}
+Version:        1.13.1
+Release:        1%{?dist}
 Summary:        High productivity build system
 
 License:        Apache-2.0
