@@ -22,7 +22,7 @@ also maintaining close ties to Python calling and scoping semantics.}
 %bcond tests 0
 
 Name:		python-%{src_name}
-Version:	1.4.1
+Version:	1.4.3
 Release:        %{autorelease}
 Summary:	Mako template library for Python
 
