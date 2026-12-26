@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 353c346f376b87c954a13f3415ede2d51264cc61dc5abcd38ff1d2aa0d059b9e
+%global source0_hash 4d151298125a81da3b2efa2e0eed8bdb7a9318569804e4fa4d7a2375ab83ef70
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           md4c
-Version:        0.5.3
+Version:        0.6.0
 Release:        1%{?dist}
 Summary:        Markdown parser C library
 License:        MIT
 URL:            https://github.com/mity/md4c
-Source0:        %{url}/archive/refs/tags/release-%{version}.tar.gz
+Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
@@ -37,7 +37,7 @@ Headers, pkg-config files, and CMake config for md4c.
 
 %prep
 %oreon_sha256
-%autosetup -n md4c-release-%{version} -p1
+%autosetup -n md4c-%{version} -p1
 
 %build
 %cmake \
