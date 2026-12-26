@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 25ec7e4f2d8104adb4583a30b5d516c699109bc2631b100e549ab1ea5b2607ff
+%global source0_hash cef2bde2578c11c77fddeab47adb9c1328329aefda5c0974f0aeaab36d5a4ba5
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           plasma-pa
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Plasma PulseAudio integration
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/plasma-pa
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
