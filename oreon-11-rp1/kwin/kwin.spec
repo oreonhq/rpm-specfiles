@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash fd5cb783f220ea4526a9afee2f72b582c3e87ef7f91b19bc5c7a6662ffe7fbdc
+%global source0_hash f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,12 +10,12 @@
 %bcond_with check
 
 Name:           kwin
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        KDE Wayland compositor
 License:        GPL-2.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND LGPL-2.1-only
 URL:            https://invent.kde.org/plasma/kwin
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
