@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5ab283b9857211d61b53318b7c792cf68e798e765ee17c27ade9f6c924235731
+%global source0_hash 697506f246140c80859e5ea4b1433fd80eff649a806e7cfc853f64fb3fc056a8
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           python-versioneer
-Version:        0.29
+Version:        0.30
 Release:        1%{?dist}
 Summary:        Version-string manager for setuptools projects
 License:        Unlicense
