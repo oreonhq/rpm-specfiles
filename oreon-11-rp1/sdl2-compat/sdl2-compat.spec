@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 155b80cd7ef64e5b10af08eed60b6eab146ea785367ff67e0d8cc8acd511a889
+%global source0_hash 1aa4e02dd19f37a13b6aa0096e86726162838431d51a791d6a60b6975440fe57
 %global source1_hash 20fd8be9936174d2b0a08295a7a1caeb1b6b7c8f4100e5d0188f0a3e52791bfc
 %global source2_hash 461636667c815be71e1fd00fbf1784cf83d155546b954fe3a32f879b0b57048c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -13,7 +13,7 @@
 %bcond_without static
 
 Name:           sdl2-compat
-Version:        2.32.74
+Version:        2.32.76
 Release:        1%{?dist}
 SourceLicense:  Zlib and Apache-2.0 and MIT and BSD-3-Clause
 Summary:        SDL 2.0 runtime compatibility library using SDL 3.0
