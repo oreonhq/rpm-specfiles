@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 28dfcce0162b9211413e26dfbfdf1d24317fbeba18fc93c12400a1856b2a0bc7
+%global source0_hash 390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %global         srcname     pyopenssl
 
 Name:           pyOpenSSL
-Version:        26.4.0
+Version:        26.5.1
 Release:        %{autorelease}
 Summary:        Python wrapper module around the OpenSSL library
 License:        Apache-2.0
@@ -17,8 +17,6 @@ URL:            https://pyopenssl.readthedocs.org/
 Source0:        %{pypi_source %{srcname} %{version}}
 
 Patch:          0001-Limit-list-of-elliptic-curves-tested-to-those-in-Fed.patch
-Patch1:         pyopenssl-tls13-master-key.patch
-Patch2:         pyopenssl-tls13-no-master-secret.patch
 
 BuildArch:      noarch
 
