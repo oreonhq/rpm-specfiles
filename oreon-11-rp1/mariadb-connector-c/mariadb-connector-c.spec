@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 521c0712e9291fa96558df9e2ff431376a3a79329f13751896b694cae12765b4
+%global source0_hash 212f15c99175e4b167c765576bec69f893809099957f78fca29b4f1b921c09d7
 %global source2_hash 2193c5c3592a3356ec131c819fc173b577c458c708cec7144a815089f69282db
 %global source3_hash 5c65d419b0ab8a18ae14a14d54046a5cffb2f1966ec9cb5a88ecffc02503648f
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -18,7 +18,7 @@
 %endif
 
 Name:           mariadb-connector-c
-Version:        3.4.11
+Version:        3.4.12
 Release:        1%{?with_debug:.debug}%{?dist}
 Summary:        MariaDB Native Client library (C driver)
 License:        LGPL-2.1-or-later AND PHP-3.0 AND PHP-3.01 AND LicenseRef-Oreon-Public-Domain
