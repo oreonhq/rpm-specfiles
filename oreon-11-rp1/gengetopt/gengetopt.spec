@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b941aec9011864978dd7fdeb052b1943535824169d2aa2b0e7eae9ab807584ac
+%global source0_hash 3b9def48422bd45f78af95936200b7f9287369a3db76c4907c42fe10f4922ab6
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:             gengetopt
-Version:          2.23
+Version:          2.23.1
 Release:          1%{?dist}
 Summary:          Tool to write command line option parsing code for C programs
 License:          GPL-3.0-or-later
