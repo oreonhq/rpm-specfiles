@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash fba09d8df1f1b9072aeae8e78b2bd43c5afef20b2f6deefa633aa14a377a8dd2
-%global source1_hash 18c2fd8e8ae2346fc24dc0957c499892cedc8004bc7a3061e90b244f1b2720a6
+%global source0_hash 2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8
+%global source1_hash b9a374f93e888e5d165db8efc91046dcb3bcf9a90cd97abd38fb0e91fe28eb75
 %global source2_hash 11197db7d14c377d77cc931c089246da99800ba4b2e87884449f60ceb5dfe4ea
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:            libtdb
-Version:         1.4.15
+Version:         1.4.16
 Release:         1%{?dist}
 Summary:         The tdb library
 License:         LGPL-3.0-or-later
