@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash add272bb09e6384a4833ffca4896350fdb16e0ca22df68c0384773c67a175594
+%global source0_hash d57762026a77a83f85f6fac7b73fbf431e3258305cdfd8497447bad5b36f36c3
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %undefine __cmake_in_source_build
 
 Name:           woff2
-Version:        1.0.2
+Version:        1.0.3
 Release:        1%{?dist}
 Summary:        Web Open Font Format 2.0 library
 

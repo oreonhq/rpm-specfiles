@@ -1,5 +1,5 @@
 diff --git a/src/font.cc b/src/font.cc
-index a45153e..0e9f5bf 100644
+index dcef984..1477f51 100644
 --- a/src/font.cc
 +++ b/src/font.cc
 @@ -66,7 +66,7 @@ bool ReadTrueTypeFont(Buffer* file, const uint8_t* data, size_t len,
@@ -11,7 +11,7 @@ index a45153e..0e9f5bf 100644
      table.flag_byte = 0;
      table.reuse_of = NULL;
      if (!file->ReadU32(&table.tag) ||
-@@ -326,7 +326,7 @@ int NumGlyphs(const Font& font) {
+@@ -328,7 +328,7 @@ int NumGlyphs(const Font& font) {
      return 0;
    }
    int index_fmt = IndexFormat(font);
@@ -21,14 +21,17 @@ index a45153e..0e9f5bf 100644
      return 0;
    }
 diff --git a/src/glyph.h b/src/glyph.h
-index f24056f..e870188 100644
+index c38eb5f..0ac3df7 100644
 --- a/src/glyph.h
 +++ b/src/glyph.h
-@@ -22,17 +22,17 @@ namespace woff2 {
+@@ -24,23 +24,20 @@ namespace woff2 {
  // is around.
  class Glyph {
   public:
--  Glyph() : instructions_size(0), composite_data_size(0) {}
+-  Glyph()
+-      : instructions_size(0),
+-        overlap_simple_flag_set(false),
+-        composite_data_size(0) {}
 +  Glyph() {}
  
    // Bounding box.
@@ -47,9 +50,13 @@ index f24056f..e870188 100644
 +  uint16_t instructions_size = 0;
 +  const uint8_t* instructions_data = 0;
  
+   // Flags.
+-  bool overlap_simple_flag_set;
++  bool overlap_simple_flag_set = false;
+ 
    // Data model for simple glyphs.
    struct Point {
-@@ -43,9 +43,9 @@ class Glyph {
+@@ -51,9 +48,9 @@ class Glyph {
    std::vector<std::vector<Point> > contours;
  
    // Data for composite glyphs.
@@ -95,10 +102,10 @@ index 6685e08..a819074 100644
  
    file_checksum += ComputeHeaderChecksum(*font);
 diff --git a/src/woff2_dec.cc b/src/woff2_dec.cc
-index 25e18c6..442baa5 100644
+index efb579b..dd8d786 100644
 --- a/src/woff2_dec.cc
 +++ b/src/woff2_dec.cc
-@@ -316,7 +316,7 @@ void ComputeBbox(unsigned int n_points, const Point* points, uint8_t* dst) {
+@@ -321,7 +321,7 @@ void ComputeBbox(unsigned int n_points, const Point* points, uint8_t* dst) {
    offset = Store16(dst, offset, x_min);
    offset = Store16(dst, offset, y_min);
    offset = Store16(dst, offset, x_max);
@@ -108,10 +115,10 @@ index 25e18c6..442baa5 100644
  
  
 diff --git a/src/woff2_enc.cc b/src/woff2_enc.cc
-index ec00878..c0598f8 100644
+index f3f46e5..d4dbd23 100644
 --- a/src/woff2_enc.cc
 +++ b/src/woff2_enc.cc
-@@ -331,20 +331,17 @@ bool ConvertTTFToWOFF2(const uint8_t *data, size_t length,
+@@ -327,20 +327,17 @@ bool ConvertTTFToWOFF2(const uint8_t *data, size_t length,
          return false;
        }
  
@@ -133,7 +140,7 @@ index ec00878..c0598f8 100644
        }
        tables.push_back(table);
      }
-@@ -423,8 +420,6 @@ bool ConvertTTFToWOFF2(const uint8_t *data, size_t length,
+@@ -419,8 +416,6 @@ bool ConvertTTFToWOFF2(const uint8_t *data, size_t length,
          // for reused tables, only the original has an updated offset
          uint32_t table_offset =
            table.IsReused() ? table.reuse_of->offset : table.offset;
@@ -143,10 +150,10 @@ index ec00878..c0598f8 100644
          if (index_by_tag_offset.find(tag_offset) == index_by_tag_offset.end()) {
  #ifdef FONT_COMPRESSION_BIN
 diff --git a/src/woff2_info.cc b/src/woff2_info.cc
-index 2b51adc..8ec9d36 100644
+index b132304..ced8e16 100644
 --- a/src/woff2_info.cc
 +++ b/src/woff2_info.cc
-@@ -122,13 +122,13 @@ int main(int argc, char **argv) {
+@@ -120,13 +120,13 @@ int main(int argc, char **argv) {
      if (!woff2::Read255UShort(&file, &numFonts)) return 1;
      printf("CollectionHeader 0x%08x %d fonts\n", version, numFonts);
  
