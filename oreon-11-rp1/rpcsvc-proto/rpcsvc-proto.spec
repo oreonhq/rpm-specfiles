@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash eaa227686b84e8ae20181d2119c0ccac29d82371441844008019a134dafe3613
+%global source0_hash 7988641deae8463303b6273d7af98ece09111c385d4c9134a142a5fad3cdfef8
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           rpcsvc-proto
-Version:        1.4
+Version:        1.4.4
 Release:        1%{?dist}
 Summary:        RPC protocol definitions
 License:        LicenseRef-Callaway-BSD AND LicenseRef-Callaway-LGPLv2+
