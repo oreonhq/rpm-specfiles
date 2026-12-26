@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 77937baf07eadda4b2b311cf3af4c50269d2ea3165041f5843d96476c4c92777
+%global source0_hash f676408e91a5d321abf8b8d4dfdae36205c297dab5c54c3ec519639025f474a2
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,15 +9,14 @@
 %global build_bdj 0
 
 Name:           libbluray
-Version:        1.4.0
-Release:        2%{?dist}
+Version:        1.5.0
+Release:        1%{?dist}
 Summary:        Library to access Blu-Ray disks for video playback 
 License:        LGPL-2.0-or-later
 URL:            https://www.videolan.org/developers/libbluray.html
 
 Source0:        https://download.videolan.org/pub/videolan/%{name}/%{version}/%{name}-%{version}.tar.xz
 Patch0:         libbluray-0.8.0-no_doxygen_timestamp.patch
-Patch1:         libbluray-1.4.0-java_23_support.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -74,7 +73,6 @@ developing applications that use %{name}.
 %oreon_sha256
 %setup -q
 %patch -P0 -p1 -b .no_timestamp
-%patch -P1 -p1 -b .java_23
 
 rm -rf contrib/libudfread
 
