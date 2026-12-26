@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ab213691685fb2a576c669cbc8d9266f8165a31563ad15b7c4030b94adfc0753
+%global source0_hash 627696f75665d85f6ad0a1b46bbe1e2aec0d4e6a194d9b7168c81f477df8923f
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond_with check
 %bcond bootstrap 0
@@ -12,13 +12,12 @@
 %global _preprocessor_defines %{?_preprocessor_defines} -DOPENSSL_NO_ENGINE
 
 Name:		perl-Net-SSLeay
-Version:	1.96
+Version:	2.00
 Release:	1%{?dist}
 Summary:	Perl extension for using OpenSSL
 License:	Artistic-2.0
 URL:		https://metacpan.org/release/Net-SSLeay
 Source0:	https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-%{version}.tar.gz
-Patch0:		https://patch-diff.githubusercontent.com/raw/radiator-software/p5-net-ssleay/pull/553.patch
 Patch10:	Net-SSLeay-1.90-pkgconfig.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -86,7 +85,6 @@ so you can write servers or clients for more complicated applications.
 %oreon_sha256
 %setup -q -n Net-SSLeay-%{version}
 
-%patch -P0 -p1
 
 %patch -P 10
 
