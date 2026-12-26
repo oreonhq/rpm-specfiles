@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash f06bcab72736ee9d55689033b8198a178562354128cf38edb2afc2e67e3fd931
+%global source0_hash 195b1dbb083321cc097e8cf88eca73de34fb41418f091748f7b6a829a4d40f1d
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: icu
-Version: 78.3
-Release: 4%{?dist}
+Version: 79.1
+Release: 1%{?dist}
 Summary: International Components for Unicode tools
 License: Unicode-DFS-2016 AND BSD-2-Clause AND BSD-3-Clause AND NAIST-2003
 URL: https://icu.unicode.org/
@@ -22,7 +22,6 @@ Source10: icu-config.sh
 Patch4: gennorm2-man.patch
 Patch5: icuinfo-man.patch
 Patch6: 3496.patch
-Patch7: icu-ssearch-fortify.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
