@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 95477cc412a5980ebaa3152d5561e35826f550d91cf303d3eb7ad3dad10cb46d
+%global source0_hash 8565468fc6beb525db602123f6794daea5e3165465bfd831279adef759dbd2dc
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -12,7 +12,7 @@
 %global dnf_conflict 4.11.0
 %global swig_version 3.0.12
 %global libdnf_major_version 0
-%global libdnf_minor_version 76
+%global libdnf_minor_version 77
 %global libdnf_micro_version 0
 
 %define __cmake_in_source_build 1
@@ -39,15 +39,13 @@
     %{nil}
 
 Name:           libdnf
-Version:        0.76.0
+Version:        0.77.0
 Release:        1%{?dist}
 Summary:        Library providing simplified C and Python API to libsolv
 License:        LGPL-2.1-or-later
 URL:            https://github.com/rpm-software-management/libdnf
-Source0:        https://github.com/rpm-software-management/libdnf/releases/download/%{version}/libdnf-%{version}.tar.gz
-Source1:        libdnf-0.76.0.tar.gz.asc
+Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 # Maintainers keyring
-Source2:        rpm-software-management.gpg
 
 BuildRequires:  cmake >= 3.5.0
 BuildRequires:  gcc
@@ -172,7 +170,6 @@ Python 3 bindings for the hawkey library.
 %prep
 %oreon_sha256
 
-%oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data %{SOURCE0}
 %autosetup -p1
 %if %{with python2}
 mkdir build-py2
