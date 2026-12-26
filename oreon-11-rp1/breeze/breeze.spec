@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 1d47a61f9f397f212d7a23d7ed7a7289b026757a050610304bb945dc067937e2
+%global source0_hash ebda867fc134719273291839ae05ea1e678989b5c822d724549d59612be907c5
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           breeze
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Breeze visual style for the Plasma desktop
 License:        GPL-2.0-or-later
 URL:            https://invent.kde.org/plasma/breeze
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
