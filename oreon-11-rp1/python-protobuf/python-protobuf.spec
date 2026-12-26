@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 6ddcac2a081f8b7b9642c09406bc6a4290128fce5f471cddd165960bb9119e5c
+%global source0_hash 31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %bcond_with check
 
 %global pypi_name protobuf
-%global pypi_version 6.33.5
+%global pypi_version 7.37.1
 
 Name:           python-%{pypi_name}
 Version:        %{pypi_version}
