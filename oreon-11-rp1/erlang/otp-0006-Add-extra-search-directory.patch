@@ -1,15 +1,6 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Peter Lemenkov <lemenkov@gmail.com>
-Date: Wed, 2 Aug 2017 16:12:19 +0300
-Subject: [PATCH] Add extra search directory
-
-Signed-off-by: Peter Lemenkov <lemenkov@gmail.com>
-
-diff --git a/lib/kernel/src/code_server.erl b/lib/kernel/src/code_server.erl
-index 076becc725..b847ecf55c 100644
---- a/lib/kernel/src/code_server.erl
-+++ b/lib/kernel/src/code_server.erl
-@@ -99,11 +99,17 @@ init(Ref, Parent, [Root,Mode]) ->
+--- a/lib/kernel/src/code_server.erl	2026-12-18 06:51:05.000000000 -0800
++++ b/lib/kernel/src/code_server.erl	2026-12-26 00:30:58.850049656 -0800
+@@ -104,11 +104,17 @@
      IPath =
  	case Mode of
  	    interactive ->
@@ -26,8 +17,8 @@ index 076becc725..b847ecf55c 100644
 +		Paths = F(Root),
 +		SharedPaths = F("/usr/share/erlang"),
  		UserLibPaths = get_user_lib_dirs(),
--		["."] ++ UserLibPaths ++ Paths;
-+		["."] ++ UserLibPaths ++ Paths ++ SharedPaths;
+-		UserLibPaths ++ Paths ++ ["."];
++		UserLibPaths ++ Paths ++ SharedPaths ++ ["."];
  	    _ ->
  		[]
  	end,

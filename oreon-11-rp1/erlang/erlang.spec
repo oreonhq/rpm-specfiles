@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash fb915f16491604f6e29aab9bf7c6e95b58508e560c66af578b43ed09ac42ae24
+%global source0_hash 26357f815647ff49e129e8cda94f7822a95f69b3d58a5f464e0d3d271a026d32
 
 %bcond doc 0
 %bcond fips 1
@@ -16,7 +16,7 @@
 %global _lto_cflags %{nil}
 
 Name:		erlang
-Version:	27.3.4.19
+Version:	29.2.1
 Release:	1%{?dist}
 Summary:	General-purpose programming language and runtime environment
 
@@ -42,10 +42,8 @@ Patch3: otp-0003-Do-not-install-C-sources.patch
 Patch4: otp-0004-Do-not-install-Java-sources.patch
 Patch5: otp-0005-Do-not-install-nteventlog-and-related-doc-files-on-n.patch
 Patch6: otp-0006-Add-extra-search-directory.patch
-Patch7: otp-0007-Avoid-forking-sed-to-get-basename.patch
 Patch8: otp-0008-Load-man-pages-from-system-wide-directory.patch
 Patch9: otp-0009-Add-GDB-tools.patch
-Patch10: otp-0010-erts-Fix-some-possibly-unitialized-warnings.patch
 
 BuildRequires:	oreon-rpm-macros
 BuildRequires:	gcc
