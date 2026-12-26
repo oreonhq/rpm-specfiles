@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash d6e8e6424c544cdab9b51cae320c3a9aa5590e8e1ffbd1f862eb395fd8c5bc28
+%global source0_hash 2b0627201f26aae996f7b38497be1b1468b15f686a1222be3fd9f6cf1e7fe4f0
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 %global debug_package %{nil}
 
 Name:           containerd
-Version:        2.2.2
+Version:        2.4.4
 Release:        1%{?dist}
 Summary:        An industry-standard container runtime
 License:        Apache-2.0
