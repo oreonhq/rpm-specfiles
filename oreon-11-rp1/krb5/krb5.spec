@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash fe90af8441ad9fa9b064b8e53077cefb782a96f8a68276b031dc54af1789ff0b
+%global source0_hash b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -27,7 +27,7 @@
 %global krb5_version_major 1
 %global krb5_version_minor 22
 # For a release without a patch number set to %%nil
-%global krb5_version_patch 2
+%global krb5_version_patch 5
 
 %global krb5_version_major_minor %{krb5_version_major}.%{krb5_version_minor}
 %global krb5_version %{krb5_version_major_minor}
@@ -40,7 +40,7 @@
 
 Summary: The Kerberos network authentication system
 Name: krb5
-Version:        1.22.3
+Version:        1.22.5
 Release:        1%{?dist}
 
 # rharwood has trust path to signing key and verifies on check-in
