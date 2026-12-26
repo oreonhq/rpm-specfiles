@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 0c9b381b5a83d6b3ab4b0b865d7256dab27d575981b63be2f859edcb94da59c7
+%global source0_hash 376608a97e80e2b0ec171c2445f979d7d45c14036a74878adea98554928d4f79
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,13 +9,13 @@
 %global api_ver 3.0
 
 Name:           libxml++30
-Version:        3.2.5
+Version:        3.2.6
 Release:        1%{?dist}
 Summary:        C++ wrapper for the libxml2 XML parser library
 
 License:        LGPL-2.1-or-later
 URL:            https://libxmlplusplus.github.io/libxmlplusplus/
-Source0:        https://download.gnome.org/sources/libxml++/3.2/libxml++-%{version}.tar.xz
+Source0:        https://github.com/libxmlplusplus/libxmlplusplus/releases/download/%{version}/libxml++-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
