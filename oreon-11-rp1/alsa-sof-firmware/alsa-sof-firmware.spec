@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 533f63e3a6d94c09ce05a782657b675fa683ff20787c0979226cf563ec79f517
+%global source0_hash 5f7bc30b2b5c1e6b0da55a33fc44e2b7f56ae9b06952edcde614f51ef6b943e1
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -10,7 +10,7 @@
 %global debug_package %{nil}
 
 Name:           alsa-sof-firmware
-Version:        2025.12.2
+Version:        2026.09.2
 Release:        1%{?dist}
 Summary:        Sound Open Firmware binaries and topologies
 License:        BSD-3-Clause AND Apache-2.0
