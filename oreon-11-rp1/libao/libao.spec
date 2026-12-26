@@ -1,19 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 03ad231ad1f9d64b52474392d63c31197b0bc7bd416e58b1c10a329a5ed89caf
+%global source0_hash df8a6d0e238feeccb26a783e778716fb41a801536fe7b6fce068e313c0e2bf4d
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           libao
-Version:        1.2.0
+Version:        1.2.2
 Release:        1%{?dist}
 Summary:        Cross Platform Audio Output Library
 License:        GPL-2.0-or-later
 URL:            http://xiph.org/ao/
-Source0:        http://downloads.xiph.org/releases/ao/%{name}-%{version}.tar.gz
-Patch1:         0001-ao_pulse.c-fix-latency-calculation.patch
+Source0:        https://github.com/xiph/libao/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Patch2:         d5221655dfd1a2156aa6be83b5aadea7c1e0f5bd.diff
 Patch3:         libao-nanosleep.patch
 BuildRequires: oreon-rpm-macros
@@ -21,6 +20,9 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:  alsa-lib-devel
 BuildRequires:  pkgconfig(libpulse)
+BuildRequires:  autoconf
+BuildRequires:  automake
+BuildRequires:  libtool
 BuildRequires: make
 
 %description
@@ -38,9 +40,9 @@ developing applications that use %{name}.
 %prep
 %oreon_sha256
 %setup -q
-%patch -P1 -p1
 %patch -P2 -p1
 %patch -P3 -p1
+autoreconf -fiv
 sed -i "s/-O20 -ffast-math//" configure
 
 %build
