@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 4cbcdd55a6efadb9dbea26b858f4fb3264567b52d69ca0d25b721b553f60ea82
+%global source0_hash d9883f1b8259e3bfc42565d0bc6fdc760012008552aa449f75efd2d48319b82b
 
 Name: python3-decorator
-Version: 5.3.1
+Version: 5.3.2
 Release: 1%{?dist}
 Summary: Decorators for Python
 License: BSD-2-Clause
 URL: https://github.com/micheles/decorator
-Source0: https://files.pythonhosted.org/packages/60/8b/32f9823da46cde7df2087faa08cd98d01b908f8dcab982cdba9c84e85355/decorator-%{version}.tar.gz
+Source0: https://files.pythonhosted.org/packages/4e/a2/dc08c667e7e51cb035ffab38ae98d7d0f249092591130db4f67dc26b0021/decorator-5.3.2.tar.gz
 BuildArch: noarch
 
 BuildRequires: oreon-rpm-macros
