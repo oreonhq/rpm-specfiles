@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 8d34b3860192f6d2ac017537884b099b13a492ed4884130c65da5173d5162590
+%global source0_hash c553fe596d4e5b44ce645a3d9a8b1d8609f2572d50953b10fe7103380462e084
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Summary:	Library for easy parsing of XMP metadata
 Name:		exempi
-Version:	2.6.4
+Version:	2.6.6
 Release:	1%{?dist}
 License:	BSD-3-Clause
 URL:		http://libopenraw.freedesktop.org/wiki/Exempi
