@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 009944b78e896c52f00c894fd2ff7917145d69ca4fceb5d4ebc89a92efd571b8
+%global source0_hash a0f15da608b611fcb89c679c43accf01c9dc5a2eae653def1d42c0f41f784bdc
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,7 +9,7 @@
 %global pypi_name sip
 
 Name:           sip6
-Version:        6.17.3
+Version:        6.17.5
 Release:        %{autorelease}
 Summary:        SIP - Python/C++ Bindings Generator
 %py_provides    python3-sip6
