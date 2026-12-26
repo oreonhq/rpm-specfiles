@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 7b02c3d405236e0d86806b1de9d6868fe60c313628b38350b032914aa4fd14c6
+%global source0_hash daa186a49e3cc2b6fc585ca09971351e6f010f618abc6a164eda82e42e4aa4d6
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: libfontenc
-Version: 1.1.8
+Version: 1.1.10
 Release: 1%{?dist}
 Summary: X font encoding library
 License: MIT
