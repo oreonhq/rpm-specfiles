@@ -1,15 +1,15 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 372931bda8556b310636a2f9020adc710f9bab66f47efe0ce90bff800ac2530c
-%global source1_hash 291422e027502bd83a1e1e12653ea3f4725b8a06891956e2f72d0cde416d36af
+%global source0_hash a6fbf060d8d4fff001517a2b94f356bb4366bfbf0ba366366f9d27cc38caa58f
+%global source1_hash 097e969941997612b10ff5c1cb57db08419f54d822d81048d9b49a14da0666ee
 %global source2_hash 961f5e8d3dcffab4c04c891a3f26e27bedf49301e53cbf83660001de3d9390c8
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           nftables
-Version:        1.1.6
+Version:        1.1.7
 Release:        %{autorelease}
 Epoch:          1
 Summary:        Netfilter Tables userspace utilities
@@ -25,8 +25,6 @@ Source5:        main.nft
 Source6:        router.nft
 Source7:        nat.nft
 
-Patch01: 0001-build-fix-.-configure-with-non-bash-shell.patch
-Patch02: 0002-doc-fix-typo-in-man-page.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: autoconf
