@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash fa4ff783f41c8fa08a58d32f094d7acc6c5ac268e23354bd49a40a35617463d6
+%global source0_hash 49ae80af2ff660e9da764eae66c86e6bea6aab174da3951d1956d13735e97d69
 %global debug_package %{nil}
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -9,12 +9,12 @@
 %oreon_bootstrap
 
 Name:           plasma-workspace-wallpapers
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Wallpapers for the Plasma workspace
 License:        LGPL-3.0-only AND CC-BY-SA-4.0
 URL:            https://invent.kde.org/plasma/plasma-workspace-wallpapers
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
