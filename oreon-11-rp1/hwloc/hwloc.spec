@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 966b9bb3e9f29f8d65ce8d106779e457f40e246a645e584b100772a42f9ae94b
+%global source0_hash ad05eb466b915a4f0e0228173d7e09974ac38760c38d5b6f060254c050fca12d
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -10,11 +10,11 @@
 
 Summary:   Portable Hardware Locality - portable abstraction of hierarchical architectures
 Name:      hwloc
-Version:   2.14.0
+Version:   2.16.0
 Release:   1%{?dist}
 License:   BSD-2-Clause
 URL:       http://www.open-mpi.org/projects/hwloc/
-Source0:   https://download.open-mpi.org/release/hwloc/v2.14/hwloc-%{version}.tar.bz2
+Source0:   https://download.open-mpi.org/release/hwloc/v2.16/hwloc-%{version}.tar.bz2
 Requires:  %{name}-libs%{?_isa} = %{version}-%{release}
 
 BuildRequires: oreon-rpm-macros
