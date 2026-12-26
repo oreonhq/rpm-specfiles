@@ -1,9 +1,9 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash ab38928f7f6248e2a98cc184956021acb927b16a0dee71b4d260dc040a4320ea
-%global source1_hash bbcb04b5076777f16d6210bb015749f605939502c76e71d7a7e1e4f28210ee2a
-%global source2_hash ddf178a29f04e2e14e137a1e1425b1fbfb1458fc3f8c28515b32a5e662285c17
+%global source0_hash 24d18c9af2d1f5a17730b3f8d3f70a5c16e5ac303f5d9d5fe9dc00cf7ca82af2
+%global source1_hash a1c98d6f3d4810ccb7e33fd5b1dc94f2d000799e81516550436168b990da0071
+%global source2_hash 5f3da7e69791e383d087685ff628c4f2b995e496da2fcefe4b0ec7336656393a
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -24,7 +24,7 @@ decoder).}
 
 Name:           jpegxl
 Epoch:          1
-Version:        0.11.2
+Version:        0.13.0
 Release:        %{autorelease}
 Summary:        JPEG XL image format reference implementation
 
@@ -32,8 +32,8 @@ License:        BSD-3-Clause AND Apache-2.0 AND Zlib
 URL:            https://jpeg.org/jpegxl/
 Source0:        https://github.com/libjxl/libjxl/archive/v%{version}/libjxl-%{version}.tar.gz
 
-Source1:        third_party-%{version}.tar.gz
-Source2:        testdata-%{version}.tar.gz
+Source1:        https://tarballs.oreonhq.com/third_party-%{version}.tar.gz
+Source2:        https://tarballs.oreonhq.com/testdata-%{version}.tar.gz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang

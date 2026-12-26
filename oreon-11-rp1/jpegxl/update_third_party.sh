@@ -1,4 +1,4 @@
-VERSION=0.11.2
+VERSION=0.13.0
 
 git clone https://github.com/libjxl/libjxl
 cd libjxl/
