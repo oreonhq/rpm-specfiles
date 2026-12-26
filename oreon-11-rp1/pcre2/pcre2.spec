@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384
+%global source0_hash 7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -16,7 +16,7 @@
 # This is stable release:
 #%%global rcversion RC1
 Name:       pcre2
-Version:        10.49
+Version:        10.50
 Release:        1%{?dist}
 %global     myversion %{version}%{?rcversion:-%rcversion}
 Summary:    Perl-compatible regular expression library
@@ -55,7 +55,7 @@ Summary:    Perl-compatible regular expression library
 License:    BSD-3-Clause AND FSFULLR AND X11 AND GPL-2.0-or-later AND FSFAP AND FSFUL AND GPL-3.0-or-later
 URL:        https://www.pcre.org/
 Source0:        https://github.com/PCRE2Project/pcre2/releases/download/pcre2-%{version}/pcre2-%{version}.tar.bz2
-Source1:        pcre2-10.49.tar.bz2.sig
+Source1:        pcre2-10.50.tar.bz2.sig
 # This New-Public-Key was retrieved using
 # gpg --keyserver keyserver.ubuntu.com --recv-keys A95536204A3BB489715231282A98E77EB6F24CA8
 # gpg --export --armor A95536204A3BB489715231282A98E77EB6F24CA8 > New-Public-Key
