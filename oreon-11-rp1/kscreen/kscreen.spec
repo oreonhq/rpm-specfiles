@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 866dead8b6bb3f974a64f18c930e219b358118213e510fcdaabafc37ee7a8a73
+%global source0_hash faf7c05ad5bcdb74413bd2a5d9918fb9ca3398bf79aea39a10880994d4406bec
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kscreen
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        KDE screen management
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            https://invent.kde.org/plasma/kscreen
-Source0:        https://download.kde.org/stable/plasma/6.8.3/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/plasma/6.8.4/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
