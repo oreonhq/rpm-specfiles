@@ -28,7 +28,9 @@ BuildRequires: clang
 BuildRequires: hwloc
 BuildRequires: hwloc-devel
 BuildRequires: python3-devel
+BuildRequires: pyproject-rpm-macros
 BuildRequires: %{py3_dist setuptools}
+BuildRequires: %{py3_dist wheel}
 BuildRequires: swig
 BuildRequires: ninja-build
 
@@ -78,9 +80,6 @@ Python 3 TBB module.
 %prep
 %oreon_sha256
 %autosetup -p1 -n oneTBB-%{version}
-
-%generate_buildrequires
-%pyproject_buildrequires -d python
 
 %build
 export LDFLAGS="$LDFLAGS -Wl,--undefined-version"
