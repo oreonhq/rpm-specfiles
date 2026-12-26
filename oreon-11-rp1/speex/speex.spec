@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash eaae8af0ac742dc7d542c9439ac72f1f385ce838392dc849cae4536af9210094
+%global source0_hash 4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628feea
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Summary:	A voice compression format (codec)
 Name:		speex
-Version:	1.2.0
+Version:	1.2.1
 Release:	1%{?dist}
 License:	BSD-3-clause AND TU-Berlin-1.0
 URL:		https://www.speex.org/
@@ -19,8 +19,6 @@ BuildRequires: gcc
 BuildRequires: make
 BuildRequires:	pkgconfig(ogg)
 BuildRequires:	pkgconfig(speexdsp)
-Patch0:		speex-1.2.0-guard-against-invalid-channel-numbers.patch
-
 %description
 Speex is a patent-free compression format designed especially for
 speech. It is specialized for voice communications at low bit-rates in
@@ -47,7 +45,6 @@ speech. This package contains tools files and user's manual for %{name}.
 %prep
 %oreon_sha256
 %setup -q
-%patch -P0 -p1 -b.CVE-2020-23903
 
 %build
 %configure --disable-static --enable-binaries
