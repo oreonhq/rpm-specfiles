@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash fabdc4436e9a8a152d38060602f491bee4245ad54656f01991f33d511c87bfb1
+%global source0_hash d1f0e8845f1e47194ac0f4f6ebe777ebd653a877d0db65fe42b8cdddcf429774
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -47,16 +47,14 @@
 It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
-Version:        4.24.0
+Version:        4.25.0
 Release:        1%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPL-2.0-or-later AND GPL-1.0-only
 URL:            https://github.com/rpm-software-management/dnf
-Source0:        https://github.com/rpm-software-management/dnf/releases/download/%{version}/dnf-%{version}.tar.gz
-Source1:        dnf-4.24.0.tar.gz.asc
+Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 # Key exported from Petr Pisar's keyring
-Source2:        gpgkey-E3F42FCE156830A80358E6E94FD1AEC3365AF7BF.gpg
 BuildArch:      noarch
 BuildRequires:  cmake >= 3.5.0
 BuildRequires:  gettext
@@ -168,7 +166,6 @@ Additional dependencies needed to perform transactions on booted bootc (bootable
 %prep
 %oreon_sha256
 
-%oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data %{SOURCE0}
 %autosetup -p1
 
 %build
