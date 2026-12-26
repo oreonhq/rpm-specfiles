@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 156cadff9de487538440a7f6cfce4a4f0240dc22ccbe4d48f37fb1bd84c75ee5
+%global source0_hash ed34efdf7c11d1d1d436648902ffbd822d2b8f550087a3842d9bd1bfb974432b
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kuserfeedback
-Version:        6.32.0
+Version:        6.33.0
 Release:        1%{?dist}
 Summary:        Framework for collecting user feedback
 License:        LGPL-2.1-or-later
 URL:            https://invent.kde.org/frameworks/kuserfeedback
-Source0:        https://download.kde.org/stable/frameworks/6.32/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/frameworks/6.33/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  cmake
