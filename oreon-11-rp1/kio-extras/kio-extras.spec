@@ -1,19 +1,19 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5ff1e1091b162cd02c226880a6af93e6908ab32993b420fbe8fc10718e168780
+%global source0_hash 03aaf123292172b189d22f2591fa6aded3cd97be0647998d7290aabed53f2883
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           kio-extras
-Version:        26.08.3
+Version:        26.12.0
 Release:        1%{?dist}
 Summary:        Additional KIO workers for KDE applications
 License:        GPL-2.0-or-later
 URL:            https://invent.kde.org/network/kio-extras
-Source0:        https://download.kde.org/stable/release-service/26.08.3/src/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/release-service/26.12.0/src/%{name}-%{version}.tar.xz
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  bzip2-devel
