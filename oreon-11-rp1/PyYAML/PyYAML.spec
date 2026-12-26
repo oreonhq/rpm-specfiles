@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash c7b45011e052458ae79015d5eea3046c37d099023d4b253dde26ee1c29ea2f36
+%global source0_hash d065fae6760e6c1207d266b1ae5fc7928d0ccdea567e4d0950386a9fb92c85e3
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           PyYAML
-Version:        6.0.3
+Version:        6.0.5
 Release:        %{autorelease}
 Summary:        YAML parser and emitter for Python
 
