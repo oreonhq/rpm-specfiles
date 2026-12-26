@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede
+%global source0_hash 585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           python-multidict
-Version:        7.2.1
+Version:        7.3.0
 Release:        %{autorelease}
 Summary:        multidict implementation
 License:        Apache-2.0
