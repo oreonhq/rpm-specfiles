@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5849ed7a81be6bc84ff8aa65dd966430adf0daf71e6bcb734b7a37474f92c859
+%global source0_hash 2bd001544e1983aded240594d362ea774973ed75573f50ebb664574e31c61c08
 %global source1_hash d0d40ba5b894f9fa1e230cbf123120243cb3aa58c85fa563eb88742d97744c2b
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -11,7 +11,7 @@
 %bcond_with java
 
 Name: hdf5
-Version: 2.1.1
+Version: 2.3.1
 Release:        %{autorelease}
 Summary: A general purpose library and file format for storing scientific data
 License: BSD-3-Clause
@@ -22,7 +22,6 @@ Source0: https://github.com/HDFGroup/hdf5/archive/%{version}/hdf5-%{version}.tar
 %global plugin_dir %{_libdir}/hdf5/plugin
 
 Source1: h5comp
-Patch: hdf5-wrappers.patch
 Patch: hdf5-jarname.patch
 Patch: hdf5-jni.patch
 Patch: hdf5-fmoddir.patch
