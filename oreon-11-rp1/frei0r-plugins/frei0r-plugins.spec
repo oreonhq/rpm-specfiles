@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 5543917de48d2e8cc2fa02794240a3613447d00458bc2cf606aef20f4b8da515
+%global source0_hash 92291e7b2147a0208cf72a4b9c8a82b23a29b4c86b3ea39a57832195c5dc3cca
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           frei0r-plugins
-Version:        3.7.1
+Version:        3.9.2
 Release:        %{autorelease}
 Summary:        Frei0r - a minimalist plugin API for video effects
 
