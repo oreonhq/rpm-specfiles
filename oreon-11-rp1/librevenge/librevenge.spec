@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 19eacf5ce55d7fe6a990a45142589cdf7da0c7b68701797f133482cb44f189fa
+%global source0_hash 8ffaf60e29ba53a2becb662502987044d718cd5a79ee0dee173a8839b0f31360
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           librevenge
-Version:        0.0.6
+Version:        0.0.7
 Release:        1%{?dist}
 Summary:        Library for reverse-engineered document format filters
 License:        MPL-2.0
