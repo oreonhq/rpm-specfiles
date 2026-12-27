@@ -45,16 +45,13 @@ mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
     install -p -m 644 %{SOURCE1} %{SOURCE2} $RPM_BUILD_ROOT%{_sysconfdir}/profile.d/
 %endif
 rm -f $RPM_BUILD_ROOT%{_infodir}/dir
+%oreon_autosplit \
+  nodevel \
+  attr(0644,root,root):%{_sysconfdir}/profile.d/which2.*
 
-%files
+%oreon_files
 %license COPYING
 %doc EXAMPLES README AUTHORS NEWS
-%if %{has_which2_alias}
-%attr(0644,root,root) %{_sysconfdir}/profile.d/which2.*
-%endif
-%{_bindir}/which
-%{_infodir}/which.info*
-%{_mandir}/man1/which.1*
 
 
 %changelog
