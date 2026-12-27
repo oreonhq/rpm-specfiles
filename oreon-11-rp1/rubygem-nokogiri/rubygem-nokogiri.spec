@@ -179,6 +179,13 @@ find . -type f | \
 
 popd
 rm -f %{buildroot}%{gem_cache}
+%oreon_autosplit \
+  nodevel \
+  opt:doc:%{gem_instdir}/CODE_OF_CONDUCT.md \
+  opt:doc:%{gem_instdir}/CONTRIBUTING.md \
+  opt:doc:%{gem_instdir}/ROADMAP.md \
+  opt:doc:%{gem_instdir}/SECURITY.md \
+  opt:doc:%{gem_dir}/doc/%{gem_name}-%{mainver}%{?prever}
 
 %check
 cd gumbo-parser
@@ -224,32 +231,9 @@ done
 
 popd
 
-%files
-%{_bindir}/%{gem_name}
-%{gem_extdir_mri}/
+%oreon_files
 
-%dir	%{gem_instdir}/
-%license	%{gem_instdir}/LICENSE*.md
-%doc	%{gem_instdir}/CHANGELOG.md
-%doc	%{gem_instdir}/README.md
-
-%{gem_instdir}/bin/
-%{gem_instdir}/lib/
-
-%dir	%{gem_instdir}/gumbo-parser
-%dir	%{gem_instdir}/gumbo-parser/src
-%doc	%{gem_instdir}/gumbo-parser/[A-Z]*
-%license	%{gem_instdir}/gumbo-parser/src/README.md
-
-%{gem_dir}/specifications/%{gem_name}-%{mainver}%{?prever}.gemspec
-
-%files	doc
-%defattr(-,root,root,-)
-%doc	%{gem_instdir}/CODE_OF_CONDUCT.md
-%doc	%{gem_instdir}/CONTRIBUTING.md
-%doc	%{gem_instdir}/ROADMAP.md
-%doc	%{gem_instdir}/SECURITY.md
-%doc	%{gem_dir}/doc/%{gem_name}-%{mainver}%{?prever}/
+%oreon_files doc
 
 %changelog
 %autochangelog
