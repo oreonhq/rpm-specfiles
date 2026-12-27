@@ -57,21 +57,18 @@ LDFLAGS="$LDFLAGS -Wl,-z,notext"
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit
 
 %check
 make check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc Changelog
-%{_libdir}/*.so.9*
 
-%files devel
-%{_includedir}/ass
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/%{name}.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
