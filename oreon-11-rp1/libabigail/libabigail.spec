@@ -105,7 +105,7 @@ popd
 find %{buildroot} -name '*.la' -exec rm -f {} ';'
 
 make -C doc/manuals install-man-and-info-doc DESTDIR=%{buildroot}
-
+%oreon_autosplit
 
 %check
 %if %{with check}
@@ -115,30 +115,11 @@ time make %{?_smp_mflags} check-self-compare || (cat tests/test-suite.log && exi
 
 %ldconfig_scriptlets
 
-%files
-%{_bindir}/abicompat
-%{_bindir}/abidiff
-%{_bindir}/abidw
-%{_bindir}/abilint
-%{_bindir}/abipkgdiff
-%{_bindir}/kmidiff
-%if %{with abidb}
-%{_bindir}/abidb
-%endif
-%{_libdir}/libabigail.so.10
-%{_libdir}/libabigail.so.10.0.0
-%{_libdir}/libabigail/default.abignore
+%oreon_files
 %doc README AUTHORS ChangeLog
 %license LICENSE.txt license-change-2020.txt
-%{_mandir}/man1/*
-%{_mandir}/man7/*
-%{_infodir}/abigail.info*
 
-%files devel
-%{_libdir}/libabigail.so
-%{_libdir}/pkgconfig/libabigail.pc
-%{_includedir}/*
-%{_datadir}/aclocal/abigail.m4
+%oreon_files devel
 
 %files doc
 %license LICENSE.txt license-change-2020.txt
