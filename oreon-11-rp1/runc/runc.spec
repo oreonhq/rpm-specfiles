@@ -40,12 +40,11 @@ GOFLAGS="-mod=vendor" %make_build BUILDTAGS="seccomp selinux" runc man
 install -D -p -m 0755 runc %{buildroot}%{_bindir}/runc
 install -d -m 0755 %{buildroot}%{_mandir}/man8
 install -p -m 0644 man/man8/*.8 %{buildroot}%{_mandir}/man8/
+%oreon_autosplit nodevel
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_bindir}/runc
-%{_mandir}/man8/runc*.8*
 
 %changelog
 %autochangelog
