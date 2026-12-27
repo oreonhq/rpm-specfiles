@@ -151,6 +151,21 @@ do
     installed_manpage=`find "$RPM_BUILD_ROOT" -name "$manpage"`
     replace "$installed_manpage"
 done
+%oreon_autosplit \
+  "opt:bsdtar:%{!?_licensedir:%global license %%doc}" \
+  opt:bsdtar:%{_bindir}/bsdtar \
+  opt:bsdtar:%{_mandir}/*/bsdtar* \
+  "opt:bsdcpio:%{!?_licensedir:%global license %%doc}" \
+  opt:bsdcpio:%{_bindir}/bsdcpio \
+  opt:bsdcpio:%{_mandir}/*/bsdcpio* \
+  "opt:bsdcat:%{!?_licensedir:%global license %%doc}" \
+  opt:bsdcat:%{_bindir}/bsdcat \
+  opt:bsdcat:%{_mandir}/*/bsdcat* \
+  "opt:bsdunzip:%{!?_licensedir:%global license %%doc}" \
+  opt:bsdunzip:%{_bindir}/bsdunzip \
+  opt:bsdunzip:%{_mandir}/*/bsdunzip* \
+  opt:devel:%{_mandir}/*/archive* \
+  opt:devel:%{_mandir}/*/libarchive*
 
 
 %check
@@ -205,49 +220,27 @@ run_testsuite
 %endif
 
 
-%files
-%{!?_licensedir:%global license %%doc}
+%oreon_files
 %license COPYING
 %doc NEWS README.md
-%{_libdir}/libarchive.so.13*
-%{_mandir}/*/cpio.*
-%{_mandir}/*/mtree.*
-%{_mandir}/*/tar.*
 
-%files devel
-%{_includedir}/*.h
-%{_mandir}/*/archive*
-%{_mandir}/*/libarchive*
-%{_libdir}/libarchive.so
-%{_libdir}/pkgconfig/libarchive.pc
+%oreon_files devel
 
-%files -n bsdtar
-%{!?_licensedir:%global license %%doc}
+%oreon_files -n bsdtar
 %license COPYING
 %doc NEWS README.md
-%{_bindir}/bsdtar
-%{_mandir}/*/bsdtar*
 
-%files -n bsdcpio
-%{!?_licensedir:%global license %%doc}
+%oreon_files -n bsdcpio
 %license COPYING
 %doc NEWS README.md
-%{_bindir}/bsdcpio
-%{_mandir}/*/bsdcpio*
 
-%files -n bsdcat
-%{!?_licensedir:%global license %%doc}
+%oreon_files -n bsdcat
 %license COPYING
 %doc NEWS README.md
-%{_bindir}/bsdcat
-%{_mandir}/*/bsdcat*
 
-%files -n bsdunzip
-%{!?_licensedir:%global license %%doc}
+%oreon_files -n bsdunzip
 %license COPYING
 %doc NEWS README.md
-%{_bindir}/bsdunzip
-%{_mandir}/*/bsdunzip*
 
 
 
