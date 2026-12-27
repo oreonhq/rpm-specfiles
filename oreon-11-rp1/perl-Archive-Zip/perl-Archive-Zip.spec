@@ -51,6 +51,7 @@ BuildRequires:  perl(utf8)
 BuildRequires:  perl(warnings)
 BuildRequires:  unzip
 BuildRequires:  zip
+BuildRequires:  oreon-rpm-macros
 Requires:       perl(Exporter)
 Requires:       perl(File::Spec) >= 0.80
 
@@ -121,18 +122,18 @@ popd
 rm -rf "$DIR"
 EOF
 chmod +x %{buildroot}%{_libexecdir}/%{name}/test
+%oreon_autosplit \
+  nodevel \
+  opt:tests:%{_libexecdir}/%{name}
+
 %check
 export HARNESS_OPTIONS=j$(perl -e 'if ($ARGV[0] =~ /.*-j([0-9][0-9]*).*/) {print $1} else {print 1}' -- '%{?_smp_mflags}')
 make test
 
-%files
+%oreon_files
 %doc Changes examples/
-%{_bindir}/crc32
-%{perl_vendorlib}/Archive/
-%{_mandir}/man3/Archive*.3*
 
-%files tests
-%{_libexecdir}/%{name}
+%oreon_files tests
 
 %changelog
 * Mon May 25 2026 Oreon Packaging Team <packaging@oreonhq.com> - 1.68-18
