@@ -218,66 +218,36 @@ install -m 644 libsubid/subid.h $RPM_BUILD_ROOT/%{includesubiddir}/
 # Remove .la and .a files created by libsubid
 rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.la
 rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.a
+%oreon_autosplit \
+  nodevel \
+  config:%{_sysconfdir}/login.defs \
+  config:%{_sysconfdir}/default/useradd \
+  config:%{_sysconfdir}/pam.d/* \
+  attr(0644,root,root):%{_sysconfdir}/login.defs \
+  attr(0644,root,root):%{_sysconfdir}/default/useradd \
+  attr(4755,root,root):%{_bindir}/chage \
+  attr(4755,root,root):%{_bindir}/gpasswd \
+  attr(4755,root,root):%{_bindir}/newgrp \
+  attr(4755,root,root):%{_bindir}/passwd \
+  attr(0755,root,root):%{_bindir}/newgidmap \
+  attr(0755,root,root):%{_bindir}/newuidmap \
+  caps(cap_setgid=ep):%{_bindir}/newgidmap \
+  caps(cap_setuid=ep):%{_bindir}/newuidmap \
+  attr(0755,root,root):%{_sbindir}/user* \
+  attr(0755,root,root):%{_sbindir}/group* \
+  subid:%{_libdir}/libsubid.so.* \
+  subid:%{_bindir}/getsubids \
+  subid:%{_mandir}/man1/getsubids.* \
+  subid-devel:%{includesubiddir} \
+  subid-devel:%{_libdir}/libsubid.so
 
-%files -f shadow.lang
+%oreon_files
 %doc NEWS doc/HOWTO README
 %license gpl-2.0.txt shadow-bsd.txt
-%attr(0644,root,root)   %config(noreplace) %{_sysconfdir}/login.defs
-%attr(0644,root,root)   %config(noreplace) %{_sysconfdir}/default/useradd
-%config(noreplace) %{_sysconfdir}/pam.d/chpasswd
-%config(noreplace) %{_sysconfdir}/pam.d/newusers
-%config(noreplace) %{_sysconfdir}/pam.d/passwd
-%{_bindir}/sg
-%attr(4755,root,root) %{_bindir}/chage
-%attr(4755,root,root) %{_bindir}/gpasswd
-%attr(4755,root,root) %{_bindir}/newgrp
-%attr(0755,root,root) %caps(cap_setgid=ep) %{_bindir}/newgidmap
-%attr(0755,root,root) %caps(cap_setuid=ep) %{_bindir}/newuidmap
-%attr(4755,root,root) %{_bindir}/passwd
-%{_sbindir}/adduser
-%attr(0755,root,root)   %{_sbindir}/user*
-%attr(0755,root,root)   %{_sbindir}/group*
-%{_sbindir}/grpck
-%{_sbindir}/pwck
-%{_sbindir}/*conv
-%{_sbindir}/chpasswd
-%{_sbindir}/chgpasswd
-%{_sbindir}/newusers
-%{_sbindir}/vipw
-%{_sbindir}/vigr
-%{_mandir}/man1/chage.1*
-%{_mandir}/man1/gpasswd.1*
-%{_mandir}/man1/sg.1*
-%{_mandir}/man1/newgrp.1*
-%{_mandir}/man1/newgidmap.1*
-%{_mandir}/man1/newuidmap.1*
-%{_mandir}/man1/passwd.*
-%{_mandir}/man3/shadow.3*
-%{_mandir}/man5/shadow.5*
-%{_mandir}/man5/login.defs.5*
-%{_mandir}/man5/gshadow.5*
-%{_mandir}/man5/subuid.5*
-%{_mandir}/man5/subgid.5*
-%{_mandir}/man8/adduser.8*
-%{_mandir}/man8/group*.8*
-%{_mandir}/man8/user*.8*
-%{_mandir}/man8/pwck.8*
-%{_mandir}/man8/grpck.8*
-%{_mandir}/man8/chpasswd.8*
-%{_mandir}/man8/chgpasswd.8*
-%{_mandir}/man8/newusers.8*
-%{_mandir}/man8/*conv.8*
-%{_mandir}/man8/vipw.8*
-%{_mandir}/man8/vigr.8*
 
-%files subid
-%{_libdir}/libsubid.so.*
-%{_bindir}/getsubids
-%{_mandir}/man1/getsubids.1*
+%oreon_files subid
 
-%files subid-devel
-%{includesubiddir}/subid.h
-%{_libdir}/libsubid.so
+%oreon_files subid-devel
 
 
 %changelog
