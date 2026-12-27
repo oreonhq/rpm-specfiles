@@ -39,6 +39,7 @@ BuildRequires:	perl(subs)
 BuildRequires:	perl(Test::More) >= 0.96
 # Optional tests
 BuildRequires:	perl(CPAN::Meta) >= 2.120900
+BuildRequires:  oreon-rpm-macros
 # Extra tests
 %if %{with perl_Sub_Exporter_enables_extra_test}
 BuildRequires:	perl(Encode)
@@ -77,6 +78,7 @@ make %{?_smp_mflags}
 make pure_install DESTDIR=%{buildroot}
 find %{buildroot} -type f -name .packlist -delete
 %{_fixperms} -c %{buildroot}
+%oreon_autosplit nodevel
 
 %check
 make test
@@ -84,18 +86,8 @@ make test
 make test TEST_FILES="$(echo $(find xt/ -name '*.t'))"
 %endif
 
-%files
+%oreon_files
 %doc Changes README t/
-%dir %{perl_vendorlib}/Sub/
-%dir %{perl_vendorlib}/Sub/Exporter/
-%{perl_vendorlib}/Sub/Exporter.pm
-%{perl_vendorlib}/Sub/Exporter/Util.pm
-%doc %{perl_vendorlib}/Sub/Exporter/Cookbook.pod
-%doc %{perl_vendorlib}/Sub/Exporter/Tutorial.pod
-%{_mandir}/man3/Sub::Exporter.3*
-%{_mandir}/man3/Sub::Exporter::Cookbook.3*
-%{_mandir}/man3/Sub::Exporter::Tutorial.3*
-%{_mandir}/man3/Sub::Exporter::Util.3*
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 0.991-7
