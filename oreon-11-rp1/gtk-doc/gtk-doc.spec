@@ -58,19 +58,14 @@ mv doc/README doc/README.docs
 %install
 %meson_install
 %py_byte_compile %{__python3} %{buildroot}%{_datadir}/gtk-doc/
+%oreon_autosplit nodevel
 
 %check
 %meson_test
 
-%files
+%oreon_files
 %license COPYING COPYING-DOCS
 %doc README.md doc/* examples
-%{_bindir}/*
-%{_datadir}/aclocal/gtk-doc.m4
-%{_datadir}/gtk-doc/
-%{_datadir}/pkgconfig/gtk-doc.pc
-%{_datadir}/help/*/gtk-doc-manual/
-%{_libdir}/cmake/GtkDoc/
 
 %changelog
 %autochangelog
