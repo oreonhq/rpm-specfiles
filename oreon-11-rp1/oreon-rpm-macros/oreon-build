@@ -466,6 +466,7 @@ autosplit_route() {
   for spec in "${route_specs[@]}"; do
     name=${spec%%:*}
     pat=${spec#*:}
+    [ "$pat" != "/" ] && pat=${pat%/}
     case "$rel" in
       $pat|$pat/*)
         if [ "$name" = "main" ]; then
@@ -626,6 +627,7 @@ autosplit_run() {
     skipped=0
     if [ "${#skips[@]}" -gt 0 ]; then
       for pat in "${skips[@]}"; do
+        [ "$pat" != "/" ] && pat=${pat%/}
         case "$rel" in
           $pat|$pat/*)
             skipped=1
@@ -644,6 +646,7 @@ autosplit_run() {
     if [ ! -L "$path" ]; then
       if [ "${#cfg_noreplace[@]}" -gt 0 ]; then
         for pat in "${cfg_noreplace[@]}"; do
+          [ "$pat" != "/" ] && pat=${pat%/}
           case "$rel" in
             $pat|$pat/*)
               prefix="${prefix}%config(noreplace) "
@@ -654,6 +657,7 @@ autosplit_run() {
       fi
       if [ "${#cfg_replace[@]}" -gt 0 ]; then
         for pat in "${cfg_replace[@]}"; do
+          [ "$pat" != "/" ] && pat=${pat%/}
           case "$rel" in
             $pat|$pat/*)
               prefix="${prefix}%config "
@@ -666,6 +670,7 @@ autosplit_run() {
     if [ "${#verify_pats[@]}" -gt 0 ]; then
       for ((i = 0; i < ${#verify_pats[@]}; i++)); do
         pat=${verify_pats[$i]}
+        [ "$pat" != "/" ] && pat=${pat%/}
         case "$rel" in
           $pat|$pat/*)
             prefix="${prefix}%verify(${verify_vals[$i]}) "
@@ -677,6 +682,7 @@ autosplit_run() {
     if [ "${#attr_pats[@]}" -gt 0 ]; then
       for ((i = 0; i < ${#attr_pats[@]}; i++)); do
         pat=${attr_pats[$i]}
+        [ "$pat" != "/" ] && pat=${pat%/}
         case "$rel" in
           $pat|$pat/*)
             prefix="${prefix}%attr(${attr_vals[$i]}) "
@@ -688,6 +694,7 @@ autosplit_run() {
     if [ "${#caps_pats[@]}" -gt 0 ]; then
       for ((i = 0; i < ${#caps_pats[@]}; i++)); do
         pat=${caps_pats[$i]}
+        [ "$pat" != "/" ] && pat=${pat%/}
         case "$rel" in
           $pat|$pat/*)
             prefix="${prefix}%caps(${caps_vals[$i]}) "
