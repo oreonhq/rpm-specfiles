@@ -116,7 +116,6 @@ done
 
 rm %{buildroot}%{_mandir}{,/*}/man1/fake{d,root}-sysv.1
 rename -- -tcp '' %{buildroot}%{_mandir}{,/*}/man1/fake{d,root}-tcp.1
-sed -e 's/-tcp//g' fake{d,root}-tcp.lang > fakeroot.lang
 %oreon_autosplit \
   skip:%{_bindir}/faked \
   skip:%{_bindir}/fakeroot \
