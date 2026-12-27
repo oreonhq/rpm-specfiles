@@ -123,18 +123,15 @@ find_lang_bins ()
 
 find_lang_bins %name.lst        libpq5
 find_lang_bins %name-devel.lst  pg_config
+%oreon_autosplit \
+  devel:%{_bindir}/pg_config \
+  opt:devel:%{_datadir}/locale/*/LC_MESSAGES/pg_config*
 
-%files -f %name.lst
+%oreon_files
 %license COPYRIGHT
-%_libdir/libpq.so.5*
-%dir %_datadir/pgsql
-%doc %_datadir/pgsql/pg_service.conf.sample
 
-%files devel -f %name-devel.lst
-%_bindir/pg_config
-%_includedir/*
-%_libdir/libpq.so
-%_libdir/pkgconfig/libpq.pc
+%oreon_files devel
+
 
 %changelog
 %autochangelog
