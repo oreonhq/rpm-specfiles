@@ -2542,6 +2542,1009 @@ install -m 0755 ../llvm-compat-libs/lib/liblldb.so.%{compat_maj_ver}* %{buildroo
 #endregion install
 
 #region check
+oreon_split_args=(
+  "nodevel"
+  "skip:%{_bindir}/llvm-config-%{maj_ver}"
+  "skip:%{_bindir}/llvm-config"
+  "skip:%{_bindir}/ld"
+  "config:%{_sysconfdir}/ld.so.conf.d/%{pkg_name_llvm}-%{_arch}.conf"
+  "opt:%{pkg_name_llvm}-googletest:%{install_libdir}/libLLVMTestingSupport.a"
+  "opt:%{pkg_name_llvm}-googletest:%{_libdir}/libLLVMTestingSupport.a"
+  "opt:%{pkg_name_llvm}-googletest:%{install_libdir}/libLLVMTestingAnnotations.a"
+  "opt:%{pkg_name_llvm}-googletest:%{_libdir}/libLLVMTestingAnnotations.a"
+  "opt:%{pkg_name_llvm}-googletest:%{install_libdir}/libllvm_gtest.a"
+  "opt:%{pkg_name_llvm}-googletest:%{_libdir}/libllvm_gtest.a"
+  "opt:%{pkg_name_llvm}-googletest:%{install_libdir}/libllvm_gtest_main.a"
+  "opt:%{pkg_name_llvm}-googletest:%{_libdir}/libllvm_gtest_main.a"
+  "opt:%{pkg_name_llvm}-googletest:%{install_includedir}/llvm-gtest"
+  "opt:%{pkg_name_llvm}-googletest:%{_includedir}/llvm-gtest"
+  "opt:%{pkg_name_llvm}-googletest:%{install_includedir}/llvm-gmock"
+  "opt:%{pkg_name_llvm}-googletest:%{_includedir}/llvm-gmock"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/bin/hwasan_symbolize"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/include/fuzzer"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/include/orc"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/include/profile"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/include/sanitizer"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/include/xray"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/share/*.txt"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/libclang_rt.*"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/clang_rt.crtbegin.o"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/clang_rt.crtend.o"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/liborc_rt.a"
+  "opt:%{pkg_name_compiler_rt}:%{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}"
+  "opt:%{pkg_name_libomp}-devel:%{_prefix}/lib/clang/%{maj_ver}/include/omp.h"
+  "opt:%{pkg_name_libomp}-devel:%{_prefix}/lib/clang/%{maj_ver}/include/ompx.h"
+  "opt:%{pkg_name_libomp}-devel:%{_prefix}/lib/clang/%{maj_ver}/include/omp-tools.h"
+  "opt:%{pkg_name_libomp}-devel:%{_prefix}/lib/clang/%{maj_ver}/include/ompt.h"
+  "opt:%{pkg_name_libomp}-devel:%{_prefix}/lib/clang/%{maj_ver}/include/ompt-multiplex.h"
+  "opt:%{pkg_name_libomp}-devel:%{install_libdir}/cmake/openmp"
+  "opt:%{pkg_name_libomp}-devel:%{_libdir}/cmake/openmp"
+  "opt:%{pkg_name_libomp}-devel:%{install_libdir}/libomptarget.so"
+  "opt:%{pkg_name_libomp}-devel:%{_libdir}/libomptarget.so"
+  "opt:%{pkg_name_libomp}-devel:%{install_libdir}/libLLVMOffload.so"
+  "opt:%{pkg_name_libomp}-devel:%{_libdir}/libLLVMOffload.so"
+  "opt:%{pkg_name_libomp}-devel:%{install_libdir}/LLVMOffloadKernelPerThreadDefaultStream.o"
+  "opt:%{pkg_name_libomp}-devel:%{_libdir}/LLVMOffloadKernelPerThreadDefaultStream.o"
+  "opt:%{pkg_name_libomp}-devel:%{install_libdir}/amdgcn-amd-amdhsa/libompdevice.a"
+  "opt:%{pkg_name_libomp}-devel:%{_libdir}/amdgcn-amd-amdhsa/libompdevice.a"
+  "opt:%{pkg_name_libomp}-devel:%{install_libdir}/amdgcn-amd-amdhsa/libomptarget-amdgpu.bc"
+  "opt:%{pkg_name_libomp}-devel:%{_libdir}/amdgcn-amd-amdhsa/libomptarget-amdgpu.bc"
+  "opt:%{pkg_name_libomp}-devel:%{install_libdir}/nvptx64-nvidia-cuda/libompdevice.a"
+  "opt:%{pkg_name_libomp}-devel:%{_libdir}/nvptx64-nvidia-cuda/libompdevice.a"
+  "opt:%{pkg_name_libomp}-devel:%{install_libdir}/nvptx64-nvidia-cuda/libomptarget-nvptx.bc"
+  "opt:%{pkg_name_libomp}-devel:%{_libdir}/nvptx64-nvidia-cuda/libomptarget-nvptx.bc"
+  "opt:%{pkg_name_libomp}-devel:%{install_includedir}/offload"
+  "opt:%{pkg_name_libomp}-devel:%{_includedir}/offload"
+  "opt:%{pkg_name_libcxxabi}-devel:%{_includedir}/c++/v1/cxxabi.h"
+  "opt:%{pkg_name_libcxxabi}-devel:%{_includedir}/c++/v1/__cxxabi_config.h"
+  "opt:%{pkg_name_libcxxabi}-devel:%{_libdir}/libc++abi.so"
+  "opt:python%{python3_pkgversion}-lit:%{python3_sitelib}/lit"
+  "opt:python%{python3_pkgversion}-lit:%{python3_sitelib}/lit-*-info"
+  "opt:python%{python3_pkgversion}-lit:%{_bindir}/lit"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/dsymutil"
+  "opt:%{pkg_name_llvm}:%{_bindir}/dsymutil-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/dsymutil"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/FileCheck"
+  "opt:%{pkg_name_llvm}:%{_bindir}/FileCheck-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/FileCheck"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llc"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llc-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llc"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/lli"
+  "opt:%{pkg_name_llvm}:%{_bindir}/lli-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/lli"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llubi"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llubi-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llubi"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-addr2line"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-addr2line-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-addr2line"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-ar"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ar-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ar"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-as"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-as-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-as"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-bcanalyzer"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-bcanalyzer-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-bcanalyzer"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-bitcode-strip"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-bitcode-strip-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-bitcode-strip"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-c-test"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-c-test-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-c-test"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-cas"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cas-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cas"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-cat"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cat-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cat"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-cfi-verify"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cfi-verify-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cfi-verify"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-cgdata"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cgdata-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cgdata"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-cov"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cov-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cov"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-ctxprof-util"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ctxprof-util-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ctxprof-util"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-cvtres"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cvtres-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cvtres"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-cxxdump"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cxxdump-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cxxdump"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-cxxfilt"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cxxfilt-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cxxfilt"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-cxxmap"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cxxmap-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-cxxmap"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-debuginfo-analyzer"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-debuginfo-analyzer-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-debuginfo-analyzer"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-debuginfod"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-debuginfod-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-debuginfod"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-debuginfod-find"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-debuginfod-find-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-debuginfod-find"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-diff"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-diff-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-diff"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-dis"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-dis-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-dis"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-dlltool"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-dlltool-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-dlltool"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-dwarfdump"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-dwarfdump-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-dwarfdump"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-dwarfutil"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-dwarfutil-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-dwarfutil"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-dwp"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-dwp-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-dwp"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-exegesis"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-exegesis-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-exegesis"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-extract"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-extract-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-extract"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-extract-bundle-entry"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-extract-bundle-entry-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-extract-bundle-entry"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-gpu-loader"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-gpu-loader-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-gpu-loader"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-gsymutil"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-gsymutil-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-gsymutil"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-ifs"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ifs-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ifs"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-install-name-tool"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-install-name-tool-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-install-name-tool"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-ir2vec"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ir2vec-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ir2vec"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-jitlink"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-jitlink-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-jitlink"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-jitlink-executor"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-jitlink-executor-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-jitlink-executor"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-lib"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-lib-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-lib"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-libtool-darwin"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-libtool-darwin-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-libtool-darwin"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-link"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-link-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-link"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-lipo"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-lipo-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-lipo"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-lto"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-lto-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-lto"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-lto2"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-lto2-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-lto2"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-mc"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-mc-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-mc"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-mca"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-mca-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-mca"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-ml"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ml-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ml"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-ml64"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ml64-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ml64"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-modextract"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-modextract-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-modextract"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-mt"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-mt-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-mt"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-nm"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-nm-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-nm"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-objcopy"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-objcopy-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-objcopy"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-objdump"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-objdump-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-objdump"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-offload-wrapper"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-offload-wrapper-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-offload-wrapper"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-offload-binary"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-offload-binary-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-offload-binary"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-opt-report"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-opt-report-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-opt-report"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-otool"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-otool-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-otool"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-pdbutil"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-pdbutil-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-pdbutil"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-PerfectShuffle"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-PerfectShuffle-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-PerfectShuffle"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-profdata"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-profdata-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-profdata"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-profgen"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-profgen-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-profgen"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-ranlib"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ranlib-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-ranlib"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-rc"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-rc-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-rc"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-readelf"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-readelf-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-readelf"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-readobj"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-readobj-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-readobj"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-readtapi"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-readtapi-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-readtapi"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-reduce"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-reduce-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-reduce"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-remarkutil"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-remarkutil-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-remarkutil"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-rtdyld"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-rtdyld-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-rtdyld"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-size"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-size-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-size"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-split"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-split-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-split"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-stress"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-stress-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-stress"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-strings"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-strings-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-strings"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-strip"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-strip-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-strip"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-symbolizer"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-symbolizer-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-symbolizer"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-tblgen"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-tblgen-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-tblgen"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-tli-checker"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-tli-checker-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-tli-checker"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-undname"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-undname-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-undname"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-windres"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-windres-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-windres"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-xray"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-xray-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-xray"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/reduce-chunk-list"
+  "opt:%{pkg_name_llvm}:%{_bindir}/reduce-chunk-list-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/reduce-chunk-list"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/obj2yaml"
+  "opt:%{pkg_name_llvm}:%{_bindir}/obj2yaml-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/obj2yaml"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/opt"
+  "opt:%{pkg_name_llvm}:%{_bindir}/opt-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/opt"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/sancov"
+  "opt:%{pkg_name_llvm}:%{_bindir}/sancov-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/sancov"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/sanstats"
+  "opt:%{pkg_name_llvm}:%{_bindir}/sanstats-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/sanstats"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/split-file"
+  "opt:%{pkg_name_llvm}:%{_bindir}/split-file-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/split-file"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/UnicodeNameMappingGenerator"
+  "opt:%{pkg_name_llvm}:%{_bindir}/UnicodeNameMappingGenerator-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/UnicodeNameMappingGenerator"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/verify-uselistorder"
+  "opt:%{pkg_name_llvm}:%{_bindir}/verify-uselistorder-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/verify-uselistorder"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/yaml2obj"
+  "opt:%{pkg_name_llvm}:%{_bindir}/yaml2obj-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/yaml2obj"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-sim"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-sim-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-sim"
+  "opt:%{pkg_name_llvm}:%{install_bindir}/llvm-calc-occupancy"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-calc-occupancy-%{maj_ver}"
+  "opt:%{pkg_name_llvm}:%{_bindir}/llvm-calc-occupancy"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/clang-tblgen-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/clang-tblgen.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/dsymutil-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/dsymutil.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/FileCheck-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/FileCheck.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/lit-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/lit.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llc-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llc.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/lldb-tblgen-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/lldb-tblgen.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/lli-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/lli.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llubi-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llubi.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-addr2line-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-addr2line.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-ar-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-ar.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-as-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-as.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-bcanalyzer-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-bcanalyzer.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-cgdata-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-cgdata.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-cov-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-cov.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-cxxfilt-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-cxxfilt.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-cxxmap-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-cxxmap.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-debuginfo-analyzer-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-debuginfo-analyzer.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-diff-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-diff.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-dis-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-dis.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-dwarfdump-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-dwarfdump.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-dwarfutil-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-dwarfutil.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-exegesis-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-exegesis.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-extract-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-extract.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-extract-bundle-entry-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-extract-bundle-entry.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-ifs-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-ifs.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-install-name-tool-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-install-name-tool.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-ir2vec-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-ir2vec.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-lib-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-lib.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-libtool-darwin-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-libtool-darwin.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-link-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-link.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-lipo-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-lipo.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-locstats-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-locstats.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-mc-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-mc.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-mca-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-mca.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-nm-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-nm.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-objcopy-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-objcopy.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-objdump-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-objdump.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-offload-binary-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-offload-binary.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-opt-report-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-opt-report.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-otool-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-otool.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-pdbutil-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-pdbutil.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-profdata-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-profdata.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-profgen-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-profgen.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-ranlib-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-ranlib.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-readelf-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-readelf.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-readobj-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-readobj.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-reduce-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-reduce.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-remarkutil-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-remarkutil.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-size-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-size.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-stress-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-stress.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-strings-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-strings.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-strip-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-strip.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-symbolizer-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-symbolizer.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-tblgen-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-tblgen.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-tli-checker-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-tli-checker.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/mlir-tblgen-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/mlir-tblgen.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/opt-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/opt.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/tblgen-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/tblgen.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-calc-occupancy-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-calc-occupancy.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-gsymutil-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}:%{_mandir}/man1/llvm-gsymutil.1*"
+  "opt:%{pkg_name_llvm}:%{install_datadir}/opt-viewer"
+  "opt:%{pkg_name_llvm}:%{_datadir}/opt-viewer"
+  "opt:%{pkg_name_llvm}-libs:%{install_libdir}/libLLVM-%{maj_ver}%{?llvm_snapshot_version_suffix}.so"
+  "opt:%{pkg_name_llvm}-libs:%{_libdir}/libLLVM-%{maj_ver}%{?llvm_snapshot_version_suffix}.so"
+  "opt:%{pkg_name_llvm}-libs:%{install_libdir}/libLLVM.so.%{maj_ver}.%{min_ver}%{?llvm_snapshot_version_suffix}"
+  "opt:%{pkg_name_llvm}-libs:%{_libdir}/libLLVM.so.%{maj_ver}.%{min_ver}%{?llvm_snapshot_version_suffix}"
+  "opt:%{pkg_name_llvm}-libs:%{install_libdir}/libLTO.so*"
+  "opt:%{pkg_name_llvm}-libs:%{_libdir}/libLTO.so*"
+  "opt:%{pkg_name_llvm}-libs:%{install_libdir}/libRemarks.so*"
+  "opt:%{pkg_name_llvm}-libs:%{_libdir}/libRemarks.so*"
+  "opt:%{pkg_name_llvm}-libs:%{install_libdir}/LLVMgold.so"
+  "opt:%{pkg_name_llvm}-libs:%{_libdir}/LLVMgold.so"
+  "opt:%{pkg_name_llvm}-libs:%{_libdir}/bfd-plugins/LLVMgold.so"
+  "opt:%{pkg_name_llvm}-libs:%{_sysconfdir}/ld.so.conf.d/%{pkg_name_llvm}-%{_arch}.conf"
+  "opt:%{pkg_name_llvm}-libs:%{_libdir}/libLLVM.so.%{compat_maj_ver}*"
+  "opt:%{pkg_name_llvm}-devel:%{install_bindir}/llvm-config"
+  "opt:%{pkg_name_llvm}-devel:%{_mandir}/man1/llvm-config-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}-devel:%{_mandir}/man1/llvm-config.1*"
+  "opt:%{pkg_name_llvm}-devel:%{install_includedir}/llvm"
+  "opt:%{pkg_name_llvm}-devel:%{_includedir}/llvm"
+  "opt:%{pkg_name_llvm}-devel:%{install_includedir}/llvm-c"
+  "opt:%{pkg_name_llvm}-devel:%{_includedir}/llvm-c"
+  "opt:%{pkg_name_llvm}-devel:%{install_libdir}/libLLVM.so"
+  "opt:%{pkg_name_llvm}-devel:%{_libdir}/libLLVM.so"
+  "opt:%{pkg_name_llvm}-devel:%{install_libdir}/cmake/llvm"
+  "opt:%{pkg_name_llvm}-devel:%{_libdir}/cmake/llvm"
+  "opt:%{pkg_name_llvm}-doc:%{_pkgdocdir}/html/index.html"
+  "opt:%{pkg_name_llvm}-static:%{install_libdir}/libLLVM*.a"
+  "opt:%{pkg_name_llvm}-static:%{_libdir}/libLLVM*.a"
+  "opt:%{pkg_name_llvm}-cmake-utils:%{install_datadir}/llvm-cmake"
+  "opt:%{pkg_name_llvm}-cmake-utils:%{_datadir}/llvm-cmake"
+  "opt:%{pkg_name_llvm}-test:%{install_bindir}/not"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/not-%{maj_ver}"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/not"
+  "opt:%{pkg_name_llvm}-test:%{install_bindir}/count"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/count-%{maj_ver}"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/count"
+  "opt:%{pkg_name_llvm}-test:%{install_bindir}/yaml-bench"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/yaml-bench-%{maj_ver}"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/yaml-bench"
+  "opt:%{pkg_name_llvm}-test:%{install_bindir}/lli-child-target"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/lli-child-target-%{maj_ver}"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/lli-child-target"
+  "opt:%{pkg_name_llvm}-test:%{install_bindir}/llvm-isel-fuzzer"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/llvm-isel-fuzzer-%{maj_ver}"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/llvm-isel-fuzzer"
+  "opt:%{pkg_name_llvm}-test:%{install_bindir}/llvm-opt-fuzzer"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/llvm-opt-fuzzer-%{maj_ver}"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/llvm-opt-fuzzer"
+  "opt:%{pkg_name_llvm}-test:%{install_bindir}/llvm-test-mustache-spec"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/llvm-test-mustache-spec-%{maj_ver}"
+  "opt:%{pkg_name_llvm}-test:%{_bindir}/llvm-test-mustache-spec"
+  "opt:%{pkg_name_llvm}-test:%{_mandir}/man1/llvm-test-mustache-spec-%{maj_ver}.1*"
+  "opt:%{pkg_name_llvm}-test:%{_mandir}/man1/llvm-test-mustache-spec.1*"
+  "opt:%{pkg_name_llvm}-build-stats:%{_datadir}/.ninja_log"
+  "opt:%{pkg_name_clang}:%{_bindir}/cc"
+  "opt:%{pkg_name_clang}:%{install_bindir}/clang"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang-%{maj_ver}"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang"
+  "opt:%{pkg_name_clang}:%{install_bindir}/clang++"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang++-%{maj_ver}"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang++"
+  "opt:%{pkg_name_clang}:%{install_bindir}/clang-cl"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang-cl-%{maj_ver}"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang-cl"
+  "opt:%{pkg_name_clang}:%{install_bindir}/clang-cpp"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang-cpp-%{maj_ver}"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang-cpp"
+  "opt:%{pkg_name_clang}:%{install_bindir}/clang-scan-deps"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang-scan-deps-%{maj_ver}"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang-scan-deps"
+  "opt:%{pkg_name_clang}:%{install_bindir}/clang-dxc"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang-dxc-%{maj_ver}"
+  "opt:%{pkg_name_clang}:%{_bindir}/clang-dxc"
+  "opt:%{pkg_name_clang}:%{install_bindir}/clang-%{maj_ver}"
+  "opt:%{pkg_name_clang}:%{expand_mans clang clang++}"
+  "opt:%{pkg_name_clang}:%{install_datadir}/llvm-pgo.profdata"
+  "opt:%{pkg_name_clang}:%{_datadir}/llvm-pgo.profdata"
+  "opt:%{pkg_name_clang}-libs:%{_prefix}/lib/clang/%{maj_ver}/include/*"
+  "opt:%{pkg_name_clang}-libs:%{install_libdir}/libclang.so.%{maj_ver}*"
+  "opt:%{pkg_name_clang}-libs:%{_libdir}/libclang.so.%{maj_ver}*"
+  "opt:%{pkg_name_clang}-libs:%{install_libdir}/libclang-cpp.so.%{maj_ver}*"
+  "opt:%{pkg_name_clang}-libs:%{_libdir}/libclang-cpp.so.%{maj_ver}*"
+  "opt:%{pkg_name_clang}-libs:%{_libdir}/libclang.so.%{compat_maj_ver}*"
+  "opt:%{pkg_name_clang}-libs:%{_libdir}/libclang-cpp.so.%{compat_maj_ver}*"
+  "opt:%{pkg_name_clang}-libs:%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-clang.cfg"
+  "opt:%{pkg_name_clang}-libs:%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-clang++.cfg"
+  "opt:%{pkg_name_clang}-libs:%{_sysconfdir}/%{pkg_name_clang}/i386-redhat-linux-gnu-clang.cfg"
+  "opt:%{pkg_name_clang}-libs:%{_sysconfdir}/%{pkg_name_clang}/i386-redhat-linux-gnu-clang++.cfg"
+  "opt:%{pkg_name_clang}-devel:%{install_libdir}/cmake/clang"
+  "opt:%{pkg_name_clang}-devel:%{_libdir}/cmake/clang"
+  "opt:%{pkg_name_clang}-devel:%{install_libdir}/libclang-cpp.so"
+  "opt:%{pkg_name_clang}-devel:%{_libdir}/libclang-cpp.so"
+  "opt:%{pkg_name_clang}-devel:%{install_libdir}/libclang.so"
+  "opt:%{pkg_name_clang}-devel:%{_libdir}/libclang.so"
+  "opt:%{pkg_name_clang}-devel:%{install_includedir}/clang"
+  "opt:%{pkg_name_clang}-devel:%{_includedir}/clang"
+  "opt:%{pkg_name_clang}-devel:%{install_includedir}/clang-c"
+  "opt:%{pkg_name_clang}-devel:%{_includedir}/clang-c"
+  "opt:%{pkg_name_clang}-devel:%{install_bindir}/clang-tblgen"
+  "opt:%{pkg_name_clang}-devel:%{_bindir}/clang-tblgen-%{maj_ver}"
+  "opt:%{pkg_name_clang}-devel:%{_bindir}/clang-tblgen"
+  "opt:%{pkg_name_clang}-resource-filesystem:%{_rpmmacrodir}/macros.%{pkg_name_clang}"
+  "opt:%{pkg_name_clang}-analyzer:%{install_bindir}/scan-view"
+  "opt:%{pkg_name_clang}-analyzer:%{_bindir}/scan-view-%{maj_ver}"
+  "opt:%{pkg_name_clang}-analyzer:%{_bindir}/scan-view"
+  "opt:%{pkg_name_clang}-analyzer:%{install_bindir}/scan-build"
+  "opt:%{pkg_name_clang}-analyzer:%{_bindir}/scan-build-%{maj_ver}"
+  "opt:%{pkg_name_clang}-analyzer:%{_bindir}/scan-build"
+  "opt:%{pkg_name_clang}-analyzer:%{install_bindir}/analyze-build"
+  "opt:%{pkg_name_clang}-analyzer:%{_bindir}/analyze-build-%{maj_ver}"
+  "opt:%{pkg_name_clang}-analyzer:%{_bindir}/analyze-build"
+  "opt:%{pkg_name_clang}-analyzer:%{install_bindir}/intercept-build"
+  "opt:%{pkg_name_clang}-analyzer:%{_bindir}/intercept-build-%{maj_ver}"
+  "opt:%{pkg_name_clang}-analyzer:%{_bindir}/intercept-build"
+  "opt:%{pkg_name_clang}-analyzer:%{install_libexecdir}/ccc-analyzer"
+  "opt:%{pkg_name_clang}-analyzer:%{_libexecdir}/ccc-analyzer"
+  "opt:%{pkg_name_clang}-analyzer:%{install_libexecdir}/c++-analyzer"
+  "opt:%{pkg_name_clang}-analyzer:%{_libexecdir}/c++-analyzer"
+  "opt:%{pkg_name_clang}-analyzer:%{install_libexecdir}/analyze-c++"
+  "opt:%{pkg_name_clang}-analyzer:%{_libexecdir}/analyze-c++"
+  "opt:%{pkg_name_clang}-analyzer:%{install_libexecdir}/analyze-cc"
+  "opt:%{pkg_name_clang}-analyzer:%{_libexecdir}/analyze-cc"
+  "opt:%{pkg_name_clang}-analyzer:%{install_libexecdir}/intercept-c++"
+  "opt:%{pkg_name_clang}-analyzer:%{_libexecdir}/intercept-c++"
+  "opt:%{pkg_name_clang}-analyzer:%{install_libexecdir}/intercept-cc"
+  "opt:%{pkg_name_clang}-analyzer:%{_libexecdir}/intercept-cc"
+  "opt:%{pkg_name_clang}-analyzer:%{install_datadir}/scan-view"
+  "opt:%{pkg_name_clang}-analyzer:%{_datadir}/scan-view"
+  "opt:%{pkg_name_clang}-analyzer:%{install_datadir}/scan-build"
+  "opt:%{pkg_name_clang}-analyzer:%{_datadir}/scan-build"
+  "opt:%{pkg_name_clang}-analyzer:%{_mandir}/man1/scan-build-%{maj_ver}.1*"
+  "opt:%{pkg_name_clang}-analyzer:%{_mandir}/man1/scan-build.1*"
+  "opt:%{pkg_name_clang}-analyzer:%{install_bindir}/scan-build-py"
+  "opt:%{pkg_name_clang}-analyzer:%{_bindir}/scan-build-py-%{maj_ver}"
+  "opt:%{pkg_name_clang}-analyzer:%{_bindir}/scan-build-py"
+  "opt:%{pkg_name_clang}-analyzer:%{python3_sitelib}/libear"
+  "opt:%{pkg_name_clang}-analyzer:%{python3_sitelib}/libscanbuild"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/amdgpu-arch"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/amdgpu-arch-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/amdgpu-arch"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-apply-replacements"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-apply-replacements-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-apply-replacements"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-change-namespace"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-change-namespace-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-change-namespace"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-check"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-check-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-check"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-doc"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-doc-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-doc"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-extdef-mapping"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-extdef-mapping-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-extdef-mapping"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-format"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-format-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-format"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-include-cleaner"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-include-cleaner-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-include-cleaner"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-include-fixer"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-include-fixer-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-include-fixer"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-installapi"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-installapi-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-installapi"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-move"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-move-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-move"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-offload-bundler"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-offload-bundler-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-offload-bundler"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-offload-packager"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-offload-packager-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-offload-packager"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-linker-wrapper"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-linker-wrapper-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-linker-wrapper"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-nvlink-wrapper"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-nvlink-wrapper-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-nvlink-wrapper"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-query"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-query-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-query"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-refactor"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-refactor-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-refactor"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-reorder-fields"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-reorder-fields-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-reorder-fields"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-repl"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-repl-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-repl"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-ssaf-analyzer"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-ssaf-analyzer-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-ssaf-analyzer"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-ssaf-format"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-ssaf-format-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-ssaf-format"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-ssaf-linker"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-ssaf-linker-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-ssaf-linker"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-sycl-linker"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-sycl-linker-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-sycl-linker"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-tidy"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-tidy-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-tidy"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clangd"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clangd-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clangd"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/diagtool"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/diagtool-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/diagtool"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/hmaptool"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/hmaptool-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/hmaptool"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/nvptx-arch"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/nvptx-arch-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/nvptx-arch"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/pp-trace"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/pp-trace-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/pp-trace"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/c-index-test"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/c-index-test-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/c-index-test"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/find-all-symbols"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/find-all-symbols-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/find-all-symbols"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/modularize"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/modularize-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/modularize"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-format-diff"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-format-diff-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-format-diff"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/run-clang-tidy"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/run-clang-tidy-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/run-clang-tidy"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/offload-arch"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/offload-arch-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/offload-arch"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_bindir}/clang-ssaf-src-edit-merge"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-ssaf-src-edit-merge-%{maj_ver}"
+  "opt:%{pkg_name_clang}-tools-extra:%{_bindir}/clang-ssaf-src-edit-merge"
+  "opt:%{pkg_name_clang}-tools-extra:%{_emacs_sitestartdir}/clang-format.el"
+  "opt:%{pkg_name_clang}-tools-extra:%{_emacs_sitestartdir}/clang-include-fixer.el"
+  "opt:%{pkg_name_clang}-tools-extra:%{_mandir}/man1/diagtool-%{maj_ver}.1*"
+  "opt:%{pkg_name_clang}-tools-extra:%{_mandir}/man1/diagtool.1*"
+  "opt:%{pkg_name_clang}-tools-extra:%{_mandir}/man1/extraclangtools-%{maj_ver}.1*"
+  "opt:%{pkg_name_clang}-tools-extra:%{_mandir}/man1/extraclangtools.1*"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_datadir}/clang/clang-format.py*"
+  "opt:%{pkg_name_clang}-tools-extra:%{_datadir}/clang/clang-format.py*"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_datadir}/clang/clang-format-diff.py*"
+  "opt:%{pkg_name_clang}-tools-extra:%{_datadir}/clang/clang-format-diff.py*"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_datadir}/clang/clang-include-fixer.py*"
+  "opt:%{pkg_name_clang}-tools-extra:%{_datadir}/clang/clang-include-fixer.py*"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_datadir}/clang/clang-tidy-diff.py*"
+  "opt:%{pkg_name_clang}-tools-extra:%{_datadir}/clang/clang-tidy-diff.py*"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_datadir}/clang/run-find-all-symbols.py*"
+  "opt:%{pkg_name_clang}-tools-extra:%{_datadir}/clang/run-find-all-symbols.py*"
+  "opt:%{pkg_name_clang}-tools-extra:%{install_datadir}/clang-doc/*"
+  "opt:%{pkg_name_clang}-tools-extra:%{_datadir}/clang-doc/*"
+  "opt:%{pkg_name_clang}-tools-extra-devel:%{install_includedir}/clang-tidy"
+  "opt:%{pkg_name_clang}-tools-extra-devel:%{_includedir}/clang-tidy"
+  "opt:git-clang-format%{pkg_suffix}:%{install_bindir}/git-clang-format"
+  "opt:git-clang-format%{pkg_suffix}:%{_bindir}/git-clang-format-%{maj_ver}"
+  "opt:git-clang-format%{pkg_suffix}:%{_bindir}/git-clang-format"
+  "opt:python%{python3_pkgversion}-%{pkg_name_clang}:%{install_pythondir}/clang"
+  "opt:%{pkg_name_libomp}:%{install_libdir}/libomp.so"
+  "opt:%{pkg_name_libomp}:%{_libdir}/libomp.so"
+  "opt:%{pkg_name_libomp}:%{install_libdir}/libompd.so"
+  "opt:%{pkg_name_libomp}:%{_libdir}/libompd.so"
+  "opt:%{pkg_name_libomp}:%{install_libdir}/libarcher.so"
+  "opt:%{pkg_name_libomp}:%{_libdir}/libarcher.so"
+  "opt:%{pkg_name_libomp}:%{install_libdir}/libomptarget.so.*"
+  "opt:%{pkg_name_libomp}:%{_libdir}/libomptarget.so.*"
+  "opt:%{pkg_name_libomp}:%{install_libdir}/libLLVMOffload.so.*"
+  "opt:%{pkg_name_libomp}:%{_libdir}/libLLVMOffload.so.*"
+  "opt:%{pkg_name_libomp}:%{install_libdir}/libLLVMOffloadKernel.so.*"
+  "opt:%{pkg_name_libomp}:%{_libdir}/libLLVMOffloadKernel.so.*"
+  "opt:%{pkg_name_lld}:%{install_bindir}/lld"
+  "opt:%{pkg_name_lld}:%{_bindir}/lld-%{maj_ver}"
+  "opt:%{pkg_name_lld}:%{_bindir}/lld"
+  "opt:%{pkg_name_lld}:%{install_bindir}/lld-link"
+  "opt:%{pkg_name_lld}:%{_bindir}/lld-link-%{maj_ver}"
+  "opt:%{pkg_name_lld}:%{_bindir}/lld-link"
+  "opt:%{pkg_name_lld}:%{install_bindir}/ld.lld"
+  "opt:%{pkg_name_lld}:%{_bindir}/ld.lld-%{maj_ver}"
+  "opt:%{pkg_name_lld}:%{_bindir}/ld.lld"
+  "opt:%{pkg_name_lld}:%{install_bindir}/ld64.lld"
+  "opt:%{pkg_name_lld}:%{_bindir}/ld64.lld-%{maj_ver}"
+  "opt:%{pkg_name_lld}:%{_bindir}/ld64.lld"
+  "opt:%{pkg_name_lld}:%{install_bindir}/wasm-ld"
+  "opt:%{pkg_name_lld}:%{_bindir}/wasm-ld-%{maj_ver}"
+  "opt:%{pkg_name_lld}:%{_bindir}/wasm-ld"
+  "opt:%{pkg_name_lld}:%{_mandir}/man1/ld.lld-%{maj_ver}.1*"
+  "opt:%{pkg_name_lld}:%{_mandir}/man1/ld.lld.1*"
+  "opt:%{pkg_name_lld}-devel:%{install_includedir}/lld"
+  "opt:%{pkg_name_lld}-devel:%{_includedir}/lld"
+  "opt:%{pkg_name_lld}-devel:%{install_libdir}/liblldCOFF.so"
+  "opt:%{pkg_name_lld}-devel:%{_libdir}/liblldCOFF.so"
+  "opt:%{pkg_name_lld}-devel:%{install_libdir}/liblldCommon.so"
+  "opt:%{pkg_name_lld}-devel:%{_libdir}/liblldCommon.so"
+  "opt:%{pkg_name_lld}-devel:%{install_libdir}/liblldELF.so"
+  "opt:%{pkg_name_lld}-devel:%{_libdir}/liblldELF.so"
+  "opt:%{pkg_name_lld}-devel:%{install_libdir}/liblldMachO.so"
+  "opt:%{pkg_name_lld}-devel:%{_libdir}/liblldMachO.so"
+  "opt:%{pkg_name_lld}-devel:%{install_libdir}/liblldMinGW.so"
+  "opt:%{pkg_name_lld}-devel:%{_libdir}/liblldMinGW.so"
+  "opt:%{pkg_name_lld}-devel:%{install_libdir}/liblldWasm.so"
+  "opt:%{pkg_name_lld}-devel:%{_libdir}/liblldWasm.so"
+  "opt:%{pkg_name_lld}-devel:%{install_libdir}/cmake/lld"
+  "opt:%{pkg_name_lld}-devel:%{_libdir}/cmake/lld"
+  "opt:%{pkg_name_lld}-libs:%{install_libdir}/liblldCOFF.so.*"
+  "opt:%{pkg_name_lld}-libs:%{_libdir}/liblldCOFF.so.*"
+  "opt:%{pkg_name_lld}-libs:%{install_libdir}/liblldCommon.so.*"
+  "opt:%{pkg_name_lld}-libs:%{_libdir}/liblldCommon.so.*"
+  "opt:%{pkg_name_lld}-libs:%{install_libdir}/liblldELF.so.*"
+  "opt:%{pkg_name_lld}-libs:%{_libdir}/liblldELF.so.*"
+  "opt:%{pkg_name_lld}-libs:%{install_libdir}/liblldMachO.so.*"
+  "opt:%{pkg_name_lld}-libs:%{_libdir}/liblldMachO.so.*"
+  "opt:%{pkg_name_lld}-libs:%{install_libdir}/liblldMinGW.so.*"
+  "opt:%{pkg_name_lld}-libs:%{_libdir}/liblldMinGW.so.*"
+  "opt:%{pkg_name_lld}-libs:%{install_libdir}/liblldWasm.so.*"
+  "opt:%{pkg_name_lld}-libs:%{_libdir}/liblldWasm.so.*"
+  "opt:%{pkg_name_lldb}:%{install_bindir}/lldb"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-%{maj_ver}"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb"
+  "opt:%{pkg_name_lldb}:%{install_bindir}/lldb-argdumper"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-argdumper-%{maj_ver}"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-argdumper"
+  "opt:%{pkg_name_lldb}:%{install_bindir}/lldb-dap"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-dap-%{maj_ver}"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-dap"
+  "opt:%{pkg_name_lldb}:%{install_bindir}/lldb-instr"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-instr-%{maj_ver}"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-instr"
+  "opt:%{pkg_name_lldb}:%{install_bindir}/lldb-mcp"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-mcp-%{maj_ver}"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-mcp"
+  "opt:%{pkg_name_lldb}:%{install_bindir}/lldb-server"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-server-%{maj_ver}"
+  "opt:%{pkg_name_lldb}:%{_bindir}/lldb-server"
+  "opt:%{pkg_name_lldb}:%{install_libdir}/liblldb*.so"
+  "opt:%{pkg_name_lldb}:%{_libdir}/liblldb*.so"
+  "opt:%{pkg_name_lldb}:%{install_libdir}/liblldb.so.*"
+  "opt:%{pkg_name_lldb}:%{_libdir}/liblldb.so.*"
+  "opt:%{pkg_name_lldb}:%{install_libdir}/liblldbIntelFeatures.so.*"
+  "opt:%{pkg_name_lldb}:%{_libdir}/liblldbIntelFeatures.so.*"
+  "opt:%{pkg_name_lldb}:%{_mandir}/man1/lldb-server-%{maj_ver}.1*"
+  "opt:%{pkg_name_lldb}:%{_mandir}/man1/lldb-server.1*"
+  "opt:%{pkg_name_lldb}:%{_mandir}/man1/lldb-%{maj_ver}.1*"
+  "opt:%{pkg_name_lldb}:%{_mandir}/man1/lldb.1*"
+  "opt:%{pkg_name_lldb}:%{_libdir}/liblldb.so.%{compat_maj_ver}*"
+  "opt:%{pkg_name_lldb}-devel:%{install_includedir}/lldb"
+  "opt:%{pkg_name_lldb}-devel:%{_includedir}/lldb"
+  "opt:%{pkg_name_lldb}-devel:%{install_bindir}/lldb-tblgen"
+  "opt:%{pkg_name_lldb}-devel:%{_bindir}/lldb-tblgen-%{maj_ver}"
+  "opt:%{pkg_name_lldb}-devel:%{_bindir}/lldb-tblgen"
+  "opt:%{pkg_name_lldb}-devel:%{install_bindir}/yaml2macho-core"
+  "opt:%{pkg_name_lldb}-devel:%{_bindir}/yaml2macho-core-%{maj_ver}"
+  "opt:%{pkg_name_lldb}-devel:%{_bindir}/yaml2macho-core"
+  "opt:python%{python3_pkgversion}-lldb:%{python3_sitearch}/lldb"
+  "opt:%{pkg_name_mlir}:%{install_libdir}/libMLIR*.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{_libdir}/libMLIR*.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{install_libdir}/libmlir_apfloat_wrappers.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{_libdir}/libmlir_apfloat_wrappers.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{install_libdir}/libmlir_arm_runner_utils.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{_libdir}/libmlir_arm_runner_utils.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{install_libdir}/libmlir_arm_sme_abi_stubs.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{_libdir}/libmlir_arm_sme_abi_stubs.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{install_libdir}/libmlir_async_runtime.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{_libdir}/libmlir_async_runtime.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{install_libdir}/libmlir_c_runner_utils.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{_libdir}/libmlir_c_runner_utils.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{install_libdir}/libmlir_float16_utils.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{_libdir}/libmlir_float16_utils.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{install_libdir}/libmlir_runner_utils.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}:%{_libdir}/libmlir_runner_utils.so.%{maj_ver}*"
+  "opt:%{pkg_name_mlir}-static:%{install_libdir}/libMLIR*.a"
+  "opt:%{pkg_name_mlir}-static:%{_libdir}/libMLIR*.a"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-irdl-to-cpp"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-irdl-to-cpp-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-irdl-to-cpp"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-linalg-ods-yaml-gen"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-linalg-ods-yaml-gen-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-linalg-ods-yaml-gen"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-lsp-server"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-lsp-server-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-lsp-server"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-opt"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-opt-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-opt"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-pdll"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-pdll-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-pdll"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-pdll-lsp-server"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-pdll-lsp-server-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-pdll-lsp-server"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-query"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-query-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-query"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-reduce"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-reduce-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-reduce"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-rewrite"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-rewrite-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-rewrite"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-src-sharder"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-src-sharder-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-src-sharder"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-tblgen"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-tblgen-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-tblgen"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-translate"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-translate-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-translate"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/tblgen-lsp-server"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/tblgen-lsp-server-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/tblgen-lsp-server"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/tblgen-to-irdl"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/tblgen-to-irdl-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/tblgen-to-irdl"
+  "opt:%{pkg_name_mlir}-devel:%{install_bindir}/mlir-runner"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-runner-%{maj_ver}"
+  "opt:%{pkg_name_mlir}-devel:%{_bindir}/mlir-runner"
+  "opt:%{pkg_name_mlir}-devel:%{install_includedir}/mlir"
+  "opt:%{pkg_name_mlir}-devel:%{_includedir}/mlir"
+  "opt:%{pkg_name_mlir}-devel:%{install_includedir}/mlir-c"
+  "opt:%{pkg_name_mlir}-devel:%{_includedir}/mlir-c"
+  "opt:%{pkg_name_mlir}-devel:%{install_libdir}/cmake/mlir"
+  "opt:%{pkg_name_mlir}-devel:%{_libdir}/cmake/mlir"
+  "opt:%{pkg_name_mlir}-devel:%{install_libdir}/libMLIR*.so"
+  "opt:%{pkg_name_mlir}-devel:%{_libdir}/libMLIR*.so"
+  "opt:%{pkg_name_mlir}-devel:%{install_libdir}/libmlir_apfloat_wrappers.so"
+  "opt:%{pkg_name_mlir}-devel:%{_libdir}/libmlir_apfloat_wrappers.so"
+  "opt:%{pkg_name_mlir}-devel:%{install_libdir}/libmlir_arm_runner_utils.so"
+  "opt:%{pkg_name_mlir}-devel:%{_libdir}/libmlir_arm_runner_utils.so"
+  "opt:%{pkg_name_mlir}-devel:%{install_libdir}/libmlir_arm_sme_abi_stubs.so"
+  "opt:%{pkg_name_mlir}-devel:%{_libdir}/libmlir_arm_sme_abi_stubs.so"
+  "opt:%{pkg_name_mlir}-devel:%{install_libdir}/libmlir_async_runtime.so"
+  "opt:%{pkg_name_mlir}-devel:%{_libdir}/libmlir_async_runtime.so"
+  "opt:%{pkg_name_mlir}-devel:%{install_libdir}/libmlir_c_runner_utils.so"
+  "opt:%{pkg_name_mlir}-devel:%{_libdir}/libmlir_c_runner_utils.so"
+  "opt:%{pkg_name_mlir}-devel:%{install_libdir}/libmlir_float16_utils.so"
+  "opt:%{pkg_name_mlir}-devel:%{_libdir}/libmlir_float16_utils.so"
+  "opt:%{pkg_name_mlir}-devel:%{install_libdir}/libmlir_runner_utils.so"
+  "opt:%{pkg_name_mlir}-devel:%{_libdir}/libmlir_runner_utils.so"
+  "opt:python%{python3_pkgversion}-%{pkg_name_mlir}:%{python3_sitearch}/mlir"
+  "opt:%{pkg_name_flang}:%{expand_mans flang}"
+  "opt:%{pkg_name_flang}:%{install_bindir}/tco"
+  "opt:%{pkg_name_flang}:%{_bindir}/tco-%{maj_ver}"
+  "opt:%{pkg_name_flang}:%{_bindir}/tco"
+  "opt:%{pkg_name_flang}:%{install_bindir}/bbc"
+  "opt:%{pkg_name_flang}:%{_bindir}/bbc-%{maj_ver}"
+  "opt:%{pkg_name_flang}:%{_bindir}/bbc"
+  "opt:%{pkg_name_flang}:%{install_bindir}/fir-opt"
+  "opt:%{pkg_name_flang}:%{_bindir}/fir-opt-%{maj_ver}"
+  "opt:%{pkg_name_flang}:%{_bindir}/fir-opt"
+  "opt:%{pkg_name_flang}:%{install_bindir}/fir-lsp-server"
+  "opt:%{pkg_name_flang}:%{_bindir}/fir-lsp-server-%{maj_ver}"
+  "opt:%{pkg_name_flang}:%{_bindir}/fir-lsp-server"
+  "opt:%{pkg_name_flang}:%{install_bindir}/flang"
+  "opt:%{pkg_name_flang}:%{_bindir}/flang-%{maj_ver}"
+  "opt:%{pkg_name_flang}:%{_bindir}/flang"
+  "opt:%{pkg_name_flang}:%{install_bindir}/flang-new"
+  "opt:%{pkg_name_flang}:%{_bindir}/flang-new-%{maj_ver}"
+  "opt:%{pkg_name_flang}:%{_bindir}/flang-new"
+  "opt:%{pkg_name_flang}:%{install_bindir}/flang-%{maj_ver}"
+  "opt:%{pkg_name_flang}:%{_prefix}/lib/clang/%{maj_ver}/finclude/flang/%{llvm_triple}/*.mod"
+  "opt:%{pkg_name_flang}:%{_prefix}/lib/clang/%{maj_ver}/finclude/flang/%{llvm_triple}/omp_lib.h"
+  "opt:%{pkg_name_flang}:%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-flang.cfg"
+  "opt:%{pkg_name_flang}:%{_sysconfdir}/%{pkg_name_clang}/i386-redhat-linux-gnu-flang.cfg"
+  "opt:%{pkg_name_flang}:%{_prefix}/lib/clang/%{maj_ver}/include/ISO_Fortran_binding.h"
+  "opt:%{pkg_name_flang}-runtime:%{_libdir}/libflang_rt.runtime.a"
+  "opt:%{pkg_name_flang}-runtime:%{_libdir}/libflang_rt.runtime.so"
+  "opt:%{pkg_name_libclc}:%{_prefix}/lib/clang/%{maj_ver}/lib/amdgcn-amd-amdhsa-llvm/libclc.bc"
+  "opt:%{pkg_name_libclc}:%{_prefix}/lib/clang/%{maj_ver}/lib/amdgcn-amd-amdhsa-llvm/libclc.a"
+  "opt:%{pkg_name_libclc}:%{_prefix}/lib/clang/%{maj_ver}/lib/nvptx64-nvidia-cuda/libclc.bc"
+  "opt:%{pkg_name_libclc}:%{_prefix}/lib/clang/%{maj_ver}/lib/nvptx64-nvidia-cuda/libclc.a"
+  "opt:%{pkg_name_libclc}-spirv:%{_prefix}/lib/clang/%{maj_ver}/lib/spirv32-unknown-unknown/libclc.spv"
+  "opt:%{pkg_name_libclc}-spirv:%{_prefix}/lib/clang/%{maj_ver}/lib/spirv32-unknown-unknown/libclc.a"
+  "opt:%{pkg_name_libclc}-spirv:%{_prefix}/lib/clang/%{maj_ver}/lib/spirv64-unknown-unknown/libclc.spv"
+  "opt:%{pkg_name_libclc}-spirv:%{_prefix}/lib/clang/%{maj_ver}/lib/spirv64-unknown-unknown/libclc.a"
+  "opt:%{pkg_name_libcxx}:%{_libdir}/libc++.so.*"
+  "opt:%{pkg_name_libcxx}-devel:%{_includedir}/c++"
+  "opt:%{pkg_name_libcxx}-devel:%{_libdir}/libc++.so"
+  "opt:%{pkg_name_libcxx}-devel:%{_libdir}/libc++.modules.json"
+  "opt:%{pkg_name_libcxx}-devel:%{_datadir}/libc++/v1/*"
+  "opt:%{pkg_name_libcxx}-static:%{_libdir}/libc++.a"
+  "opt:%{pkg_name_libcxx}-static:%{_libdir}/libc++experimental.a"
+  "opt:%{pkg_name_libcxxabi}:%{_libdir}/libc++abi.so.*"
+  "opt:%{pkg_name_libcxxabi}-static:%{_libdir}/libc++abi.a"
+  "opt:%{pkg_name_llvm_libunwind}:%{_libdir}/libunwind.so.1"
+  "opt:%{pkg_name_llvm_libunwind}:%{_libdir}/libunwind.so.1.0"
+  "opt:%{pkg_name_llvm_libunwind}-devel:%{_includedir}/llvm-libunwind/__libunwind_config.h"
+  "opt:%{pkg_name_llvm_libunwind}-devel:%{_includedir}/llvm-libunwind/libunwind.h"
+  "opt:%{pkg_name_llvm_libunwind}-devel:%{_includedir}/llvm-libunwind/libunwind.modulemap"
+  "opt:%{pkg_name_llvm_libunwind}-devel:%{_includedir}/llvm-libunwind/mach-o/compact_unwind_encoding.h"
+  "opt:%{pkg_name_llvm_libunwind}-devel:%{_includedir}/llvm-libunwind/unwind.h"
+  "opt:%{pkg_name_llvm_libunwind}-devel:%{_includedir}/llvm-libunwind/unwind_arm_ehabi.h"
+  "opt:%{pkg_name_llvm_libunwind}-devel:%{_includedir}/llvm-libunwind/unwind_itanium.h"
+  "opt:%{pkg_name_llvm_libunwind}-devel:%{_libdir}/llvm-unwind/libunwind.so"
+  "opt:%{pkg_name_llvm_libunwind}-static:%{_libdir}/libunwind.a"
+  "opt:%{pkg_name_bolt}:%{install_bindir}/llvm-bolt"
+  "opt:%{pkg_name_bolt}:%{_bindir}/llvm-bolt-%{maj_ver}"
+  "opt:%{pkg_name_bolt}:%{_bindir}/llvm-bolt"
+  "opt:%{pkg_name_bolt}:%{install_bindir}/llvm-boltdiff"
+  "opt:%{pkg_name_bolt}:%{_bindir}/llvm-boltdiff-%{maj_ver}"
+  "opt:%{pkg_name_bolt}:%{_bindir}/llvm-boltdiff"
+  "opt:%{pkg_name_bolt}:%{install_bindir}/llvm-bolt-binary-analysis"
+  "opt:%{pkg_name_bolt}:%{_bindir}/llvm-bolt-binary-analysis-%{maj_ver}"
+  "opt:%{pkg_name_bolt}:%{_bindir}/llvm-bolt-binary-analysis"
+  "opt:%{pkg_name_bolt}:%{install_bindir}/llvm-bolt-heatmap"
+  "opt:%{pkg_name_bolt}:%{_bindir}/llvm-bolt-heatmap-%{maj_ver}"
+  "opt:%{pkg_name_bolt}:%{_bindir}/llvm-bolt-heatmap"
+  "opt:%{pkg_name_bolt}:%{install_bindir}/merge-fdata"
+  "opt:%{pkg_name_bolt}:%{_bindir}/merge-fdata-%{maj_ver}"
+  "opt:%{pkg_name_bolt}:%{_bindir}/merge-fdata"
+  "opt:%{pkg_name_bolt}:%{install_bindir}/perf2bolt"
+  "opt:%{pkg_name_bolt}:%{_bindir}/perf2bolt-%{maj_ver}"
+  "opt:%{pkg_name_bolt}:%{_bindir}/perf2bolt"
+  "opt:%{pkg_name_bolt}:%{install_libdir}/libbolt_rt_hugify.a"
+  "opt:%{pkg_name_bolt}:%{_libdir}/libbolt_rt_hugify.a"
+  "opt:%{pkg_name_bolt}:%{install_libdir}/libbolt_rt_instr.a"
+  "opt:%{pkg_name_bolt}:%{_libdir}/libbolt_rt_instr.a"
+  "opt:%{pkg_name_polly}:%{install_libdir}/LLVMPolly.so"
+  "opt:%{pkg_name_polly}:%{_libdir}/LLVMPolly.so"
+  "opt:%{pkg_name_polly}:%{install_libdir}/libPolly.so.*"
+  "opt:%{pkg_name_polly}:%{_libdir}/libPolly.so.*"
+  "opt:%{pkg_name_polly}:%{install_libdir}/libPollyISL.so"
+  "opt:%{pkg_name_polly}:%{_libdir}/libPollyISL.so"
+  "opt:%{pkg_name_polly}:%{_mandir}/man1/polly-%{maj_ver}.1*"
+  "opt:%{pkg_name_polly}:%{_mandir}/man1/polly.1*"
+  "opt:%{pkg_name_polly}-devel:%{install_libdir}/libPolly.so"
+  "opt:%{pkg_name_polly}-devel:%{_libdir}/libPolly.so"
+  "opt:%{pkg_name_polly}-devel:%{install_includedir}/polly"
+  "opt:%{pkg_name_polly}-devel:%{_includedir}/polly"
+  "opt:%{pkg_name_polly}-devel:%{install_libdir}/cmake/polly"
+  "opt:%{pkg_name_polly}-devel:%{_libdir}/cmake/polly"
+)
+%oreon_autosplit "${oreon_split_args[@]}"
+
 %check
 # TODO(kkleine): Instead of deleting test files we should mark them as expected
 # to fail. See https://llvm.org/docs/CommandGuide/lit.html#cmdoption-lit-xfail
@@ -3117,16 +4120,10 @@ fi
 
 #region LLVM lit files
 %if %{with python_lit}
-%files -n python%{python3_pkgversion}-lit
+%oreon_files -n python%{python3_pkgversion}-lit
 %license llvm/utils/lit/LICENSE.TXT
 %doc llvm/utils/lit/README.rst
-%{python3_sitelib}/lit/
-%{python3_sitelib}/lit-*-info/
-%{_bindir}/lit
 %endif
-#endregion LLVM lit files
-
-#region LLVM files
 
 %files -n %{pkg_name_llvm}-filesystem
 %dir %{install_prefix}
@@ -3137,338 +4134,75 @@ fi
 %dir %{install_libexecdir}
 %dir %{install_datadir}
 
-%files -n %{pkg_name_llvm}
+%oreon_files -n %{pkg_name_llvm}
 %license llvm/LICENSE.TXT
-
-%{expand_bins %{expand:
-    dsymutil
-    FileCheck
-    llc
-    lli
-    llubi
-    llvm-addr2line
-    llvm-ar
-    llvm-as
-    llvm-bcanalyzer
-    llvm-bitcode-strip
-    llvm-c-test
-    llvm-cas
-    llvm-cat
-    llvm-cfi-verify
-    llvm-cgdata
-    llvm-cov
-    llvm-ctxprof-util
-    llvm-cvtres
-    llvm-cxxdump
-    llvm-cxxfilt
-    llvm-cxxmap
-    llvm-debuginfo-analyzer
-    llvm-debuginfod
-    llvm-debuginfod-find
-    llvm-diff
-    llvm-dis
-    llvm-dlltool
-    llvm-dwarfdump
-    llvm-dwarfutil
-    llvm-dwp
-    llvm-exegesis
-    llvm-extract
-    llvm-extract-bundle-entry
-    llvm-gpu-loader
-    llvm-gsymutil
-    llvm-ifs
-    llvm-install-name-tool
-    llvm-ir2vec
-    llvm-jitlink
-    llvm-jitlink-executor
-    llvm-lib
-    llvm-libtool-darwin
-    llvm-link
-    llvm-lipo
-    llvm-lto
-    llvm-lto2
-    llvm-mc
-    llvm-mca
-    llvm-ml
-    llvm-ml64
-    llvm-modextract
-    llvm-mt
-    llvm-nm
-    llvm-objcopy
-    llvm-objdump
-    llvm-offload-wrapper
-    llvm-offload-binary
-    llvm-opt-report
-    llvm-otool
-    llvm-pdbutil
-    llvm-PerfectShuffle
-    llvm-profdata
-    llvm-profgen
-    llvm-ranlib
-    llvm-rc
-    llvm-readelf
-    llvm-readobj
-    llvm-readtapi
-    llvm-reduce
-    llvm-remarkutil
-    llvm-rtdyld
-    llvm-size
-    llvm-split
-    llvm-stress
-    llvm-strings
-    llvm-strip
-    llvm-symbolizer
-    llvm-tblgen
-    llvm-tli-checker
-    llvm-undname
-    llvm-windres
-    llvm-xray
-    reduce-chunk-list
-    obj2yaml
-    opt
-    sancov
-    sanstats
-    split-file
-    UnicodeNameMappingGenerator
-    verify-uselistorder
-    yaml2obj
-}}
-
 %if %{maj_ver} < 24
-%{expand_bins %{expand:
-    llvm-sim
-}}
 %else
-%{expand_bins %{expand:
-    llvm-calc-occupancy
-}}
 %endif
-
-%{expand_mans %{expand:
-    clang-tblgen
-    dsymutil
-    FileCheck
-    lit
-    llc
-    lldb-tblgen
-    lli
-    llubi
-    llvm-addr2line
-    llvm-ar
-    llvm-as
-    llvm-bcanalyzer
-    llvm-cgdata
-    llvm-cov
-    llvm-cxxfilt
-    llvm-cxxmap
-    llvm-debuginfo-analyzer
-    llvm-diff
-    llvm-dis
-    llvm-dwarfdump
-    llvm-dwarfutil
-    llvm-exegesis
-    llvm-extract
-    llvm-extract-bundle-entry
-    llvm-ifs
-    llvm-install-name-tool
-    llvm-ir2vec
-    llvm-lib
-    llvm-libtool-darwin
-    llvm-link
-    llvm-lipo
-    llvm-locstats
-    llvm-mc
-    llvm-mca
-    llvm-nm
-    llvm-objcopy
-    llvm-objdump
-    llvm-offload-binary
-    llvm-opt-report
-    llvm-otool
-    llvm-pdbutil
-    llvm-profdata
-    llvm-profgen
-    llvm-ranlib
-    llvm-readelf
-    llvm-readobj
-    llvm-reduce
-    llvm-remarkutil
-    llvm-size
-    llvm-stress
-    llvm-strings
-    llvm-strip
-    llvm-symbolizer
-    llvm-tblgen
-    llvm-tli-checker
-    mlir-tblgen
-    opt
-    tblgen
-}}
-
 %if %{maj_ver} >= 24
-%{expand_mans %{expand:
-  llvm-calc-occupancy
-  llvm-gsymutil
-}}
 %endif
 
-%expand_datas opt-viewer
-
-%files -n %{pkg_name_llvm}-libs
+%oreon_files -n %{pkg_name_llvm}-libs
 %license llvm/LICENSE.TXT
-%{expand_libs %{expand:
-    libLLVM-%{maj_ver}%{?llvm_snapshot_version_suffix}.so
-    libLLVM.so.%{maj_ver}.%{min_ver}%{?llvm_snapshot_version_suffix}
-    libLTO.so*
-    libRemarks.so*
-}}
-%expand_libs LLVMgold.so
 %if %{without compat_build}
-%{_libdir}/bfd-plugins/LLVMgold.so
 %endif
-
 %if %{with compat_build}
-%config(noreplace) %{_sysconfdir}/ld.so.conf.d/%{pkg_name_llvm}-%{_arch}.conf
 %endif
 %if %{with bundle_compat_lib}
-%{_libdir}/libLLVM.so.%{compat_maj_ver}*
 %endif
 
-%files -n %{pkg_name_llvm}-devel
+%oreon_files -n %{pkg_name_llvm}-devel
 %license llvm/LICENSE.TXT
-
-%{install_bindir}/llvm-config
 %ghost %{_bindir}/llvm-config-%{maj_ver}
 %if %{without compat_build}
 %ghost %{_bindir}/llvm-config
 %endif
 
-%expand_mans llvm-config
-%expand_includes llvm llvm-c
-%{expand_libs %{expand:
-    libLLVM.so
-    cmake/llvm
-}}
-
-%files -n %{pkg_name_llvm}-doc
+%oreon_files -n %{pkg_name_llvm}-doc
 %license llvm/LICENSE.TXT
-%doc %{_pkgdocdir}/html/index.html
 
-%files -n %{pkg_name_llvm}-static
+%oreon_files -n %{pkg_name_llvm}-static
 %license llvm/LICENSE.TXT
-%expand_libs libLLVM*.a
-%exclude %{install_libdir}/libLLVMTestingSupport.a
-%exclude %{install_libdir}/libLLVMTestingAnnotations.a
 %if %{without compat_build}
-%exclude %{_libdir}/libLLVMTestingSupport.a
-%exclude %{_libdir}/libLLVMTestingAnnotations.a
 %endif
 
-%files -n %{pkg_name_llvm}-cmake-utils
+%oreon_files -n %{pkg_name_llvm}-cmake-utils
 %license llvm/LICENSE.TXT
-%expand_datas llvm-cmake
 
-%files -n %{pkg_name_llvm}-test
+%oreon_files -n %{pkg_name_llvm}-test
 %license llvm/LICENSE.TXT
-%{expand_bins %{expand:
-    not
-    count
-    yaml-bench
-    lli-child-target
-    llvm-isel-fuzzer
-    llvm-opt-fuzzer
-    llvm-test-mustache-spec
-}}
-%{expand_mans %{expand:
-    llvm-test-mustache-spec
-}}
 
-%files -n %{pkg_name_llvm}-googletest
+%oreon_files -n %{pkg_name_llvm}-googletest
 %license llvm/LICENSE.TXT
-%{expand_libs %{expand:
-    libLLVMTestingSupport.a
-    libLLVMTestingAnnotations.a
-    libllvm_gtest.a
-    libllvm_gtest_main.a
-}}
-%expand_includes llvm-gtest llvm-gmock
-
 %if %{with snapshot_build}
-%files -n %{pkg_name_llvm}-build-stats
-%{_datadir}/.ninja_log
+
+%oreon_files -n %{pkg_name_llvm}-build-stats
 %endif
 
-#endregion LLVM files
-
-#region CLANG files
-
-%files -n %{pkg_name_clang}
+%oreon_files -n %{pkg_name_clang}
 %license clang/LICENSE.TXT
 %if %{without compat_build}
-%{_bindir}/cc
 %endif
-%{expand_bins %{expand:
-    clang
-    clang++
-    clang-cl
-    clang-cpp
-    clang-scan-deps
-}}
 %if %{maj_ver} >= 24
-%{expand_bins %{expand:
-    clang-dxc
-}}
 %endif
-%{install_bindir}/clang-%{maj_ver}
-
-%{expand_mans clang clang++}
-
 %if 0%{with pgo}
-%{expand_datas %{expand: llvm-pgo.profdata }}
 %endif
 
-
-%files -n %{pkg_name_clang}-libs
+%oreon_files -n %{pkg_name_clang}-libs
 %license clang/LICENSE.TXT
-%{_prefix}/lib/clang/%{maj_ver}/include/*
-# Part of compiler-rt:
-%exclude %{_prefix}/lib/clang/%{maj_ver}/include/fuzzer
-%exclude %{_prefix}/lib/clang/%{maj_ver}/include/orc
-%exclude %{_prefix}/lib/clang/%{maj_ver}/include/profile
-%exclude %{_prefix}/lib/clang/%{maj_ver}/include/sanitizer
-%exclude %{_prefix}/lib/clang/%{maj_ver}/include/xray
-# Part of libomp-devel:
-%exclude %{_prefix}/lib/clang/%{maj_ver}/include/omp*.h
-
-%expand_libs libclang.so.%{maj_ver}*
-%expand_libs libclang-cpp.so.%{maj_ver}*
 %if %{with bundle_compat_lib}
-%{_libdir}/libclang.so.%{compat_maj_ver}*
-%{_libdir}/libclang-cpp.so.%{compat_maj_ver}*
 %endif
-
-%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-clang.cfg
-%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-clang++.cfg
 %ifarch x86_64
-%{_sysconfdir}/%{pkg_name_clang}/i386-redhat-linux-gnu-clang.cfg
-%{_sysconfdir}/%{pkg_name_clang}/i386-redhat-linux-gnu-clang++.cfg
 %endif
 
-%files -n %{pkg_name_clang}-devel
+%oreon_files -n %{pkg_name_clang}-devel
 %license clang/LICENSE.TXT
-%{expand_libs %{expand:
-    cmake/clang
-    libclang-cpp.so
-    libclang.so
-}}
-%expand_includes clang clang-c
-%expand_bins clang-tblgen
 %dir %{install_datadir}/clang/
 %if %{without compat_build}
 %dir %{_datadir}/clang
 %endif
 
-%files -n %{pkg_name_clang}-resource-filesystem
+%oreon_files -n %{pkg_name_clang}-resource-filesystem
 %license clang/LICENSE.TXT
 %dir %{_prefix}/lib/clang/
 %dir %{_prefix}/lib/clang/%{maj_ver}/
@@ -3476,476 +4210,150 @@ fi
 %dir %{_prefix}/lib/clang/%{maj_ver}/include/
 %dir %{_prefix}/lib/clang/%{maj_ver}/lib/
 %dir %{_prefix}/lib/clang/%{maj_ver}/share/
-%{_rpmmacrodir}/macros.%{pkg_name_clang}
 
-%files -n %{pkg_name_clang}-analyzer
+%oreon_files -n %{pkg_name_clang}-analyzer
 %license clang/LICENSE.TXT
-%{expand_bins %{expand:
-    scan-view
-    scan-build
-    analyze-build
-    intercept-build
-}}
-%{expand_libexecs %{expand:
-    ccc-analyzer
-    c++-analyzer
-    analyze-c++
-    analyze-cc
-    intercept-c++
-    intercept-cc
-}}
-%expand_datas scan-view scan-build
-%expand_mans scan-build
 %if %{without compat_build}
-%expand_bins scan-build-py
-%{python3_sitelib}/libear
-%{python3_sitelib}/libscanbuild
 %endif
 
-%files -n %{pkg_name_clang}-tools-extra
+%oreon_files -n %{pkg_name_clang}-tools-extra
 %license clang-tools-extra/LICENSE.TXT
-%{expand_bins %{expand:
-    amdgpu-arch
-    clang-apply-replacements
-    clang-change-namespace
-    clang-check
-    clang-doc
-    clang-extdef-mapping
-    clang-format
-    clang-include-cleaner
-    clang-include-fixer
-    clang-installapi
-    clang-move
-    clang-offload-bundler
-    clang-offload-packager
-    clang-linker-wrapper
-    clang-nvlink-wrapper
-    clang-query
-    clang-refactor
-    clang-reorder-fields
-    clang-repl
-    clang-ssaf-analyzer
-    clang-ssaf-format
-    clang-ssaf-linker
-    clang-sycl-linker
-    clang-tidy
-    clangd
-    diagtool
-    hmaptool
-    nvptx-arch
-    pp-trace
-    c-index-test
-    find-all-symbols
-    modularize
-    clang-format-diff
-    run-clang-tidy
-    offload-arch
-}}
-
 %if %{maj_ver} >= 24
-%{expand_bins %{expand:
-    clang-ssaf-src-edit-merge
-}}
 %endif
-
 %if %{without compat_build}
-%{_emacs_sitestartdir}/clang-format.el
-%{_emacs_sitestartdir}/clang-include-fixer.el
 %endif
-%expand_mans diagtool extraclangtools
-%{expand_datas %{expand:
-    clang/clang-format.py*
-    clang/clang-format-diff.py*
-    clang/clang-include-fixer.py*
-    clang/clang-tidy-diff.py*
-    clang/run-find-all-symbols.py*
-    clang-doc/*
-}}
 
-%files -n %{pkg_name_clang}-tools-extra-devel
+%oreon_files -n %{pkg_name_clang}-tools-extra-devel
 %license clang-tools-extra/LICENSE.TXT
-%expand_includes clang-tidy
 
-%files -n git-clang-format%{pkg_suffix}
+%oreon_files -n git-clang-format%{pkg_suffix}
 %license clang/LICENSE.TXT
-%expand_bins git-clang-format
 
-%files -n python%{python3_pkgversion}-%{pkg_name_clang}
+%oreon_files -n python%{python3_pkgversion}-%{pkg_name_clang}
 %license clang/LICENSE.TXT
-%{install_pythondir}/clang/
-#endregion CLANG files
 
-#region COMPILER-RT files
-
-%files -n %{pkg_name_compiler_rt}
+%oreon_files -n %{pkg_name_compiler_rt}
 %license compiler-rt/LICENSE.TXT
 %ifarch x86_64 aarch64 riscv64
-%{_prefix}/lib/clang/%{maj_ver}/bin/hwasan_symbolize
 %endif
-%{_prefix}/lib/clang/%{maj_ver}/include/fuzzer
-%{_prefix}/lib/clang/%{maj_ver}/include/orc
-%{_prefix}/lib/clang/%{maj_ver}/include/profile
-%{_prefix}/lib/clang/%{maj_ver}/include/sanitizer
-%{_prefix}/lib/clang/%{maj_ver}/include/xray
-
-%{_prefix}/lib/clang/%{maj_ver}/share/*.txt
-
-# Files that appear on all targets
-%{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/libclang_rt.*
-%{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/clang_rt.crtbegin.o
-%{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/clang_rt.crtend.o
-
 %ifnarch %{ix86} riscv64
-%{_prefix}/lib/clang/%{maj_ver}/lib/%{compiler_rt_triple}/liborc_rt.a
 %endif
-
-# Additional symlink if two triples are in use.
 %if "%{llvm_triple}" != "%{compiler_rt_triple}"
-%{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}
 %endif
 
-#endregion COMPILER-RT files
-
-#region OPENMP files
-
-%files -n %{pkg_name_libomp}
+%oreon_files -n %{pkg_name_libomp}
 %license openmp/LICENSE.TXT
-%{expand_libs %{expand:
-    libomp.so
-    libompd.so
-    libarcher.so
-}}
 %if %{with offload}
-%expand_libs libomptarget.so.*
-%expand_libs libLLVMOffload.so.*
 %if %{maj_ver} >= 24
-%expand_libs libLLVMOffloadKernel.so.*
 %endif
 %endif
 
-%files -n %{pkg_name_libomp}-devel
+%oreon_files -n %{pkg_name_libomp}-devel
 %license openmp/LICENSE.TXT
-%{_prefix}/lib/clang/%{maj_ver}/include/omp.h
-%{_prefix}/lib/clang/%{maj_ver}/include/ompx.h
-%{_prefix}/lib/clang/%{maj_ver}/include/omp-tools.h
-%{_prefix}/lib/clang/%{maj_ver}/include/ompt.h
-%{_prefix}/lib/clang/%{maj_ver}/include/ompt-multiplex.h
-%expand_libs cmake/openmp
 %if %{with offload}
-%expand_libs libomptarget.so
-%expand_libs libLLVMOffload.so
 %if %{maj_ver} >= 24
-%expand_libs LLVMOffloadKernelPerThreadDefaultStream.o
+%endif
 %endif
 
-%{expand_libs %{expand:
-    amdgcn-amd-amdhsa/libompdevice.a
-    amdgcn-amd-amdhsa/libomptarget-amdgpu.bc
-    nvptx64-nvidia-cuda/libompdevice.a
-    nvptx64-nvidia-cuda/libomptarget-nvptx.bc
-}}
-
-%expand_includes offload
-%endif
-#endregion OPENMP files
-
-#region LLD files
-
-%files -n %{pkg_name_lld}
+%oreon_files -n %{pkg_name_lld}
 %license lld/LICENSE.TXT
 %ghost %{_bindir}/ld
-%{expand_bins %{expand:
-    lld
-    lld-link
-    ld.lld
-    ld64.lld
-    wasm-ld
-}}
-%expand_mans ld.lld
 
-%files -n %{pkg_name_lld}-devel
+%oreon_files -n %{pkg_name_lld}-devel
 %license lld/LICENSE.TXT
-%expand_includes lld
-%{expand_libs %{expand:
-    liblldCOFF.so
-    liblldCommon.so
-    liblldELF.so
-    liblldMachO.so
-    liblldMinGW.so
-    liblldWasm.so
-    cmake/lld
-}}
 
-%files -n %{pkg_name_lld}-libs
+%oreon_files -n %{pkg_name_lld}-libs
 %license lld/LICENSE.TXT
-%{expand_libs %{expand:
-    liblldCOFF.so.*
-    liblldCommon.so.*
-    liblldELF.so.*
-    liblldMachO.so.*
-    liblldMinGW.so.*
-    liblldWasm.so.*
-}}
-
-#endregion LLD files
-
-#region Toolset files
-#endregion Toolset files
-
-#region LLDB files
 %if %{with lldb}
-%files -n %{pkg_name_lldb}
+
+%oreon_files -n %{pkg_name_lldb}
 %license lldb/LICENSE.TXT
-%{expand_bins %{expand:
-    lldb
-    lldb-argdumper
-    lldb-dap
-    lldb-instr
-    lldb-mcp
-    lldb-server
-}}
-# Usually, *.so symlinks are kept in devel subpackages. However, the python
-# bindings depend on this symlink at runtime.
-%{expand_libs %{expand:
-    liblldb*.so
-    liblldb.so.*
-    liblldbIntelFeatures.so.*
-}}
-%expand_mans lldb-server lldb
 %if %{with bundle_compat_lib}
-%{_libdir}/liblldb.so.%{compat_maj_ver}*
 %endif
 
-%files -n %{pkg_name_lldb}-devel
-%expand_includes lldb
-%{expand_bins %{expand:
-    lldb-tblgen
-    yaml2macho-core
-}}
-
+%oreon_files -n %{pkg_name_lldb}-devel
 %if %{without compat_build}
-%files -n python%{python3_pkgversion}-lldb
-%{python3_sitearch}/lldb
+
+%oreon_files -n python%{python3_pkgversion}-lldb
 %endif
 %endif
-#endregion LLDB files
-
-
-#region MLIR files
 %if %{with mlir}
-%files -n %{pkg_name_mlir}
+
+%oreon_files -n %{pkg_name_mlir}
 %license LICENSE.TXT
-%{expand_libs %{expand:
-    libMLIR*.so.%{maj_ver}*
-}}
 %if "%{mlir_jit}" == "ON"
-%{expand_libs %{expand:
-    libmlir_apfloat_wrappers.so.%{maj_ver}*
-    libmlir_arm_runner_utils.so.%{maj_ver}*
-    libmlir_arm_sme_abi_stubs.so.%{maj_ver}*
-    libmlir_async_runtime.so.%{maj_ver}*
-    libmlir_c_runner_utils.so.%{maj_ver}*
-    libmlir_float16_utils.so.%{maj_ver}*
-    libmlir_runner_utils.so.%{maj_ver}*
-}}
 %endif
 
-%files -n %{pkg_name_mlir}-static
-%expand_libs libMLIR*.a
+%oreon_files -n %{pkg_name_mlir}-static
 
-%files -n %{pkg_name_mlir}-devel
-%{expand_bins %{expand:
-    mlir-irdl-to-cpp
-    mlir-linalg-ods-yaml-gen
-    mlir-lsp-server
-    mlir-opt
-    mlir-pdll
-    mlir-pdll-lsp-server
-    mlir-query
-    mlir-reduce
-    mlir-rewrite
-    mlir-src-sharder
-    mlir-tblgen
-    mlir-translate
-    tblgen-lsp-server
-    tblgen-to-irdl
-}}
+%oreon_files -n %{pkg_name_mlir}-devel
 %if "%{mlir_jit}" == "ON"
-%{expand_bins %{expand:
-    mlir-runner
-}}
 %endif
-%expand_includes mlir mlir-c
-%{expand_libs %{expand:
-    cmake/mlir
-    libMLIR*.so
-}}
 %if "%{mlir_jit}" == "ON"
-%{expand_libs %{expand:
-    libmlir_apfloat_wrappers.so
-    libmlir_arm_runner_utils.so
-    libmlir_arm_sme_abi_stubs.so
-    libmlir_async_runtime.so
-    libmlir_c_runner_utils.so
-    libmlir_float16_utils.so
-    libmlir_runner_utils.so
-}}
 %endif
-
 %if %{with mlir_python}
-%files -n python%{python3_pkgversion}-%{pkg_name_mlir}
-%{python3_sitearch}/mlir/
-%endif
-%endif
-#endregion MLIR files
 
-#region flang files
+%oreon_files -n python%{python3_pkgversion}-%{pkg_name_mlir}
+%endif
+%endif
 %if %{with flang}
-%files -n %{pkg_name_flang}
+
+%oreon_files -n %{pkg_name_flang}
 %license flang/LICENSE.TXT
-%{expand_mans flang}
-%{expand_bins %{expand:
-    tco
-    bbc
-    fir-opt
-    fir-lsp-server
-    flang
-    flang-new
-}}
-%{install_bindir}/flang-%{maj_ver}
-
-%{_prefix}/lib/clang/%{maj_ver}/finclude/flang/%{llvm_triple}/*.mod
-%{_prefix}/lib/clang/%{maj_ver}/finclude/flang/%{llvm_triple}/omp_lib.h
-
-%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-flang.cfg
 %ifarch x86_64
-%{_sysconfdir}/%{pkg_name_clang}/i386-redhat-linux-gnu-flang.cfg
 %endif
 
-%{_prefix}/lib/clang/%{maj_ver}/include/ISO_Fortran_binding.h
-
-%files -n %{pkg_name_flang}-runtime
-%{_libdir}/libflang_rt.runtime.a
-%{_libdir}/libflang_rt.runtime.so
-
+%oreon_files -n %{pkg_name_flang}-runtime
 %endif
-#region flang files
-
-#region libclc files
 %if %{with libclc}
-%files -n %{pkg_name_libclc}
-%license libclc/LICENSE.TXT
-%doc libclc/README.md libclc/CREDITS.TXT
-%{_prefix}/lib/clang/%{maj_ver}/lib/amdgcn-amd-amdhsa-llvm/libclc.bc
-%{_prefix}/lib/clang/%{maj_ver}/lib/amdgcn-amd-amdhsa-llvm/libclc.a
-%{_prefix}/lib/clang/%{maj_ver}/lib/nvptx64-nvidia-cuda/libclc.bc
-%{_prefix}/lib/clang/%{maj_ver}/lib/nvptx64-nvidia-cuda/libclc.a
 
-%files -n %{pkg_name_libclc}-spirv
+%oreon_files -n %{pkg_name_libclc}
 %license libclc/LICENSE.TXT
 %doc libclc/README.md libclc/CREDITS.TXT
-%{_prefix}/lib/clang/%{maj_ver}/lib/spirv32-unknown-unknown/libclc.spv
-%{_prefix}/lib/clang/%{maj_ver}/lib/spirv32-unknown-unknown/libclc.a
-%{_prefix}/lib/clang/%{maj_ver}/lib/spirv64-unknown-unknown/libclc.spv
-%{_prefix}/lib/clang/%{maj_ver}/lib/spirv64-unknown-unknown/libclc.a
+
+%oreon_files -n %{pkg_name_libclc}-spirv
+%license libclc/LICENSE.TXT
+%doc libclc/README.md libclc/CREDITS.TXT
 %endif
-#endregion libclc files
-
-#region libcxx files
 %if %{with libcxx}
 
-%files -n %{pkg_name_libcxx}
+%oreon_files -n %{pkg_name_libcxx}
 %license libcxx/LICENSE.TXT
 %doc libcxx/CREDITS.TXT libcxx/TODO.TXT
-%{_libdir}/libc++.so.*
 
-%files -n %{pkg_name_libcxx}-devel
-%{_includedir}/c++/
-%exclude %{_includedir}/c++/v1/cxxabi.h
-%exclude %{_includedir}/c++/v1/__cxxabi_config.h
-%{_libdir}/libc++.so
-%{_libdir}/libc++.modules.json
-%{_datadir}/libc++/v1/*
+%oreon_files -n %{pkg_name_libcxx}-devel
 
-%files -n %{pkg_name_libcxx}-static
+%oreon_files -n %{pkg_name_libcxx}-static
 %license libcxx/LICENSE.TXT
-%{_libdir}/libc++.a
-%{_libdir}/libc++experimental.a
 
-%files -n %{pkg_name_libcxxabi}
+%oreon_files -n %{pkg_name_libcxxabi}
 %license libcxxabi/LICENSE.TXT
 %doc libcxxabi/CREDITS.TXT
-%{_libdir}/libc++abi.so.*
 
-%files -n %{pkg_name_libcxxabi}-devel
-%{_includedir}/c++/v1/cxxabi.h
-%{_includedir}/c++/v1/__cxxabi_config.h
-%{_libdir}/libc++abi.so
+%oreon_files -n %{pkg_name_libcxxabi}-devel
 
-%files -n %{pkg_name_libcxxabi}-static
-%{_libdir}/libc++abi.a
+%oreon_files -n %{pkg_name_libcxxabi}-static
 
-%files -n %{pkg_name_llvm_libunwind}
+%oreon_files -n %{pkg_name_llvm_libunwind}
 %license libunwind/LICENSE.TXT
-%{_libdir}/libunwind.so.1
-%{_libdir}/libunwind.so.1.0
 
-%files -n %{pkg_name_llvm_libunwind}-devel
-%{_includedir}/llvm-libunwind/__libunwind_config.h
-%{_includedir}/llvm-libunwind/libunwind.h
-%{_includedir}/llvm-libunwind/libunwind.modulemap
-%{_includedir}/llvm-libunwind/mach-o/compact_unwind_encoding.h
-%{_includedir}/llvm-libunwind/unwind.h
-%{_includedir}/llvm-libunwind/unwind_arm_ehabi.h
-%{_includedir}/llvm-libunwind/unwind_itanium.h
+%oreon_files -n %{pkg_name_llvm_libunwind}-devel
 %dir %{_libdir}/llvm-unwind
-%{_libdir}/llvm-unwind/libunwind.so
 
-%files -n %{pkg_name_llvm_libunwind}-static
-%{_libdir}/libunwind.a
+%oreon_files -n %{pkg_name_llvm_libunwind}-static
 %endif
-#endregion libcxx files
-
-#region BOLT files
 %if %{with build_bolt}
-%files -n %{pkg_name_bolt}
+
+%oreon_files -n %{pkg_name_bolt}
 %license bolt/LICENSE.TXT
-%{expand_bins %{expand:
-    llvm-bolt
-    llvm-boltdiff
-    llvm-bolt-binary-analysis
-    llvm-bolt-heatmap
-    merge-fdata
-    perf2bolt
-}}
-
-%{expand_libs %{expand:
-    libbolt_rt_hugify.a
-    libbolt_rt_instr.a
-}}
 %endif
-#endregion BOLT files
-
-#region polly files
 %if %{with polly}
-%files -n %{pkg_name_polly}
+
+%oreon_files -n %{pkg_name_polly}
 %license polly/LICENSE.TXT
-%{expand_libs %{expand:
-  LLVMPolly.so
-  libPolly.so.*
-  libPollyISL.so
-}}
-%expand_mans polly
 
-%files -n %{pkg_name_polly}-devel
-%expand_libs libPolly.so
-%expand_includes polly
-%expand_libs cmake/polly
-
+%oreon_files -n %{pkg_name_polly}-devel
 %endif
-#endregion polly files
-
-#endregion files
 
 
 %changelog
