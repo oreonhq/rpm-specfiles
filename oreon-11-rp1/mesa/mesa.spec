@@ -554,250 +554,86 @@ rm -vf %{buildroot}%{_libdir}/dri/apple_dri.so
 %endif
 
 ln -s libGLX_mesa.so.0 %{buildroot}%{_libdir}/libGLX_system.so.0
+%oreon_autosplit \
+  nodevel \
+  libGL:%{_libdir}/libGLX_mesa.so.* \
+  libGL:%{_libdir}/libGLX_system.so.* \
+  libGL-devel:%{_includedir}/GL \
+  libGL-devel:%{_libdir}/pkgconfig/dri.pc \
+  libEGL:%{_datadir}/glvnd \
+  libEGL:%{_libdir}/libEGL_mesa.so.* \
+  libEGL-devel:%{_includedir}/EGL \
+  libgbm:%{_libdir}/libgbm.so.* \
+  libgbm-devel:%{_libdir}/libgbm.so \
+  libgbm-devel:%{_includedir}/gbm*.h \
+  libgbm-devel:%{_libdir}/pkgconfig/gbm.pc \
+  opt:libTeflon:%{_libdir}/libteflon.so \
+  opt:libOpenCL:%{_libdir}/libRusticlOpenCL.so.* \
+  opt:libOpenCL:%{_sysconfdir}/OpenCL \
+  opt:libOpenCL-devel:%{_libdir}/libRusticlOpenCL.so \
+  opt:dxil-devel:%{_bindir}/spirv2dxil \
+  opt:dxil-devel:%{_libdir}/libspirv_to_dxil.* \
+  vulkan-drivers:%{_libdir}/libvulkan_* \
+  vulkan-drivers:%{_libdir}/libVkLayer_* \
+  vulkan-drivers:%{_datadir}/vulkan \
+  vulkan-drivers:%{_datadir}/drirc.d/00-lavapipe-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-venus-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-dzn-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-radv-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-nvk-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-anv-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-hasvk-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-hk-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-v3dv-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-turnip-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-panvk-defaults.conf \
+  vulkan-drivers:%{_datadir}/drirc.d/00-pvr-defaults.conf \
+  dri-drivers:%{_libdir}/dri \
+  dri-drivers:%{_libdir}/libgallium-*.so \
+  dri-drivers:%{_libdir}/gbm \
+  dri-drivers:%{_datadir}/drirc.d
 
 %files filesystem
 %doc docs/Mesa-MLAA-License-Clarification-Email.txt
 %dir %{_libdir}/dri
 %dir %{_datadir}/drirc.d
 
-%files libGL
-%{_libdir}/libGLX_mesa.so.0*
-%{_libdir}/libGLX_system.so.0*
-%files libGL-devel
+%oreon_files libGL
+
+%oreon_files libGL-devel
 %dir %{_includedir}/GL
 %dir %{_includedir}/GL/internal
-%{_includedir}/GL/internal/dri_interface.h
-%{_libdir}/pkgconfig/dri.pc
 
-%files libEGL
-%{_datadir}/glvnd/egl_vendor.d/50_mesa.json
-%{_libdir}/libEGL_mesa.so.0*
-%files libEGL-devel
+%oreon_files libEGL
+
+%oreon_files libEGL-devel
 %dir %{_includedir}/EGL
-%{_includedir}/EGL/eglext_angle.h
-%{_includedir}/EGL/eglmesaext.h
 
-%files libgbm
-%{_libdir}/libgbm.so.1
-%{_libdir}/libgbm.so.1.*
-%files libgbm-devel
-%{_libdir}/libgbm.so
-%{_includedir}/gbm.h
-%{_includedir}/gbm_backend_abi.h
-%{_libdir}/pkgconfig/gbm.pc
+%oreon_files libgbm
+
+%oreon_files libgbm-devel
 
 %if 0%{?with_teflon}
-%files libTeflon
-%{_libdir}/libteflon.so
+%oreon_files libTeflon
 %endif
 
 %if 0%{?with_opencl}
-%files libOpenCL
-%{_libdir}/libRusticlOpenCL.so.*
-%{_sysconfdir}/OpenCL/vendors/rusticl.icd
+%oreon_files libOpenCL
 
-%files libOpenCL-devel
-%{_libdir}/libRusticlOpenCL.so
+%oreon_files libOpenCL-devel
 %endif
 
-%files dri-drivers
-%{_datadir}/drirc.d/00-mesa-defaults.conf
-%{_libdir}/libgallium-*.so
-%{_libdir}/gbm/dri_gbm.so
-%{_libdir}/dri/kms_swrast_dri.so
-%{_libdir}/dri/libdril_dri.so
-%{_libdir}/dri/swrast_dri.so
-%{_libdir}/dri/virtio_gpu_dri.so
-%{_datadir}/drirc.d/00-virtio_gpu-defaults.conf
-
-%if 0%{?with_hardware}
-%if 0%{?with_r300}
-%{_libdir}/dri/r300_dri.so
-%{_datadir}/drirc.d/00-r300-defaults.conf
-%endif
-%if 0%{?with_radeonsi}
-%if 0%{?with_r600}
-%{_libdir}/dri/r600_dri.so
-%{_datadir}/drirc.d/00-r600-defaults.conf
-%endif
-%{_libdir}/dri/radeonsi_dri.so
-%{_datadir}/drirc.d/00-radeonsi-defaults.conf
-%endif
-%ifarch %{ix86} x86_64
-%{_libdir}/dri/crocus_dri.so
-%{_datadir}/drirc.d/00-crocus-defaults.conf
-%{_libdir}/dri/iris_dri.so
-%{_datadir}/drirc.d/00-iris-defaults.conf
-%if 0%{?with_i915}
-%{_libdir}/dri/i915_dri.so
-%endif
-%endif
-%ifnarch s390x
-%if 0%{?with_asahi}
-%{_libdir}/dri/apple_dri.so
-%{_libdir}/dri/asahi_dri.so
-%{_datadir}/drirc.d/00-asahi-defaults.conf
-%endif
-%if 0%{?with_d3d12}
-%{_libdir}/dri/d3d12_dri.so
-%{_datadir}/drirc.d/00-d3d12-defaults.conf
-%endif
-%{_libdir}/dri/ingenic-drm_dri.so
-%{_libdir}/dri/imx-drm_dri.so
-%{_libdir}/dri/imx-lcdif_dri.so
-%{_libdir}/dri/kirin_dri.so
-%{_libdir}/dri/komeda_dri.so
-%{_libdir}/dri/mali-dp_dri.so
-%{_libdir}/dri/mcde_dri.so
-%{_libdir}/dri/mxsfb-drm_dri.so
-%{_libdir}/dri/rcar-du_dri.so
-%{_libdir}/dri/stm_dri.so
-%endif
-%if 0%{?with_vc4}
-%{_libdir}/dri/vc4_dri.so
-%endif
-%if 0%{?with_v3d}
-%{_libdir}/dri/v3d_dri.so
-%{_datadir}/drirc.d/00-v3d-defaults.conf
-%endif
-%if 0%{?with_freedreno}
-%{_libdir}/dri/kgsl_dri.so
-%{_libdir}/dri/msm_dri.so
-%{_datadir}/drirc.d/00-msm-defaults.conf
-%endif
-%if 0%{?with_etnaviv}
-%{_libdir}/dri/etnaviv_dri.so
-%endif
-%if 0%{?with_tegra}
-%{_libdir}/dri/tegra_dri.so
-%endif
-%if 0%{?with_lima}
-%{_libdir}/dri/lima_dri.so
-%endif
-%if 0%{?with_panfrost}
-%{_libdir}/dri/panfrost_dri.so
-%{_libdir}/dri/panthor_dri.so
-%{_datadir}/drirc.d/00-panfrost-defaults.conf
-%endif
-%{_libdir}/dri/nouveau_dri.so
-%if 0%{?with_vmware}
-%{_libdir}/dri/vmwgfx_dri.so
-%{_datadir}/drirc.d/00-vmwgfx-defaults.conf
-%endif
-%endif
-%if 0%{?with_kmsro}
-%{_libdir}/dri/armada-drm_dri.so
-%{_libdir}/dri/exynos_dri.so
-%{_libdir}/dri/gm12u320_dri.so
-%{_libdir}/dri/hdlcd_dri.so
-%{_libdir}/dri/hx8357d_dri.so
-%{_libdir}/dri/ili9163_dri.so
-%{_libdir}/dri/ili9225_dri.so
-%{_libdir}/dri/ili9341_dri.so
-%{_libdir}/dri/ili9486_dri.so
-%{_libdir}/dri/imx-dcss_dri.so
-%{_libdir}/dri/mediatek_dri.so
-%{_libdir}/dri/meson_dri.so
-%{_libdir}/dri/mi0283qt_dri.so
-%{_libdir}/dri/panel-mipi-dbi_dri.so
-%{_libdir}/dri/pl111_dri.so
-%{_libdir}/dri/repaper_dri.so
-%{_libdir}/dri/rockchip_dri.so
-%{_libdir}/dri/rzg2l-du_dri.so
-%{_libdir}/dri/ssd130x_dri.so
-%{_libdir}/dri/st7586_dri.so
-%{_libdir}/dri/st7735r_dri.so
-%{_libdir}/dri/sti_dri.so
-%{_libdir}/dri/sun4i-drm_dri.so
-%{_libdir}/dri/udl_dri.so
-%{_libdir}/dri/vkms_dri.so
-%{_libdir}/dri/zynqmp-dpsub_dri.so
-%endif
-%if 0%{?with_vulkan_hw}
-%{_libdir}/dri/zink_dri.so
-%{_datadir}/drirc.d/00-zink-defaults.conf
-%endif
-%if 0%{?with_va}
-%{_libdir}/dri/nouveau_drv_video.so
-%if 0%{?with_r600}
-%{_libdir}/dri/r600_drv_video.so
-%endif
-%if 0%{?with_radeonsi}
-%{_libdir}/dri/radeonsi_drv_video.so
-%endif
-%if 0%{?with_d3d12}
-%{_libdir}/dri/d3d12_drv_video.so
-%endif
-%{_libdir}/dri/virtio_gpu_drv_video.so
-%endif
+%oreon_files dri-drivers
 
 %if 0%{?with_d3d12}
-%files dxil-devel
-%{_bindir}/spirv2dxil
-%{_libdir}/libspirv_to_dxil.a
-%{_libdir}/libspirv_to_dxil.so
+%oreon_files dxil-devel
 %endif
 
-%files vulkan-drivers
+%oreon_files vulkan-drivers
 %if 0%{?with_nvk}
 %license LICENSE.dependencies
 %endif
-%{_libdir}/libvulkan_lvp.so
-%{_datadir}/vulkan/icd.d/lvp_icd.*.json
-%{_datadir}/drirc.d/00-lavapipe-defaults.conf
-%{_libdir}/libVkLayer_MESA_device_select.so
-%{_datadir}/vulkan/implicit_layer.d/VkLayer_MESA_device_select.json
-%if 0%{?with_vulkan_layers_anti_lag}
-%{_libdir}/libVkLayer_MESA_anti_lag.so
-%{_datadir}/vulkan/implicit_layer.d/VkLayer_MESA_anti_lag.json
-%endif
-%if 0%{?with_virtio}
-%{_libdir}/libvulkan_virtio.so
-%{_datadir}/vulkan/icd.d/virtio_icd.*.json
-%{_datadir}/drirc.d/00-venus-defaults.conf
-%endif
-%if 0%{?with_d3d12}
-%{_libdir}/libvulkan_dzn.so
-%{_datadir}/vulkan/icd.d/dzn_icd.*.json
-%{_datadir}/drirc.d/00-dzn-defaults.conf
-%endif
-%if 0%{?with_vulkan_hw}
-%{_libdir}/libvulkan_radeon.so
-%{_datadir}/drirc.d/00-radv-defaults.conf
-%{_datadir}/vulkan/icd.d/radeon_icd.*.json
-%if 0%{?with_nvk}
-%{_libdir}/libvulkan_nouveau.so
-%{_datadir}/vulkan/icd.d/nouveau_icd.*.json
-%{_datadir}/drirc.d/00-nvk-defaults.conf
-%endif
-%ifarch %{ix86} x86_64
-%{_libdir}/libvulkan_intel.so
-%{_datadir}/vulkan/icd.d/intel_icd.*.json
-%{_datadir}/drirc.d/00-anv-defaults.conf
-%{_libdir}/libvulkan_intel_hasvk.so
-%{_datadir}/vulkan/icd.d/intel_hasvk_icd.*.json
-%{_datadir}/drirc.d/00-hasvk-defaults.conf
-%endif
-%ifarch aarch64 x86_64 %{ix86}
-%if 0%{?with_asahi}
-%{_libdir}/libvulkan_asahi.so
-%{_datadir}/vulkan/icd.d/asahi_icd.*.json
-%{_datadir}/drirc.d/00-hk-defaults.conf
-%endif
-%{_libdir}/libvulkan_broadcom.so
-%{_datadir}/vulkan/icd.d/broadcom_icd.*.json
-%{_datadir}/drirc.d/00-v3dv-defaults.conf
-%{_libdir}/libvulkan_freedreno.so
-%{_datadir}/vulkan/icd.d/freedreno_icd.*.json
-%{_datadir}/drirc.d/00-turnip-defaults.conf
-%{_libdir}/libvulkan_panfrost.so
-%{_datadir}/vulkan/icd.d/panfrost_icd.*.json
-%{_datadir}/drirc.d/00-panvk-defaults.conf
-%{_libdir}/libvulkan_powervr_mesa.so
-%{_datadir}/vulkan/icd.d/powervr_mesa_icd.*.json
-%{_datadir}/drirc.d/00-pvr-defaults.conf
-%endif
-%endif
+
 
 %changelog
 %autochangelog
