@@ -120,36 +120,24 @@ install -p -m 644 %{SOURCE1} %{buildroot}%{_includedir}/SDL2/SDL_config.h
 
 mv %{buildroot}%{_includedir}/SDL2/SDL_revision.h %{buildroot}%{_includedir}/SDL2/SDL_revision-%{_arch}.h
 install -p -m 644 %{SOURCE2} %{buildroot}%{_includedir}/SDL2/SDL_revision.h
+%oreon_autosplit \
+  opt:static:%{_libdir}/libSDL2.a \
+  opt:static:%{_libdir}/cmake/SDL2/SDL2-staticTargets*.cmake \
+  devel:%{_bindir}/sdl2-config
 
 %check
 %ctest
 
-%files
+%oreon_files
 %license LICENSE.txt
 %doc README.md BUGS.md COMPATIBILITY.md
-%{_libdir}/libSDL2-2.0.so.*
 
-%files devel
-%{_bindir}/sdl2-config
-%{_datadir}/aclocal/sdl2.m4
-%{_includedir}/SDL2/
-%dir %{_libdir}/cmake/SDL2
-%{_libdir}/cmake/SDL2/sdl2-config*.cmake
-%{_libdir}/cmake/SDL2/SDL2Config*.cmake
-%{_libdir}/cmake/SDL2/SDL2Targets*.cmake
-%{_libdir}/cmake/SDL2/SDL2mainTargets*.cmake
-%{_libdir}/libSDL2-2.0.so
-%{_libdir}/libSDL2.so
-%{_libdir}/pkgconfig/sdl2-compat.pc
-%{_libdir}/libSDL2main.a
-%{_libdir}/libSDL2_test.a
-%{_libdir}/cmake/SDL2/SDL2_testTargets*.cmake
+%oreon_files devel
 
 %if %{with static}
-%files static
-%{_libdir}/libSDL2.a
-%{_libdir}/cmake/SDL2/SDL2-staticTargets*.cmake
+%oreon_files static
 %endif
+
 
 %changelog
 %autochangelog
