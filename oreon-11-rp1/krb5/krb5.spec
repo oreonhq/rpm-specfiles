@@ -522,7 +522,7 @@ done
   config:%{_var}/kerberos/krb5kdc/kdc.conf \
   config:%{_var}/kerberos/krb5kdc/kadm5.acl \
   config:%{_sysconfdir}/krb5.conf \
-  attr(4755,root,root):%{_bindir}/ksu \
+  "attr(4755,root,root):%{_bindir}/ksu" \
   tests:%{_libexecdir}/%{name}-tests-%{_arch} \
   tests:%{_datarootdir}/%{name}-tests/%{_arch} \
   pkinit:%{_libdir}/krb5/plugins/preauth/pkinit.so \
