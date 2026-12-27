@@ -218,7 +218,6 @@ ln -sf /usr/share/awk   %{buildroot}%{_datadir}/gawk
 ln -sf /usr/libexec/awk %{buildroot}%{_libexecdir}/gawk
 
 # Install NLS language files:
-%find_lang %{name}
 
 install -m 0755 -d %{buildroot}%{_docdir}/%{name}/eg/data/
 
@@ -227,39 +226,21 @@ install -m 0644 -p awklib/eg/data/* %{buildroot}%{_docdir}/%{name}/eg/data/
 # === PACKAGING INSTRUCTIONS ==================================================
 
 #%files -f %{name}.lang
-%files
-%{_bindir}/*awk
-%{_bindir}/gawkbug
-%{_libdir}/*awk
-%{_datadir}/*awk
-%{_libexecdir}/*awk
-%{_sysconfdir}/profile.d/gawk.*
+%oreon_autosplit \
+  skip:%{_infodir}/notes.info* \
+  opt:doc:%{_docdir}/%{name}/eg \
+  opt:doc:%{_infodir}/gawk_*
 
-%{_mandir}/man1/*
-%{_mandir}/man3/*
-%{_infodir}/*awk*.info*
-
-#Excluding this file for now to avoid possible naming conflicts with other packages.
-%exclude %{_infodir}/notes.info.gz
-
+%oreon_files
 %doc NEWS README POSIX.STD README_d/README.multibyte
 %license COPYING LICENSE.GPLv2 LICENSE.LGPLv2 LICENSE.BSD
 
-# ---------------
 %files -f %{name}.lang all-langpacks
 # ---------------
 
-%files devel
-%{_includedir}/gawkapi.h
+%oreon_files devel
 
-# ---------------
-
-# NOTE: For some reason, adding all files in one line causes RPM build to fail.
-%files doc
-%doc %{_docdir}/%{name}/eg
-%doc %{_infodir}/gawk_*
-
-# =============================================================================
+%oreon_files doc
 
 
 %changelog
