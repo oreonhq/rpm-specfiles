@@ -85,6 +85,11 @@ install -m 644 src/examples/*.c examples
 install -m 644 doc/examples/*.c examples
 
 cp -R doc/doxygen/html html
+%oreon_autosplit \
+  opt:doc:%{_mandir}/man3/libmicrohttpd.3* \
+  opt:doc:%{_infodir}/libmicrohttpd.info* \
+  opt:doc:%{_infodir}/libmicrohttpd-tutorial.info* \
+  opt:doc:%{_infodir}/libmicrohttpd_performance_data.png*
 
 %post doc
 /sbin/install-info %{_infodir}/libmicrohttpd.info.gz %{_infodir}/dir || :
@@ -96,21 +101,13 @@ if [ $1 = 0 ] ; then
 /sbin/install-info --delete %{_infodir}/libmicrohttpd-tutorial.info.gz %{_infodir}/dir || :
 fi
 
-%files
+%oreon_files
 %doc README NEWS
 %license COPYING
-%{_libdir}/libmicrohttpd.so.*
 
-%files devel
-%{_includedir}/microhttpd.h
-%{_libdir}/libmicrohttpd.so
-%{_libdir}/pkgconfig/libmicrohttpd.pc
+%oreon_files devel
 
-%files doc
-%{_mandir}/man3/libmicrohttpd.3.gz
-%{_infodir}/libmicrohttpd.info.*
-%{_infodir}/libmicrohttpd-tutorial.info.*
-%{_infodir}/libmicrohttpd_performance_data.png.gz
+%oreon_files doc
 %doc AUTHORS README ChangeLog
 %doc examples
 %doc html
