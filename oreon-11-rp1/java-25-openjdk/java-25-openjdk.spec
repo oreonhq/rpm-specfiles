@@ -232,61 +232,46 @@ for f in %{buildroot}%{jvmhome}/bin/*; do
     cmd=$(basename "$f")
     ln -s ../lib/jvm/java-%{javaver}-openjdk/bin/${cmd} %{buildroot}%{_bindir}/${cmd}
 done
+%oreon_autosplit \
+  nodevel \
+  src:%{jvmhome}/lib/src.zip \
+  jmods:%{jvmhome}/jmods \
+  main:%{jvmhome}/lib/libawt_xawt.so \
+  main:%{jvmhome}/lib/libfontmanager.so \
+  main:%{jvmhome}/lib/libjavajpeg.so \
+  main:%{jvmhome}/lib/libjawt.so \
+  main:%{jvmhome}/lib/libjsound.so \
+  main:%{jvmhome}/lib/liblcms.so \
+  main:%{jvmhome}/lib/libsplashscreen.so \
+  headless:%{jvmhome}/bin/java \
+  headless:%{jvmhome}/bin/jfr \
+  headless:%{jvmhome}/bin/jrunscript \
+  headless:%{jvmhome}/bin/keytool \
+  headless:%{jvmhome}/bin/rmiregistry \
+  headless:%{_bindir}/java \
+  headless:%{_bindir}/jfr \
+  headless:%{_bindir}/jrunscript \
+  headless:%{_bindir}/keytool \
+  headless:%{_bindir}/rmiregistry \
+  devel:%{jvmhome}/bin \
+  devel:%{_bindir} \
+  devel:%{jvmhome}/include \
+  headless:%{jvmhome}
 
-%files
-%{jvmhome}/lib/libawt_xawt.so
-%{jvmhome}/lib/libfontmanager.so
-%{jvmhome}/lib/libjavajpeg.so
-%{jvmhome}/lib/libjawt.so
-%{jvmhome}/lib/libjsound.so
-%{jvmhome}/lib/liblcms.so
-%{jvmhome}/lib/libsplashscreen.so
+%oreon_files
 
-%files headless
+%oreon_files headless
 %license LICENSE ASSEMBLY_EXCEPTION
 %dir %{jvmhome}
-%{jvmhome}/[!bij]*
 %dir %{jvmhome}/bin
-%{jvmhome}/bin/java
-%{jvmhome}/bin/jfr
-%{jvmhome}/bin/jrunscript
-%{jvmhome}/bin/keytool
-%{jvmhome}/bin/rmiregistry
-%{_bindir}/java
-%{_bindir}/jfr
-%{_bindir}/jrunscript
-%{_bindir}/keytool
-%{_bindir}/rmiregistry
-%exclude %{jvmhome}/lib/src.zip
-%exclude %{jvmhome}/lib/libawt_xawt.so
-%exclude %{jvmhome}/lib/libfontmanager.so
-%exclude %{jvmhome}/lib/libjavajpeg.so
-%exclude %{jvmhome}/lib/libjawt.so
-%exclude %{jvmhome}/lib/libjsound.so
-%exclude %{jvmhome}/lib/liblcms.so
-%exclude %{jvmhome}/lib/libsplashscreen.so
 
-%files devel
+%oreon_files devel
 %dir %{jvmhome}/bin
-%{jvmhome}/bin/*
-%exclude %{jvmhome}/bin/java
-%exclude %{jvmhome}/bin/jfr
-%exclude %{jvmhome}/bin/jrunscript
-%exclude %{jvmhome}/bin/keytool
-%exclude %{jvmhome}/bin/rmiregistry
-%{_bindir}/*
-%exclude %{_bindir}/java
-%exclude %{_bindir}/jfr
-%exclude %{_bindir}/jrunscript
-%exclude %{_bindir}/keytool
-%exclude %{_bindir}/rmiregistry
-%{jvmhome}/include
 
-%files jmods
-%{jvmhome}/jmods
+%oreon_files jmods
 
-%files src
-%{jvmhome}/lib/src.zip
+%oreon_files src
+
 
 %changelog
 %autochangelog
