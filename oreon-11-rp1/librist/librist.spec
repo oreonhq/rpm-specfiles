@@ -75,30 +75,27 @@ mkdir -p %{buildroot}%{_docdir}/%{name}
 cp -av docs/* %{buildroot}%{_docdir}/%{name}
 
 %if %{with tests}
+%oreon_autosplit \
+  opt:doc:%{_docdir}/%{name}/VSF_TR-06-1.pdf \
+  opt:doc:%{_docdir}/%{name}/VSF_TR-06-2.pdf \
+  opt:doc:%{_docdir}/%{name}/librist_logo.png \
+  opt:doc:%{_docdir}/%{name}/RIST_vs_SRT.png \
+  opt:rist-tools:%{_bindir}/rist*
+
 %check
 %meson_test
 %endif
 
-%files
+%oreon_files
 %doc README.md CONTRIBUTING.md
 %license COPYING
-%{_libdir}/*.so.%{somajor}{,.*}
 
-%files devel
-%{_includedir}/%{name}/
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
-%files doc
+%oreon_files doc
 %license COPYING
-%dir %{_docdir}/%{name}
-%doc %{_docdir}/%{name}/VSF_TR-06-1.pdf
-%doc %{_docdir}/%{name}/VSF_TR-06-2.pdf
-%doc %{_docdir}/%{name}/librist_logo.png
-%doc %{_docdir}/%{name}/RIST_vs_SRT.png
 
-%files -n rist-tools
-%{_bindir}/rist*
+%oreon_files -n rist-tools
 
 %changelog
 %autochangelog
