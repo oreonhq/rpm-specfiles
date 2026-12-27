@@ -133,11 +133,12 @@ chrpath -d %{buildroot}%{_bindir}/%{name}-tool
 chrpath -d %{buildroot}%{_bindir}/%{name}-json
 chrpath -d %{buildroot}%{_bindir}/gnupg-key-manage
 
-%if %{with check}
 %oreon_autosplit \
   devel:%{_bindir}/%{name}-config* \
   devel:%{_bindir}/%{name}-tool \
   devel:%{_infodir}
+
+%if %{with check}
 
 %check
 cd build
