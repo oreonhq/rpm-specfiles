@@ -307,6 +307,16 @@ chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqlite3_rsync
 chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqlite3_analyzer
 
 %if %{with check}
+%oreon_autosplit \
+  libs:%{_libdir}/lib*.so.* \
+  lemon:%{_bindir}/lemon \
+  lemon:%{_datadir}/lemon \
+  debug:%{_bindir}/sqlite3-debug \
+  opt:tcl:%{tcl_sitearch} \
+  opt:tools:%{_bindir}/sqldiff \
+  opt:tools:%{_bindir}/sqlite3_rsync \
+  opt:analyzer:%{_bindir}/sqlite3_analyzer
+
 %check
 # XXX shell tests are broken due to loading system libsqlite3, work around...
 export LD_LIBRARY_PATH=`pwd`/.libs
@@ -318,47 +328,29 @@ make test || (echo "Tests failed, printing full log..." && cat testrunner.log &&
 
 %ldconfig_scriptlets libs
 
-%files
-%{_bindir}/sqlite3
-%{_mandir}/man?/*
+%oreon_files
 
-%files libs
+%oreon_files libs
 %license LICENSE.md
 %doc README.md
-%{_libdir}/*.so.%{version}
-%{_libdir}/*.so.0
 
-%files devel
-%{_includedir}/*.h
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/*.pc
-%if %{with static}
-%{_libdir}/*.a
-%exclude %{_libdir}/*.la
-%endif
+%oreon_files devel
 
 %files doc
 %doc %{name}-doc-%{docver}/*
 
-%files -n lemon
-%{_bindir}/lemon
-%{_datadir}/lemon
+%oreon_files -n lemon
 
-%files debug
-%{_bindir}/sqlite3-debug
+%oreon_files debug
 
 %if %{with tcl}
-%files tcl
-%{tcl_sitearch}/sqlite*
+%oreon_files tcl
 
 %if %{with tools}
-%files tools
-%{_bindir}/sqldiff
-%{_bindir}/sqlite3_rsync
+%oreon_files tools
 %endif
 
-%files analyzer
-%{_bindir}/sqlite3_analyzer
+%oreon_files analyzer
 %endif
 
 
