@@ -31,6 +31,7 @@ BuildRequires:  perl(warnings)
 # Test Suite
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More) >= 0.88
+BuildRequires:  oreon-rpm-macros
 %if %{with perl_Data_OptList_enables_optional_test}
 # Optional Tests
 BuildRequires:  perl(CPAN::Meta) >= 2.120900
@@ -84,6 +85,7 @@ make %{?_smp_mflags}
 make pure_install DESTDIR=%{buildroot}
 find %{buildroot} -type f -name .packlist -delete
 %{_fixperms} %{buildroot}
+%oreon_autosplit nodevel
 
 %check
 make test
@@ -91,11 +93,9 @@ make test
 make test TEST_FILES="$(echo $(find xt/ -name '*.t'))"
 %endif
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changes README t/
-%{perl_vendorlib}/Data/
-%{_mandir}/man3/Data::OptList.3*
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 0.114-8
