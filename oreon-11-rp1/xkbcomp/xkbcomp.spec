@@ -42,15 +42,13 @@ Compiles XKB keymaps into the form the X server loads.
 
 %install
 %make_install
+%oreon_autosplit nodevel
 
 %check
 %make_build check
 
-%files
+%oreon_files
 %license COPYING
-%{_bindir}/xkbcomp
-%{_libdir}/pkgconfig/xkbcomp.pc
-%{_mandir}/man1/xkbcomp.1*
 
 %changelog
 %autochangelog
