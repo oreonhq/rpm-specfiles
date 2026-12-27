@@ -1,13 +1,13 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 9c9b126436b0af9c2451f90f7b6b9bce2292aa295a65ae7eabcfccb853c029dc
+%global source0_hash 194cbf71cc3ff4d7a1be46ff48963f4bedf62b69ab05a302211ca3fda2f94035
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           oreon-system-manager
-Version:        1.0.6
+Version:        1.0.7
 Release:        1%{?dist}
 Summary:        Qt6 system manager for Oreon packages, repos, containers, and drivers
 License:        GPL-3.0-or-later
