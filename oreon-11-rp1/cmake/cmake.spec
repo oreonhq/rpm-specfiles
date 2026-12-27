@@ -478,7 +478,6 @@ mkdir -p %{buildroot}%{python3_sitelib}
 cp -a %{cmake_distinfo} %{buildroot}%{python3_sitelib}
 
 
-%if %{with test}
 %oreon_autosplit \
   nodevel \
   opt:gui:%{_bindir}/%{name}-gui \
@@ -499,6 +498,8 @@ cp -a %{cmake_distinfo} %{buildroot}%{python3_sitelib}
   opt:data:%{_emacs_sitelispdir} \
   opt:data:%{_emacs_sitestartdir} \
   data:%{vimfiles_root}
+
+%if %{with test}
 
 %check
 pushd %{_vpath_builddir}
