@@ -70,26 +70,18 @@ developing applications that use %{name}.
 %install
 %make_install
 find %{buildroot} -name '*.la' -exec rm -f {} ';'
+%oreon_autosplit \
+  opt:devel:%{_mandir}/man3/*.3* \
+  opt:devel:%{_mandir}/man7/*.7*
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
-%{_bindir}/fi_info
-%{_bindir}/fi_mon_sampler
-%{_bindir}/fi_pingpong
-%{_bindir}/fi_strerror
-%{_libdir}/*.so.1*
-%{_mandir}/man1/*.1*
 
-%files devel
+%oreon_files devel
 %license COPYING
 %doc AUTHORS README
-%{_includedir}/rdma/
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/%{name}.pc
-%{_mandir}/man3/*.3*
-%{_mandir}/man7/*.7*
 
 %changelog
 %autochangelog
