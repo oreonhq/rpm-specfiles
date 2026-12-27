@@ -88,21 +88,18 @@ doxygen doxy.config
 rm -f doc/man/man3/todo*
 install -d -m0755 %{buildroot}%{_mandir}
 cp -a doc/man/man3 %{buildroot}%{_mandir}
+%oreon_autosplit \
+  opt:python3-tevent:%{python3_sitearch}/tevent.py \
+  opt:python3-tevent:%{python3_sitearch}/__pycache__/tevent.* \
+  opt:python3-tevent:%{python3_sitearch}/_tevent.cpython*.so \
+  opt:devel:%{_mandir}/man3/tevent*
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libtevent.so.*
 
-%files devel
-%{_includedir}/tevent.h
-%{_libdir}/libtevent.so
-%{_libdir}/pkgconfig/tevent.pc
-%{_mandir}/man3/tevent*.gz
+%oreon_files devel
 
-%files -n python3-tevent
-%{python3_sitearch}/tevent.py
-%{python3_sitearch}/__pycache__/tevent.*
-%{python3_sitearch}/_tevent.cpython*.so
+%oreon_files -n python3-tevent
 
 %ldconfig_scriptlets
 
