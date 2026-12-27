@@ -215,8 +215,7 @@ Requires: %{name}-core%{_isa} = %{version}-%{release}\
 %description %{modulename}\
 This package contains the OpenCV %{moduledesc} module runtime.\
 \
-%files %{modulename}\
-%{_libdir}/libopencv_%{modulename}.so.{%{abiver},%{version}}
+%oreon_files %{modulename}
 
 %opencv_module_subpkg -m calib3d -d %{quote:Camera Calibration and 3D Reconstruction}
 %opencv_module_subpkg -m dnn -d %{quote:Deep Neural Network}
@@ -472,6 +471,23 @@ ln -s -r %{buildroot}%{_jnidir}/opencv-%{javaver}.jar %{buildroot}%{_jnidir}/ope
 %{?with_compat_openvc_pc:
   ln -s opencv4.pc %{buildroot}%{_libdir}/pkgconfig/opencv.pc
 }
+opencv_mod_splits=""
+for f in %{buildroot}%{_libdir}/libopencv_*.so.*; do
+  [ -e "$f" ] || continue
+  m=$(basename "$f")
+  m=${m#libopencv_}
+  m=${m%%.so.*}
+  [ "$m" = "core" ] && continue
+  opencv_mod_splits="$opencv_mod_splits opt:$m:%{_libdir}/libopencv_${m}.so.*"
+done
+%oreon_autosplit \
+  $opencv_mod_splits \
+  core:%{_libdir}/libopencv_core.so.* \
+  doc:%{_datadir}/opencv4/samples \
+  data:%{_datadir}/opencv4 \
+  python3-opencv:%{python3_sitelib} \
+  opt:python3-opencv:%{python3_sitearch} \
+  opt:java:%{_jnidir}
 
 %check
 export LD_LIBRARY_PATH=%{_builddir}/%{name}-%{version}/%{__cmake_builddir}/lib:$LD_LIBARY_PATH
@@ -492,50 +508,26 @@ cp config-*.py %{buildroot}/%{python3_sitelib}/cv2/
     %ctest || :
 %endif
 
-%files
+%oreon_files
 %doc README.md
-%{_bindir}/opencv_*
 
-%files data
+%oreon_files data
 %license LICENSE
 %dir %{_datadir}/opencv4
-%{_datadir}/opencv4/haarcascades
-%{_datadir}/opencv4/lbpcascades
-%{_datadir}/opencv4/valgrind*
-%{_datadir}/opencv4/quality
 
-%files core
+%oreon_files core
 %license LICENSE
-%{_datadir}/licenses/opencv4/
-%{_libdir}/libopencv_core.so.{%{abiver},%{version}}
 
-%files devel
-%dir %{_includedir}/opencv4
-%{_includedir}/opencv4/opencv2
-%{_libdir}/lib*.so
-%{?with_compat_openvc_pc:
-%{_libdir}/pkgconfig/opencv.pc
-}
-%{_libdir}/pkgconfig/opencv4.pc
-%{_libdir}/cmake/OpenCV/*.cmake
+%oreon_files devel
 
-%files doc
-%{_datadir}/opencv4/samples
+%oreon_files doc
 
-%files -n python3-opencv
-%{python3_sitelib}/opencv*.dist-info
-%{python3_sitelib}/cv2
-%ifnarch i686
-%{python3_sitearch}/cv2
-%endif
+%oreon_files -n python3-opencv
 
 %if %{with java}
-%files java
-%{_jnidir}/libopencv_java%{javaver}.so
-%{_jnidir}/opencv-%{javaver}.jar
-%{_jnidir}/libopencv_java.so
-%{_jnidir}/opencv.jar
+%oreon_files java
 %endif
+
 
 %changelog
 %autochangelog
