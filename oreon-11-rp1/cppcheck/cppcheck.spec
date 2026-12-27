@@ -97,26 +97,25 @@ install -D -p -m 644 gui/help/online-help.qhc %{buildroot}%{_datadir}/Cppcheck/h
 install -D -p -m 644 gui/help/online-help.qch %{buildroot}%{_datadir}/Cppcheck/help/online-help.qch
 install -D -p -m 755 htmlreport/cppcheck-htmlreport %{buildroot}%{_bindir}/cppcheck-htmlreport
 grep -l "#\!/usr/bin/env python3" %{buildroot}%{_datadir}/Cppcheck/addons/*.py | xargs chmod +x
+%oreon_autosplit \
+  nodevel \
+  opt:gui:%{_bindir}/cppcheck-gui \
+  opt:gui:%{_datadir}/applications/cppcheck-gui.desktop \
+  opt:gui:%{_datadir}/pixmaps/cppcheck-gui.png \
+  opt:gui:%{_datadir}/icons/hicolor/64x64/apps/cppcheck-gui.png \
+  opt:gui:%{_datadir}/icons/hicolor/scalable/apps/cppcheck-gui.svg \
+  opt:htmlreport:%{_bindir}/cppcheck-htmlreport
 
 %check
 %ctest --parallel 1 -E addon
 
-%files
+%oreon_files
 %doc AUTHORS man/manual.md man/reference-cfg-format.md
 %license COPYING
-%{_datadir}/Cppcheck/
-%{_bindir}/cppcheck
-%{_mandir}/man1/cppcheck.1*
 
-%files gui
-%{_bindir}/cppcheck-gui
-%{_datadir}/applications/cppcheck-gui.desktop
-%{_datadir}/pixmaps/cppcheck-gui.png
-%{_datadir}/icons/hicolor/64x64/apps/cppcheck-gui.png
-%{_datadir}/icons/hicolor/scalable/apps/cppcheck-gui.svg
+%oreon_files gui
 
-%files htmlreport
-%{_bindir}/cppcheck-htmlreport
+%oreon_files htmlreport
 
 %changelog
 %autochangelog
