@@ -130,6 +130,9 @@ find $RPM_BUILD_ROOT%{_libdir}/ccache -type l | \
 install -m0644 -D ccache.sysusers.conf %{buildroot}%{_sysusersdir}/ccache.conf
 
 install -m0644 README.md %{buildroot}%{_pkgdocdir}/
+%oreon_autosplit \
+  config:%{_sysconfdir}/profile.d/%{name}.*sh \
+  nodevel
 
 
 %check
@@ -242,15 +245,8 @@ done\
 
 
 
-%files -f %{name}-%{version}.compilers
+%oreon_files
 %license GPL-3.0.txt LICENSE.*
-%{_pkgdocdir}/
-%config(noreplace) %{_sysconfdir}/profile.d/%{name}.*sh
-%{_bindir}/ccache
-%dir %{_libdir}/ccache/
-%attr(2770,root,ccache) %dir %{_var}/cache/ccache/
-%{_mandir}/man1/ccache.1*
-%{_sysusersdir}/ccache.conf
 
 
 
