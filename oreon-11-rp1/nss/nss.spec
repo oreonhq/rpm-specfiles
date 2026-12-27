@@ -828,6 +828,84 @@ done
 # Reverse unwanted disabling of sysinit by faulty preun sysinit scriplet
 # from previous versions of nss.spec
 /usr/bin/setup-nsssysinit.sh on
+%oreon_autosplit \
+  config:%{_sysconfdir}/pki/nssdb/* \
+  verify(not md5 size mtime):%{_sysconfdir}/pki/nssdb/* \
+  nspr:%{_libdir}/libnspr4.so \
+  nspr:%{_libdir}/libplc4.so \
+  nspr:%{_libdir}/libplds4.so \
+  nspr-devel:%{_includedir}/nspr4 \
+  nspr-devel:%{_libdir}/pkgconfig/nspr.pc \
+  nspr-devel:%{_bindir}/nspr-config \
+  nspr-devel:%{_mandir}/man1/nspr-config.* \
+  util:%{_libdir}/libnssutil3.so \
+  util-devel:%{_libdir}/pkgconfig/nss-util.pc \
+  util-devel:%{_bindir}/nss-util-config \
+  util-devel:%{_includedir}/nss3/base64.h \
+  util-devel:%{_includedir}/nss3/ciferfam.h \
+  util-devel:%{_includedir}/nss3/eccutil.h \
+  util-devel:%{_includedir}/nss3/hasht.h \
+  util-devel:%{_includedir}/nss3/kyber.h \
+  util-devel:%{_includedir}/nss3/nssb64*.h \
+  util-devel:%{_includedir}/nss3/nsslocks.h \
+  util-devel:%{_includedir}/nss3/nsshash.h \
+  util-devel:%{_includedir}/nss3/nssilock.h \
+  util-devel:%{_includedir}/nss3/nssilckt.h \
+  util-devel:%{_includedir}/nss3/nssrwlk*.h \
+  util-devel:%{_includedir}/nss3/nssutil.h \
+  util-devel:%{_includedir}/nss3/pkcs1sig.h \
+  util-devel:%{_includedir}/nss3/pkcs11*.h \
+  util-devel:%{_includedir}/nss3/portreg.h \
+  util-devel:%{_includedir}/nss3/secasn1*.h \
+  util-devel:%{_includedir}/nss3/seccomon.h \
+  util-devel:%{_includedir}/nss3/secder*.h \
+  util-devel:%{_includedir}/nss3/secdig*.h \
+  util-devel:%{_includedir}/nss3/secerr.h \
+  util-devel:%{_includedir}/nss3/secitem.h \
+  util-devel:%{_includedir}/nss3/secoid*.h \
+  util-devel:%{_includedir}/nss3/secport.h \
+  util-devel:%{_includedir}/nss3/util*.h \
+  util-devel:%{_includedir}/nss3/templates/templates.c \
+  softokn-freebl:%{_libdir}/libfreebl*.so \
+  softokn-freebl:%{_libdir}/libfreebl*.chk \
+  softokn-freebl:%{dracut_modules_dir} \
+  softokn-freebl:%{dracut_conf_dir} \
+  softokn-freebl-devel:%{_libdir}/libfreebl.a \
+  softokn-freebl-devel:%{_includedir}/nss3/blapi*.h \
+  softokn-freebl-devel:%{_includedir}/nss3/alghmac.h \
+  softokn-freebl-devel:%{_includedir}/nss3/cmac.h \
+  softokn-freebl-devel:%{_includedir}/nss3/lowkey*.h \
+  softokn-devel:%{_libdir}/pkgconfig/nss-softokn.pc \
+  softokn-devel:%{_bindir}/nss-softokn-config \
+  softokn-devel:%{_includedir}/nss3/ecl-exp.h \
+  softokn-devel:%{_includedir}/nss3/nsslowhash.h \
+  softokn-devel:%{_includedir}/nss3/shsign.h \
+  softokn-devel:%{_includedir}/nss3/ml_dsat.h \
+  softokn:%{_libdir}/libnssdbm3.* \
+  softokn:%{_libdir}/libsoftokn3.* \
+  softokn:%{unsupported_tools_directory}/bltest \
+  softokn:%{unsupported_tools_directory}/dbtool \
+  softokn:%{unsupported_tools_directory}/ecperf \
+  softokn:%{unsupported_tools_directory}/fbectest \
+  softokn:%{unsupported_tools_directory}/fipstest \
+  softokn:%{unsupported_tools_directory}/shlibsign \
+  pkcs11-devel:%{_includedir}/nss3/nssbase*.h \
+  pkcs11-devel:%{_includedir}/nss3/nssck*.h \
+  pkcs11-devel:%{_includedir}/nss3/templates/nssck.api \
+  pkcs11-devel:%{_libdir}/libnssb.a \
+  pkcs11-devel:%{_libdir}/libnssckfw.a \
+  sysinit:%{_libdir}/libnsssysinit.so \
+  sysinit:%{_bindir}/setup-nsssysinit* \
+  sysinit:%{_mandir}/man1/setup-nsssysinit.* \
+  devel:%{_bindir}/nss-config \
+  devel:%{_mandir}/man1/nss-config.* \
+  tools:%{_bindir} \
+  tools:%{unsupported_tools_directory} \
+  tools:%{_mandir}/man1 \
+  tools:%{_datadir}/doc/nss-tools \
+  main:%{_libdir}/libnss3.so \
+  main:%{_libdir}/libssl3.so \
+  main:%{_libdir}/libsmime3.so
 
 %post
 %if %{with dbm}
@@ -844,267 +922,48 @@ fi
 %endif
 
 
-%files
+%oreon_files
 %{!?_licensedir:%global license %%doc}
 %license nss/COPYING
-%{_libdir}/libnss3.so
-%{_libdir}/libssl3.so
-%{_libdir}/libsmime3.so
 %dir %{_sysconfdir}/pki/nssdb
-%if %{with dbm}
-%config(noreplace) %verify(not md5 size mtime) %{_sysconfdir}/pki/nssdb/cert8.db
-%config(noreplace) %verify(not md5 size mtime) %{_sysconfdir}/pki/nssdb/key3.db
-%config(noreplace) %verify(not md5 size mtime) %{_sysconfdir}/pki/nssdb/secmod.db
-%endif
-%config(noreplace) %verify(not md5 size mtime) %{_sysconfdir}/pki/nssdb/cert9.db
-%config(noreplace) %verify(not md5 size mtime) %{_sysconfdir}/pki/nssdb/key4.db
-%config(noreplace) %verify(not md5 size mtime) %{_sysconfdir}/pki/nssdb/pkcs11.txt
-%if %{with dbm}
-%doc %{_mandir}/man5/cert8.db.5*
-%doc %{_mandir}/man5/key3.db.5*
-%doc %{_mandir}/man5/secmod.db.5*
-%endif
-%doc %{_mandir}/man5/cert9.db.5*
-%doc %{_mandir}/man5/key4.db.5*
-%doc %{_mandir}/man5/pkcs11.txt.5*
 
-%files sysinit
-%{_libdir}/libnsssysinit.so
-%{_bindir}/setup-nsssysinit.sh
-# symbolic link to setup-nsssysinit.sh
-%{_bindir}/setup-nsssysinit
-%doc %{_mandir}/man1/setup-nsssysinit.1*
+%oreon_files sysinit
 
-%files tools
-%{_bindir}/certutil
-%{_bindir}/cmsutil
-%{_bindir}/crlutil
-%{_bindir}/modutil
-%{_bindir}/nss-policy-check
-%{_bindir}/pk12util
-%{_bindir}/signver
-%{_bindir}/ssltap
-%{unsupported_tools_directory}/atob
-%{unsupported_tools_directory}/btoa
-%{unsupported_tools_directory}/derdump
-%{unsupported_tools_directory}/listsuites
-%{unsupported_tools_directory}/ocspclnt
-%{unsupported_tools_directory}/pp
-%{unsupported_tools_directory}/selfserv
-%{unsupported_tools_directory}/signtool
-%{unsupported_tools_directory}/strsclnt
-%{unsupported_tools_directory}/symkeyutil
-%{unsupported_tools_directory}/tstclnt
-%{unsupported_tools_directory}/vfyserv
-%{unsupported_tools_directory}/vfychain
-# instead of %%{_mandir}/man*/* let's list them explicitly
-# supported tools
-%doc %{_mandir}/man1/certutil.1*
-%doc %{_mandir}/man1/cmsutil.1*
-%doc %{_mandir}/man1/crlutil.1*
-%doc %{_mandir}/man1/modutil.1*
-%doc %{_mandir}/man1/pk12util.1*
-%doc %{_mandir}/man1/signver.1*
-# unsupported tools
-%doc %{_mandir}/man1/derdump.1*
-%doc %{_mandir}/man1/signtool.1*
+%oreon_files tools
 %dir %{_datadir}/doc/nss-tools
-%doc %{_datadir}/doc/nss-tools/pp.1
-%doc %{_mandir}/man1/ssltap.1*
-%doc %{_mandir}/man1/vfychain.1*
-%doc %{_mandir}/man1/vfyserv.1*
 
-%files devel
-%{_libdir}/pkgconfig/nss.pc
-%{_bindir}/nss-config
-%doc %{_mandir}/man1/nss-config.1*
-
+%oreon_files devel
 %dir %{_includedir}/nss3
-%{_includedir}/nss3/cert.h
-%{_includedir}/nss3/certdb.h
-%{_includedir}/nss3/certt.h
-%{_includedir}/nss3/cms.h
-%{_includedir}/nss3/cmsreclist.h
-%{_includedir}/nss3/cmst.h
-%{_includedir}/nss3/cryptohi.h
-%{_includedir}/nss3/cryptoht.h
-%{_includedir}/nss3/sechash.h
-%{_includedir}/nss3/jar-ds.h
-%{_includedir}/nss3/jar.h
-%{_includedir}/nss3/jarfile.h
-%{_includedir}/nss3/key.h
-%{_includedir}/nss3/keyhi.h
-%{_includedir}/nss3/keyt.h
-%{_includedir}/nss3/keythi.h
-%{_includedir}/nss3/nss.h
-%{_includedir}/nss3/nssckbi.h
-%{_includedir}/nss3/ocsp.h
-%{_includedir}/nss3/ocspt.h
-%{_includedir}/nss3/p12.h
-%{_includedir}/nss3/p12plcy.h
-%{_includedir}/nss3/p12t.h
-%{_includedir}/nss3/pk11func.h
-%{_includedir}/nss3/pk11hpke.h
-%{_includedir}/nss3/pk11pqg.h
-%{_includedir}/nss3/pk11priv.h
-%{_includedir}/nss3/pk11pub.h
-%{_includedir}/nss3/pk11sdr.h
-%{_includedir}/nss3/pkcs12.h
-%{_includedir}/nss3/pkcs12t.h
-%{_includedir}/nss3/pkcs7t.h
-%{_includedir}/nss3/preenc.h
-%{_includedir}/nss3/secmime.h
-%{_includedir}/nss3/secmod.h
-%{_includedir}/nss3/secmodt.h
-%{_includedir}/nss3/secpkcs5.h
-%{_includedir}/nss3/secpkcs7.h
-%{_includedir}/nss3/smime.h
-%{_includedir}/nss3/ssl.h
-%{_includedir}/nss3/sslerr.h
-%{_includedir}/nss3/sslexp.h
-%{_includedir}/nss3/sslproto.h
-%{_includedir}/nss3/sslt.h
 
-%files pkcs11-devel
-%{_includedir}/nss3/nssbase.h
-%{_includedir}/nss3/nssbaset.h
-%{_includedir}/nss3/nssckepv.h
-%{_includedir}/nss3/nssckft.h
-%{_includedir}/nss3/nssckfw.h
-%{_includedir}/nss3/nssckfwc.h
-%{_includedir}/nss3/nssckfwt.h
-%{_includedir}/nss3/nssckg.h
-%{_includedir}/nss3/nssckmdt.h
-%{_includedir}/nss3/nssckt.h
-%{_includedir}/nss3/templates/nssck.api
-%{_libdir}/libnssb.a
-%{_libdir}/libnssckfw.a
+%oreon_files pkcs11-devel
 
-%files util
+%oreon_files util
 %{!?_licensedir:%global license %%doc}
 %license nss/COPYING
-%{_libdir}/libnssutil3.so
 
-%files util-devel
-# package configuration files
-%{_libdir}/pkgconfig/nss-util.pc
-%{_bindir}/nss-util-config
-
-# co-owned with nss
+%oreon_files util-devel
 %dir %{_includedir}/nss3
-# these are marked as public export in nss/lib/util/manifest.mk
-%{_includedir}/nss3/base64.h
-%{_includedir}/nss3/ciferfam.h
-%{_includedir}/nss3/eccutil.h
-%{_includedir}/nss3/hasht.h
-%{_includedir}/nss3/kyber.h
-%{_includedir}/nss3/nssb64.h
-%{_includedir}/nss3/nssb64t.h
-%{_includedir}/nss3/nsslocks.h
-%{_includedir}/nss3/nsshash.h
-%{_includedir}/nss3/nssilock.h
-%{_includedir}/nss3/nssilckt.h
-%{_includedir}/nss3/nssrwlk.h
-%{_includedir}/nss3/nssrwlkt.h
-%{_includedir}/nss3/nssutil.h
-%{_includedir}/nss3/pkcs1sig.h
-%{_includedir}/nss3/pkcs11.h
-%{_includedir}/nss3/pkcs11f.h
-%{_includedir}/nss3/pkcs11n.h
-%{_includedir}/nss3/pkcs11p.h
-%{_includedir}/nss3/pkcs11t.h
-%{_includedir}/nss3/pkcs11u.h
-%{_includedir}/nss3/pkcs11uri.h
-%{_includedir}/nss3/portreg.h
-%{_includedir}/nss3/secasn1.h
-%{_includedir}/nss3/secasn1t.h
-%{_includedir}/nss3/seccomon.h
-%{_includedir}/nss3/secder.h
-%{_includedir}/nss3/secdert.h
-%{_includedir}/nss3/secdig.h
-%{_includedir}/nss3/secdigt.h
-%{_includedir}/nss3/secerr.h
-%{_includedir}/nss3/secitem.h
-%{_includedir}/nss3/secoid.h
-%{_includedir}/nss3/secoidt.h
-%{_includedir}/nss3/secport.h
-%{_includedir}/nss3/utilmodt.h
-%{_includedir}/nss3/utilpars.h
-%{_includedir}/nss3/utilparst.h
-%{_includedir}/nss3/utilrename.h
-%{_includedir}/nss3/templates/templates.c
 
-%files softokn
-%if %{with dbm}
-%{_libdir}/libnssdbm3.so
-%{_libdir}/libnssdbm3.chk
-%endif
-%{_libdir}/libsoftokn3.so
-%{_libdir}/libsoftokn3.chk
-# shared with nss-tools
+%oreon_files softokn
 %dir %{_libdir}/nss
 %dir %{saved_files_dir}
 %dir %{unsupported_tools_directory}
-%{unsupported_tools_directory}/bltest
-%{unsupported_tools_directory}/dbtool
-%{unsupported_tools_directory}/ecperf
-%{unsupported_tools_directory}/fbectest
-%{unsupported_tools_directory}/fipstest
-%{unsupported_tools_directory}/shlibsign
 
-%files softokn-freebl
+%oreon_files softokn-freebl
 %{!?_licensedir:%global license %%doc}
 %license nss/COPYING
-%{_libdir}/libfreebl3.so
-%{_libdir}/libfreebl3.chk
-%{_libdir}/libfreeblpriv3.so
-%{_libdir}/libfreeblpriv3.chk
-#shared
 %dir %{dracut_modules_dir}
-%{dracut_modules_dir}/module-setup.sh
-%{dracut_conf_dir}/50-nss-softokn.conf
 
-%files softokn-freebl-devel
-%{_libdir}/libfreebl.a
-%{_includedir}/nss3/blapi.h
-%{_includedir}/nss3/blapit.h
-%{_includedir}/nss3/alghmac.h
-%{_includedir}/nss3/cmac.h
-%{_includedir}/nss3/lowkeyi.h
-%{_includedir}/nss3/lowkeyti.h
+%oreon_files softokn-freebl-devel
 
-%files softokn-devel
-%{_libdir}/pkgconfig/nss-softokn.pc
-%{_bindir}/nss-softokn-config
-
-# co-owned with nss
+%oreon_files softokn-devel
 %dir %{_includedir}/nss3
-#
-# The following headers are those exported public in
-# nss/lib/freebl/manifest.mn and
-# nss/lib/softoken/manifest.mn
-#
-# The following list is short because many headers, such as
-# the pkcs #11 ones, have been provided by nss-util-devel
-# which installed them before us.
-#
-%{_includedir}/nss3/ecl-exp.h
-%{_includedir}/nss3/nsslowhash.h
-%{_includedir}/nss3/shsign.h
-%{_includedir}/nss3/ml_dsat.h
 
-%files -n nspr
+%oreon_files -n nspr
 %{!?_licensedir:%global license %%doc}
 %license nspr/LICENSE
-%{_libdir}/libnspr4.so
-%{_libdir}/libplc4.so
-%{_libdir}/libplds4.so
 
-%files -n nspr-devel
-%{_includedir}/nspr4
-%{_libdir}/pkgconfig/nspr.pc
-%{_bindir}/nspr-config
-%doc %{_mandir}/man1/nspr-config.*
+%oreon_files -n nspr-devel
 
 
 %changelog
