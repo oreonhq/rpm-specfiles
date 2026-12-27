@@ -97,6 +97,14 @@ export found_libebur128=yes
 %make_install
 
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit \
+  main:%{_libdir}/sox_ng/libsox_ng_fmt_*.so \
+  opt:devel:%{_mandir}/man3/libsox.3* \
+  opt:devel:%{_mandir}/man3/libsox_ng.3* \
+  opt:devel:%{_mandir}/man3/libsoxeffect.3* \
+  opt:devel:%{_mandir}/man3/libsoxeffect_ng.3* \
+  opt:devel:%{_mandir}/man3/libsoxformat.3* \
+  opt:devel:%{_mandir}/man3/libsoxformat_ng.3*
 
 %check
 sed -i 's/ ima lpc10 prc/ ima prc/' \
@@ -105,46 +113,11 @@ sed -i 's/ ima lpc10 prc/ ima prc/' \
 export LD_LIBRARY_PATH="$PWD/src/.libs:"
 %make_build check
 
-%files
+%oreon_files
 %license COPYING COPYING.libdolbyb COPYING.libebur128 libgsm/COPYRIGHT
 %doc AUTHORS ChangeLog README.md
-%{_bindir}/play
-%{_bindir}/play_ng
-%{_bindir}/rec
-%{_bindir}/rec_ng
-%{_bindir}/sox
-%{_bindir}/sox_ng
-%{_bindir}/soxi
-%{_bindir}/soxi_ng
-%{_libdir}/libsox_ng.so.*
-%dir %{_libdir}/sox_ng
-%{_libdir}/sox_ng/libsox_ng_fmt_*.so
-%{_mandir}/man1/play.1*
-%{_mandir}/man1/play_ng.1*
-%{_mandir}/man1/rec.1*
-%{_mandir}/man1/rec_ng.1*
-%{_mandir}/man1/sox.1*
-%{_mandir}/man1/sox_ng.1*
-%{_mandir}/man1/soxi.1*
-%{_mandir}/man1/soxi_ng.1*
-%{_mandir}/man7/soxeffect.7*
-%{_mandir}/man7/soxeffect_ng.7*
-%{_mandir}/man7/soxformat.7*
-%{_mandir}/man7/soxformat_ng.7*
 
-%files devel
-%{_includedir}/sox.h
-%{_includedir}/sox_ng.h
-%{_libdir}/libsox.so
-%{_libdir}/libsox_ng.so
-%{_libdir}/pkgconfig/sox.pc
-%{_libdir}/pkgconfig/sox_ng.pc
-%{_mandir}/man3/libsox.3*
-%{_mandir}/man3/libsox_ng.3*
-%{_mandir}/man3/libsoxeffect.3*
-%{_mandir}/man3/libsoxeffect_ng.3*
-%{_mandir}/man3/libsoxformat.3*
-%{_mandir}/man3/libsoxformat_ng.3*
+%oreon_files devel
 
 %changelog
 %autochangelog
