@@ -152,6 +152,18 @@ install -D -p -m 0644 %{SOURCE3} %{buildroot}%{_sysconfdir}/my.cnf.d/client.cnf
 echo %{_libdir}/mariadb/connector-c/tests > %{name}.conf
 install -D -p -m 0644 %{name}.conf %{buildroot}%{_sysconfdir}/ld.so.conf.d/%{name}.conf
 %endif
+%oreon_autosplit \
+  config:%{_sysconfdir}/my.cnf \
+  config:%{_sysconfdir}/my.cnf.d/client.cnf \
+  opt:config:%{_sysconfdir}/my.cnf \
+  opt:config:%{_sysconfdir}/my.cnf.d \
+  doc:%{_mandir}/man3 \
+  opt:test:%{_datadir}/%{name} \
+  opt:test:%{_libdir}/mariadb/connector-c \
+  opt:test:%{_sysconfdir}/ld.so.conf.d \
+  devel:%{_bindir}/mariadb_config \
+  devel:%{_bindir}/mysql_config \
+  main:%{_libdir}/mariadb/plugin
 
 %check
 %{buildroot}%{_bindir}/mariadb_config
@@ -160,55 +172,24 @@ install -D -p -m 0644 %{name}.conf %{buildroot}%{_sysconfdir}/ld.so.conf.d/%{nam
 %ctest --test-dir %{_vpath_builddir}/unittest/libmariadb/
 %endif
 
-%files
-%{_libdir}/libmariadb.so.3
-
+%oreon_files
 %dir %{_libdir}/mariadb
 %dir %{_libdir}/mariadb/plugin
-%{_libdir}/mariadb/plugin/auth_gssapi_client.so
-%{_libdir}/mariadb/plugin/caching_sha2_password.so
-%{_libdir}/mariadb/plugin/client_ed25519.so
-%{_libdir}/mariadb/plugin/dialog.so
-%{_libdir}/mariadb/plugin/mysql_clear_password.so
-%{_libdir}/mariadb/plugin/parsec.so
-%{_libdir}/mariadb/plugin/remote_io.so
-%{_libdir}/mariadb/plugin/sha256_password.so
-%{_libdir}/mariadb/plugin/zstd.so
-
 %doc README
 %license COPYING.LIB
 
-%files doc
-%{_mandir}/man3/{mariadb,mysql}_*.3*
+%oreon_files doc
 
-%files devel
-%{_bindir}/mariadb_config
-%{_bindir}/mysql_config
+%oreon_files devel
 
-%{_libdir}/libmariadb.so
-%{_libdir}/libmysqlclient.so
-%{_libdir}/libmysqlclient_r.so
-
-%{_libdir}/pkgconfig/libmariadb.pc
-
-%dir %{_includedir}/mysql
-%{_includedir}/mysql/*
-
-%files config
+%oreon_files config
 %license COPYING.LIB
 %dir %{_sysconfdir}/my.cnf.d
-%config(noreplace) %{_sysconfdir}/my.cnf
-%config(noreplace) %{_sysconfdir}/my.cnf.d/client.cnf
 
 %if %{with testsuite}
-%files test
-%dir %{_datadir}/%{name}
-%{_datadir}/%{name}/*
-%dir %{_libdir}/mariadb/connector-c
-%dir %{_libdir}/mariadb/connector-c/tests
-%{_libdir}/mariadb/connector-c/tests/libcctap.so
-%{_sysconfdir}/ld.so.conf.d/%{name}.conf
+%oreon_files test
 %endif
+
 
 %changelog
 %autochangelog
