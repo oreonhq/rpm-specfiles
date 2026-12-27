@@ -74,22 +74,17 @@ make %{?_smp_mflags}
 %make_install
 find ${RPM_BUILD_ROOT} -type f -name "*.la" -exec rm -f {} ';'
 chrpath --delete ${RPM_BUILD_ROOT}%{_bindir}/openmpt123
+%oreon_autosplit \
+  opt:openmpt123:%{_bindir}/openmpt123 \
+  opt:openmpt123:%{_mandir}/man1/* \
+  opt:devel:%{_docdir}/%{name}/examples
 
-%files -n openmpt123
-%{_bindir}/openmpt123
-%{_mandir}/man1/*
+%oreon_files -n openmpt123
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/*.so.0*
-%{_docdir}/%{name}/
-%exclude %{_docdir}/%{name}/examples
 
-%files devel
-%{_includedir}/%{name}/
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/*.pc
-%{_docdir}/%{name}/examples/
+%oreon_files devel
 
 %changelog
 %autochangelog
