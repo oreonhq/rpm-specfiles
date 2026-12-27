@@ -104,27 +104,21 @@ make doxygen -C doc
 sed -i 's/^#SOUND_FONT/SOUND_FONT/' %{__cmake_builddir}/fluidsynth.conf
 install -Dm 644 %{__cmake_builddir}/fluidsynth.conf %{buildroot}%{fluidsynth_env}
 install -Dm 644 %{__cmake_builddir}/fluidsynth.service %{buildroot}%{_userunitdir}/fluidsynth.service
+%oreon_autosplit \
+  config:%{fluidsynth_env} \
+  "attr(0644,root,root):%{_userunitdir}/fluidsynth.service" \
+  opt:libs:%{_libdir}/libfluidsynth.so.3 \
+  opt:libs:%{_libdir}/libfluidsynth.so.3.*
 
-%files
-%{_bindir}/fluid*
-%{_mandir}/man1/fluidsynth*
-%config(noreplace) %{fluidsynth_env}
-%attr(0644,root,root) %{_userunitdir}/fluidsynth.service
+%oreon_files
 
-%files libs
+%oreon_files libs
 %license LICENSE
 %doc AUTHORS README.md THANKS TODO
-%{_libdir}/libfluidsynth.so.3
-%{_libdir}/libfluidsynth.so.3.*
 
-%files devel
+%oreon_files devel
 %doc doc/*fluid*.txt doc/*.odt
 %doc ChangeLog.old
-%{_includedir}/fluidsynth.h
-%{_includedir}/fluidsynth/
-%{_libdir}/libfluidsynth.so
-%{_libdir}/pkgconfig/*
-%{_libdir}/cmake/fluidsynth/
 
 %changelog
 %autochangelog
