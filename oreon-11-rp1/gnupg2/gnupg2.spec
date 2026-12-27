@@ -269,7 +269,6 @@ mkdir -p $HOME/.gnupg
 %make_install \
   docdir=%{_pkgdocdir}
 
-%find_lang %{name}
 
 # gpgconf.conf
 mkdir -p %{buildroot}%{_sysconfdir}/gnupg
@@ -298,6 +297,66 @@ rm -f %{buildroot}%{_bindir}/gpgscm
 install -d -m755 %{buildroot}%{_userunitdir}
 install -p -m644 doc/examples/systemd-user/*.socket %{buildroot}%{_userunitdir}
 install -p -m644 doc/examples/systemd-user/*.service %{buildroot}%{_userunitdir}
+%oreon_autosplit \
+  skip:%{_sysconfdir}/gnupg/gpgconf.conf \
+  nodevel \
+  opt:dirmngr:%{_bindir}/dirmngr \
+  opt:dirmngr:%{_bindir}/dirmngr-client \
+  opt:dirmngr:%{_libexecdir}/dirmngr_ldap \
+  opt:dirmngr:%{_userunitdir}/dirmngr.* \
+  opt:dirmngr:%{_mandir}/man?/dirmngr.* \
+  opt:dirmngr:%{_mandir}/man?/dirmngr-client.* \
+  opt:g13:%{_bindir}/g13 \
+  opt:g13:%{_sbindir}/g13-syshelp \
+  opt:gpgconf:%{_bindir}/gpgconf \
+  opt:gpgconf:%{_bindir}/gpg-connect-agent \
+  opt:gpgconf:%{_mandir}/man?/gpgconf* \
+  opt:gpgconf:%{_mandir}/man?/gpg-connect-agent.* \
+  opt:gpgconf:%{_datadir}/gnupg/distsigkey.gpg \
+  opt:gpg-agent:%{_bindir}/gpg-agent \
+  opt:gpg-agent:%{_libexecdir}/gpg-check-pattern \
+  opt:gpg-agent:%{_libexecdir}/gpg-preset-passphrase \
+  opt:gpg-agent:%{_libexecdir}/gpg-protect-tool \
+  opt:gpg-agent:%{_libexecdir}/tpm2daemon \
+  opt:gpg-agent:%{_userunitdir}/gpg-agent.* \
+  opt:gpg-agent:%{_userunitdir}/gpg-agent-*.socket \
+  opt:gpg-agent:%{_mandir}/man?/gpg-agent.* \
+  opt:gpg-agent:%{_mandir}/man?/gpg-check-pattern.* \
+  opt:gpg-agent:%{_mandir}/man?/gpg-preset-passphrase.* \
+  opt:keyboxd:%{_libexecdir}/keyboxd \
+  opt:keyboxd:%{_userunitdir}/keyboxd.* \
+  opt:scdaemon:%{_bindir}/gpg-card \
+  opt:scdaemon:%{_libexecdir}/gpg-auth \
+  opt:scdaemon:%{_libexecdir}/scdaemon \
+  opt:scdaemon:%{_mandir}/man?/gpg-card.* \
+  opt:scdaemon:%{_mandir}/man?/scdaemon.* \
+  opt:smime:%{_bindir}/gpgsm \
+  opt:smime:%{_mandir}/man?/gpgsm.* \
+  opt:utils:%{_bindir}/gpg-authcode-sign.sh \
+  opt:utils:%{_bindir}/gpg-mail-tube \
+  opt:utils:%{_bindir}/gpgparsemail \
+  opt:utils:%{_bindir}/gpgsplit \
+  opt:utils:%{_bindir}/gpgtar \
+  opt:utils:%{_bindir}/kbxutil \
+  opt:utils:%{_bindir}/watchgnupg \
+  opt:utils:%{_sbindir}/addgnupghome \
+  opt:utils:%{_sbindir}/applygnupgdefaults \
+  opt:utils:%{_libexecdir}/gpg-pair-tool \
+  opt:utils:%{_mandir}/man?/addgnupghome.* \
+  opt:utils:%{_mandir}/man?/applygnupgdefaults.* \
+  opt:utils:%{_mandir}/man?/gpg-mail-tube.* \
+  opt:utils:%{_mandir}/man?/gpgparsemail.* \
+  opt:utils:%{_mandir}/man?/gpgtar.* \
+  opt:utils:%{_mandir}/man?/watchgnupg.* \
+  opt:verify:%{_bindir}/gpgv \
+  opt:verify:%{_bindir}/gpgv2 \
+  opt:verify:%{_mandir}/man?/gpgv.* \
+  opt:verify:%{_mandir}/man?/gpgv2.* \
+  opt:wks:%{_bindir}/gpg-wks-client \
+  opt:wks:%{_bindir}/gpg-wks-server \
+  opt:wks:%{_libexecdir}/gpg-wks-client \
+  opt:wks:%{_mandir}/man?/gpg-wks-client.* \
+  opt:wks:%{_mandir}/man?/gpg-wks-server.*
 
 %check
 # need scratch gpg database for tests
@@ -333,107 +392,35 @@ make -k check
 %systemd_user_postun_with_restart keyboxd.service
 
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
-%{_sysconfdir}/profile.d/gnupg2.sh
-%{_sysconfdir}/profile.d/gnupg2.csh
-%{_bindir}/gpg
-%{_bindir}/gpg2
-%{_infodir}/gnupg.info*
-%{_mandir}/man?/gpg.*
-%{_mandir}/man?/gpg2.*
-%{_mandir}/man?/gnupg.*
-%{_mandir}/man?/gnupg2.*
-%{_pkgdocdir}/
-%{_datadir}/gnupg/help*.txt
-%{_datadir}/gnupg/mail-tube*.txt
-%{_datadir}/gnupg/wks-utils*.txt
 
-%files dirmngr
+%oreon_files dirmngr
 %license COPYING
-%{_bindir}/dirmngr
-%{_bindir}/dirmngr-client
-%{_libexecdir}/dirmngr_ldap
-%{_userunitdir}/dirmngr.*
-%{_mandir}/man?/dirmngr.*
-%{_mandir}/man?/dirmngr-client.*
-%dir %{_datadir}/gnupg/
 
-%files g13
-%{_bindir}/g13
-%{_sbindir}/g13-syshelp
+%oreon_files g13
 
-%files gpgconf
+%oreon_files gpgconf
 %license COPYING
 %dir %{_sysconfdir}/gnupg
 %ghost %config(noreplace) %{_sysconfdir}/gnupg/gpgconf.conf
-%{_bindir}/gpgconf
-%{_bindir}/gpg-connect-agent
-%{_mandir}/man?/gpgconf*
-%{_mandir}/man?/gpg-connect-agent.*
-%dir %{_datadir}/gnupg
-%{_datadir}/gnupg/distsigkey.gpg
 
-%files gpg-agent
+%oreon_files gpg-agent
 %license COPYING
-%{_bindir}/gpg-agent
-%{_libexecdir}/gpg-check-pattern
-%{_libexecdir}/gpg-preset-passphrase
-%{_libexecdir}/gpg-protect-tool
-%{_libexecdir}/tpm2daemon
-%{_userunitdir}/gpg-agent.*
-%{_userunitdir}/gpg-agent-*.socket
-%{_mandir}/man?/gpg-agent.*
-%{_mandir}/man?/gpg-check-pattern.*
-%{_mandir}/man?/gpg-preset-passphrase.*
 
-%files keyboxd
+%oreon_files keyboxd
 %license COPYING
-%{_libexecdir}/keyboxd
-%{_userunitdir}/keyboxd.*
 
-%files scdaemon
-%{_bindir}/gpg-card
-%{_libexecdir}/gpg-auth
-%{_libexecdir}/scdaemon
-%{_mandir}/man?/gpg-card.*
-%{_mandir}/man?/scdaemon.*
+%oreon_files scdaemon
 
-%files smime
-%{_bindir}/gpgsm
-%{_mandir}/man?/gpgsm.*
+%oreon_files smime
 
-%files utils
-%{_bindir}/gpg-authcode-sign.sh
-%{_bindir}/gpg-mail-tube
-%{_bindir}/gpgparsemail
-%{_bindir}/gpgsplit
-%{_bindir}/gpgtar
-%{_bindir}/kbxutil
-%{_bindir}/watchgnupg
-%{_sbindir}/addgnupghome
-%{_sbindir}/applygnupgdefaults
-%{_libexecdir}/gpg-pair-tool
-%{_mandir}/man?/addgnupghome.*
-%{_mandir}/man?/applygnupgdefaults.*
-%{_mandir}/man?/gpg-mail-tube.*
-%{_mandir}/man?/gpgparsemail.*
-%{_mandir}/man?/gpgtar.*
-%{_mandir}/man?/watchgnupg.*
+%oreon_files utils
 
-%files verify
+%oreon_files verify
 %license COPYING
-%{_bindir}/gpgv
-%{_bindir}/gpgv2
-%{_mandir}/man?/gpgv.*
-%{_mandir}/man?/gpgv2.*
 
-%files wks
-%{_bindir}/gpg-wks-client
-%{_bindir}/gpg-wks-server
-%{_libexecdir}/gpg-wks-client
-%{_mandir}/man?/gpg-wks-client.*
-%{_mandir}/man?/gpg-wks-server.*
+%oreon_files wks
 
 
 
