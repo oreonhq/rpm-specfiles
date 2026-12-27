@@ -378,6 +378,26 @@ done
 
 rm -f %{buildroot}%{_infodir}/dir
 find %{buildroot} -name \*.la -delete
+%oreon_autosplit \
+  opt:mpich-libs-single:%{_libdir}/mpich/lib/libfftw3f_mpi.so.* \
+  opt:mpich-libs-double:%{_libdir}/mpich/lib/libfftw3_mpi.so.* \
+  opt:mpich-libs-long:%{_libdir}/mpich/lib/libfftw3l_mpi.so.* \
+  opt:mpich-static:%{_libdir}/mpich/lib/libfftw3*.a \
+  opt:mpich-devel:%{_includedir}/mpich-%{_arch} \
+  opt:mpich-devel:%{_libdir}/mpich \
+  opt:openmpi-libs-single:%{_libdir}/openmpi/lib/libfftw3f_mpi.so.* \
+  opt:openmpi-libs-double:%{_libdir}/openmpi/lib/libfftw3_mpi.so.* \
+  opt:openmpi-libs-long:%{_libdir}/openmpi/lib/libfftw3l_mpi.so.* \
+  opt:openmpi-static:%{_libdir}/openmpi/lib/libfftw3*.a \
+  opt:openmpi-devel:%{_includedir}/openmpi-%{_arch} \
+  opt:openmpi-devel:%{_libdir}/openmpi \
+  libs-single:%{_libdir}/libfftw3f*.so.* \
+  libs-double:%{_libdir}/libfftw3.so.* \
+  libs-double:%{_libdir}/libfftw3_*.so.* \
+  libs-long:%{_libdir}/libfftw3l*.so.* \
+  opt:libs-quad:%{_libdir}/libfftw3q*.so.* \
+  static:%{_libdir}/libfftw3*.a \
+  devel:%{_infodir}
 
 %check
 %if %{with check}
@@ -411,53 +431,32 @@ done
 %ldconfig_scriptlets libs-quad
 %endif
 
-%files
-%{_mandir}/man1/fftw*.1*
-%{_bindir}/fftw*-wisdom*
+%oreon_files
 
 %files libs
 
-%files libs-single
+%oreon_files libs-single
 %license COPYING COPYRIGHT
 %doc AUTHORS ChangeLog NEWS README* TODO
-%{_libdir}/libfftw3f.so.*
-%{_libdir}/libfftw3f_threads.so.*
-%{_libdir}/libfftw3f_omp.so.*
 
-%files libs-double
+%oreon_files libs-double
 %license COPYING COPYRIGHT
 %doc AUTHORS ChangeLog NEWS README* TODO
-%{_libdir}/libfftw3.so.*
-%{_libdir}/libfftw3_threads.so.*
-%{_libdir}/libfftw3_omp.so.*
 
-%files libs-long
+%oreon_files libs-long
 %license COPYING COPYRIGHT
 %doc AUTHORS ChangeLog NEWS README* TODO
-%{_libdir}/libfftw3l.so.*
-%{_libdir}/libfftw3l_threads.so.*
-%{_libdir}/libfftw3l_omp.so.*
 
 %if %{quad}
-%files libs-quad
+%oreon_files libs-quad
 %license COPYING COPYRIGHT
 %doc AUTHORS ChangeLog NEWS README* TODO
-%{_libdir}/libfftw3q.so.*
-%{_libdir}/libfftw3q_threads.so.*
-%{_libdir}/libfftw3q_omp.so.*
 %endif
 
-%files devel
+%oreon_files devel
 %doc doc/FAQ/fftw-faq.html/
-%doc %{_infodir}/fftw3.info*
-%{_includedir}/fftw3*
-%dir %{_libdir}/cmake/fftw3/
-%{_libdir}/cmake/fftw3/*.cmake
-%{_libdir}/pkgconfig/fftw3*.pc
-%{_libdir}/libfftw3*.so
 
-%files static
-%{_libdir}/libfftw3*.a
+%oreon_files static
 
 %files doc
 %doc doc/*.pdf doc/html/
@@ -465,62 +464,45 @@ done
 %if %{with mpich}
 %files mpich-libs
 
-%files mpich-libs-single
+%oreon_files mpich-libs-single
 %license COPYING COPYRIGHT
 %doc AUTHORS ChangeLog NEWS README* TODO
-%{_libdir}/mpich/lib/libfftw3f_mpi.so.*
 
-%files mpich-libs-double
+%oreon_files mpich-libs-double
 %license COPYING COPYRIGHT
 %doc AUTHORS ChangeLog NEWS README* TODO
-%{_libdir}/mpich/lib/libfftw3_mpi.so.*
 
-%files mpich-libs-long
+%oreon_files mpich-libs-long
 %license COPYING COPYRIGHT
 %doc AUTHORS ChangeLog NEWS README* TODO
-%{_libdir}/mpich/lib/libfftw3l_mpi.so.*
 
-%files mpich-devel
+%oreon_files mpich-devel
 %doc doc/FAQ/fftw-faq.html/
-%{_includedir}/mpich-%{_arch}
-%dir %{_libdir}/mpich/lib/cmake/fftw3/
-%{_libdir}/mpich/lib/cmake/fftw3/*.cmake
-%{_libdir}/mpich/lib/pkgconfig/fftw3*.pc
-%{_libdir}/mpich/lib/libfftw3*.so
 
-%files mpich-static
-%{_libdir}/mpich/lib/libfftw3*.a
+%oreon_files mpich-static
 %endif
 
 %if %{with openmpi}
 %files openmpi-libs
 
-%files openmpi-libs-single
+%oreon_files openmpi-libs-single
 %license COPYING COPYRIGHT
 %doc AUTHORS ChangeLog NEWS README* TODO
-%{_libdir}/openmpi/lib/libfftw3f_mpi.so.*
 
-%files openmpi-libs-double
+%oreon_files openmpi-libs-double
 %license COPYING COPYRIGHT
 %doc AUTHORS ChangeLog NEWS README* TODO
-%{_libdir}/openmpi/lib/libfftw3_mpi.so.*
 
-%files openmpi-libs-long
+%oreon_files openmpi-libs-long
 %license COPYING COPYRIGHT
 %doc AUTHORS ChangeLog NEWS README* TODO
-%{_libdir}/openmpi/lib/libfftw3l_mpi.so.*
 
-%files openmpi-devel
+%oreon_files openmpi-devel
 %doc doc/FAQ/fftw-faq.html/
-%{_includedir}/openmpi-%{_arch}
-%dir %{_libdir}/openmpi/lib/cmake/fftw3/
-%{_libdir}/openmpi/lib/cmake/fftw3/*.cmake
-%{_libdir}/openmpi/lib/pkgconfig/fftw3*.pc
-%{_libdir}/openmpi/lib/libfftw3*.so
 
-%files openmpi-static
-%{_libdir}/openmpi/lib/libfftw3*.a
+%oreon_files openmpi-static
 %endif
+
 
 %changelog
 %autochangelog
