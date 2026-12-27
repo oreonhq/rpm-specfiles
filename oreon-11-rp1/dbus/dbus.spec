@@ -290,6 +290,41 @@ install -pm 755 -t %{buildroot}%{_libexecdir}/dbus-1 dbus-run-installed-tests
 
 
 %if %{with check}
+%oreon_autosplit \
+  config-replace:%{_sysconfdir}/dbus-1/session.conf \
+  config-replace:%{_sysconfdir}/dbus-1/system.conf \
+  attr(4750,root,dbus):%{_libexecdir}/dbus-1/dbus-daemon-launch-helper \
+  common:%{_sysconfdir}/dbus-1 \
+  common:%{_datadir}/dbus-1 \
+  common:%{_sysusersdir} \
+  common:%{_unitdir}/dbus.socket \
+  common:%{_userunitdir}/dbus.socket \
+  tests:%{_libexecdir}/dbus-1/installed-tests \
+  tests:%{_libexecdir}/dbus-1/dbus-run-installed-tests \
+  tests:%{_datadir}/installed-tests \
+  x11:%{_bindir}/dbus-launch \
+  x11:%{_mandir}/man1/dbus-launch.* \
+  x11:%{_sysconfdir}/X11 \
+  tools:%{_bindir}/dbus-send \
+  tools:%{_bindir}/dbus-monitor \
+  tools:%{_bindir}/dbus-update-activation-environment \
+  tools:%{_bindir}/dbus-uuidgen \
+  tools:%{_mandir}/man1/dbus-send.* \
+  tools:%{_mandir}/man1/dbus-monitor.* \
+  tools:%{_mandir}/man1/dbus-update-activation-environment.* \
+  tools:%{_mandir}/man1/dbus-uuidgen.* \
+  libs:%{_libdir}/libdbus-1.so.* \
+  doc:%{_pkgdocdir} \
+  doc:%{_datadir}/gtk-doc \
+  devel:%{_datadir}/xml/dbus-1 \
+  devel:%{_libdir}/dbus-1.0 \
+  daemon:%{_bindir} \
+  daemon:%{_mandir} \
+  daemon:%{_libexecdir}/dbus-1 \
+  daemon:%{_tmpfilesdir} \
+  daemon:%{_unitdir} \
+  daemon:%{_userunitdir}
+
 %check
 pushd build-check
 
@@ -343,103 +378,38 @@ if [ -x /usr/bin/systemctl ]; then
 fi
 
 %files
-# The 'dbus' package is only retained for compatibility purposes. It will
-# eventually be removed and then replaced by 'Provides: dbus' in the
-# dbus-daemon package. It will then exclusively be used for other packages to
-# describe their dependency on a system and user bus. It does not pull in any
-# particular dbus *implementation*, nor any libraries. These should be pulled
-# in, if required, via explicit dependencies.
 
-%files common
+%oreon_files common
 %dir %{_sysconfdir}/dbus-1
 %dir %{_sysconfdir}/dbus-1/session.d
 %dir %{_sysconfdir}/dbus-1/system.d
-%config %{_sysconfdir}/dbus-1/session.conf
-%config %{_sysconfdir}/dbus-1/system.conf
 %dir %{_datadir}/dbus-1
 %dir %{_datadir}/dbus-1/session.d
 %dir %{_datadir}/dbus-1/system.d
-%{_datadir}/dbus-1/session.conf
-%{_datadir}/dbus-1/system.conf
-%{_datadir}/dbus-1/services
-%{_datadir}/dbus-1/system-services
-%{_datadir}/dbus-1/interfaces
-%{_sysusersdir}/dbus.conf
-%{_unitdir}/dbus.socket
-%{_userunitdir}/dbus.socket
 
-%files daemon
-# Strictly speaking, we could remove the COPYING from this subpackage and 
-# just have it be in libs, because dbus Requires dbus-libs.
+%oreon_files daemon
 %{!?_licensedir:%global license %%doc}
 %license COPYING
 %doc AUTHORS CONTRIBUTING.md NEWS README
-%exclude %{_pkgdocdir}/api
-%exclude %{_pkgdocdir}/diagram.*
-%exclude %{_pkgdocdir}/introspect.*
-%exclude %{_pkgdocdir}/system-activation.txt
-%exclude %{_pkgdocdir}/*.html
 %ghost %dir /run/%{name}
 %dir %{_localstatedir}/lib/dbus/
-%{_bindir}/dbus-daemon
-%{_bindir}/dbus-cleanup-sockets
-%{_bindir}/dbus-run-session
-%{_bindir}/dbus-test-tool
-%{_mandir}/man1/dbus-cleanup-sockets.1*
-%{_mandir}/man1/dbus-daemon.1*
-%{_mandir}/man1/dbus-run-session.1*
-%{_mandir}/man1/dbus-test-tool.1*
 %dir %{_libexecdir}/dbus-1
-# See doc/system-activation.txt in source tarball for the rationale
-# behind these permissions
-%attr(4750,root,dbus) %{_libexecdir}/dbus-1/dbus-daemon-launch-helper
-%exclude %{_libexecdir}/dbus-1/dbus-run-installed-tests
-%{_tmpfilesdir}/dbus.conf
-%{_unitdir}/dbus-daemon.service
-%{_userunitdir}/dbus-daemon.service
 
-%files tools
+%oreon_files tools
 %{!?_licensedir:%global license %%doc}
 %license COPYING
-%{_bindir}/dbus-send
-%{_bindir}/dbus-monitor
-%{_bindir}/dbus-update-activation-environment
-%{_bindir}/dbus-uuidgen
-%{_mandir}/man1/dbus-monitor.1*
-%{_mandir}/man1/dbus-send.1*
-%{_mandir}/man1/dbus-update-activation-environment.1*
-%{_mandir}/man1/dbus-uuidgen.1*
 
-%files libs
+%oreon_files libs
 %{!?_licensedir:%global license %%doc}
 %license COPYING
-%{_libdir}/libdbus-1.so.3{,.*}
 
-%files tests
-%{_libexecdir}/dbus-1/installed-tests
-%{_libexecdir}/dbus-1/dbus-run-installed-tests
-%{_datadir}/installed-tests
+%oreon_files tests
 
-%files x11
-%{_bindir}/dbus-launch
-%{_mandir}/man1/dbus-launch.1*
-%{_sysconfdir}/X11/xinit/xinitrc.d/00-start-message-bus.sh
+%oreon_files x11
 
-%files doc
-%{_pkgdocdir}/*
-%{_datadir}/gtk-doc
+%oreon_files doc
 
-%files devel
-%{_datadir}/xml/dbus-1
-%{_libdir}/lib*.so
-%dir %{_libdir}/dbus-1.0
-%if %{with cmake}
-%{_libdir}/cmake/DBus1
-%endif
-%{_libdir}/dbus-1.0/include/
-%{_libdir}/pkgconfig/dbus-1.pc
-%{_includedir}/*
-
+%oreon_files devel
 
 
 %changelog
