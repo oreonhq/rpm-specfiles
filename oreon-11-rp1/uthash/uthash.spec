@@ -89,18 +89,17 @@ install -pm 0644 src/*.h %{buildroot}%{_includedir}
 install -pm 0644 doc/*.txt tests/example.c %{buildroot}%{_pkgdocdir}
 install -pm 0644 doc/*.html doc/*.css doc/*.png %{buildroot}%{_pkgdocdir}/html
 rm -f %{buildroot}%{_pkgdocdir}/html/google*.html
+%oreon_autosplit \
+  opt:doc:%{_pkgdocdir} \
+  opt:devel:%{_pkgdocdir}/ChangeLog.txt \
+  opt:tools:/*
 
-%files devel
+%oreon_files devel
 %license LICENSE
-%doc %dir %{_pkgdocdir}
-%doc %{_pkgdocdir}/ChangeLog.txt
-%{_includedir}/*.h
 
-%files tools
-%{_bindir}/*
+%oreon_files tools
 
-%files doc
-%doc %{_pkgdocdir}
+%oreon_files doc
 
 %changelog
 %autochangelog
