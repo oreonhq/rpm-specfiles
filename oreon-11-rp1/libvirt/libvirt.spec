@@ -1336,7 +1336,6 @@ rm -f $RPM_BUILD_ROOT%{_datadir}/augeas/lenses/libvirtd_qemu.aug
 rm -f $RPM_BUILD_ROOT%{_datadir}/augeas/lenses/tests/test_libvirtd_qemu.aug
 rm -f $RPM_BUILD_ROOT%{_sysusersdir}/libvirt-qemu.conf
     %endif
-%find_lang %{name}
 
     %if ! %{with_sanlock}
 rm -f $RPM_BUILD_ROOT%{_datadir}/augeas/lenses/libvirt_sanlock.aug
@@ -1403,9 +1402,505 @@ rm -rf $RPM_BUILD_ROOT%{mingw64_libexecdir}/libvirt-guests.sh
 %if %{with_mingw32} || %{with_mingw64}
 %mingw_debug_install_post
 
-%mingw_find_lang %{name}
 
 %endif
+oreon_split_args=(
+  "nodevel"
+  "skip:%{_sysconfdir}/libvirt/qemu/networks/default.xml"
+  "skip:%{_sysconfdir}/libvirt/qemu/networks/autostart/default.xml"
+  "skip:%{_sysconfdir}/libvirt/nwfilter/*.xml"
+  "config:%{_sysconfdir}/libvirt/libvirtd.conf"
+  "config:%{_prefix}/lib/sysctl.d/60-libvirtd.conf"
+  "config:%{_sysconfdir}/logrotate.d/libvirtd"
+  "config:%{_sysconfdir}/sasl2/libvirt.conf"
+  "config:%{_sysconfdir}/libvirt/virtlockd.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtlockd"
+  "config:%{_sysconfdir}/libvirt/virtlogd.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtlogd"
+  "config:%{_sysconfdir}/libvirt/virtproxyd.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtproxyd"
+  "config:%{_sysconfdir}/libvirt/virtinterfaced.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtinterfaced"
+  "config:%{_sysconfdir}/libvirt/virtnetworkd.conf"
+  "config:%{_sysconfdir}/libvirt/network.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtnetworkd"
+  "config:%{_sysconfdir}/libvirt/virtnodedevd.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtnodedevd"
+  "config:%{_sysconfdir}/libvirt/virtnwfilterd.conf"
+  "config:%{_sysconfdir}/libvirt/nwfilter.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtnwfilterd"
+  "config:%{_sysconfdir}/libvirt/virtsecretd.conf"
+  "config:%{_sysconfdir}/libvirt/secret.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtsecretd"
+  "config:%{_sysconfdir}/libvirt/virtstoraged.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtstoraged"
+  "config:%{_sysconfdir}/libvirt/virtqemud.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtqemud"
+  "config:%{_sysconfdir}/libvirt/qemu.conf"
+  "config:%{_sysconfdir}/libvirt/qemu-lockd.conf"
+  "config:%{_sysconfdir}/logrotate.d/libvirtd.qemu"
+  "config:%{_sysconfdir}/libvirt/virtlxcd.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtlxcd"
+  "config:%{_sysconfdir}/libvirt/lxc.conf"
+  "config:%{_sysconfdir}/logrotate.d/libvirtd.lxc"
+  "config:%{_sysconfdir}/libvirt/virtxend.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtxend"
+  "config:%{_sysconfdir}/libvirt/libxl.conf"
+  "config:%{_sysconfdir}/logrotate.d/libvirtd.libxl"
+  "config:%{_sysconfdir}/libvirt/libxl-lockd.conf"
+  "config:%{_sysconfdir}/libvirt/virtvboxd.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtvboxd"
+  "config:%{_sysconfdir}/libvirt/qemu-sanlock.conf"
+  "config:%{_sysconfdir}/libvirt/libxl-sanlock.conf"
+  "config:%{_sysconfdir}/logrotate.d/virtchd"
+  "config:%{_sysconfdir}/libvirt/virtchd.conf"
+  "config:%{_sysconfdir}/libvirt/ch.conf"
+  "config:%{_sysconfdir}/libvirt/libvirt.conf"
+  "config:%{_sysconfdir}/libvirt/libvirt-admin.conf"
+  "config:%{_sysconfdir}/ssh/ssh_config.d/30-libvirt-ssh-proxy.conf"
+  "config:%{_sysconfdir}/libvirt/virt-login-shell.conf"
+  "config:%{mingw32_sysconfdir}/libvirt/libvirt.conf"
+  "config:%{mingw32_sysconfdir}/libvirt/libvirt-admin.conf"
+  "config:%{mingw64_sysconfdir}/libvirt/libvirt.conf"
+  "config:%{mingw64_sysconfdir}/libvirt/libvirt-admin.conf"
+  "attr(0755,root,root):%{_sbindir}/libvirtd"
+  "attr(0755,root,root):%{_libexecdir}/libvirt_iohelper"
+  "attr(0755,root,root):%{_bindir}/virt-ssh-helper"
+  "attr(0755,root,root):%{_libexecdir}/libvirt-guests.sh"
+  "attr(0755,root,root):%{_sbindir}/virtlockd"
+  "attr(0755,root,root):%{_libdir}/libvirt/lock-driver/lockd.so"
+  "attr(0755,root,root):%{_sbindir}/virtlogd"
+  "attr(0755,root,root):%{_sbindir}/virtproxyd"
+  "attr(0755,root,root):%{_sbindir}/virtinterfaced"
+  "attr(0755,root,root):%{_sbindir}/virtnetworkd"
+  "attr(0755,root,root):%{_libexecdir}/libvirt_leaseshelper"
+  "attr(0755,root,root):%{_sbindir}/virtnodedevd"
+  "attr(0755,root,root):%{_sbindir}/virtnwfilterd"
+  "attr(0755,root,root):%{_sbindir}/virtsecretd"
+  "attr(0755,root,root):%{_sbindir}/virtstoraged"
+  "attr(0755,root,root):%{_libexecdir}/libvirt_parthelper"
+  "attr(0755,root,root):%{_sbindir}/virtqemud"
+  "attr(0755,root,root):%{_sbindir}/virtlxcd"
+  "attr(0755,root,root):%{_libexecdir}/libvirt_lxc"
+  "attr(0755,root,root):%{_sbindir}/virtxend"
+  "attr(0755,root,root):%{_sbindir}/virtvboxd"
+  "attr(0755,root,root):%{_libdir}/libvirt/lock-driver/sanlock.so"
+  "attr(0755,root,root):%{_libexecdir}/libvirt_sanlock_helper"
+  "attr(0755,root,root):%{_sbindir}/virtchd"
+  "attr(4750,root,virtlogin):%{_bindir}/virt-login-shell"
+  "opt:daemon:%{_unitdir}/libvirtd.service"
+  "opt:daemon:%{_unitdir}/libvirtd.socket"
+  "opt:daemon:%{_unitdir}/libvirtd-ro.socket"
+  "opt:daemon:%{_unitdir}/libvirtd-admin.socket"
+  "opt:daemon:%{_unitdir}/libvirtd-tcp.socket"
+  "opt:daemon:%{_unitdir}/libvirtd-tls.socket"
+  "opt:daemon:%{_sysconfdir}/libvirt/libvirtd.conf"
+  "opt:daemon:%{_prefix}/lib/sysctl.d/60-libvirtd.conf"
+  "opt:daemon:%{_sysconfdir}/logrotate.d/libvirtd"
+  "opt:daemon:%{_datadir}/augeas/lenses/libvirtd.aug"
+  "opt:daemon:%{_datadir}/augeas/lenses/tests/test_libvirtd.aug"
+  "opt:daemon:%{_sbindir}/libvirtd"
+  "opt:daemon:%{_mandir}/man8/libvirtd.8*"
+  "opt:daemon-common:%{_unitdir}/virt-guest-shutdown.target"
+  "opt:daemon-common:%{_unitdir}/libvirt-guests.service"
+  "opt:daemon-common:%{_sysconfdir}/sasl2/libvirt.conf"
+  "opt:daemon-common:%{_datadir}/polkit-1/actions/org.libvirt.unix.policy"
+  "opt:daemon-common:%{_datadir}/polkit-1/actions/org.libvirt.api.policy"
+  "opt:daemon-common:%{_datadir}/polkit-1/rules.d/50-libvirt.rules"
+  "opt:daemon-common:%{_sysusersdir}/libvirt.conf"
+  "opt:daemon-common:%{_libexecdir}/libvirt_iohelper"
+  "opt:daemon-common:%{_bindir}/virt-ssh-helper"
+  "opt:daemon-common:%{_libexecdir}/libvirt-guests.sh"
+  "opt:daemon-common:%{_mandir}/man1/virt-admin.1*"
+  "opt:daemon-common:%{_mandir}/man1/virt-host-validate.1*"
+  "opt:daemon-common:%{_mandir}/man8/virt-ssh-helper.8*"
+  "opt:daemon-common:%{_mandir}/man8/libvirt-guests.8*"
+  "opt:daemon-common:%{_bindir}/virt-host-validate"
+  "opt:daemon-common:%{_bindir}/virt-admin"
+  "opt:daemon-common:%{_datadir}/bash-completion/completions/virt-admin"
+  "opt:daemon-lock:%{_unitdir}/virtlockd.service"
+  "opt:daemon-lock:%{_unitdir}/virtlockd.socket"
+  "opt:daemon-lock:%{_unitdir}/virtlockd-admin.socket"
+  "opt:daemon-lock:%{_sysconfdir}/libvirt/virtlockd.conf"
+  "opt:daemon-lock:%{_datadir}/augeas/lenses/virtlockd.aug"
+  "opt:daemon-lock:%{_datadir}/augeas/lenses/tests/test_virtlockd.aug"
+  "opt:daemon-lock:%{_datadir}/augeas/lenses/libvirt_lockd.aug"
+  "opt:daemon-lock:%{_datadir}/augeas/lenses/tests/test_libvirt_lockd.aug"
+  "opt:daemon-lock:%{_sbindir}/virtlockd"
+  "opt:daemon-lock:%{_sysconfdir}/logrotate.d/virtlockd"
+  "opt:daemon-lock:%{_mandir}/man8/virtlockd.8*"
+  "opt:daemon-plugin-lockd:%{_libdir}/libvirt/lock-driver/lockd.so"
+  "opt:daemon-log:%{_unitdir}/virtlogd.service"
+  "opt:daemon-log:%{_unitdir}/virtlogd.socket"
+  "opt:daemon-log:%{_unitdir}/virtlogd-admin.socket"
+  "opt:daemon-log:%{_sysconfdir}/libvirt/virtlogd.conf"
+  "opt:daemon-log:%{_datadir}/augeas/lenses/virtlogd.aug"
+  "opt:daemon-log:%{_datadir}/augeas/lenses/tests/test_virtlogd.aug"
+  "opt:daemon-log:%{_sbindir}/virtlogd"
+  "opt:daemon-log:%{_sysconfdir}/logrotate.d/virtlogd"
+  "opt:daemon-log:%{_mandir}/man8/virtlogd.8*"
+  "opt:daemon-proxy:%{_unitdir}/virtproxyd.service"
+  "opt:daemon-proxy:%{_unitdir}/virtproxyd.socket"
+  "opt:daemon-proxy:%{_unitdir}/virtproxyd-ro.socket"
+  "opt:daemon-proxy:%{_unitdir}/virtproxyd-admin.socket"
+  "opt:daemon-proxy:%{_unitdir}/virtproxyd-tcp.socket"
+  "opt:daemon-proxy:%{_unitdir}/virtproxyd-tls.socket"
+  "opt:daemon-proxy:%{_sysconfdir}/libvirt/virtproxyd.conf"
+  "opt:daemon-proxy:%{_datadir}/augeas/lenses/virtproxyd.aug"
+  "opt:daemon-proxy:%{_datadir}/augeas/lenses/tests/test_virtproxyd.aug"
+  "opt:daemon-proxy:%{_sbindir}/virtproxyd"
+  "opt:daemon-proxy:%{_sysconfdir}/logrotate.d/virtproxyd"
+  "opt:daemon-proxy:%{_mandir}/man8/virtproxyd.8*"
+  "opt:daemon-config-network:%{_datadir}/libvirt/networks/default.xml"
+  "opt:daemon-config-nwfilter:%{_datadir}/libvirt/nwfilter/*.xml"
+  "opt:daemon-driver-interface:%{_sysconfdir}/libvirt/virtinterfaced.conf"
+  "opt:daemon-driver-interface:%{_datadir}/augeas/lenses/virtinterfaced.aug"
+  "opt:daemon-driver-interface:%{_datadir}/augeas/lenses/tests/test_virtinterfaced.aug"
+  "opt:daemon-driver-interface:%{_unitdir}/virtinterfaced.service"
+  "opt:daemon-driver-interface:%{_unitdir}/virtinterfaced.socket"
+  "opt:daemon-driver-interface:%{_unitdir}/virtinterfaced-ro.socket"
+  "opt:daemon-driver-interface:%{_unitdir}/virtinterfaced-admin.socket"
+  "opt:daemon-driver-interface:%{_sbindir}/virtinterfaced"
+  "opt:daemon-driver-interface:%{_sysconfdir}/logrotate.d/virtinterfaced"
+  "opt:daemon-driver-interface:%{_libdir}/libvirt/connection-driver/libvirt_driver_interface.so"
+  "opt:daemon-driver-interface:%{_mandir}/man8/virtinterfaced.8*"
+  "opt:daemon-driver-network:%{_sysconfdir}/libvirt/virtnetworkd.conf"
+  "opt:daemon-driver-network:%{_datadir}/augeas/lenses/virtnetworkd.aug"
+  "opt:daemon-driver-network:%{_datadir}/augeas/lenses/tests/test_virtnetworkd.aug"
+  "opt:daemon-driver-network:%{_sysconfdir}/libvirt/network.conf"
+  "opt:daemon-driver-network:%{_datadir}/augeas/lenses/libvirtd_network.aug"
+  "opt:daemon-driver-network:%{_datadir}/augeas/lenses/tests/test_libvirtd_network.aug"
+  "opt:daemon-driver-network:%{_unitdir}/virtnetworkd.service"
+  "opt:daemon-driver-network:%{_unitdir}/virtnetworkd.socket"
+  "opt:daemon-driver-network:%{_unitdir}/virtnetworkd-ro.socket"
+  "opt:daemon-driver-network:%{_unitdir}/virtnetworkd-admin.socket"
+  "opt:daemon-driver-network:%{_sbindir}/virtnetworkd"
+  "opt:daemon-driver-network:%{_sysconfdir}/logrotate.d/virtnetworkd"
+  "opt:daemon-driver-network:%{_libexecdir}/libvirt_leaseshelper"
+  "opt:daemon-driver-network:%{_libdir}/libvirt/connection-driver/libvirt_driver_network.so"
+  "opt:daemon-driver-network:%{_mandir}/man8/virtnetworkd.8*"
+  "opt:daemon-driver-network:%{_prefix}/lib/firewalld/zones/libvirt.xml"
+  "opt:daemon-driver-network:%{_prefix}/lib/firewalld/zones/libvirt-routed.xml"
+  "opt:daemon-driver-network:%{_prefix}/lib/firewalld/policies/libvirt-routed-in.xml"
+  "opt:daemon-driver-network:%{_prefix}/lib/firewalld/policies/libvirt-routed-out.xml"
+  "opt:daemon-driver-network:%{_prefix}/lib/firewalld/policies/libvirt-to-host.xml"
+  "opt:daemon-driver-nodedev:%{_sysconfdir}/libvirt/virtnodedevd.conf"
+  "opt:daemon-driver-nodedev:%{_datadir}/augeas/lenses/virtnodedevd.aug"
+  "opt:daemon-driver-nodedev:%{_datadir}/augeas/lenses/tests/test_virtnodedevd.aug"
+  "opt:daemon-driver-nodedev:%{_unitdir}/virtnodedevd.service"
+  "opt:daemon-driver-nodedev:%{_unitdir}/virtnodedevd.socket"
+  "opt:daemon-driver-nodedev:%{_unitdir}/virtnodedevd-ro.socket"
+  "opt:daemon-driver-nodedev:%{_unitdir}/virtnodedevd-admin.socket"
+  "opt:daemon-driver-nodedev:%{_sbindir}/virtnodedevd"
+  "opt:daemon-driver-nodedev:%{_sysconfdir}/logrotate.d/virtnodedevd"
+  "opt:daemon-driver-nodedev:%{_libdir}/libvirt/connection-driver/libvirt_driver_nodedev.so"
+  "opt:daemon-driver-nodedev:%{_mandir}/man8/virtnodedevd.8*"
+  "opt:daemon-driver-nwfilter:%{_sysconfdir}/libvirt/virtnwfilterd.conf"
+  "opt:daemon-driver-nwfilter:%{_datadir}/augeas/lenses/virtnwfilterd.aug"
+  "opt:daemon-driver-nwfilter:%{_datadir}/augeas/lenses/tests/test_virtnwfilterd.aug"
+  "opt:daemon-driver-nwfilter:%{_sysconfdir}/libvirt/nwfilter.conf"
+  "opt:daemon-driver-nwfilter:%{_datadir}/augeas/lenses/libvirtd_nwfilter.aug"
+  "opt:daemon-driver-nwfilter:%{_datadir}/augeas/lenses/tests/test_libvirtd_nwfilter.aug"
+  "opt:daemon-driver-nwfilter:%{_unitdir}/virtnwfilterd.service"
+  "opt:daemon-driver-nwfilter:%{_unitdir}/virtnwfilterd.socket"
+  "opt:daemon-driver-nwfilter:%{_unitdir}/virtnwfilterd-ro.socket"
+  "opt:daemon-driver-nwfilter:%{_unitdir}/virtnwfilterd-admin.socket"
+  "opt:daemon-driver-nwfilter:%{_sbindir}/virtnwfilterd"
+  "opt:daemon-driver-nwfilter:%{_sysconfdir}/logrotate.d/virtnwfilterd"
+  "opt:daemon-driver-nwfilter:%{_libdir}/libvirt/connection-driver/libvirt_driver_nwfilter.so"
+  "opt:daemon-driver-nwfilter:%{_mandir}/man8/virtnwfilterd.8*"
+  "opt:daemon-driver-secret:%{_sysconfdir}/libvirt/virtsecretd.conf"
+  "opt:daemon-driver-secret:%{_datadir}/augeas/lenses/virtsecretd.aug"
+  "opt:daemon-driver-secret:%{_datadir}/augeas/lenses/tests/test_virtsecretd.aug"
+  "opt:daemon-driver-secret:%{_datadir}/augeas/lenses/libvirt_secrets.aug"
+  "opt:daemon-driver-secret:%{_datadir}/augeas/lenses/tests/test_libvirt_secrets.aug"
+  "opt:daemon-driver-secret:%{_sysconfdir}/libvirt/secret.conf"
+  "opt:daemon-driver-secret:%{_unitdir}/virtsecretd.service"
+  "opt:daemon-driver-secret:%{_unitdir}/virt-secret-init-encryption.service"
+  "opt:daemon-driver-secret:%{_unitdir}/virtsecretd.socket"
+  "opt:daemon-driver-secret:%{_unitdir}/virtsecretd-ro.socket"
+  "opt:daemon-driver-secret:%{_unitdir}/virtsecretd-admin.socket"
+  "opt:daemon-driver-secret:%{_unitdir}/libvirtd.service.d/10-secret.conf"
+  "opt:daemon-driver-secret:%{_sbindir}/virtsecretd"
+  "opt:daemon-driver-secret:%{_sysconfdir}/logrotate.d/virtsecretd"
+  "opt:daemon-driver-secret:%{_libdir}/libvirt/connection-driver/libvirt_driver_secret.so"
+  "opt:daemon-driver-secret:%{_mandir}/man8/virtsecretd.8*"
+  "opt:daemon-driver-storage-core:%{_sysconfdir}/libvirt/virtstoraged.conf"
+  "opt:daemon-driver-storage-core:%{_datadir}/augeas/lenses/virtstoraged.aug"
+  "opt:daemon-driver-storage-core:%{_datadir}/augeas/lenses/tests/test_virtstoraged.aug"
+  "opt:daemon-driver-storage-core:%{_unitdir}/virtstoraged.service"
+  "opt:daemon-driver-storage-core:%{_unitdir}/virtstoraged.socket"
+  "opt:daemon-driver-storage-core:%{_unitdir}/virtstoraged-ro.socket"
+  "opt:daemon-driver-storage-core:%{_unitdir}/virtstoraged-admin.socket"
+  "opt:daemon-driver-storage-core:%{_sbindir}/virtstoraged"
+  "opt:daemon-driver-storage-core:%{_sysconfdir}/logrotate.d/virtstoraged"
+  "opt:daemon-driver-storage-core:%{_libexecdir}/libvirt_parthelper"
+  "opt:daemon-driver-storage-core:%{_libdir}/libvirt/connection-driver/libvirt_driver_storage.so"
+  "opt:daemon-driver-storage-core:%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_fs.so"
+  "opt:daemon-driver-storage-core:%{_mandir}/man8/virtstoraged.8*"
+  "opt:daemon-driver-storage-disk:%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_disk.so"
+  "opt:daemon-driver-storage-logical:%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_logical.so"
+  "opt:daemon-driver-storage-scsi:%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_scsi.so"
+  "opt:daemon-driver-storage-iscsi:%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_iscsi.so"
+  "opt:daemon-driver-storage-iscsi-direct:%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_iscsi-direct.so"
+  "opt:daemon-driver-storage-mpath:%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_mpath.so"
+  "opt:daemon-driver-storage-gluster:%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_gluster.so"
+  "opt:daemon-driver-storage-gluster:%{_libdir}/libvirt/storage-file/libvirt_storage_file_gluster.so"
+  "opt:daemon-driver-storage-zfs:%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_zfs.so"
+  "opt:daemon-driver-qemu:%{_sysconfdir}/libvirt/virtqemud.conf"
+  "opt:daemon-driver-qemu:%{_datadir}/augeas/lenses/virtqemud.aug"
+  "opt:daemon-driver-qemu:%{_datadir}/augeas/lenses/tests/test_virtqemud.aug"
+  "opt:daemon-driver-qemu:%{_unitdir}/virtqemud.service"
+  "opt:daemon-driver-qemu:%{_unitdir}/virtqemud.socket"
+  "opt:daemon-driver-qemu:%{_unitdir}/virtqemud-ro.socket"
+  "opt:daemon-driver-qemu:%{_unitdir}/virtqemud-admin.socket"
+  "opt:daemon-driver-qemu:%{_sbindir}/virtqemud"
+  "opt:daemon-driver-qemu:%{_sysconfdir}/logrotate.d/virtqemud"
+  "opt:daemon-driver-qemu:%{_sysconfdir}/libvirt/qemu.conf"
+  "opt:daemon-driver-qemu:%{_sysconfdir}/libvirt/qemu-lockd.conf"
+  "opt:daemon-driver-qemu:%{_sysconfdir}/logrotate.d/libvirtd.qemu"
+  "opt:daemon-driver-qemu:%{_datadir}/augeas/lenses/libvirtd_qemu.aug"
+  "opt:daemon-driver-qemu:%{_datadir}/augeas/lenses/tests/test_libvirtd_qemu.aug"
+  "opt:daemon-driver-qemu:%{_libdir}/libvirt/connection-driver/libvirt_driver_qemu.so"
+  "opt:daemon-driver-qemu:%{_bindir}/virt-qemu-run"
+  "opt:daemon-driver-qemu:%{_mandir}/man1/virt-qemu-run.1*"
+  "opt:daemon-driver-qemu:%{_mandir}/man8/virtqemud.8*"
+  "opt:daemon-driver-qemu:%{_sysusersdir}/libvirt-qemu.conf"
+  "opt:daemon-driver-lxc:%{_sysconfdir}/libvirt/virtlxcd.conf"
+  "opt:daemon-driver-lxc:%{_datadir}/augeas/lenses/virtlxcd.aug"
+  "opt:daemon-driver-lxc:%{_datadir}/augeas/lenses/tests/test_virtlxcd.aug"
+  "opt:daemon-driver-lxc:%{_unitdir}/virtlxcd.service"
+  "opt:daemon-driver-lxc:%{_unitdir}/virtlxcd.socket"
+  "opt:daemon-driver-lxc:%{_unitdir}/virtlxcd-ro.socket"
+  "opt:daemon-driver-lxc:%{_unitdir}/virtlxcd-admin.socket"
+  "opt:daemon-driver-lxc:%{_sbindir}/virtlxcd"
+  "opt:daemon-driver-lxc:%{_sysconfdir}/logrotate.d/virtlxcd"
+  "opt:daemon-driver-lxc:%{_sysconfdir}/libvirt/lxc.conf"
+  "opt:daemon-driver-lxc:%{_sysconfdir}/logrotate.d/libvirtd.lxc"
+  "opt:daemon-driver-lxc:%{_datadir}/augeas/lenses/libvirtd_lxc.aug"
+  "opt:daemon-driver-lxc:%{_datadir}/augeas/lenses/tests/test_libvirtd_lxc.aug"
+  "opt:daemon-driver-lxc:%{_libexecdir}/libvirt_lxc"
+  "opt:daemon-driver-lxc:%{_libdir}/libvirt/connection-driver/libvirt_driver_lxc.so"
+  "opt:daemon-driver-lxc:%{_mandir}/man8/virtlxcd.8*"
+  "opt:daemon-driver-libxl:%{_sysconfdir}/libvirt/virtxend.conf"
+  "opt:daemon-driver-libxl:%{_datadir}/augeas/lenses/virtxend.aug"
+  "opt:daemon-driver-libxl:%{_datadir}/augeas/lenses/tests/test_virtxend.aug"
+  "opt:daemon-driver-libxl:%{_unitdir}/virtxend.service"
+  "opt:daemon-driver-libxl:%{_unitdir}/virtxend.socket"
+  "opt:daemon-driver-libxl:%{_unitdir}/virtxend-ro.socket"
+  "opt:daemon-driver-libxl:%{_unitdir}/virtxend-admin.socket"
+  "opt:daemon-driver-libxl:%{_sbindir}/virtxend"
+  "opt:daemon-driver-libxl:%{_sysconfdir}/logrotate.d/virtxend"
+  "opt:daemon-driver-libxl:%{_sysconfdir}/libvirt/libxl.conf"
+  "opt:daemon-driver-libxl:%{_sysconfdir}/logrotate.d/libvirtd.libxl"
+  "opt:daemon-driver-libxl:%{_sysconfdir}/libvirt/libxl-lockd.conf"
+  "opt:daemon-driver-libxl:%{_datadir}/augeas/lenses/libvirtd_libxl.aug"
+  "opt:daemon-driver-libxl:%{_datadir}/augeas/lenses/tests/test_libvirtd_libxl.aug"
+  "opt:daemon-driver-libxl:%{_libdir}/libvirt/connection-driver/libvirt_driver_libxl.so"
+  "opt:daemon-driver-libxl:%{_mandir}/man8/virtxend.8*"
+  "opt:daemon-driver-vbox:%{_sysconfdir}/libvirt/virtvboxd.conf"
+  "opt:daemon-driver-vbox:%{_datadir}/augeas/lenses/virtvboxd.aug"
+  "opt:daemon-driver-vbox:%{_datadir}/augeas/lenses/tests/test_virtvboxd.aug"
+  "opt:daemon-driver-vbox:%{_unitdir}/virtvboxd.service"
+  "opt:daemon-driver-vbox:%{_unitdir}/virtvboxd.socket"
+  "opt:daemon-driver-vbox:%{_unitdir}/virtvboxd-ro.socket"
+  "opt:daemon-driver-vbox:%{_unitdir}/virtvboxd-admin.socket"
+  "opt:daemon-driver-vbox:%{_sbindir}/virtvboxd"
+  "opt:daemon-driver-vbox:%{_sysconfdir}/logrotate.d/virtvboxd"
+  "opt:daemon-driver-vbox:%{_libdir}/libvirt/connection-driver/libvirt_driver_vbox.so"
+  "opt:daemon-driver-vbox:%{_mandir}/man8/virtvboxd.8*"
+  "opt:daemon-plugin-sanlock:%{_sysconfdir}/libvirt/qemu-sanlock.conf"
+  "opt:daemon-plugin-sanlock:%{_sysconfdir}/libvirt/libxl-sanlock.conf"
+  "opt:daemon-plugin-sanlock:%{_libdir}/libvirt/lock-driver/sanlock.so"
+  "opt:daemon-plugin-sanlock:%{_datadir}/augeas/lenses/libvirt_sanlock.aug"
+  "opt:daemon-plugin-sanlock:%{_datadir}/augeas/lenses/tests/test_libvirt_sanlock.aug"
+  "opt:daemon-plugin-sanlock:%{_sbindir}/virt-sanlock-cleanup"
+  "opt:daemon-plugin-sanlock:%{_mandir}/man8/virt-sanlock-cleanup.8*"
+  "opt:daemon-plugin-sanlock:%{_libexecdir}/libvirt_sanlock_helper"
+  "opt:daemon-driver-ch:%{_sbindir}/virtchd"
+  "opt:daemon-driver-ch:%{_sysconfdir}/logrotate.d/virtchd"
+  "opt:daemon-driver-ch:%{_sysconfdir}/libvirt/virtchd.conf"
+  "opt:daemon-driver-ch:%{_datadir}/augeas/lenses/virtchd.aug"
+  "opt:daemon-driver-ch:%{_datadir}/augeas/lenses/tests/test_virtchd.aug"
+  "opt:daemon-driver-ch:%{_unitdir}/virtchd-admin.socket"
+  "opt:daemon-driver-ch:%{_unitdir}/virtchd-ro.socket"
+  "opt:daemon-driver-ch:%{_unitdir}/virtchd.service"
+  "opt:daemon-driver-ch:%{_unitdir}/virtchd.socket"
+  "opt:daemon-driver-ch:%{_libdir}/libvirt/connection-driver/libvirt_driver_ch.so"
+  "opt:daemon-driver-ch:%{_sysconfdir}/libvirt/ch.conf"
+  "opt:daemon-driver-ch:%{_datadir}/augeas/lenses/libvirtd_ch.aug"
+  "opt:daemon-driver-ch:%{_datadir}/augeas/lenses/tests/test_libvirtd_ch.aug"
+  "opt:client:%{_mandir}/man1/virsh.1*"
+  "opt:client:%{_mandir}/man1/virt-xml-validate.1*"
+  "opt:client:%{_mandir}/man1/virt-pki-query-dn.1*"
+  "opt:client:%{_mandir}/man1/virt-pki-validate.1*"
+  "opt:client:%{_mandir}/man7/virkey*.7*"
+  "opt:client:%{_bindir}/virsh"
+  "opt:client:%{_bindir}/virt-xml-validate"
+  "opt:client:%{_bindir}/virt-pki-query-dn"
+  "opt:client:%{_bindir}/virt-pki-validate"
+  "opt:client:%{_datadir}/bash-completion/completions/virsh"
+  "opt:client-qemu:%{_mandir}/man1/virt-qemu-qmp-proxy.1*"
+  "opt:client-qemu:%{_mandir}/man1/virt-qemu-sev-validate.1*"
+  "opt:client-qemu:%{_bindir}/virt-qemu-qmp-proxy"
+  "opt:client-qemu:%{_bindir}/virt-qemu-sev-validate"
+  "opt:libs:%{_datadir}/locale"
+  "opt:libs:%{_sysconfdir}/libvirt/libvirt.conf"
+  "opt:libs:%{_sysconfdir}/libvirt/libvirt-admin.conf"
+  "opt:libs:%{_libdir}/libvirt.so.*"
+  "opt:libs:%{_libdir}/libvirt-qemu.so.*"
+  "opt:libs:%{_libdir}/libvirt-lxc.so.*"
+  "opt:libs:%{_libdir}/libvirt-admin.so.*"
+  "opt:libs:%{_datadir}/libvirt/test-screenshot.png"
+  "opt:libs:%{_datadir}/libvirt/schemas/*.rng"
+  "opt:libs:%{_datadir}/systemtap/tapset/libvirt_probes*.stp"
+  "opt:libs:%{_datadir}/systemtap/tapset/libvirt_functions.stp"
+  "opt:libs:%{_datadir}/systemtap/tapset/libvirt_qemu_probes*.stp"
+  "opt:libs:%{_datadir}/libvirt/cpu_map/*.xml"
+  "opt:wireshark:%{wireshark_plugindir}/libvirt.so"
+  "opt:nss:%{_libdir}/libnss_libvirt.so.2"
+  "opt:nss:%{_libdir}/libnss_libvirt_guest.so.2"
+  "opt:ssh-proxy:%{_sysconfdir}/ssh/ssh_config.d/30-libvirt-ssh-proxy.conf"
+  "opt:ssh-proxy:%{_libexecdir}/libvirt-ssh-proxy"
+  "opt:login-shell:%{_bindir}/virt-login-shell"
+  "opt:login-shell:%{_libexecdir}/virt-login-shell-helper"
+  "opt:login-shell:%{_sysconfdir}/libvirt/virt-login-shell.conf"
+  "opt:login-shell:%{_sysusersdir}/libvirt-login-shell.conf"
+  "opt:login-shell:%{_mandir}/man1/virt-login-shell.1*"
+  "opt:devel:%{_libdir}/libvirt.so"
+  "opt:devel:%{_libdir}/libvirt-admin.so"
+  "opt:devel:%{_libdir}/libvirt-qemu.so"
+  "opt:devel:%{_libdir}/libvirt-lxc.so"
+  "opt:devel:%{_includedir}/libvirt/virterror.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-admin.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-common.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-domain.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-domain-checkpoint.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-domain-snapshot.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-event.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-host.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-interface.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-network.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-nodedev.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-nwfilter.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-secret.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-storage.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-stream.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-qemu.h"
+  "opt:devel:%{_includedir}/libvirt/libvirt-lxc.h"
+  "opt:devel:%{_libdir}/pkgconfig/libvirt.pc"
+  "opt:devel:%{_libdir}/pkgconfig/libvirt-admin.pc"
+  "opt:devel:%{_libdir}/pkgconfig/libvirt-qemu.pc"
+  "opt:devel:%{_libdir}/pkgconfig/libvirt-lxc.pc"
+  "opt:devel:%{_datadir}/libvirt/api/libvirt-api.xml"
+  "opt:devel:%{_datadir}/libvirt/api/libvirt-admin-api.xml"
+  "opt:devel:%{_datadir}/libvirt/api/libvirt-qemu-api.xml"
+  "opt:devel:%{_datadir}/libvirt/api/libvirt-lxc-api.xml"
+  "opt:mingw32-libvirt:%{mingw32_datadir}/locale"
+  "opt:mingw32-libvirt:%{mingw32_sysconfdir}/libvirt/libvirt.conf"
+  "opt:mingw32-libvirt:%{mingw32_sysconfdir}/libvirt/libvirt-admin.conf"
+  "opt:mingw32-libvirt:%{mingw32_bindir}/libvirt-0.dll"
+  "opt:mingw32-libvirt:%{mingw32_bindir}/virsh.exe"
+  "opt:mingw32-libvirt:%{mingw32_bindir}/virt-admin.exe"
+  "opt:mingw32-libvirt:%{mingw32_bindir}/virt-xml-validate"
+  "opt:mingw32-libvirt:%{mingw32_bindir}/virt-pki-query-dn.exe"
+  "opt:mingw32-libvirt:%{mingw32_bindir}/virt-pki-validate.exe"
+  "opt:mingw32-libvirt:%{mingw32_bindir}/libvirt-lxc-0.dll"
+  "opt:mingw32-libvirt:%{mingw32_bindir}/libvirt-qemu-0.dll"
+  "opt:mingw32-libvirt:%{mingw32_bindir}/libvirt-admin-0.dll"
+  "opt:mingw32-libvirt:%{mingw32_libdir}/libvirt.dll.a"
+  "opt:mingw32-libvirt:%{mingw32_libdir}/pkgconfig/libvirt.pc"
+  "opt:mingw32-libvirt:%{mingw32_libdir}/pkgconfig/libvirt-qemu.pc"
+  "opt:mingw32-libvirt:%{mingw32_libdir}/pkgconfig/libvirt-lxc.pc"
+  "opt:mingw32-libvirt:%{mingw32_libdir}/pkgconfig/libvirt-admin.pc"
+  "opt:mingw32-libvirt:%{mingw32_libdir}/libvirt-lxc.dll.a"
+  "opt:mingw32-libvirt:%{mingw32_libdir}/libvirt-qemu.dll.a"
+  "opt:mingw32-libvirt:%{mingw32_libdir}/libvirt-admin.dll.a"
+  "opt:mingw32-libvirt:%{mingw32_datadir}/libvirt/schemas/*.rng"
+  "opt:mingw32-libvirt:%{mingw32_datadir}/libvirt/api/libvirt-api.xml"
+  "opt:mingw32-libvirt:%{mingw32_datadir}/libvirt/api/libvirt-lxc-api.xml"
+  "opt:mingw32-libvirt:%{mingw32_datadir}/libvirt/api/libvirt-qemu-api.xml"
+  "opt:mingw32-libvirt:%{mingw32_datadir}/libvirt/api/libvirt-admin-api.xml"
+  "opt:mingw32-libvirt:%{mingw32_datadir}/libvirt/cpu_map/*.xml"
+  "opt:mingw32-libvirt:%{mingw32_datadir}/libvirt/test-screenshot.png"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-common.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-domain.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-domain-checkpoint.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-domain-snapshot.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-event.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-host.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-interface.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-network.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-nodedev.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-nwfilter.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-secret.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-storage.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-stream.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/virterror.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-lxc.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-qemu.h"
+  "opt:mingw32-libvirt:%{mingw32_includedir}/libvirt/libvirt-admin.h"
+  "opt:mingw32-libvirt:%{mingw32_mandir}/man1/virsh.1*"
+  "opt:mingw32-libvirt:%{mingw32_mandir}/man1/virt-admin.1*"
+  "opt:mingw32-libvirt:%{mingw32_mandir}/man1/virt-xml-validate.1*"
+  "opt:mingw32-libvirt:%{mingw32_mandir}/man1/virt-pki-query-dn.1*"
+  "opt:mingw32-libvirt:%{mingw32_mandir}/man1/virt-pki-validate.1*"
+  "opt:mingw32-libvirt:%{mingw32_mandir}/man7/virkey*.7*"
+  "opt:mingw64-libvirt:%{mingw64_datadir}/locale"
+  "opt:mingw64-libvirt:%{mingw64_sysconfdir}/libvirt/libvirt.conf"
+  "opt:mingw64-libvirt:%{mingw64_sysconfdir}/libvirt/libvirt-admin.conf"
+  "opt:mingw64-libvirt:%{mingw64_bindir}/libvirt-0.dll"
+  "opt:mingw64-libvirt:%{mingw64_bindir}/virsh.exe"
+  "opt:mingw64-libvirt:%{mingw64_bindir}/virt-admin.exe"
+  "opt:mingw64-libvirt:%{mingw64_bindir}/virt-xml-validate"
+  "opt:mingw64-libvirt:%{mingw64_bindir}/virt-pki-query-dn.exe"
+  "opt:mingw64-libvirt:%{mingw64_bindir}/virt-pki-validate.exe"
+  "opt:mingw64-libvirt:%{mingw64_bindir}/libvirt-lxc-0.dll"
+  "opt:mingw64-libvirt:%{mingw64_bindir}/libvirt-qemu-0.dll"
+  "opt:mingw64-libvirt:%{mingw64_bindir}/libvirt-admin-0.dll"
+  "opt:mingw64-libvirt:%{mingw64_libdir}/libvirt.dll.a"
+  "opt:mingw64-libvirt:%{mingw64_libdir}/pkgconfig/libvirt.pc"
+  "opt:mingw64-libvirt:%{mingw64_libdir}/pkgconfig/libvirt-qemu.pc"
+  "opt:mingw64-libvirt:%{mingw64_libdir}/pkgconfig/libvirt-lxc.pc"
+  "opt:mingw64-libvirt:%{mingw64_libdir}/pkgconfig/libvirt-admin.pc"
+  "opt:mingw64-libvirt:%{mingw64_libdir}/libvirt-lxc.dll.a"
+  "opt:mingw64-libvirt:%{mingw64_libdir}/libvirt-qemu.dll.a"
+  "opt:mingw64-libvirt:%{mingw64_libdir}/libvirt-admin.dll.a"
+  "opt:mingw64-libvirt:%{mingw64_datadir}/libvirt/schemas/*.rng"
+  "opt:mingw64-libvirt:%{mingw64_datadir}/libvirt/api/libvirt-api.xml"
+  "opt:mingw64-libvirt:%{mingw64_datadir}/libvirt/api/libvirt-lxc-api.xml"
+  "opt:mingw64-libvirt:%{mingw64_datadir}/libvirt/api/libvirt-qemu-api.xml"
+  "opt:mingw64-libvirt:%{mingw64_datadir}/libvirt/api/libvirt-admin-api.xml"
+  "opt:mingw64-libvirt:%{mingw64_datadir}/libvirt/cpu_map/*.xml"
+  "opt:mingw64-libvirt:%{mingw64_datadir}/libvirt/test-screenshot.png"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-common.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-domain.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-domain-checkpoint.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-domain-snapshot.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-event.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-host.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-interface.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-network.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-nodedev.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-nwfilter.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-secret.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-storage.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-stream.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/virterror.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-lxc.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-qemu.h"
+  "opt:mingw64-libvirt:%{mingw64_includedir}/libvirt/libvirt-admin.h"
+  "opt:mingw64-libvirt:%{mingw64_mandir}/man1/virsh.1*"
+  "opt:mingw64-libvirt:%{mingw64_mandir}/man1/virt-admin.1*"
+  "opt:mingw64-libvirt:%{mingw64_mandir}/man1/virt-xml-validate.1*"
+  "opt:mingw64-libvirt:%{mingw64_mandir}/man1/virt-pki-query-dn.1*"
+  "opt:mingw64-libvirt:%{mingw64_mandir}/man1/virt-pki-validate.1*"
+  "opt:mingw64-libvirt:%{mingw64_mandir}/man7/virkey*.7*"
+)
+%oreon_autosplit "${oreon_split_args[@]}"
 
 %check
 
@@ -1804,30 +2299,14 @@ exit 0
 %files docs
 %doc AUTHORS.rst NEWS.rst README.rst
 %doc libvirt-docs/*
-
     %if %{with_libvirtd}
-%files daemon
-%{_unitdir}/libvirtd.service
-%{_unitdir}/libvirtd.socket
-%{_unitdir}/libvirtd-ro.socket
-%{_unitdir}/libvirtd-admin.socket
-%{_unitdir}/libvirtd-tcp.socket
-%{_unitdir}/libvirtd-tls.socket
-%config(noreplace) %{_sysconfdir}/libvirt/libvirtd.conf
-%config(noreplace) %{_prefix}/lib/sysctl.d/60-libvirtd.conf
-%config(noreplace) %{_sysconfdir}/logrotate.d/libvirtd
+
+%oreon_files daemon
 %dir %{_datadir}/augeas/lenses
-%{_datadir}/augeas/lenses/libvirtd.aug
 %dir %{_datadir}/augeas/lenses/tests
-%{_datadir}/augeas/lenses/tests/test_libvirtd.aug
-%attr(0755, root, root) %{_sbindir}/libvirtd
-%{_mandir}/man8/libvirtd.8*
     %endif
 
-%files daemon-common
-%{_unitdir}/virt-guest-shutdown.target
-%{_unitdir}/libvirt-guests.service
-%config(noreplace) %{_sysconfdir}/sasl2/libvirt.conf
+%oreon_files daemon-common
 %dir %{_datadir}/libvirt/
 %ghost %dir %{_rundir}/libvirt/
 %ghost %dir %attr(0700, root, root) %{_rundir}/libvirt/common/
@@ -1841,244 +2320,89 @@ exit 0
 %dir %attr(0755, root, root) %{_libdir}/libvirt/storage-backend/
 %dir %attr(0755, root, root) %{_libdir}/libvirt/storage-file/
 %dir %attr(0755, root, root) %{_libdir}/libvirt/lock-driver/
-%{_datadir}/polkit-1/actions/org.libvirt.unix.policy
-%{_datadir}/polkit-1/actions/org.libvirt.api.policy
-%{_datadir}/polkit-1/rules.d/50-libvirt.rules
-%{_sysusersdir}/libvirt.conf
 %dir %attr(0700, root, root) %{_localstatedir}/log/libvirt/
-%attr(0755, root, root) %{_libexecdir}/libvirt_iohelper
-%attr(0755, root, root) %{_bindir}/virt-ssh-helper
-%attr(0755, root, root) %{_libexecdir}/libvirt-guests.sh
-%{_mandir}/man1/virt-admin.1*
-%{_mandir}/man1/virt-host-validate.1*
-%{_mandir}/man8/virt-ssh-helper.8*
-%{_mandir}/man8/libvirt-guests.8*
-%{_bindir}/virt-host-validate
-%{_bindir}/virt-admin
-%{_datadir}/bash-completion/completions/virt-admin
 
-%files daemon-lock
-%{_unitdir}/virtlockd.service
-%{_unitdir}/virtlockd.socket
-%{_unitdir}/virtlockd-admin.socket
-%config(noreplace) %{_sysconfdir}/libvirt/virtlockd.conf
-%{_datadir}/augeas/lenses/virtlockd.aug
-%{_datadir}/augeas/lenses/tests/test_virtlockd.aug
-%{_datadir}/augeas/lenses/libvirt_lockd.aug
+%oreon_files daemon-lock
     %if %{with_qemu}
-%{_datadir}/augeas/lenses/tests/test_libvirt_lockd.aug
     %endif
-%attr(0755, root, root) %{_sbindir}/virtlockd
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtlockd
-%{_mandir}/man8/virtlockd.8*
 
-%files daemon-plugin-lockd
-%attr(0755, root, root) %{_libdir}/libvirt/lock-driver/lockd.so
+%oreon_files daemon-plugin-lockd
 
-%files daemon-log
-%{_unitdir}/virtlogd.service
-%{_unitdir}/virtlogd.socket
-%{_unitdir}/virtlogd-admin.socket
-%config(noreplace) %{_sysconfdir}/libvirt/virtlogd.conf
-%{_datadir}/augeas/lenses/virtlogd.aug
-%{_datadir}/augeas/lenses/tests/test_virtlogd.aug
-%attr(0755, root, root) %{_sbindir}/virtlogd
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtlogd
-%{_mandir}/man8/virtlogd.8*
+%oreon_files daemon-log
 
-%files daemon-proxy
-%{_unitdir}/virtproxyd.service
-%{_unitdir}/virtproxyd.socket
-%{_unitdir}/virtproxyd-ro.socket
-%{_unitdir}/virtproxyd-admin.socket
-%{_unitdir}/virtproxyd-tcp.socket
-%{_unitdir}/virtproxyd-tls.socket
-%config(noreplace) %{_sysconfdir}/libvirt/virtproxyd.conf
-%{_datadir}/augeas/lenses/virtproxyd.aug
-%{_datadir}/augeas/lenses/tests/test_virtproxyd.aug
-%attr(0755, root, root) %{_sbindir}/virtproxyd
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtproxyd
-%{_mandir}/man8/virtproxyd.8*
+%oreon_files daemon-proxy
 
-%files daemon-config-network
+%oreon_files daemon-config-network
 %dir %{_datadir}/libvirt/networks/
-%{_datadir}/libvirt/networks/default.xml
 %ghost %{_sysconfdir}/libvirt/qemu/networks/default.xml
 %ghost %{_sysconfdir}/libvirt/qemu/networks/autostart/default.xml
 
-%files daemon-config-nwfilter
+%oreon_files daemon-config-nwfilter
 %dir %{_datadir}/libvirt/nwfilter/
-%{_datadir}/libvirt/nwfilter/*.xml
 %ghost %{_sysconfdir}/libvirt/nwfilter/*.xml
 
-%files daemon-driver-interface
-%config(noreplace) %{_sysconfdir}/libvirt/virtinterfaced.conf
-%{_datadir}/augeas/lenses/virtinterfaced.aug
-%{_datadir}/augeas/lenses/tests/test_virtinterfaced.aug
-%{_unitdir}/virtinterfaced.service
-%{_unitdir}/virtinterfaced.socket
-%{_unitdir}/virtinterfaced-ro.socket
-%{_unitdir}/virtinterfaced-admin.socket
-%attr(0755, root, root) %{_sbindir}/virtinterfaced
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtinterfaced
+%oreon_files daemon-driver-interface
 %ghost %dir %attr(0700, root, root) %{_rundir}/libvirt/interface/
-%{_libdir}/libvirt/connection-driver/libvirt_driver_interface.so
-%{_mandir}/man8/virtinterfaced.8*
 
-%files daemon-driver-network
-%config(noreplace) %{_sysconfdir}/libvirt/virtnetworkd.conf
-%{_datadir}/augeas/lenses/virtnetworkd.aug
-%{_datadir}/augeas/lenses/tests/test_virtnetworkd.aug
-%config(noreplace) %{_sysconfdir}/libvirt/network.conf
-%{_datadir}/augeas/lenses/libvirtd_network.aug
-%{_datadir}/augeas/lenses/tests/test_libvirtd_network.aug
-%{_unitdir}/virtnetworkd.service
-%{_unitdir}/virtnetworkd.socket
-%{_unitdir}/virtnetworkd-ro.socket
-%{_unitdir}/virtnetworkd-admin.socket
-%attr(0755, root, root) %{_sbindir}/virtnetworkd
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtnetworkd
+%oreon_files daemon-driver-network
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/qemu/
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/qemu/networks/
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/qemu/networks/autostart
 %ghost %dir %{_rundir}/libvirt/network/
 %dir %attr(0700, root, root) %{_localstatedir}/lib/libvirt/network/
 %dir %attr(0755, root, root) %{_localstatedir}/lib/libvirt/dnsmasq/
-%attr(0755, root, root) %{_libexecdir}/libvirt_leaseshelper
-%{_libdir}/libvirt/connection-driver/libvirt_driver_network.so
-%{_mandir}/man8/virtnetworkd.8*
     %if %{with_firewalld_zone}
-%{_prefix}/lib/firewalld/zones/libvirt.xml
-%{_prefix}/lib/firewalld/zones/libvirt-routed.xml
-%{_prefix}/lib/firewalld/policies/libvirt-routed-in.xml
-%{_prefix}/lib/firewalld/policies/libvirt-routed-out.xml
-%{_prefix}/lib/firewalld/policies/libvirt-to-host.xml
     %endif
 
-%files daemon-driver-nodedev
-%config(noreplace) %{_sysconfdir}/libvirt/virtnodedevd.conf
-%{_datadir}/augeas/lenses/virtnodedevd.aug
-%{_datadir}/augeas/lenses/tests/test_virtnodedevd.aug
-%{_unitdir}/virtnodedevd.service
-%{_unitdir}/virtnodedevd.socket
-%{_unitdir}/virtnodedevd-ro.socket
-%{_unitdir}/virtnodedevd-admin.socket
-%attr(0755, root, root) %{_sbindir}/virtnodedevd
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtnodedevd
+%oreon_files daemon-driver-nodedev
 %ghost %dir %attr(0700, root, root) %{_rundir}/libvirt/nodedev/
-%{_libdir}/libvirt/connection-driver/libvirt_driver_nodedev.so
-%{_mandir}/man8/virtnodedevd.8*
 
-%files daemon-driver-nwfilter
-%config(noreplace) %{_sysconfdir}/libvirt/virtnwfilterd.conf
-%{_datadir}/augeas/lenses/virtnwfilterd.aug
-%{_datadir}/augeas/lenses/tests/test_virtnwfilterd.aug
-%config(noreplace) %{_sysconfdir}/libvirt/nwfilter.conf
-%{_datadir}/augeas/lenses/libvirtd_nwfilter.aug
-%{_datadir}/augeas/lenses/tests/test_libvirtd_nwfilter.aug
-%{_unitdir}/virtnwfilterd.service
-%{_unitdir}/virtnwfilterd.socket
-%{_unitdir}/virtnwfilterd-ro.socket
-%{_unitdir}/virtnwfilterd-admin.socket
-%attr(0755, root, root) %{_sbindir}/virtnwfilterd
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtnwfilterd
+%oreon_files daemon-driver-nwfilter
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/nwfilter/
 %ghost %dir %{_rundir}/libvirt/network/
 %ghost %dir %attr(0700, root, root) %{_rundir}/libvirt/nwfilter-binding/
 %ghost %dir %attr(0700, root, root) %{_rundir}/libvirt/nwfilter/
-%{_libdir}/libvirt/connection-driver/libvirt_driver_nwfilter.so
-%{_mandir}/man8/virtnwfilterd.8*
 
-%files daemon-driver-secret
-%config(noreplace) %{_sysconfdir}/libvirt/virtsecretd.conf
-%{_datadir}/augeas/lenses/virtsecretd.aug
-%{_datadir}/augeas/lenses/tests/test_virtsecretd.aug
-%{_datadir}/augeas/lenses/libvirt_secrets.aug
-%{_datadir}/augeas/lenses/tests/test_libvirt_secrets.aug
-%config(noreplace) %{_sysconfdir}/libvirt/secret.conf
-%{_unitdir}/virtsecretd.service
-%{_unitdir}/virt-secret-init-encryption.service
-%{_unitdir}/virtsecretd.socket
-%{_unitdir}/virtsecretd-ro.socket
-%{_unitdir}/virtsecretd-admin.socket
+%oreon_files daemon-driver-secret
 %dir %attr(0755, root, root) %{_unitdir}/libvirtd.service.d/
-%{_unitdir}/libvirtd.service.d/10-secret.conf
-%attr(0755, root, root) %{_sbindir}/virtsecretd
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtsecretd
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/secrets/
 %dir %attr(0700, root, root) %{_localstatedir}/lib/libvirt/secrets/
 %ghost %dir %attr(0700, root, root) %{_rundir}/libvirt/secrets/
-%{_libdir}/libvirt/connection-driver/libvirt_driver_secret.so
-%{_mandir}/man8/virtsecretd.8*
 
 %files daemon-driver-storage
 
-%files daemon-driver-storage-core
-%config(noreplace) %{_sysconfdir}/libvirt/virtstoraged.conf
-%{_datadir}/augeas/lenses/virtstoraged.aug
-%{_datadir}/augeas/lenses/tests/test_virtstoraged.aug
-%{_unitdir}/virtstoraged.service
-%{_unitdir}/virtstoraged.socket
-%{_unitdir}/virtstoraged-ro.socket
-%{_unitdir}/virtstoraged-admin.socket
-%attr(0755, root, root) %{_sbindir}/virtstoraged
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtstoraged
-%attr(0755, root, root) %{_libexecdir}/libvirt_parthelper
+%oreon_files daemon-driver-storage-core
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/storage/
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/storage/autostart/
 %ghost %dir %{_rundir}/libvirt/storage/
-%{_libdir}/libvirt/connection-driver/libvirt_driver_storage.so
-%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_fs.so
-%{_mandir}/man8/virtstoraged.8*
 
-%files daemon-driver-storage-disk
-%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_disk.so
+%oreon_files daemon-driver-storage-disk
 
-%files daemon-driver-storage-logical
-%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_logical.so
+%oreon_files daemon-driver-storage-logical
 
-%files daemon-driver-storage-scsi
-%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_scsi.so
+%oreon_files daemon-driver-storage-scsi
 
-%files daemon-driver-storage-iscsi
-%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_iscsi.so
-
+%oreon_files daemon-driver-storage-iscsi
     %if %{with_storage_iscsi_direct}
-%files daemon-driver-storage-iscsi-direct
-%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_iscsi-direct.so
+
+%oreon_files daemon-driver-storage-iscsi-direct
     %endif
 
-%files daemon-driver-storage-mpath
-%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_mpath.so
-
+%oreon_files daemon-driver-storage-mpath
     %if %{with_storage_gluster}
-%files daemon-driver-storage-gluster
-%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_gluster.so
-%{_libdir}/libvirt/storage-file/libvirt_storage_file_gluster.so
-    %endif
 
+%oreon_files daemon-driver-storage-gluster
+    %endif
     %if %{with_storage_zfs}
-%files daemon-driver-storage-zfs
-%{_libdir}/libvirt/storage-backend/libvirt_storage_backend_zfs.so
-    %endif
 
+%oreon_files daemon-driver-storage-zfs
+    %endif
     %if %{with_qemu}
-%files daemon-driver-qemu
-%config(noreplace) %{_sysconfdir}/libvirt/virtqemud.conf
-%{_datadir}/augeas/lenses/virtqemud.aug
-%{_datadir}/augeas/lenses/tests/test_virtqemud.aug
-%{_unitdir}/virtqemud.service
-%{_unitdir}/virtqemud.socket
-%{_unitdir}/virtqemud-ro.socket
-%{_unitdir}/virtqemud-admin.socket
-%attr(0755, root, root) %{_sbindir}/virtqemud
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtqemud
+
+%oreon_files daemon-driver-qemu
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/qemu/
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/qemu/autostart/
 %dir %attr(0700, root, root) %{_localstatedir}/log/libvirt/qemu/
-%config(noreplace) %{_sysconfdir}/libvirt/qemu.conf
-%config(noreplace) %{_sysconfdir}/libvirt/qemu-lockd.conf
-%config(noreplace) %{_sysconfdir}/logrotate.d/libvirtd.qemu
 %ghost %dir %attr(0755, %{qemu_user}, %{qemu_group}) %{_rundir}/libvirt/qemu/
 %ghost %dir %attr(0770, %{qemu_user}, %{qemu_group}) %{_rundir}/libvirt/qemu/dbus/
 %ghost %dir %attr(0755, %{qemu_user}, %{qemu_group}) %{_rundir}/libvirt/qemu/passt/
@@ -2093,60 +2417,23 @@ exit 0
 %dir %attr(0751, %{qemu_user}, %{qemu_group}) %{_localstatedir}/lib/libvirt/qemu/snapshot/
 %dir %attr(0751, %{qemu_user}, %{qemu_group}) %{_localstatedir}/lib/libvirt/qemu/varstore/
 %dir %attr(0750, root, root) %{_localstatedir}/cache/libvirt/qemu/
-%{_datadir}/augeas/lenses/libvirtd_qemu.aug
-%{_datadir}/augeas/lenses/tests/test_libvirtd_qemu.aug
-%{_libdir}/libvirt/connection-driver/libvirt_driver_qemu.so
 %dir %attr(0711, root, root) %{_localstatedir}/lib/libvirt/swtpm/
 %dir %attr(0730, tss, tss) %{_localstatedir}/log/swtpm/libvirt/qemu/
-%{_bindir}/virt-qemu-run
-%{_mandir}/man1/virt-qemu-run.1*
-%{_mandir}/man8/virtqemud.8*
-%{_sysusersdir}/libvirt-qemu.conf
     %endif
-
     %if %{with_lxc}
-%files daemon-driver-lxc
-%config(noreplace) %{_sysconfdir}/libvirt/virtlxcd.conf
-%{_datadir}/augeas/lenses/virtlxcd.aug
-%{_datadir}/augeas/lenses/tests/test_virtlxcd.aug
-%{_unitdir}/virtlxcd.service
-%{_unitdir}/virtlxcd.socket
-%{_unitdir}/virtlxcd-ro.socket
-%{_unitdir}/virtlxcd-admin.socket
-%attr(0755, root, root) %{_sbindir}/virtlxcd
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtlxcd
+
+%oreon_files daemon-driver-lxc
 %dir %attr(0700, root, root) %{_localstatedir}/log/libvirt/lxc/
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/lxc/
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/lxc/autostart/
-%config(noreplace) %{_sysconfdir}/libvirt/lxc.conf
-%config(noreplace) %{_sysconfdir}/logrotate.d/libvirtd.lxc
 %ghost %dir %{_rundir}/libvirt/lxc/
 %dir %attr(0700, root, root) %{_localstatedir}/lib/libvirt/lxc/
-%{_datadir}/augeas/lenses/libvirtd_lxc.aug
-%{_datadir}/augeas/lenses/tests/test_libvirtd_lxc.aug
-%attr(0755, root, root) %{_libexecdir}/libvirt_lxc
-%{_libdir}/libvirt/connection-driver/libvirt_driver_lxc.so
-%{_mandir}/man8/virtlxcd.8*
     %endif
-
     %if %{with_libxl}
-%files daemon-driver-libxl
-%config(noreplace) %{_sysconfdir}/libvirt/virtxend.conf
-%{_datadir}/augeas/lenses/virtxend.aug
-%{_datadir}/augeas/lenses/tests/test_virtxend.aug
-%{_unitdir}/virtxend.service
-%{_unitdir}/virtxend.socket
-%{_unitdir}/virtxend-ro.socket
-%{_unitdir}/virtxend-admin.socket
-%attr(0755, root, root) %{_sbindir}/virtxend
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtxend
-%config(noreplace) %{_sysconfdir}/libvirt/libxl.conf
-%config(noreplace) %{_sysconfdir}/logrotate.d/libvirtd.libxl
-%config(noreplace) %{_sysconfdir}/libvirt/libxl-lockd.conf
+
+%oreon_files daemon-driver-libxl
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/libxl/
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/libxl/autostart/
-%{_datadir}/augeas/lenses/libvirtd_libxl.aug
-%{_datadir}/augeas/lenses/tests/test_libvirtd_libxl.aug
 %dir %attr(0700, root, root) %{_localstatedir}/log/libvirt/libxl/
 %ghost %dir %{_rundir}/libvirt/libxl/
 %dir %attr(0700, root, root) %{_localstatedir}/lib/libvirt/libxl/
@@ -2154,295 +2441,96 @@ exit 0
 %dir %attr(0700, root, root) %{_localstatedir}/lib/libvirt/libxl/channel/target/
 %dir %attr(0700, root, root) %{_localstatedir}/lib/libvirt/libxl/dump/
 %dir %attr(0700, root, root) %{_localstatedir}/lib/libvirt/libxl/save/
-%{_libdir}/libvirt/connection-driver/libvirt_driver_libxl.so
-%{_mandir}/man8/virtxend.8*
     %endif
-
     %if %{with_vbox}
-%files daemon-driver-vbox
-%config(noreplace) %{_sysconfdir}/libvirt/virtvboxd.conf
-%{_datadir}/augeas/lenses/virtvboxd.aug
-%{_datadir}/augeas/lenses/tests/test_virtvboxd.aug
-%{_unitdir}/virtvboxd.service
-%{_unitdir}/virtvboxd.socket
-%{_unitdir}/virtvboxd-ro.socket
-%{_unitdir}/virtvboxd-admin.socket
-%attr(0755, root, root) %{_sbindir}/virtvboxd
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtvboxd
-%{_libdir}/libvirt/connection-driver/libvirt_driver_vbox.so
-%{_mandir}/man8/virtvboxd.8*
-    %endif
 
+%oreon_files daemon-driver-vbox
+    %endif
     %if %{with_qemu_tcg}
+
 %files daemon-qemu
     %endif
-
     %if %{with_qemu_kvm}
+
 %files daemon-kvm
     %endif
-
     %if %{with_lxc}
+
 %files daemon-lxc
     %endif
-
     %if %{with_libxl}
+
 %files daemon-xen
     %endif
-
     %if %{with_vbox}
+
 %files daemon-vbox
     %endif
-
     %if %{with_sanlock}
-%files daemon-plugin-sanlock
+
+%oreon_files daemon-plugin-sanlock
         %if %{with_qemu}
-%config(noreplace) %{_sysconfdir}/libvirt/qemu-sanlock.conf
         %endif
         %if %{with_libxl}
-%config(noreplace) %{_sysconfdir}/libvirt/libxl-sanlock.conf
         %endif
-%attr(0755, root, root) %{_libdir}/libvirt/lock-driver/sanlock.so
-%{_datadir}/augeas/lenses/libvirt_sanlock.aug
-%{_datadir}/augeas/lenses/tests/test_libvirt_sanlock.aug
 %dir %attr(0770, root, sanlock) %{_localstatedir}/lib/libvirt/sanlock
-%{_sbindir}/virt-sanlock-cleanup
-%{_mandir}/man8/virt-sanlock-cleanup.8*
-%attr(0755, root, root) %{_libexecdir}/libvirt_sanlock_helper
     %endif
-
     %if %{with_ch}
-%files daemon-driver-ch
-%attr(0755, root, root) %{_sbindir}/virtchd
-%config(noreplace) %{_sysconfdir}/logrotate.d/virtchd
-%config(noreplace) %{_sysconfdir}/libvirt/virtchd.conf
-%{_datadir}/augeas/lenses/virtchd.aug
-%{_datadir}/augeas/lenses/tests/test_virtchd.aug
-%{_unitdir}/virtchd-admin.socket
-%{_unitdir}/virtchd-ro.socket
-%{_unitdir}/virtchd.service
-%{_unitdir}/virtchd.socket
-%{_libdir}/libvirt/connection-driver/libvirt_driver_ch.so
-%config(noreplace) %{_sysconfdir}/libvirt/ch.conf
-%{_datadir}/augeas/lenses/libvirtd_ch.aug
-%{_datadir}/augeas/lenses/tests/test_libvirtd_ch.aug
+
+%oreon_files daemon-driver-ch
     %endif
 
-%files client
-%{_mandir}/man1/virsh.1*
-%{_mandir}/man1/virt-xml-validate.1*
-%{_mandir}/man1/virt-pki-query-dn.1*
-%{_mandir}/man1/virt-pki-validate.1*
-%{_mandir}/man7/virkey*.7*
-%{_bindir}/virsh
-%{_bindir}/virt-xml-validate
-%{_bindir}/virt-pki-query-dn
-%{_bindir}/virt-pki-validate
-%{_datadir}/bash-completion/completions/virsh
-
+%oreon_files client
     %if %{with_qemu}
-%files client-qemu
-%{_mandir}/man1/virt-qemu-qmp-proxy.1*
-%{_mandir}/man1/virt-qemu-sev-validate.1*
-%{_bindir}/virt-qemu-qmp-proxy
-%{_bindir}/virt-qemu-sev-validate
+
+%oreon_files client-qemu
     %endif
 
-%files libs -f %{name}.lang
+%oreon_files libs
 %license COPYING COPYING.LESSER
 %dir %attr(0700, root, root) %{_sysconfdir}/libvirt/
-%config(noreplace) %{_sysconfdir}/libvirt/libvirt.conf
-%config(noreplace) %{_sysconfdir}/libvirt/libvirt-admin.conf
-%{_libdir}/libvirt.so.*
-%{_libdir}/libvirt-qemu.so.*
-%{_libdir}/libvirt-lxc.so.*
-%{_libdir}/libvirt-admin.so.*
 %dir %{_datadir}/libvirt/
-%{_datadir}/libvirt/test-screenshot.png
 %dir %{_datadir}/libvirt/schemas/
-%{_datadir}/libvirt/schemas/*.rng
 %dir %{_datadir}/systemtap/tapset/
-%{_datadir}/systemtap/tapset/libvirt_probes*.stp
-%{_datadir}/systemtap/tapset/libvirt_functions.stp
     %if %{with_qemu}
-%{_datadir}/systemtap/tapset/libvirt_qemu_probes*.stp
     %endif
 %dir %{_datadir}/libvirt/cpu_map
-%{_datadir}/libvirt/cpu_map/*.xml
-
     %if %{with_wireshark}
-%files wireshark
-%{wireshark_plugindir}/libvirt.so
+
+%oreon_files wireshark
     %endif
 
-%files nss
-%{_libdir}/libnss_libvirt.so.2
-%{_libdir}/libnss_libvirt_guest.so.2
+%oreon_files nss
 
-%files ssh-proxy
-%config(noreplace) %{_sysconfdir}/ssh/ssh_config.d/30-libvirt-ssh-proxy.conf
-%{_libexecdir}/libvirt-ssh-proxy
-
+%oreon_files ssh-proxy
     %if %{with_lxc}
-%files login-shell
-%attr(4750, root, virtlogin) %{_bindir}/virt-login-shell
-%{_libexecdir}/virt-login-shell-helper
-%config(noreplace) %{_sysconfdir}/libvirt/virt-login-shell.conf
-%{_sysusersdir}/libvirt-login-shell.conf
-%{_mandir}/man1/virt-login-shell.1*
+
+%oreon_files login-shell
     %endif
 
-%files devel
-%{_libdir}/libvirt.so
-%{_libdir}/libvirt-admin.so
-%{_libdir}/libvirt-qemu.so
-%{_libdir}/libvirt-lxc.so
+%oreon_files devel
 %dir %{_includedir}/libvirt
-%{_includedir}/libvirt/virterror.h
-%{_includedir}/libvirt/libvirt.h
-%{_includedir}/libvirt/libvirt-admin.h
-%{_includedir}/libvirt/libvirt-common.h
-%{_includedir}/libvirt/libvirt-domain.h
-%{_includedir}/libvirt/libvirt-domain-checkpoint.h
-%{_includedir}/libvirt/libvirt-domain-snapshot.h
-%{_includedir}/libvirt/libvirt-event.h
-%{_includedir}/libvirt/libvirt-host.h
-%{_includedir}/libvirt/libvirt-interface.h
-%{_includedir}/libvirt/libvirt-network.h
-%{_includedir}/libvirt/libvirt-nodedev.h
-%{_includedir}/libvirt/libvirt-nwfilter.h
-%{_includedir}/libvirt/libvirt-secret.h
-%{_includedir}/libvirt/libvirt-storage.h
-%{_includedir}/libvirt/libvirt-stream.h
-%{_includedir}/libvirt/libvirt-qemu.h
-%{_includedir}/libvirt/libvirt-lxc.h
-%{_libdir}/pkgconfig/libvirt.pc
-%{_libdir}/pkgconfig/libvirt-admin.pc
-%{_libdir}/pkgconfig/libvirt-qemu.pc
-%{_libdir}/pkgconfig/libvirt-lxc.pc
 %dir %{_datadir}/libvirt/api/
-%{_datadir}/libvirt/api/libvirt-api.xml
-%{_datadir}/libvirt/api/libvirt-admin-api.xml
-%{_datadir}/libvirt/api/libvirt-qemu-api.xml
-%{_datadir}/libvirt/api/libvirt-lxc-api.xml
 %endif
-
 %if %{with_mingw32}
-%files -n mingw32-libvirt -f mingw32-libvirt.lang
+
+%oreon_files -n mingw32-libvirt
 %dir %{mingw32_sysconfdir}/libvirt/
-%config(noreplace) %{mingw32_sysconfdir}/libvirt/libvirt.conf
-%config(noreplace) %{mingw32_sysconfdir}/libvirt/libvirt-admin.conf
-%{mingw32_bindir}/libvirt-0.dll
-%{mingw32_bindir}/virsh.exe
-%{mingw32_bindir}/virt-admin.exe
-%{mingw32_bindir}/virt-xml-validate
-%{mingw32_bindir}/virt-pki-query-dn.exe
-%{mingw32_bindir}/virt-pki-validate.exe
-%{mingw32_bindir}/libvirt-lxc-0.dll
-%{mingw32_bindir}/libvirt-qemu-0.dll
-%{mingw32_bindir}/libvirt-admin-0.dll
-%{mingw32_libdir}/libvirt.dll.a
-%{mingw32_libdir}/pkgconfig/libvirt.pc
-%{mingw32_libdir}/pkgconfig/libvirt-qemu.pc
-%{mingw32_libdir}/pkgconfig/libvirt-lxc.pc
-%{mingw32_libdir}/pkgconfig/libvirt-admin.pc
-%{mingw32_libdir}/libvirt-lxc.dll.a
-%{mingw32_libdir}/libvirt-qemu.dll.a
-%{mingw32_libdir}/libvirt-admin.dll.a
 %dir %{mingw32_datadir}/libvirt/
 %dir %{mingw32_datadir}/libvirt/schemas/
-%{mingw32_datadir}/libvirt/schemas/*.rng
 %dir %{mingw32_datadir}/libvirt/api/
-%{mingw32_datadir}/libvirt/api/libvirt-api.xml
-%{mingw32_datadir}/libvirt/api/libvirt-lxc-api.xml
-%{mingw32_datadir}/libvirt/api/libvirt-qemu-api.xml
-%{mingw32_datadir}/libvirt/api/libvirt-admin-api.xml
-%{mingw32_datadir}/libvirt/cpu_map/*.xml
-%{mingw32_datadir}/libvirt/test-screenshot.png
 %dir %{mingw32_includedir}/libvirt
-%{mingw32_includedir}/libvirt/libvirt.h
-%{mingw32_includedir}/libvirt/libvirt-common.h
-%{mingw32_includedir}/libvirt/libvirt-domain.h
-%{mingw32_includedir}/libvirt/libvirt-domain-checkpoint.h
-%{mingw32_includedir}/libvirt/libvirt-domain-snapshot.h
-%{mingw32_includedir}/libvirt/libvirt-event.h
-%{mingw32_includedir}/libvirt/libvirt-host.h
-%{mingw32_includedir}/libvirt/libvirt-interface.h
-%{mingw32_includedir}/libvirt/libvirt-network.h
-%{mingw32_includedir}/libvirt/libvirt-nodedev.h
-%{mingw32_includedir}/libvirt/libvirt-nwfilter.h
-%{mingw32_includedir}/libvirt/libvirt-secret.h
-%{mingw32_includedir}/libvirt/libvirt-storage.h
-%{mingw32_includedir}/libvirt/libvirt-stream.h
-%{mingw32_includedir}/libvirt/virterror.h
-%{mingw32_includedir}/libvirt/libvirt-lxc.h
-%{mingw32_includedir}/libvirt/libvirt-qemu.h
-%{mingw32_includedir}/libvirt/libvirt-admin.h
-%{mingw32_mandir}/man1/virsh.1*
-%{mingw32_mandir}/man1/virt-admin.1*
-%{mingw32_mandir}/man1/virt-xml-validate.1*
-%{mingw32_mandir}/man1/virt-pki-query-dn.1*
-%{mingw32_mandir}/man1/virt-pki-validate.1*
-%{mingw32_mandir}/man7/virkey*.7*
 %endif
-
 %if %{with_mingw64}
-%files -n mingw64-libvirt -f mingw64-libvirt.lang
+
+%oreon_files -n mingw64-libvirt
 %dir %{mingw64_sysconfdir}/libvirt/
-%config(noreplace) %{mingw64_sysconfdir}/libvirt/libvirt.conf
-%config(noreplace) %{mingw64_sysconfdir}/libvirt/libvirt-admin.conf
-%{mingw64_bindir}/libvirt-0.dll
-%{mingw64_bindir}/virsh.exe
-%{mingw64_bindir}/virt-admin.exe
-%{mingw64_bindir}/virt-xml-validate
-%{mingw64_bindir}/virt-pki-query-dn.exe
-%{mingw64_bindir}/virt-pki-validate.exe
-%{mingw64_bindir}/libvirt-lxc-0.dll
-%{mingw64_bindir}/libvirt-qemu-0.dll
-%{mingw64_bindir}/libvirt-admin-0.dll
-%{mingw64_libdir}/libvirt.dll.a
-%{mingw64_libdir}/pkgconfig/libvirt.pc
-%{mingw64_libdir}/pkgconfig/libvirt-qemu.pc
-%{mingw64_libdir}/pkgconfig/libvirt-lxc.pc
-%{mingw64_libdir}/pkgconfig/libvirt-admin.pc
-%{mingw64_libdir}/libvirt-lxc.dll.a
-%{mingw64_libdir}/libvirt-qemu.dll.a
-%{mingw64_libdir}/libvirt-admin.dll.a
 %dir %{mingw64_datadir}/libvirt/
 %dir %{mingw64_datadir}/libvirt/schemas/
-%{mingw64_datadir}/libvirt/schemas/*.rng
 %dir %{mingw64_datadir}/libvirt/api/
-%{mingw64_datadir}/libvirt/api/libvirt-api.xml
-%{mingw64_datadir}/libvirt/api/libvirt-lxc-api.xml
-%{mingw64_datadir}/libvirt/api/libvirt-qemu-api.xml
-%{mingw64_datadir}/libvirt/api/libvirt-admin-api.xml
-%{mingw64_datadir}/libvirt/cpu_map/*.xml
-%{mingw64_datadir}/libvirt/test-screenshot.png
 %dir %{mingw64_includedir}/libvirt
-%{mingw64_includedir}/libvirt/libvirt.h
-%{mingw64_includedir}/libvirt/libvirt-common.h
-%{mingw64_includedir}/libvirt/libvirt-domain.h
-%{mingw64_includedir}/libvirt/libvirt-domain-checkpoint.h
-%{mingw64_includedir}/libvirt/libvirt-domain-snapshot.h
-%{mingw64_includedir}/libvirt/libvirt-event.h
-%{mingw64_includedir}/libvirt/libvirt-host.h
-%{mingw64_includedir}/libvirt/libvirt-interface.h
-%{mingw64_includedir}/libvirt/libvirt-network.h
-%{mingw64_includedir}/libvirt/libvirt-nodedev.h
-%{mingw64_includedir}/libvirt/libvirt-nwfilter.h
-%{mingw64_includedir}/libvirt/libvirt-secret.h
-%{mingw64_includedir}/libvirt/libvirt-storage.h
-%{mingw64_includedir}/libvirt/libvirt-stream.h
-%{mingw64_includedir}/libvirt/virterror.h
-%{mingw64_includedir}/libvirt/libvirt-lxc.h
-%{mingw64_includedir}/libvirt/libvirt-qemu.h
-%{mingw64_includedir}/libvirt/libvirt-admin.h
-%{mingw64_mandir}/man1/virsh.1*
-%{mingw64_mandir}/man1/virt-admin.1*
-%{mingw64_mandir}/man1/virt-xml-validate.1*
-%{mingw64_mandir}/man1/virt-pki-query-dn.1*
-%{mingw64_mandir}/man1/virt-pki-validate.1*
-%{mingw64_mandir}/man7/virkey*.7*
 %endif
+
 
 %changelog
 %autochangelog
