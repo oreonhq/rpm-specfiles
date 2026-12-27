@@ -65,6 +65,7 @@ Headers and libraries for graphviz.
 %make_install
 rm -f %{buildroot}%{_libdir}/*.la
 cp -p AUTHORS CHANGELOG.md README.md %{buildroot}%{_docdir}/%{name}/
+%oreon_autosplit skip:%{_libdir}/graphviz/config6
 
 %post
 %{_bindir}/dot -c
@@ -77,32 +78,11 @@ fi
 %check
 %make_build check
 
-%files
+%oreon_files
 %license COPYING
-%{_docdir}/%{name}/
-%{_bindir}/*
-%{_libdir}/libcdt.so.*
-%{_libdir}/libcgraph.so.*
-%{_libdir}/libgvc.so.*
-%{_libdir}/libgvpr.so.*
-%{_libdir}/libpathplan.so.*
-%{_libdir}/libxdot.so.*
-%{_libdir}/graphviz/
 %ghost %{_libdir}/graphviz/config6
-%{_datadir}/graphviz/
-%{_mandir}/man1/*
-%{_mandir}/man3/*
-%{_mandir}/man7/*
 
-%files devel
-%{_includedir}/graphviz/
-%{_libdir}/libcdt.so
-%{_libdir}/libcgraph.so
-%{_libdir}/libgvc.so
-%{_libdir}/libgvpr.so
-%{_libdir}/libpathplan.so
-%{_libdir}/libxdot.so
-%{_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
