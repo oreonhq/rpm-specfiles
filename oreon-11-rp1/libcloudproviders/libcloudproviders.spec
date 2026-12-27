@@ -48,23 +48,13 @@ developing applications that use %{name}.
 
 %install
 %meson_install
+%oreon_autosplit
 
-%files
+%oreon_files
 %license LICENSE
 %doc CHANGELOG README.md
-%{_libdir}/libcloudproviders.so.0*
-%dir %{_libdir}/girepository-1.0
-%{_libdir}/girepository-1.0/CloudProviders-*.typelib
 
-%files devel
-%{_includedir}/cloudproviders/
-%{_libdir}/pkgconfig/cloudproviders.pc
-%{_libdir}/libcloudproviders.so
-%dir %{_datadir}/gir-1.0
-%{_datadir}/gir-1.0/CloudProviders-*.gir
-%dir %{_datadir}/vala
-%dir %{_datadir}/vala/vapi
-%{_datadir}/vala/vapi/cloudproviders.*
+%oreon_files devel
 
 %changelog
 %autochangelog
