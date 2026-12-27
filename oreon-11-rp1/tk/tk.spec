@@ -83,27 +83,17 @@ find generic unix -name "*.h" -exec cp -p '{}' %{buildroot}/%{_includedir}/%{nam
 )
 
 sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{buildroot}/%{_libdir}/%{name}Config.sh
+%oreon_autosplit \
+  main:%{_libdir}/lib*%{major}.so \
+  opt:devel:%{_libdir}/tkConfig.sh \
+  opt:devel:%{_mandir}/man3/*
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license license.terms
-%{_bindir}/wish*
-%{_datadir}/tk%{major}
-%{_libdir}/%{name}%{major}
-%{_libdir}/lib*%{major}.so
-%{_mandir}/man1/*
-%{_mandir}/mann/*
 
-%files devel
-%{_includedir}/*.h
-%dir %{_includedir}/tk-private
-%{_includedir}/tk-private/*
-%{_libdir}/tkConfig.sh
-%{_libdir}/libtk.so
-%{_libdir}/*.a
-%{_libdir}/pkgconfig/tk.pc
-%{_mandir}/man3/*
+%oreon_files devel
 
 %changelog
 %autochangelog
