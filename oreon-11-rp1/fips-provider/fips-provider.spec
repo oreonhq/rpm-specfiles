@@ -192,10 +192,11 @@ install -m755 target/release/libkryoptic_pkcs11.so $RPM_BUILD_ROOT/%{_libdir}/os
 mkdir -p -m755 $RPM_BUILD_ROOT%{_libdir}/pkcs11
 ln -s ../ossl-modules/fips.so $RPM_BUILD_ROOT%{_libdir}/pkcs11/fipstokn.so
 
-%changelog
-%autochangelog
 %oreon_autosplit \
   "attr(0755,root,root):%{_libdir}/pkcs11" \
   "attr(0755,root,root):%{_libdir}/ossl-modules" \
   nodevel
+
+%changelog
+%autochangelog
 
