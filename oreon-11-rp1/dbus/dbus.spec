@@ -289,7 +289,6 @@ EOF
 install -pm 755 -t %{buildroot}%{_libexecdir}/dbus-1 dbus-run-installed-tests
 
 
-%if %{with check}
 %oreon_autosplit \
   config-replace:%{_sysconfdir}/dbus-1/session.conf \
   config-replace:%{_sysconfdir}/dbus-1/system.conf \
@@ -324,6 +323,8 @@ install -pm 755 -t %{buildroot}%{_libexecdir}/dbus-1 dbus-run-installed-tests
   daemon:%{_tmpfilesdir} \
   daemon:%{_unitdir} \
   daemon:%{_userunitdir}
+
+%if %{with check}
 
 %check
 pushd build-check
