@@ -43,11 +43,10 @@ License:        MIT AND (Apache-2.0 OR MIT) AND (Unlicense OR MIT) AND (Zlib OR 
 
 This package contains the C library.
 
-%files       -n libdovi
+%oreon_files -n libdovi
 %license LICENSE
 %doc CHANGELOG.md
 %doc README.md
-%{_libdir}/libdovi.so.3{,.*}
 
 %package     -n libdovi-devel
 Summary:        %{summary}
@@ -57,11 +56,7 @@ Requires:       libdovi%{?_isa} = %{version}-%{release}
 
 This package contains the C library development files.
 
-%files       -n libdovi-devel
-%{_libdir}/libdovi.so
-%{_libdir}/pkgconfig/dovi.pc
-%dir %{_includedir}/libdovi
-%{_includedir}/libdovi/rpu_parser.h
+%oreon_files -n libdovi-devel
 
 %prep
 %oreon_sha256
@@ -86,4 +81,11 @@ rm -f %{buildroot}%{_libdir}/libdovi.a
 %endif
 
 %changelog
+%oreon_autosplit \
+  nodevel \
+  opt:libdovi-devel:%{_libdir}/libdovi.so \
+  opt:libdovi-devel:%{_libdir}/pkgconfig/dovi.pc \
+  opt:libdovi-devel:%{_includedir}/libdovi/rpu_parser.h \
+  opt:libdovi:/*
+
 %autochangelog
