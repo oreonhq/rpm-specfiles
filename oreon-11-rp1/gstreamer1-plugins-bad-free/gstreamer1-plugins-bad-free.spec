@@ -546,7 +546,7 @@ EOF
 
 %oreon_files
 %license COPYING
-%doc AUTHORS NEWS README.md README.static-linking RELEASE REQUIREMENTS
+%doc README.md README.static-linking RELEASE
 
 %if %{with extras}
 %oreon_files extras
