@@ -26,6 +26,23 @@ devel_out=
 python_brp=
 extra=()
 
+if [ "${1:-}" = install-wrapper ]; then
+  state=$2
+  shift 2
+  [ "${1:-}" = -- ] && shift
+  rm -rf -- "$state"
+  export OREON_AUTOSPLIT_STATE="$state"
+  rc=0
+  "$@" || rc=$?
+  if [ "$rc" -eq 0 ] && [ -f "$state/args" ]; then
+    mapfile -d '' -t saved_args < "$state/args"
+    OREON_AUTOSPLIT_FINAL=1 /bin/bash "$0" "${saved_args[@]}" || rc=$?
+  fi
+  rm -rf -- "$state"
+  exit "$rc"
+fi
+original_args=("$@")
+
 if [ $# -lt 1 ]; then
   echo "usage: oreon-build COMMAND [options] [-- extra]" >&2
   exit 2
@@ -506,11 +523,13 @@ autosplit_run() {
     echo "oreon-build: autosplit needs --out and --devel-out" >&2
     exit 2
   fi
-  if [ -s "$out" ]; then
-    return 0
-  fi
-  if [ -n "$python_brp" ] && [ -x "$python_brp" ]; then
-    RPM_BUILD_ROOT="$destdir" "$python_brp" "" 1 0
+  if [ -z "${OREON_AUTOSPLIT_FINAL:-}" ]; then
+    if [ -s "$out" ]; then
+      return 0
+    fi
+    if [ -n "$python_brp" ] && [ -x "$python_brp" ]; then
+      RPM_BUILD_ROOT="$destdir" "$python_brp" "" 1 0
+    fi
   fi
   for spec in "${extra[@]}"; do
     case "$spec" in
@@ -610,8 +629,10 @@ autosplit_run() {
         ;;
     esac
   done
-  rm -f "$destdir$infodir/dir"
-  find "$destdir" -name '*.la' -delete
+  if [ -z "${OREON_AUTOSPLIT_FINAL:-}" ]; then
+    rm -f "$destdir$infodir/dir"
+    find "$destdir" -name '*.la' -delete
+  fi
   : > "$out"
   : > "$devel_out"
   for name in "${!wanted[@]}"; do
@@ -741,11 +762,121 @@ autosplit_run() {
       target="${out%.files}-$name.files"
     fi
     sort -u -o "$target" "$target"
-    if [ -z "${optional_splits[$name]:-}" ] && [ ! -s "$target" ]; then
+    if [ -z "${OREON_AUTOSPLIT_FINAL:-}" ] && [ -z "${optional_splits[$name]:-}" ] && [ ! -s "$target" ]; then
       echo "oreon-build: split $name matched nothing" >&2
       exit 1
     fi
   done
+  if [ -z "${OREON_AUTOSPLIT_FINAL:-}" ] && [ -n "${OREON_AUTOSPLIT_STATE:-}" ]; then
+    mkdir -p "$OREON_AUTOSPLIT_STATE"
+    printf '%s\0' "${original_args[@]}" > "$OREON_AUTOSPLIT_STATE/args"
+    find "$destdir" \( -type f -o -type l -o \( -type d \( -name '*.dist-info' -o -name '*.egg-info' \) \) \) -print0 > "$OREON_AUTOSPLIT_STATE/snapshot"
+  fi
+}
+
+autosplit_final() {
+  local state=$OREON_AUTOSPLIT_STATE
+  local original_out=$out
+  local original_devel=$devel_out
+  local tmp
+  tmp=$(mktemp -d "$state/final.XXXXXX")
+  python3 - "$state" "$destdir" "$libdir" "$mandir" "$infodir" <<'PY'
+import json, os, sys
+state, root, libdir, mandir, infodir = sys.argv[1:]
+with open(os.path.join(state, 'snapshot'), 'rb') as f:
+    before = {os.fsdecode(x)[len(root):] for x in f.read().split(b'\0') if x}
+after = set()
+for d, dirs, files in os.walk(root):
+    for name in dirs + files:
+        p = os.path.join(d, name)
+        if os.path.islink(p) or os.path.isfile(p) or (os.path.isdir(p) and name.endswith(('.dist-info', '.egg-info'))):
+            after.add(p[len(root):])
+new = []
+for p in sorted(after - before):
+    if p.startswith(('/usr/lib/debug/', '/usr/src/debug/', '/usr/lib/.build-id/', libdir + '/.build-id/')):
+        continue
+    if '/share/licenses/' in p or p == '/var/cache/swcatalog' or p.startswith('/var/cache/swcatalog/'):
+        continue
+    compressed = False
+    for ext in ('.gz', '.Z', '.bz2', '.xz', '.lzma', '.zst', '.zstd'):
+        if p.endswith(ext) and p[:-len(ext)] in before:
+            original = p[:-len(ext)]
+            if not os.path.lexists(root + original) and (
+                p.startswith((mandir + '/', infodir + '/')) or
+                '/man/' in p or '/info/' in p):
+                compressed = True
+                break
+    if not compressed:
+        new.append(p)
+with open(os.path.join(state, 'new.json'), 'w') as f:
+    json.dump(new, f)
+PY
+  if [ "$(cat "$state/new.json")" = "[]" ]; then
+    rm -rf -- "$tmp"
+    return 0
+  fi
+  out="$tmp/$(basename "$original_out")"
+  devel_out="$tmp/$(basename "$original_devel")"
+  autosplit_run
+  python3 - "$state" "$tmp" "$original_out" "$original_devel" "$mandir" "$infodir" <<'PY'
+import fnmatch, glob, json, os, re, sys
+state, tmp, out, devel, mandir, infodir = sys.argv[1:]
+new = set(json.load(open(os.path.join(state, 'new.json'))))
+def entry_path(line):
+    line = line.strip()
+    m = re.search(r'(?:^|\s)"?/', line)
+    if not m:
+        return None
+    p = line[m.start():].lstrip()
+    if p.startswith('"') and p.endswith('"'):
+        p = p[1:-1]
+    return p
+
+existing = set(glob.glob(glob.escape(out[:-6]) + '-*.files')) | {out, devel}
+covered = set()
+for f in existing:
+    if not os.path.isfile(f):
+        continue
+    for line in open(f, errors='surrogateescape'):
+        if line.lstrip().startswith(('%exclude', '#')):
+            continue
+        p = entry_path(line)
+        if p is None:
+            continue
+        covered.add(p)
+        if any(c in p for c in '*?['):
+            covered.update(n for n in new if fnmatch.fnmatchcase(n, p))
+
+for generated in sorted(glob.glob(glob.escape(tmp) + '/*.files')):
+    name = os.path.basename(generated)
+    if name == os.path.basename(out):
+        target = out
+    elif name == os.path.basename(devel):
+        target = devel
+    else:
+        target = os.path.join(os.path.dirname(out), name)
+    additions = []
+    for line in open(generated, errors='surrogateescape'):
+        p = entry_path(line)
+        if p is None:
+            continue
+        matches = [p] if p in new else []
+        if p.startswith((mandir + '/', infodir + '/')) and p.endswith('*'):
+            matches = [n for n in new if fnmatch.fnmatchcase(n, p)]
+        matches = [n for n in matches if n not in covered]
+        if matches:
+            additions.append(line)
+            covered.update(matches)
+    if additions:
+        with open(target, 'a+', errors='surrogateescape') as f:
+            f.seek(0, os.SEEK_END)
+            if f.tell():
+                f.seek(f.tell() - 1)
+                if f.read(1) != '\n':
+                    f.write('\n')
+            f.writelines(additions)
+PY
+  rm -rf -- "$tmp"
 }
 
 files_run() {
@@ -835,7 +966,13 @@ case $cmd in
   cargo-install) cargo_install_bin ;;
   cargo-install-lib) cargo_install_lib ;;
   files) files_run ;;
-  autosplit) autosplit_run ;;
+  autosplit)
+    if [ -n "${OREON_AUTOSPLIT_FINAL:-}" ]; then
+      autosplit_final
+    else
+      autosplit_run
+    fi
+    ;;
   *)
     echo "oreon-build: unknown command $cmd" >&2
     exit 2

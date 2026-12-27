@@ -42,6 +42,8 @@
 %oreon_filelist %{_oreon_helper} files %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --python-brp %{_rpmconfigdir}/oreon/brp-python-bytecompile --
 %oreon_filelist_devel %{_oreon_helper} files %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --python-brp %{_rpmconfigdir}/oreon/brp-python-bytecompile --
 
+%__spec_install_cmd %{_oreon_helper} install-wrapper %{_builddir}/%{name}.oreon-autosplit -- %{___build_cmd}
+
 %oreon_autosplit %{_oreon_helper} autosplit %{_oreon_paths} --destdir %{buildroot} --out %{_builddir}/%{name}.files --devel-out %{_builddir}/%{name}-devel.files --python-brp %{_rpmconfigdir}/oreon/brp-python-bytecompile --
 
 %oreon_files(n:) %{lua:
