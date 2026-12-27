@@ -124,6 +124,13 @@ install -m 0644 wpa_supplicant/doc/docbook/*.5 %{buildroot}%{_mandir}/man5
 rm -f  wpa_supplicant/doc/.cvsignore
 rm -rf wpa_supplicant/doc/docbook
 chmod -R 0644 wpa_supplicant/examples/*.py
+%oreon_autosplit \
+  nodevel \
+  config:%{_sysconfdir}/wpa_supplicant/wpa_supplicant.conf \
+  config:%{_sysconfdir}/sysconfig/wpa_supplicant \
+  config:%{_sysconfdir}/logrotate.d/wpa_supplicant \
+  opt:gui:%{_bindir}/wpa_gui \
+  opt:gui:%{_mandir}/man8/wpa_gui.*
 
 %post
 %systemd_post wpa_supplicant.service
@@ -137,26 +144,9 @@ chmod -R 0644 wpa_supplicant/examples/*.py
 /sbin/chkconfig --del wpa_supplicant >/dev/null 2>&1 || :
 /bin/systemctl try-restart wpa_supplicant.service >/dev/null 2>&1 || :
 
-%files
-%config(noreplace) %{_sysconfdir}/wpa_supplicant/wpa_supplicant.conf
-%config(noreplace) %{_sysconfdir}/sysconfig/wpa_supplicant
+%oreon_files
 %dir %{_sysconfdir}/logrotate.d
-%config(noreplace) %{_sysconfdir}/logrotate.d/wpa_supplicant
-%{_unitdir}/wpa_supplicant.service
-%{_datadir}/dbus-1/system.d/wpa_supplicant.conf
-%{_datadir}/dbus-1/system-services/fi.w1.wpa_supplicant1.service
-%{_sbindir}/wpa_passphrase
-%{_sbindir}/wpa_supplicant
-%{_sbindir}/wpa_cli
-%{_sbindir}/eapol_test
 %dir %{_sysconfdir}/wpa_supplicant
-%{_mandir}/man8/wpa_supplicant.8.gz
-%{_mandir}/man8/wpa_priv.8.gz
-%{_mandir}/man8/wpa_passphrase.8.gz
-%{_mandir}/man8/wpa_cli.8.gz
-%{_mandir}/man8/wpa_background.8.gz
-%{_mandir}/man8/eapol_test.8.gz
-%{_mandir}/man5/*
 %doc README
 %doc wpa_supplicant/ChangeLog
 %doc wpa_supplicant/eap_testing.txt
@@ -166,10 +156,9 @@ chmod -R 0644 wpa_supplicant/examples/*.py
 %license COPYING
 
 %if %with gui
-%files gui
-%{_bindir}/wpa_gui
-%{_mandir}/man8/wpa_gui.8.gz
+%oreon_files gui
 %endif
+
 
 %changelog
 %autochangelog
