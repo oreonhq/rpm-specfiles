@@ -63,16 +63,10 @@ mkdir -p ${RPM_BUILD_ROOT}%{_bindir}
 %make_install LIBDIR="%{_libdir}"
 install test/dismod ${RPM_BUILD_ROOT}%{_bindir}/sedismod
 install test/dispol ${RPM_BUILD_ROOT}%{_bindir}/sedispol
+%oreon_autosplit nodevel
 
-%files
-%{!?_licensedir:%global license %%doc}
+%oreon_files
 %license LICENSE
-%{_bindir}/checkpolicy
-%{_bindir}/checkmodule
-%{_mandir}/man8/checkpolicy.8*
-%{_mandir}/man8/checkmodule.8*
-%{_bindir}/sedismod
-%{_bindir}/sedispol
 
 %changelog
 %autochangelog
