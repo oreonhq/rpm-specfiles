@@ -99,11 +99,12 @@ tar --strip-components=1 -xvf %{S:1} -C ext/libargparse
 %install
 %cmake_install
 
-%if %{with check}
 %oreon_autosplit \
   opt:tools:%{_bindir}/avifdec \
   opt:tools:%{_bindir}/avifenc \
   opt:tools:%{_bindir}/avifgainmaputil
+
+%if %{with check}
 
 %check
 %ctest %["%_arch" == "s390x" ? "|| :" : ""]
