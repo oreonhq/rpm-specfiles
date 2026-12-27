@@ -44,6 +44,7 @@ fixing it up in the process.
 mkdir -p %{buildroot}%{_datadir}/emacs/site-lisp/desktop-file-utils
 mv %{buildroot}%{_datadir}/emacs/site-lisp/*.el* %{buildroot}%{_datadir}/emacs/site-lisp/desktop-file-utils/
 install -Dpm0644 %{SOURCE1} %{buildroot}%{_datadir}/emacs/site-lisp/site-start.d/desktop-entry-mode-init.el
+%oreon_autosplit nodevel
 
 %check
 %meson_test
@@ -56,22 +57,9 @@ update-desktop-database &> /dev/null || :
 %transfiletriggerpostun -- %{_datadir}/applications
 update-desktop-database &> /dev/null || :
 
-%files
+%oreon_files
 %doc AUTHORS README NEWS
 %license COPYING
-%{_bindir}/desktop-file-edit
-%{_bindir}/desktop-file-install
-%{_bindir}/desktop-file-validate
-%{_bindir}/update-desktop-database
-%{_mandir}/man1/desktop-file-install.1*
-%{_mandir}/man1/desktop-file-validate.1*
-%{_mandir}/man1/update-desktop-database.1*
-%{_mandir}/man1/desktop-file-edit.1*
-%dir %{_datadir}/emacs
-%dir %{_datadir}/emacs/site-lisp
-%dir %{_datadir}/emacs/site-lisp/site-start.d
-%{_datadir}/emacs/site-lisp/site-start.d/desktop-entry-mode-init.el
-%{_datadir}/emacs/site-lisp/desktop-file-utils/
 
 %changelog
 %autochangelog
