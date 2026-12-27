@@ -74,6 +74,7 @@ chmod 644 *.txt AUTHORS COPYING NEWS README.md
 install -m644 -D snappy.pc %{buildroot}%{_libdir}/pkgconfig/snappy.pc
 rm -rf %{buildroot}%{_datadir}/doc/snappy/
 rm -rf %{buildroot}%{_datadir}/doc/snappy-devel/
+%oreon_autosplit
 
 %check
 %if %{with gtest}
@@ -82,17 +83,12 @@ rm -rf %{buildroot}%{_datadir}/doc/snappy-devel/
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS NEWS README.md
-%{_libdir}/libsnappy.so.*
 
-%files devel
+%oreon_files devel
 %doc format_description.txt framing_format.txt
-%{_includedir}/snappy*.h
-%{_libdir}/libsnappy.so
-%{_libdir}/pkgconfig/snappy.pc
-%{_libdir}/cmake/Snappy/
 
 %changelog
 %autochangelog
