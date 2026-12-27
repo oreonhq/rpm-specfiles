@@ -52,18 +52,13 @@ Libraries, include files, etc you can use to develop soundtouch applications.
 
 ln -s soundtouch.pc %{buildroot}%{_libdir}/pkgconfig/libSoundTouch.pc
 ln -s soundtouch.pc %{buildroot}%{_libdir}/pkgconfig/soundtouch-1.0.pc
+%oreon_autosplit
 
-%files
+%oreon_files
 %doc README.html
 %license COPYING.TXT
-%{_bindir}/soundstretch
-%{_libdir}/lib*.so.*
 
-%files devel
-%{_libdir}/lib*.so
-%{_libdir}/pkgconfig/*.pc
-%{_includedir}/%{name}
-%{_libdir}/cmake/SoundTouch
+%oreon_files devel
 
 %changelog
 %autochangelog
