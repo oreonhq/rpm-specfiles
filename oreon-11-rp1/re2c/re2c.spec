@@ -33,20 +33,14 @@ re2c is a free and open-source lexer generator for C, C++ and Go.
 
 %install
 %make_install
+%oreon_autosplit nodevel
 
 %check
 %make_build check
 
-%files
+%oreon_files
 %license LICENSE
 %doc CHANGELOG README.md
-%{_bindir}/re2c
-%{_bindir}/re2go
-%{_bindir}/re2rust
-%{_mandir}/man1/re2c.1*
-%{_mandir}/man1/re2go.1*
-%{_mandir}/man1/re2rust.1*
-%{_datadir}/re2c/
 
 %changelog
 %autochangelog
