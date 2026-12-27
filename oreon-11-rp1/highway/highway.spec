@@ -62,29 +62,16 @@ Documentation for Highway.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 %ctest
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libhwy.so.1
-%{_libdir}/libhwy.so.%{version}
-%{_libdir}/libhwy_contrib.so.1
-%{_libdir}/libhwy_contrib.so.%{version}
-%{_libdir}/libhwy_test.so.1
-%{_libdir}/libhwy_test.so.%{version}
 
-%files devel
+%oreon_files devel
 %license LICENSE
-%{_includedir}/hwy/
-%{_libdir}/cmake/hwy/
-%{_libdir}/libhwy.so
-%{_libdir}/libhwy_contrib.so
-%{_libdir}/libhwy_test.so
-%{_libdir}/pkgconfig/libhwy.pc
-%{_libdir}/pkgconfig/libhwy-contrib.pc
-%{_libdir}/pkgconfig/libhwy-test.pc
 
 %files doc
 %license LICENSE
