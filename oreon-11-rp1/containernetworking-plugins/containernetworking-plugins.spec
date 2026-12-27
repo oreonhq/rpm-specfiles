@@ -35,11 +35,11 @@ GOFLAGS="-mod=vendor" ./build_linux.sh
 %install
 install -d -m 0755 %{buildroot}%{_libexecdir}/cni
 install -p -m 0755 bin/* %{buildroot}%{_libexecdir}/cni/
+%oreon_autosplit nodevel
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_libexecdir}/cni/*
 
 %changelog
 %autochangelog
