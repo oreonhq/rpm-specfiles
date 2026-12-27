@@ -159,17 +159,6 @@ mkdir -p %{buildroot}%{_libdir}/gio/modules
 touch %{buildroot}%{_libdir}/gio/modules/giomodule.cache
 
 
-%transfiletriggerin -- %{_libdir}/gio/modules
-gio-querymodules-%{__isa_bits} %{_libdir}/gio/modules &> /dev/null || :
-
-%transfiletriggerpostun -- %{_libdir}/gio/modules
-gio-querymodules-%{__isa_bits} %{_libdir}/gio/modules &> /dev/null || :
-
-%transfiletriggerin -- %{_datadir}/glib-2.0/schemas
-glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
-
-%transfiletriggerpostun -- %{_datadir}/glib-2.0/schemas
-glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %oreon_autosplit \
   skip:%{_libdir}/gio/modules/giomodule.cache \
   attr(0755,root,root):%{_bindir}/gtester-report \
@@ -208,6 +197,18 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
   devel:%{_datadir}/gdb \
   devel:%{_datadir}/gettext \
   devel:%{_datadir}/systemtap
+
+%transfiletriggerin -- %{_libdir}/gio/modules
+gio-querymodules-%{__isa_bits} %{_libdir}/gio/modules &> /dev/null || :
+
+%transfiletriggerpostun -- %{_libdir}/gio/modules
+gio-querymodules-%{__isa_bits} %{_libdir}/gio/modules &> /dev/null || :
+
+%transfiletriggerin -- %{_datadir}/glib-2.0/schemas
+glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
+
+%transfiletriggerpostun -- %{_datadir}/glib-2.0/schemas
+glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 
 %check
 # give more leeway on test timeouts to slower builders e.g. on current riscv64
