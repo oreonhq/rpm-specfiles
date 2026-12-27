@@ -111,8 +111,8 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 install -m0755 -D %{SOURCE1} $RPM_BUILD_ROOT%{_rpmconfigdir}/gstreamer1.prov
 install -m0644 -D %{SOURCE2} $RPM_BUILD_ROOT%{_rpmconfigdir}/fileattrs/gstreamer1.attr
 %oreon_autosplit \
-  attr(755,root,root):%{_libexecdir}/gstreamer-%{majorminor}/gst-ptp-helper \
-  caps(cap_net_bind_service,cap_net_admin,cap_sys_nice=ep):%{_libexecdir}/gstreamer-%{majorminor}/gst-ptp-helper \
+  "attr(755,root,root):%{_libexecdir}/gstreamer-%{majorminor}/gst-ptp-helper" \
+  "caps(cap_net_bind_service,cap_net_admin,cap_sys_nice=ep):%{_libexecdir}/gstreamer-%{majorminor}/gst-ptp-helper" \
   devel:%{_datadir}/gstreamer-%{majorminor}/gdb \
   devel:%{_datadir}/gdb/auto-load
 
