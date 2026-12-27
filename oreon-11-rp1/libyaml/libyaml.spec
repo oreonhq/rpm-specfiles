@@ -107,7 +107,9 @@ rm -f %{buildroot}%{_libdir}/*.{la,a}
 soname=$(readelf -d %{buildroot}%{_libdir}/libyaml.so | awk '$2 == "(SONAME)" {print $NF}' | tr -d '[]')
 rm -f %{buildroot}%{_libdir}/libyaml.so
 echo "INPUT($soname)" > %{buildroot}%{_libdir}/libyaml.so
-
+%oreon_autosplit \
+  opt:mingw32-libyaml:%{mingw32_prefix} \
+  opt:mingw64-libyaml:%{mingw64_prefix}
 
 %check
 pushd build
@@ -117,37 +119,20 @@ popd
 %ldconfig_scriptlets
 
 
-%files
+%oreon_files
 %license License
 %doc ReadMe.md
-%{_libdir}/%{name}*.so.*
 
-
-%files devel
+%oreon_files devel
 %doc doc/html
-%{_libdir}/%{name}*.so
-%{_libdir}/pkgconfig/yaml-0.1.pc
-%{_includedir}/yaml.h
-
 
 %if %{with_mingw}
-%files -n mingw32-libyaml
+%oreon_files -n mingw32-libyaml
 %license License
-%{mingw32_bindir}/libyaml-0-2.dll
-%{mingw32_includedir}/yaml.h
-%{mingw32_libdir}/libyaml.a
-%{mingw32_libdir}/libyaml.dll.a
-%{mingw32_libdir}/pkgconfig/yaml-0.1.pc
 
-%files -n mingw64-libyaml
+%oreon_files -n mingw64-libyaml
 %license License
-%{mingw64_bindir}/libyaml-0-2.dll
-%{mingw64_includedir}/yaml.h
-%{mingw64_libdir}/libyaml.a
-%{mingw64_libdir}/libyaml.dll.a
-%{mingw64_libdir}/pkgconfig/yaml-0.1.pc
 %endif
-
 
 
 %changelog
