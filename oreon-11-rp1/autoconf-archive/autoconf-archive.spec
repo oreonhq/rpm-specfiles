@@ -44,12 +44,11 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %make_install
 rm -frv %{buildroot}%{_infodir}/dir
 rm -frv %{buildroot}%{_datadir}/doc/%{name}
+%oreon_autosplit nodevel
 
-%files
+%oreon_files
 %doc AUTHORS NEWS README TODO
 %license COPYING*
-%{_datadir}/aclocal/*.m4
-%{_infodir}/autoconf-archive.info*
 
 %changelog
 %autochangelog
