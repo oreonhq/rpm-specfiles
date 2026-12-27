@@ -53,18 +53,15 @@ Headers and pkgconfig for libXfont2.
 %install
 %make_install
 rm -f %{buildroot}%{_libdir}/*.la
+%oreon_autosplit
 
 %check
 %make_build check
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libXfont2.so.2*
 
-%files devel
-%{_includedir}/X11/fonts/
-%{_libdir}/libXfont2.so
-%{_libdir}/pkgconfig/xfont2.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
