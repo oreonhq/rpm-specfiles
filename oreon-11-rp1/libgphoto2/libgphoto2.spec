@@ -117,8 +117,6 @@ rm -f %{buildroot}%{_libdir}/libgphoto2/print-camera-list
 
 find %{buildroot} -type f -name "*.la" -print -delete
 
-cat libgphoto2*.lang >> %{name}.lang
-
 mkdir __doc
 rm -rf %{buildroot}%{_pkgdocdir}_port/{AUTHORS,NEWS,README}
 mv %{buildroot}%{_pkgdocdir}/* __doc
