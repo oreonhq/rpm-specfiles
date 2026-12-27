@@ -47,25 +47,15 @@ Headers, pkg-config files, and CMake config for md4c.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE.md
 %doc README.md
-%{_bindir}/md2html
-%{_libdir}/libmd4c.so.0*
-%{_libdir}/libmd4c-html.so.0*
-%{_mandir}/man1/md2html.1*
 
-%files devel
-%{_includedir}/md4c.h
-%{_includedir}/md4c-html.h
-%{_libdir}/libmd4c.so
-%{_libdir}/libmd4c-html.so
-%{_libdir}/pkgconfig/md4c.pc
-%{_libdir}/pkgconfig/md4c-html.pc
-%{_libdir}/cmake/md4c/
+%oreon_files devel
 
 %changelog
 %autochangelog
