@@ -70,21 +70,17 @@ echo -e "\ninstall(TARGETS gme_player RUNTIME DESTINATION %{_bindir})" >> player
 pushd %{_vpath_builddir}/player
 DESTDIR=%{buildroot} %__cmake --install .
 popd
+%oreon_autosplit opt:player:%{_bindir}/gme_player
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %doc changes.txt license.txt readme.txt
-%{_libdir}/libgme.so.*
 
-%files devel
+%oreon_files devel
 %doc design.txt gme.txt
-%{_libdir}/libgme.so
-%{_includedir}/gme/
-%{_libdir}/pkgconfig/libgme.pc
 
-%files player
-%{_bindir}/gme_player
+%oreon_files player
 
 %changelog
 %autochangelog
