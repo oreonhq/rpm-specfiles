@@ -42,20 +42,16 @@ developing applications that use %{name}.
 %install
 %{make_install}
 find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
+%oreon_autosplit opt:devel:%{_mandir}/man3/libspiro.3*
 
 %check
 make check
 
-%files
+%oreon_files
 %doc README* ChangeLog AUTHORS
 %license COPYING
-%{_libdir}/*.so.*
 
-%files devel
-%{_includedir}/*
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/libspiro.pc
-%{_mandir}/man3/libspiro.3.gz
+%oreon_files devel
 
 %changelog
 %autochangelog
