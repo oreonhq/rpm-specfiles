@@ -158,7 +158,6 @@ sed -i -e "/^gio_querymodules=/s/gio-querymodules/gio-querymodules-%{__isa_bits}
 mkdir -p %{buildroot}%{_libdir}/gio/modules
 touch %{buildroot}%{_libdir}/gio/modules/giomodule.cache
 
-%find_lang glib20
 
 %transfiletriggerin -- %{_libdir}/gio/modules
 gio-querymodules-%{__isa_bits} %{_libdir}/gio/modules &> /dev/null || :
@@ -171,130 +170,67 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 
 %transfiletriggerpostun -- %{_datadir}/glib-2.0/schemas
 glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
+%oreon_autosplit \
+  skip:%{_libdir}/gio/modules/giomodule.cache \
+  attr(0755,root,root):%{_bindir}/gtester-report \
+  tests:%{_libexecdir}/installed-tests \
+  tests:%{_datadir}/installed-tests \
+  static:%{_libdir}/*.a \
+  opt:doc:%{_datadir}/doc/gio-2.0 \
+  opt:doc:%{_datadir}/doc/gio-unix-2.0 \
+  opt:doc:%{_datadir}/doc/girepository-2.0 \
+  opt:doc:%{_datadir}/doc/glib-2.0 \
+  opt:doc:%{_datadir}/doc/glib-unix-2.0 \
+  opt:doc:%{_datadir}/doc/gmodule-2.0 \
+  opt:doc:%{_datadir}/doc/gobject-2.0 \
+  main:%{_bindir}/gio \
+  main:%{_bindir}/gio-querymodules* \
+  main:%{_bindir}/glib-compile-schemas \
+  main:%{_bindir}/gsettings \
+  main:%{_bindir}/gdbus \
+  main:%{_bindir}/gapplication \
+  main:%{_mandir}/man1/gio.1* \
+  main:%{_mandir}/man1/gio-querymodules.1* \
+  main:%{_mandir}/man1/glib-compile-schemas.1* \
+  main:%{_mandir}/man1/gsettings.1* \
+  main:%{_mandir}/man1/gdbus.1* \
+  main:%{_mandir}/man1/gapplication.1* \
+  devel:%{_libdir}/glib-2.0 \
+  devel:%{_datadir}/glib-2.0/dtds \
+  devel:%{_datadir}/glib-2.0/gdb \
+  devel:%{_datadir}/glib-2.0/gettext \
+  devel:%{_datadir}/glib-2.0/schemas/gschema.dtd \
+  devel:%{_datadir}/glib-2.0/valgrind \
+  devel:%{_datadir}/glib-2.0/codegen \
+  devel:%{bash_completions_dir}/gresource \
+  devel:%{_bindir} \
+  devel:%{_mandir}/man1 \
+  devel:%{_datadir}/gdb \
+  devel:%{_datadir}/gettext \
+  devel:%{_datadir}/systemtap
 
 %check
 # give more leeway on test timeouts to slower builders e.g. on current riscv64
 %meson_test --timeout-multiplier 3
 
-%files -f glib20.lang
+%oreon_files
 %license LICENSES/LGPL-2.1-or-later.txt
 %doc NEWS README.md
-%{_libdir}/libglib-2.0.so.0*
-%{_libdir}/libgthread-2.0.so.0*
-%{_libdir}/libgmodule-2.0.so.0*
-%{_libdir}/libgobject-2.0.so.0*
-%{_libdir}/libgio-2.0.so.0*
-%{_libdir}/libgirepository-2.0.so.0*
-%if %{without bootstrap}
-%dir %{_libdir}/girepository-1.0
-%{_libdir}/girepository-1.0/GIRepository-3.0.typelib
-%{_libdir}/girepository-1.0/GLib-2.0.typelib
-%{_libdir}/girepository-1.0/GLibUnix-2.0.typelib
-%{_libdir}/girepository-1.0/GModule-2.0.typelib
-%{_libdir}/girepository-1.0/GObject-2.0.typelib
-%{_libdir}/girepository-1.0/Gio-2.0.typelib
-%{_libdir}/girepository-1.0/GioUnix-2.0.typelib
-%endif
-%dir %{_datadir}/bash-completion
-%dir %{bash_completions_dir}
-%{bash_completions_dir}/gapplication
-%{bash_completions_dir}/gdbus
-%{bash_completions_dir}/gio
-%{bash_completions_dir}/gsettings
 %dir %{_datadir}/glib-2.0
 %dir %{_datadir}/glib-2.0/schemas
 %dir %{_libdir}/gio
 %dir %{_libdir}/gio/modules
 %ghost %{_libdir}/gio/modules/giomodule.cache
-%{_bindir}/gio
-%{_bindir}/gio-querymodules*
-%{_bindir}/glib-compile-schemas
-%{_bindir}/gsettings
-%{_bindir}/gdbus
-%{_bindir}/gapplication
-%{_libexecdir}/gio-launch-desktop
-%{_mandir}/man1/gio.1*
-%{_mandir}/man1/gio-querymodules.1*
-%{_mandir}/man1/glib-compile-schemas.1*
-%{_mandir}/man1/gsettings.1*
-%{_mandir}/man1/gdbus.1*
-%{_mandir}/man1/gapplication.1*
 
-%files devel
-%{_libdir}/lib*.so
-%{_libdir}/glib-2.0
-%{_includedir}/gio-unix-2.0/
-%{_includedir}/glib-2.0/
-%{_datadir}/aclocal/*
-%{_libdir}/pkgconfig/*
-%{_datadir}/glib-2.0/dtds
-%{_datadir}/glib-2.0/gdb
-%{_datadir}/glib-2.0/gettext
-%{_datadir}/glib-2.0/schemas/gschema.dtd
-%dir %{_datadir}/glib-2.0/valgrind
-%{_datadir}/glib-2.0/valgrind/glib.supp
-%{bash_completions_dir}/gresource
-%{_bindir}/glib-genmarshal
-%{_bindir}/glib-gettextize
-%{_bindir}/glib-mkenums
-%{_bindir}/gi-compile-repository
-%{_bindir}/gi-decompile-typelib
-%{_bindir}/gi-inspect-typelib
-%{_bindir}/gobject-query
-%{_bindir}/gtester
-%{_bindir}/gdbus-codegen
-%{_bindir}/glib-compile-resources
-%{_bindir}/gresource
-%{_datadir}/glib-2.0/codegen
-%attr (0755, root, root) %{_bindir}/gtester-report
-%{_mandir}/man1/glib-genmarshal.1*
-%{_mandir}/man1/glib-gettextize.1*
-%{_mandir}/man1/glib-mkenums.1*
-%{_mandir}/man1/gi-compile-repository.1*
-%{_mandir}/man1/gi-decompile-typelib.1*
-%{_mandir}/man1/gi-inspect-typelib.1*
-%{_mandir}/man1/gobject-query.1*
-%{_mandir}/man1/gtester-report.1*
-%{_mandir}/man1/gtester.1*
-%{_mandir}/man1/gdbus-codegen.1*
-%{_mandir}/man1/glib-compile-resources.1*
-%{_mandir}/man1/gresource.1*
-%{_datadir}/gdb/
-%if %{without bootstrap}
-%dir %{_datadir}/gir-1.0
-%{_datadir}/gir-1.0/GIRepository-3.0.gir
-%{_datadir}/gir-1.0/GLib-2.0.gir
-%{_datadir}/gir-1.0/GLibUnix-2.0.gir
-%{_datadir}/gir-1.0/GModule-2.0.gir
-%{_datadir}/gir-1.0/GObject-2.0.gir
-%{_datadir}/gir-1.0/Gio-2.0.gir
-%{_datadir}/gir-1.0/GioUnix-2.0.gir
-%endif
-%{_datadir}/gettext/
-%{_datadir}/systemtap/
+%oreon_files devel
 
 %if %{without bootstrap}
-%files doc
-%{_datadir}/doc/gio-2.0/
-%{_datadir}/doc/gio-unix-2.0/
-%{_datadir}/doc/girepository-2.0/
-%{_datadir}/doc/glib-2.0/
-%{_datadir}/doc/glib-unix-2.0/
-%{_datadir}/doc/gmodule-2.0/
-%{_datadir}/doc/gobject-2.0/
+%oreon_files doc
 %endif
 
-%files static
-%{_libdir}/libgio-2.0.a
-%{_libdir}/libgirepository-2.0.a
-%{_libdir}/libglib-2.0.a
-%{_libdir}/libgmodule-2.0.a
-%{_libdir}/libgobject-2.0.a
-%{_libdir}/libgthread-2.0.a
+%oreon_files static
 
-%files tests
-%{_libexecdir}/installed-tests
-%{_datadir}/installed-tests
+%oreon_files tests
 
 
 %changelog
