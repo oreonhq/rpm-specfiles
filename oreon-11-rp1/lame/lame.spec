@@ -68,27 +68,20 @@ export ac_cv_header_xmmintrin_h=no
 rm -f %{buildroot}%{_libdir}/*.la
 ln -sf lame/lame.h %{buildroot}%{_includedir}/lame.h
 rm -rf %{buildroot}%{_docdir}/%{name}
+%oreon_autosplit opt:libs:%{_libdir}/libmp3lame.so.0{,.*}
 
 %check
 make test
 
-%files
+%oreon_files
 %doc README TODO USAGE doc/html/*.html
-%{_bindir}/lame
-%{_bindir}/mp3rtp
-%{_mandir}/man1/lame.1*
 
-%files libs
+%oreon_files libs
 %doc ChangeLog
 %license COPYING LICENSE
-%{_libdir}/libmp3lame.so.0{,.*}
 
-%files devel
+%oreon_files devel
 %doc API HACKING STYLEGUIDE
-%{_includedir}/lame
-%{_includedir}/lame.h
-%{_libdir}/libmp3lame.so
-%{_libdir}/pkgconfig/lame.pc
 
 %changelog
 %autochangelog
