@@ -67,31 +67,25 @@ The Orc compiler, to produce optimized code.
 
 find %{buildroot}/%{_libdir} -name \*.a -delete
 rm -rf %{buildroot}/%{_libdir}/orc
+%oreon_autosplit \
+  opt:doc:%{_datadir}/gtk-doc/html/orc \
+  opt:compiler:%{_bindir}/orcc
 
 %check
 %meson_test
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc README
-%{_libdir}/liborc-0.4.so.0*
-%{_libdir}/liborc-test-0.4.so*
-%{_bindir}/orc-bugreport
 
-%files doc
-%doc %{_datadir}/gtk-doc/html/orc/
+%oreon_files doc
 
-%files devel
+%oreon_files devel
 %doc examples/*.c
-%{_includedir}/%{name}-0.4/
-%{_libdir}/liborc-0.4.so
-%{_libdir}/pkgconfig/orc-0.4.pc
-%{_libdir}/pkgconfig/orc-test-0.4.pc
 
-%files compiler
-%{_bindir}/orcc
+%oreon_files compiler
 
 %changelog
 %autochangelog
