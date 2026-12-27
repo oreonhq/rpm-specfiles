@@ -66,24 +66,20 @@ mv %{buildroot}/share/doc/doc/ %{buildroot}%{_pkgdocdir}/doc
 mkdir -p %{buildroot}%{_pkgdocdir}/doc/images
 mv %{buildroot}/share/doc/images/ %{buildroot}%{_pkgdocdir}/doc/images
 rm %{buildroot}/share/doc/{BUGS.adoc,CHANGELOG.adoc,INSTALL.adoc,README.md,dblatex/dblatex-readme.txt,docbook-xsl/asciidoc-docbook-xsl.txt}
+%oreon_autosplit \
+  skip:%{python3_sitelib}/asciidoc/resources/filters/music \
+  nodevel \
+  opt:doc:%{_pkgdocdir}/doc
 
 %check
 %{__python3} -m pytest -q tests
 
-%files
+%oreon_files
 %license COPYRIGHT
 %doc BUGS.adoc CHANGELOG.adoc README.md
-%{_mandir}/man1/*.1*
-%{_bindir}/a2x
-%{_bindir}/asciidoc
-%{python3_sitelib}/asciidoc-%{version}.dist-info/
-%{python3_sitelib}/asciidoc/
-%exclude %{python3_sitelib}/asciidoc/resources/filters/music
-%exclude %{_pkgdocdir}/doc
 
-%files doc
+%oreon_files doc
 %license COPYRIGHT
-%{_pkgdocdir}/doc/
 
 
 %changelog
