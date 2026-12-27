@@ -739,6 +739,49 @@ rm -f tmp-doc-directories
  rm boost_predef/tools/check/*
  rm boost_predef/build.jam
 )
+%oreon_autosplit \
+  atomic:%{_libdir}/libboost_atomic.so.* \
+  charconv:%{_libdir}/libboost_charconv.so.* \
+  chrono:%{_libdir}/libboost_chrono.so.* \
+  cobalt:%{_libdir}/libboost_cobalt*.so.* \
+  container:%{_libdir}/libboost_container.so.* \
+  opt:context:%{_libdir}/libboost_context.so.* \
+  opt:coroutine:%{_libdir}/libboost_coroutine.so.* \
+  date-time:%{_libdir}/libboost_date_time.so.* \
+  opt:fiber:%{_libdir}/libboost_fiber.so.* \
+  filesystem:%{_libdir}/libboost_filesystem.so.* \
+  graph:%{_libdir}/libboost_graph.so.* \
+  iostreams:%{_libdir}/libboost_iostreams.so.* \
+  json:%{_libdir}/libboost_json.so.* \
+  locale:%{_libdir}/libboost_locale.so.* \
+  log:%{_libdir}/libboost_log*.so.* \
+  math:%{_libdir}/libboost_math_*.so.* \
+  nowide:%{_libdir}/libboost_nowide.so.* \
+  opt:numpy3:%{_libdir}/libboost_numpy*.so.* \
+  process:%{_libdir}/libboost_process.so.* \
+  test:%{_libdir}/libboost_prg_exec_monitor.so.* \
+  test:%{_libdir}/libboost_unit_test_framework.so.* \
+  program-options:%{_libdir}/libboost_program_options.so.* \
+  opt:python3:%{_libdir}/libboost_python*.so.* \
+  random:%{_libdir}/libboost_random.so.* \
+  regex:%{_libdir}/libboost_regex.so.* \
+  serialization:%{_libdir}/libboost_*serialization.so.* \
+  stacktrace:%{_libdir}/libboost_stacktrace_*.so.* \
+  thread:%{_libdir}/libboost_thread.so.* \
+  timer:%{_libdir}/libboost_timer.so.* \
+  type_erasure:%{_libdir}/libboost_type_erasure.so.* \
+  url:%{_libdir}/libboost_url.so.* \
+  wave:%{_libdir}/libboost_wave.so.* \
+  contract:%{_libdir}/libboost_contract.so.* \
+  static:%{_libdir}/*.a \
+  build:%{_datadir}/%{name}-build \
+  build:%{_datadir}/b2 \
+  doctools:%{_bindir}/quickbook \
+  doctools:%{_datadir}/boostbook \
+  b2:%{_bindir}/b2 \
+  b2:%{_mandir}/man1/b2.* \
+  doc:%{boost_docdir} \
+  examples:%{boost_examplesdir}
 
 %post doctools
 CATALOG=%{_sysconfdir}/xml/catalog
@@ -767,244 +810,129 @@ fi
 %files
 %license LICENSE_1_0.txt
 
-%files atomic
+%oreon_files atomic
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_atomic.so.%{sonamever}
 
-%files charconv
+%oreon_files charconv
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_charconv.so.%{sonamever}
 
-%files chrono
+%oreon_files chrono
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_chrono.so.%{sonamever}
 
-%files cobalt
+%oreon_files cobalt
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_cobalt.so.%{sonamever}
-%{_libdir}/libboost_cobalt_io.so.%{sonamever}
-%{_libdir}/libboost_cobalt_io_ssl.so.%{sonamever}
 
-%files container
+%oreon_files container
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_container.so.%{sonamever}
 
 %if %{with context}
-
-%files context
+%oreon_files context
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_context.so.%{sonamever}
 
-%files coroutine
+%oreon_files coroutine
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_coroutine.so.%{sonamever}
-
 %endif
 
-%files date-time
+%oreon_files date-time
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_date_time.so.%{sonamever}
 
 %if %{with context}
-%files fiber
+%oreon_files fiber
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_fiber.so.%{sonamever}
 %endif
 
-%files filesystem
+%oreon_files filesystem
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_filesystem.so.%{sonamever}
 
-%files graph
+%oreon_files graph
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_graph.so.%{sonamever}
 
-%files iostreams
+%oreon_files iostreams
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_iostreams.so.%{sonamever}
 
-%files json
+%oreon_files json
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_json.so.%{sonamever}
 
-%files locale
+%oreon_files locale
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_locale.so.%{sonamever}
 
-%files log
+%oreon_files log
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_log.so.%{sonamever}
-%{_libdir}/libboost_log_setup.so.%{sonamever}
 
-%files math
+%oreon_files math
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_math_c99.so.%{sonamever}
-%{_libdir}/libboost_math_c99f.so.%{sonamever}
-%{_libdir}/libboost_math_c99l.so.%{sonamever}
-%{_libdir}/libboost_math_tr1.so.%{sonamever}
-%{_libdir}/libboost_math_tr1f.so.%{sonamever}
-%{_libdir}/libboost_math_tr1l.so.%{sonamever}
 
-%files nowide
+%oreon_files nowide
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_nowide.so.%{sonamever}
 
 %if %{with python3} && %{with numpy}
-%files numpy3
+%oreon_files numpy3
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_numpy%{python3_version_nodots}.so.%{sonamever}
 %endif
 
-%files process
+%oreon_files process
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_process.so.%{sonamever}
 
-%files test
+%oreon_files test
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_prg_exec_monitor.so.%{sonamever}
-%{_libdir}/libboost_unit_test_framework.so.%{sonamever}
 
-%files program-options
+%oreon_files program-options
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_program_options.so.%{sonamever}
 
 %if %{with python3}
-%files python3
+%oreon_files python3
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_python%{python3_version_nodots}.so.%{sonamever}
 %endif
 
-%files random
+%oreon_files random
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_random.so.%{sonamever}
 
-%files regex
+%oreon_files regex
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_regex.so.%{sonamever}
 
-%files serialization
+%oreon_files serialization
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_serialization.so.%{sonamever}
-%{_libdir}/libboost_wserialization.so.%{sonamever}
 
-%files stacktrace
+%oreon_files stacktrace
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_stacktrace_addr2line.so.%{sonamever}
-%{_libdir}/libboost_stacktrace_basic.so.%{sonamever}
-%{_libdir}/libboost_stacktrace_noop.so.%{sonamever}
-%if %{with stacktrace_from_exception}
-%{_libdir}/libboost_stacktrace_from_exception.so.%{sonamever}
-%endif
 
-%files thread
+%oreon_files thread
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_thread.so.%{sonamever}
 
-%files timer
+%oreon_files timer
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_timer.so.%{sonamever}
 
-%files type_erasure
+%oreon_files type_erasure
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_type_erasure.so.%{sonamever}
 
-%files url
+%oreon_files url
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_url.so.%{sonamever}
 
-%files wave
+%oreon_files wave
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_wave.so.%{sonamever}
 
-%files contract
+%oreon_files contract
 %license LICENSE_1_0.txt
-%{_libdir}/libboost_contract.so.%{sonamever}
 
-%files doc
-%doc %{boost_docdir}/*
+%oreon_files doc
 
-%files examples
-%doc %{boost_examplesdir}/*
+%oreon_files examples
 
-%files devel
+%oreon_files devel
 %license LICENSE_1_0.txt
-%{_includedir}/%{name}
-%{_libdir}/cmake/[Bb]oost*
-%{_libdir}/libboost_atomic.so
-%{_libdir}/libboost_charconv.so
-%{_libdir}/libboost_chrono.so
-%{_libdir}/libboost_cobalt.so
-%{_libdir}/libboost_cobalt_io.so
-%{_libdir}/libboost_cobalt_io_ssl.so
-%{_libdir}/libboost_container.so
-%{_libdir}/libboost_contract.so
-%if %{with context}
-%{_libdir}/libboost_context.so
-%{_libdir}/libboost_coroutine.so
-%endif
-%{_libdir}/libboost_date_time.so
-%if %{with context}
-%{_libdir}/libboost_fiber.so
-%endif
-%{_libdir}/libboost_filesystem.so
-%{_libdir}/libboost_graph.so
-%{_libdir}/libboost_iostreams.so
-%{_libdir}/libboost_json.so
-%{_libdir}/libboost_locale.so
-%{_libdir}/libboost_log.so
-%{_libdir}/libboost_log_setup.so
-%{_libdir}/libboost_math_tr1.so
-%{_libdir}/libboost_math_tr1f.so
-%{_libdir}/libboost_math_tr1l.so
-%{_libdir}/libboost_math_c99.so
-%{_libdir}/libboost_math_c99f.so
-%{_libdir}/libboost_math_c99l.so
-%{_libdir}/libboost_nowide.so
-%if %{with python3} && %{with numpy}
-%{_libdir}/libboost_numpy%{python3_version_nodots}.so
-%endif
-%{_libdir}/libboost_process.so
-%{_libdir}/libboost_prg_exec_monitor.so
-%{_libdir}/libboost_unit_test_framework.so
-%{_libdir}/libboost_program_options.so
-%if %{with python3}
-%{_libdir}/libboost_python%{python3_version_nodots}.so
-%endif
-%{_libdir}/libboost_random.so
-%{_libdir}/libboost_regex.so
-%{_libdir}/libboost_serialization.so
-%{_libdir}/libboost_wserialization.so
-%{_libdir}/libboost_stacktrace_addr2line.so
-%{_libdir}/libboost_stacktrace_basic.so
-%{_libdir}/libboost_stacktrace_noop.so
-%if %{with stacktrace_from_exception}
-%{_libdir}/libboost_stacktrace_from_exception.so
-%endif
-%{_libdir}/libboost_system.so
-%{_libdir}/libboost_thread.so
-%{_libdir}/libboost_timer.so
-%{_libdir}/libboost_type_erasure.so
-%{_libdir}/libboost_url.so
-%{_libdir}/libboost_wave.so
 
-%files static
+%oreon_files static
 %license LICENSE_1_0.txt
-%{_libdir}/*.a
 
-%files build
+%oreon_files build
 %license LICENSE_1_0.txt
-%{_datadir}/%{name}-build/
-%{_datadir}/b2
 
-%files doctools
+%oreon_files doctools
 %license LICENSE_1_0.txt
-%{_bindir}/quickbook
-%{_datadir}/boostbook/
 
-%files b2
+%oreon_files b2
 %license LICENSE_1_0.txt
-%{_bindir}/b2
-%{_mandir}/man1/b2.1*
+
 
 %changelog
 %autochangelog
