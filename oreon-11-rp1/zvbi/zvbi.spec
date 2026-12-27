@@ -106,7 +106,6 @@ popd
 mkdir -p %{buildroot}%{fontdir}
 %make_install
 
-%find_lang %{name}
 
 mkdir -p %{buildroot}%{_unitdir}
 install -m644 zvbid.service %{buildroot}%{_unitdir}
@@ -120,6 +119,12 @@ mkdir -p %{buildroot}%{catalogue}
 ln -sf %{fontdir} %{buildroot}%{catalogue}/%{name}
 
 find %{buildroot}%{_libdir} -name '*.a' -delete
+%oreon_autosplit \
+  skip:%{fontdir}/fonts.cache-1 \
+  opt:fonts:%{fontdir}/*.gz \
+  opt:fonts:%{fontdir}/fonts.dir \
+  opt:fonts:%{fontdir}/fonts.alias \
+  opt:fonts:%{catalogue}/%{name}
 
 %check
 cd test
@@ -134,27 +139,13 @@ make check
 %postun
 %systemd_postun_with_restart zvbid.service
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING.md
 %doc AUTHORS BUGS ChangeLog NEWS README.md TODO
-%{_bindir}/%{name}*
-%{_sbindir}/zvbid
-%{_unitdir}/zvbid.service
-%{_libdir}/libzvbi.so.0*
-%{_libdir}/libzvbi-chains.so.0*
-%{_mandir}/man1/zvbi*1*
 
-%files devel
-%{_includedir}/libzvbi.h
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/%{name}-0.2.pc
+%oreon_files devel
 
-%files fonts
-%dir %{_datadir}/fonts/%{name}
-%{fontdir}/*.gz
-%{fontdir}/fonts.dir
-%{fontdir}/fonts.alias
-%{catalogue}/%{name}
+%oreon_files fonts
 %ghost %{fontdir}/fonts.cache-1
 
 %changelog
