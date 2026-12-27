@@ -104,6 +104,22 @@ install -p -D -m 0644 %{SOURCE2} %{buildroot}%{_sysusersdir}/%{name}.conf
 install -p -D -m 0644 %{SOURCE3} %{buildroot}%{_tmpfilesdir}/%{name}.conf
 install -p -D -m 0644 %{SOURCE6} %{buildroot}%{_sharedstatedir}/%{name}/root.key
 mkdir -p %{buildroot}%{_rundir}/%{name}
+%oreon_autosplit \
+  config:%{_sysconfdir}/%{name}/unbound.conf \
+  config-replace:%{_sharedstatedir}/%{name}/root.key \
+  "verify(not link owner group size mtime mode md5):%{_sharedstatedir}/%{name}/root.key" \
+  "attr(0644,unbound,unbound):%{_sharedstatedir}/%{name}/root.key" \
+  opt:libs:%{_libdir}/libunbound.so.8* \
+  opt:libs:%{_sysusersdir}/%{name}.conf \
+  opt:libs:%{_sharedstatedir}/%{name}/root.key \
+  opt:anchor:%{_sbindir}/unbound-anchor \
+  opt:anchor:%{_unitdir}/unbound-anchor.service \
+  opt:anchor:%{_unitdir}/unbound-anchor.timer \
+  opt:anchor:%{_mandir}/man8/unbound-anchor.8* \
+  opt:utils:%{_sbindir}/unbound-host \
+  opt:utils:%{_mandir}/man1/unbound-host.1* \
+  opt:devel:%{_mandir}/man3/libunbound.3* \
+  opt:devel:%{_mandir}/man3/ub_*.3*
 
 %check
 make check
@@ -126,47 +142,20 @@ make check
 %postun anchor
 %systemd_postun unbound-anchor.service unbound-anchor.timer
 
-%files
+%oreon_files
 %doc doc/CREDITS doc/FEATURES
 %dir %{_sysconfdir}/%{name}
-%config(noreplace) %{_sysconfdir}/%{name}/unbound.conf
-%{_unitdir}/unbound.service
-%{_tmpfilesdir}/%{name}.conf
 %attr(0775,unbound,root) %dir %{_rundir}/%{name}
-%{_sbindir}/unbound
-%{_sbindir}/unbound-checkconf
-%{_sbindir}/unbound-control
-%{_sbindir}/unbound-control-setup
-%{_mandir}/man5/unbound.conf.5*
-%{_mandir}/man8/unbound.8*
-%{_mandir}/man8/unbound-checkconf.8*
-%{_mandir}/man8/unbound-control.8*
-%{_mandir}/man8/unbound-control-setup.8*
 
-%files libs
+%oreon_files libs
 %license LICENSE
-%{_libdir}/libunbound.so.8*
-%{_sysusersdir}/%{name}.conf
 %dir %attr(0755,unbound,unbound) %{_sharedstatedir}/%{name}
-%config %verify(not link owner group size mtime mode md5) %attr(0644,unbound,unbound) %{_sharedstatedir}/%{name}/root.key
 
-%files devel
-%{_includedir}/unbound.h
-%{_includedir}/unbound-event.h
-%{_libdir}/libunbound.so
-%{_libdir}/pkgconfig/libunbound.pc
-%{_mandir}/man3/libunbound.3*
-%{_mandir}/man3/ub_*.3*
+%oreon_files devel
 
-%files anchor
-%{_sbindir}/unbound-anchor
-%{_unitdir}/unbound-anchor.service
-%{_unitdir}/unbound-anchor.timer
-%{_mandir}/man8/unbound-anchor.8*
+%oreon_files anchor
 
-%files utils
-%{_sbindir}/unbound-host
-%{_mandir}/man1/unbound-host.1*
+%oreon_files utils
 
 %changelog
 %autochangelog
