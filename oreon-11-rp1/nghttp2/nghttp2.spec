@@ -170,6 +170,15 @@ rm -f "%{buildroot}%{mingw64_datadir}/doc/nghttp2/README.rst"
 rm -r "%{buildroot}%{mingw32_mandir}/man1"
 rm -r "%{buildroot}%{mingw64_mandir}/man1"
 %endif
+%oreon_autosplit \
+  nodevel \
+  config:%{_sysconfdir}/nghttpx/nghttpx.conf \
+  opt:mingw32-libnghttp2:%{mingw32_prefix} \
+  opt:mingw64-libnghttp2:%{mingw64_prefix} \
+  libnghttp2:%{_libdir}/libnghttp2.so.* \
+  libnghttp2-devel:%{_includedir} \
+  libnghttp2-devel:%{_libdir}/pkgconfig \
+  libnghttp2-devel:%{_libdir}/libnghttp2.so
 
 %ldconfig_scriptlets -n libnghttp2
 
@@ -187,48 +196,25 @@ pushd build
 %make_build check
 popd
 
-%files
-%{_bindir}/h2load
-%{_bindir}/nghttp
-%{_bindir}/nghttpd
-%{_bindir}/nghttpx
-%{_mandir}/man1/h2load.1*
-%{_mandir}/man1/nghttp.1*
-%{_mandir}/man1/nghttpd.1*
-%{_mandir}/man1/nghttpx.1*
-%{_unitdir}/nghttpx.service
+%oreon_files
 %dir %{_sysconfdir}/nghttpx
-%config(noreplace) %{_sysconfdir}/nghttpx/nghttpx.conf
 
-%files -n libnghttp2
-%{_libdir}/libnghttp2.so.*
+%oreon_files -n libnghttp2
 %{!?_licensedir:%global license %%doc}
 %license COPYING
 
-%files -n libnghttp2-devel
-%{_includedir}/nghttp2
-%{_libdir}/pkgconfig/libnghttp2.pc
-%{_libdir}/libnghttp2.so
+%oreon_files -n libnghttp2-devel
 %doc README.rst
 
 %if %{with_mingw}
-%files -n mingw32-libnghttp2
+%oreon_files -n mingw32-libnghttp2
 %license COPYING
 %doc README.rst
-%{mingw32_bindir}/libnghttp2-14.dll
-%{mingw32_libdir}/libnghttp2.dll.a
-%{mingw32_libdir}/pkgconfig/libnghttp2.pc
-%{mingw32_includedir}/nghttp2/
 
-%files -n mingw64-libnghttp2
+%oreon_files -n mingw64-libnghttp2
 %license COPYING
 %doc README.rst
-%{mingw64_bindir}/libnghttp2-14.dll
-%{mingw64_libdir}/libnghttp2.dll.a
-%{mingw64_libdir}/pkgconfig/libnghttp2.pc
-%{mingw64_includedir}/nghttp2/
 %endif
-
 
 
 %changelog
