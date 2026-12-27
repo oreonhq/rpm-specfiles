@@ -74,7 +74,6 @@ The cifsiostat command reports I/O statistics for CIFS file systems.
 
 %install
 %make_install
-%find_lang %{name}
 
 # Do not install the license as documentation
 rm %{buildroot}%{_docdir}/%{name}/COPYING
@@ -82,6 +81,10 @@ rm %{buildroot}%{_docdir}/%{name}/COPYING
 # tmpfiles config
 mkdir -p ${RPM_BUILD_ROOT}%{_tmpfilesdir}
 install -p -m 644 %SOURCE1 ${RPM_BUILD_ROOT}%{_tmpfilesdir}/%{name}.conf
+%oreon_autosplit \
+  config:%{_sysconfdir}/sysconfig/sysstat \
+  config:%{_sysconfdir}/sysconfig/sysstat.ioconf \
+  nodevel
 
 %post
 %systemd_post sysstat.service sysstat-collect.timer sysstat-summary.timer
@@ -96,34 +99,9 @@ fi
 %postun
 %systemd_postun sysstat.service sysstat-collect.timer sysstat-summary.timer
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
 %doc CHANGES CREDITS FAQ.md README.md
-%config(noreplace) %{_sysconfdir}/sysconfig/sysstat
-%config(noreplace) %{_sysconfdir}/sysconfig/sysstat.ioconf
-%{_bindir}/cifsiostat
-%{_bindir}/iostat
-%{_bindir}/mpstat
-%{_bindir}/pidstat
-%{_bindir}/sadf
-%{_bindir}/sar
-%{_bindir}/tapestat
-%{_libdir}/sa
-%{_unitdir}/sysstat*
-%{_systemd_util_dir}/system-sleep/sysstat*
-%{_mandir}/man1/cifsiostat.1*
-%{_mandir}/man1/iostat.1*
-%{_mandir}/man1/mpstat.1*
-%{_mandir}/man1/pidstat.1*
-%{_mandir}/man1/sadf.1*
-%{_mandir}/man1/sar.1*
-%{_mandir}/man1/tapestat.1*
-%{_mandir}/man5/sysstat.5*
-%{_mandir}/man8/sa1.8*
-%{_mandir}/man8/sa2.8*
-%{_mandir}/man8/sadc.8*
-%{_localstatedir}/log/sa
-%{_tmpfilesdir}/%{name}.conf
 
 
 %changelog
