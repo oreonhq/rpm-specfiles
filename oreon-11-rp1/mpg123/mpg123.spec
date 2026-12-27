@@ -121,57 +121,38 @@ popd
 %install
 %make_install
 rm %{buildroot}%{_libdir}/*.la
+%oreon_autosplit \
+  opt:plugins-pulseaudio:%{_libdir}/%{name}/output_pulse.* \
+  opt:plugins-jack:%{_libdir}/%{name}/output_jack.* \
+  opt:plugins-portaudio:%{_libdir}/%{name}/output_portaudio.* \
+  libs:%{_libdir}/lib*.so.*
 
 %check
 %make_build check
 
-%files
+%oreon_files
 %doc doc/README.remote
-%{_bindir}/%{name}
-%{_bindir}/%{name}-id3dump
-%{_bindir}/%{name}-strip
-%{_bindir}/%{out}
-%doc %{_mandir}/man1/%{name}.1*
-%doc %{_mandir}/man1/%{out}.1*
 %dir %{_libdir}/%{name}/
-%{_libdir}/%{name}/output_alsa.*
-%{_libdir}/%{name}/output_dummy.*
-%{_libdir}/%{name}/output_oss.*
 
 %if 0%{?enable_pulse}
-%files plugins-pulseaudio
-%{_libdir}/%{name}/output_pulse.*
+%oreon_files plugins-pulseaudio
 %endif
 
 %if 0%{?enable_jack}
-%files plugins-jack
-%{_libdir}/%{name}/output_jack.*
+%oreon_files plugins-jack
 %endif
 
 %if 0%{?enable_portaudio}
-%files plugins-portaudio
-%{_libdir}/%{name}/output_portaudio.*
+%oreon_files plugins-portaudio
 %endif
 
-%files libs
+%oreon_files libs
 %license COPYING
 %doc NEWS
-%{_libdir}/lib%{name}.so.0*
-%{_libdir}/lib%{out}.so.0*
-%{_libdir}/lib%{syn}.so.0*
 
-%files devel
+%oreon_files devel
 %doc NEWS.lib%{name} doc/html doc/examples doc/BENCHMARKING doc/README.gain
-%{_includedir}/%{name}.h
-%{_includedir}/%{out}.h
-%{_includedir}/%{fmt}.h
-%{_includedir}/%{syn}.h
-%{_libdir}/lib%{name}.so
-%{_libdir}/lib%{out}.so
-%{_libdir}/lib%{syn}.so
-%{_libdir}/pkgconfig/lib%{name}.pc
-%{_libdir}/pkgconfig/lib%{out}.pc
-%{_libdir}/pkgconfig/lib%{syn}.pc
+
 
 %changelog
 %autochangelog
