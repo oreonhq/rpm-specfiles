@@ -86,46 +86,40 @@ rm -f man/*.8
 %make_install
 rm -rf %{buildroot}%{_libdir}/*.la
 rm -rf %{buildroot}%{_libdir}/%{name}/*.la
-
-%find_lang cryptsetup
+%oreon_autosplit \
+  veritysetup:%{_sbindir}/veritysetup \
+  veritysetup:%{_mandir}/man8/veritysetup.* \
+  integritysetup:%{_sbindir}/integritysetup \
+  integritysetup:%{_mandir}/man8/integritysetup.* \
+  ssh-token:%{_libdir}/%{name}/libcryptsetup-token-ssh.so \
+  ssh-token:%{_sbindir}/cryptsetup-ssh \
+  ssh-token:%{_mandir}/man8/cryptsetup-ssh.* \
+  libs:%{_libdir}/libcryptsetup.so.* \
+  libs:%{_tmpfilesdir} \
+  libs:%{_datadir}/locale
 
 %ldconfig_scriptlets -n cryptsetup-libs
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS FAQ.md docs/*ReleaseNotes
-%{_mandir}/man8/cryptsetup.8.gz
-%{_mandir}/man8/cryptsetup-*.8.gz
-%{_sbindir}/cryptsetup
 
-%files -n veritysetup
+%oreon_files -n veritysetup
 %license COPYING
-%{_mandir}/man8/veritysetup.8.gz
-%{_sbindir}/veritysetup
 
-%files -n integritysetup
+%oreon_files -n integritysetup
 %license COPYING
-%{_mandir}/man8/integritysetup.8.gz
-%{_sbindir}/integritysetup
 
-%files devel
+%oreon_files devel
 %doc docs/examples/*
-%{_includedir}/libcryptsetup.h
-%{_libdir}/libcryptsetup.so
-%{_libdir}/pkgconfig/libcryptsetup.pc
 
-%files libs -f cryptsetup.lang
+%oreon_files libs
 %license COPYING docs/licenses/COPYING.LGPL-2.1-or-later-WITH-cryptsetup-OpenSSL-exception
-%{_libdir}/libcryptsetup.so.*
 %dir %{_libdir}/%{name}/
-%{_tmpfilesdir}/cryptsetup.conf
 %ghost %attr(700, -, -) %dir /run/cryptsetup
 
-%files ssh-token
+%oreon_files ssh-token
 %license COPYING docs/licenses/COPYING.LGPL-2.1-or-later-WITH-cryptsetup-OpenSSL-exception
-%{_libdir}/%{name}/libcryptsetup-token-ssh.so
-%{_mandir}/man8/cryptsetup-ssh.8.gz
-%{_sbindir}/cryptsetup-ssh
 
 
 %changelog
