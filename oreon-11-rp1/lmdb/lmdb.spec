@@ -58,21 +58,16 @@ Version: %{version}
 Libs: -L${libdir} -llmdb
 Cflags: -I${includedir}
 EOF
+%oreon_autosplit
 
 %check
 %make_build -C libraries/liblmdb test
 
-%files
+%oreon_files
 %license libraries/liblmdb/LICENSE
 %doc libraries/liblmdb/CHANGES libraries/liblmdb/intro.doc
-%{_bindir}/mdb_*
-%{_libdir}/liblmdb.so.1*
-%{_mandir}/man1/mdb_*.1*
 
-%files devel
-%{_includedir}/lmdb.h
-%{_libdir}/liblmdb.so
-%{_libdir}/pkgconfig/lmdb.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
