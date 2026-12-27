@@ -37,6 +37,7 @@ GOFLAGS="-mod=vendor" %make_build
 %install
 %make_install PREFIX=%{_prefix}
 install -D -p -m 0644 containerd.service %{buildroot}%{_unitdir}/containerd.service
+%oreon_autosplit nodevel
 
 %post
 %systemd_post containerd.service
@@ -47,12 +48,9 @@ install -D -p -m 0644 containerd.service %{buildroot}%{_unitdir}/containerd.serv
 %postun
 %systemd_postun_with_restart containerd.service
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_bindir}/containerd*
-%{_bindir}/ctr
-%{_unitdir}/containerd.service
 
 %changelog
 %autochangelog
