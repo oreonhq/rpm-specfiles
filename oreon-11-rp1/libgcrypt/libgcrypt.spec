@@ -127,28 +127,21 @@ popd
 # Create /etc/gcrypt (hardwired, not dependent on the configure invocation) so
 # that _someone_ owns it.
 mkdir -p -m 755 $RPM_BUILD_ROOT/etc/gcrypt
+%oreon_autosplit \
+  opt:devel:%{_bindir}/%{name}-config \
+  opt:devel:%{_bindir}/dumpsexp \
+  opt:devel:%{_bindir}/hmac256 \
+  opt:devel:%{_bindir}/mpicalc \
+  opt:devel:%{_mandir}/man1/* \
+  opt:devel:%{_infodir}/gcrypt.info*
 
 %ldconfig_scriptlets
 
-%files
-%dir /etc/gcrypt
-%{gcrylibdir}/libgcrypt.so.*.*
-%{gcrylibdir}/%{gcrysoname}
+%oreon_files
 %license COPYING.LIB
 %doc AUTHORS NEWS THANKS
 
-%files devel
-%{_bindir}/%{name}-config
-%{_bindir}/dumpsexp
-%{_bindir}/hmac256
-%{_bindir}/mpicalc
-%{_includedir}/*
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/libgcrypt.pc
-%{_datadir}/aclocal/*
-%{_mandir}/man1/*
-
-%{_infodir}/gcrypt.info*
+%oreon_files devel
 %license COPYING
 
 
