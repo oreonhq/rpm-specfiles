@@ -158,12 +158,13 @@ install -m 644 -D tests/libsoup.supp %{buildroot}%{_datadir}/libsoup-3.0/libsoup
 %mingw_debug_install_post
 %endif
 
-%ifnarch s390x
 %oreon_autosplit \
   opt:mingw32-libsoup3:%{mingw32_prefix} \
   opt:mingw64-libsoup3:%{mingw64_prefix} \
   devel:%{_datadir}/libsoup-3.0/libsoup.supp \
   opt:doc:%{_docdir}/libsoup-3.0
+
+%ifnarch s390x
 
 %check
 %meson_test
