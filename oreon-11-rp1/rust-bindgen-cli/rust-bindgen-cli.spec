@@ -55,14 +55,16 @@ tar -xf %{SOURCE1}
 
 %install
 install -D -p -m 755 target/release/bindgen %{buildroot}%{_bindir}/bindgen
+%oreon_autosplit \
+  nodevel \
+  opt:%{crate}:/*
 
 %check
 %oreon_cargo_test
 
-%files -n %{crate}
+%oreon_files -n %{crate}
 %license LICENSE
 %doc README.md
-%{_bindir}/bindgen
 
 %changelog
 %autochangelog
