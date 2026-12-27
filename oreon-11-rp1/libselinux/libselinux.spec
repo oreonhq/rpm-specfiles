@@ -180,55 +180,51 @@ install -d %{buildroot}%{_mandir}/man8/
 install -m 644 %{SOURCE3} %{buildroot}%{_mandir}/man8/
 install -m 644 %{SOURCE4} %{buildroot}%{_mandir}/man8/
 rm -f %{buildroot}%{_mandir}/man8/togglesebool*
+%oreon_autosplit \
+  opt:utils:%{_sbindir}/avcstat \
+  opt:utils:%{_sbindir}/getenforce \
+  opt:utils:%{_sbindir}/getpidprevcon \
+  opt:utils:%{_sbindir}/getpolicyload \
+  opt:utils:%{_sbindir}/getsebool \
+  opt:utils:%{_sbindir}/matchpathcon \
+  opt:utils:%{_sbindir}/sefcontext_compile \
+  opt:utils:%{_sbindir}/selinuxconlist \
+  opt:utils:%{_sbindir}/selinuxdefcon \
+  opt:utils:%{_sbindir}/selinuxexeccon \
+  opt:utils:%{_sbindir}/selinuxenabled \
+  opt:utils:%{_sbindir}/setenforce \
+  opt:utils:%{_sbindir}/selabel_compare \
+  opt:utils:%{_sbindir}/selabel_digest \
+  opt:utils:%{_sbindir}/selabel_lookup \
+  opt:utils:%{_sbindir}/selabel_lookup_best_match \
+  opt:utils:%{_sbindir}/selabel_partial_match \
+  opt:utils:%{_sbindir}/selinux_check_access \
+  opt:utils:%{_sbindir}/selabel_get_digests_all_partial_matches \
+  opt:utils:%{_sbindir}/validatetrans \
+  opt:utils:%{_mandir}/man5/* \
+  opt:utils:%{_mandir}/man8/* \
+  opt:static:%{_libdir}/libselinux.a \
+  opt:python3-libselinux:%{python3_sitearch}/selinux \
+  opt:python3-libselinux:%{python3_sitearch}/selinux-%{version}* \
+  opt:python3-libselinux:%{python3_sitearch}/_selinux* \
+  opt:ruby:%{ruby_vendorarchdir}/selinux.so \
+  opt:devel:%{_mandir}/man3/*
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libselinux.so.*
 %dir %{_rundir}/setrans/
-%{_tmpfilesdir}/libselinux.conf
 
-%files utils
-%{_sbindir}/avcstat
-%{_sbindir}/getenforce
-%{_sbindir}/getpidprevcon
-%{_sbindir}/getpolicyload
-%{_sbindir}/getsebool
-%{_sbindir}/matchpathcon
-%{_sbindir}/sefcontext_compile
-%{_sbindir}/selinuxconlist
-%{_sbindir}/selinuxdefcon
-%{_sbindir}/selinuxexeccon
-%{_sbindir}/selinuxenabled
-%{_sbindir}/setenforce
-%{_sbindir}/selabel_compare
-%{_sbindir}/selabel_digest
-%{_sbindir}/selabel_lookup
-%{_sbindir}/selabel_lookup_best_match
-%{_sbindir}/selabel_partial_match
-%{_sbindir}/selinux_check_access
-%{_sbindir}/selabel_get_digests_all_partial_matches
-%{_sbindir}/validatetrans
-%{_mandir}/man5/*
-%{_mandir}/man8/*
+%oreon_files utils
 
-%files devel
-%{_libdir}/libselinux.so
-%{_libdir}/pkgconfig/libselinux.pc
-%{_includedir}/selinux/
-%{_mandir}/man3/*
+%oreon_files devel
 
-%files static
-%{_libdir}/libselinux.a
+%oreon_files static
 
-%files -n python3-libselinux
-%{python3_sitearch}/selinux/
-%{python3_sitearch}/selinux-%{version}*
-%{python3_sitearch}/_selinux*
+%oreon_files -n python3-libselinux
 
-%files ruby
-%{ruby_vendorarchdir}/selinux.so
+%oreon_files ruby
 
 
 %changelog
