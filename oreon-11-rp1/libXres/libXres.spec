@@ -54,22 +54,18 @@ X-Resource extension client library development package.
 %make_install INSTALL="install -p"
 find %{buildroot} -name '*.la' -delete -print
 rm -rf %{buildroot}%{_docdir}
+%oreon_autosplit opt:devel:%{_mandir}/man3/*.3*
 
 %check
 make check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS ChangeLog README.md
-%{_libdir}/libXRes.so.1*
 
-%files devel
-%{_includedir}/X11/extensions/XRes.h
-%{_libdir}/libXRes.so
-%{_libdir}/pkgconfig/xres.pc
-%{_mandir}/man3/*.3*
+%oreon_files devel
 
 %changelog
 %autochangelog
