@@ -101,8 +101,13 @@ Libraries files for polkit.
 install -Dpm 0644 %{SOURCE1} %{buildroot}%{_sysusersdir}/polkit.conf
 
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
-
-%find_lang polkit-1
+%oreon_autosplit \
+  attr(4755,root,root):%{_bindir}/pkexec \
+  attr(4755,root,root):%{_prefix}/lib/polkit-1/polkit-agent-helper-1 \
+  docs:%{_datadir}/gtk-doc \
+  devel:%{_datadir}/gettext/its \
+  libs:%{_libdir}/lib*.so.* \
+  libs:%{_libdir}/girepository-1.0
 
 %post
 %systemd_post polkit.service
@@ -113,54 +118,23 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %postun
 %systemd_postun_with_restart polkit.service
 
-%files -f polkit-1.lang
+%oreon_files
 %doc COPYING NEWS.md README.md
-%{_datadir}/man/man1/*
-%{_datadir}/man/man5/*
-%{_datadir}/man/man8/*
-%{_datadir}/dbus-1/system.d/org.freedesktop.PolicyKit1.conf
-%{_datadir}/dbus-1/system-services/*
-%{_unitdir}/polkit.service
-%{_unitdir}/polkit-agent-helper.socket
-%{_unitdir}/polkit-agent-helper@.service
 %dir %{_datadir}/polkit-1/
 %dir %{_datadir}/polkit-1/actions
 %dir %{_datadir}/polkit-1/rules.d
-%{_datadir}/polkit-1/actions/org.freedesktop.policykit.policy
-%{_datadir}/polkit-1/policyconfig-1.dtd
-%{_datadir}/polkit-1/polkitd.conf
 %dir %{_sysconfdir}/polkit-1
-%{_datadir}/polkit-1/rules.d/50-default.rules
 %attr(0750,root,polkitd) %dir %{_sysconfdir}/polkit-1/rules.d
-%{_sysusersdir}/polkit.conf
-%{_prefix}/lib/pam.d/polkit-1
-%{_bindir}/pkaction
-%{_bindir}/pkcheck
-%{_bindir}/pkttyagent
 %dir %{_prefix}/lib/polkit-1
-%{_prefix}/lib/polkit-1/polkitd
-%{_tmpfilesdir}/polkit-tmpfiles.conf
 
-%attr(4755,root,root) %{_bindir}/pkexec
-%attr(4755,root,root) %{_prefix}/lib/polkit-1/polkit-agent-helper-1
+%oreon_files devel
 
-%files devel
-%{_libdir}/lib*.so
-%{_libdir}/pkgconfig/polkit-gobject-1.pc
-%{_libdir}/pkgconfig/polkit-agent-1.pc
-%{_datadir}/gir-1.0/*.gir
-%{_includedir}/*
-%{_datadir}/gettext/its/polkit.its
-%{_datadir}/gettext/its/polkit.loc
-
-%files docs
-%{_datadir}/gtk-doc
+%oreon_files docs
 
 %ldconfig_scriptlets libs
 
-%files libs
-%{_libdir}/lib*.so.*
-%{_libdir}/girepository-1.0/*.typelib
+%oreon_files libs
+
 
 %changelog
 %autochangelog
