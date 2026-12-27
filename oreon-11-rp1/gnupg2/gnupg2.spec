@@ -35,6 +35,7 @@ Patch3:        gnupg-2.4.7-fips-algo.patch
 # Patches from FreePG:
 # https://gitlab.com/freepg/gnupg/-/tree/main/STABLE-BRANCH-2-4-freepg
 Patch20:        0002-gpg-accept-subkeys-with-a-good-revocation-but-no-sel.patch
+Patch21:        0003-gpg-allow-import-of-previously-known-keys-even-witho.patch
 Patch22:        0004-tests-add-test-cases-for-import-without-uid.patch
 Patch23:        0005-gpg-drop-import-clean-from-default-keyserver-import-.patch
 Patch28:        0010-Ship-sample-systemd-unit-files.patch
@@ -230,6 +231,7 @@ package contains the GnuPG Web Key Service client and server.
 %patch 3 -p1 -b .fips
 
 %patch 20 -p1 -b .good_revoc
+%patch 21 -p1 -b .prev_known_key
 %patch 22 -p1 -b .test_missing_uid
 %patch 23 -p1 -b .import-clean
 %patch 28 -p1 -b .systemd-units
