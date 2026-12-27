@@ -56,32 +56,24 @@ Command line tools for JPEG images.
 %cmake_install
 rm -f %{buildroot}%{_docdir}/%{name}/LICENSE.md
 rm -f %{buildroot}%{_docdir}/%{name}/README.ijg
+%oreon_autosplit \
+  opt:utils:%{_bindir}/cjpeg \
+  opt:utils:%{_bindir}/djpeg \
+  opt:utils:%{_bindir}/jpegtran \
+  opt:utils:%{_bindir}/rdjpgcom \
+  opt:utils:%{_bindir}/wrjpgcom \
+  opt:utils:%{_bindir}/tjbench \
+  opt:utils:%{_mandir}/man1/*
 
 %check
 %ctest --parallel 1
 
-%files
+%oreon_files
 %license LICENSE.md README.ijg
-%doc %{_docdir}/%{name}/
-%{_libdir}/libjpeg.so.*
-%{_libdir}/libturbojpeg.so.*
 
-%files devel
-%{_includedir}/*.h
-%{_libdir}/libjpeg.so
-%{_libdir}/libturbojpeg.so
-%{_libdir}/pkgconfig/libjpeg.pc
-%{_libdir}/pkgconfig/libturbojpeg.pc
-%{_libdir}/cmake/libjpeg-turbo/
+%oreon_files devel
 
-%files utils
-%{_bindir}/cjpeg
-%{_bindir}/djpeg
-%{_bindir}/jpegtran
-%{_bindir}/rdjpgcom
-%{_bindir}/wrjpgcom
-%{_bindir}/tjbench
-%{_mandir}/man1/*
+%oreon_files utils
 
 %changelog
 %autochangelog
