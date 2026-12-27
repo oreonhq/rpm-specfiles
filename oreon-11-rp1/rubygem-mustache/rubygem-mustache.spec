@@ -74,6 +74,14 @@ mkdir -p %{buildroot}%{_mandir}/man1
 cp -a .%{gem_instdir}/man/mustache.1 %{buildroot}%{_mandir}/man1
 
 cp -a .%{gem_instdir}/man/*.html .
+%oreon_autosplit \
+  skip:%{gem_instdir}/man \
+  skip:%{gem_cache} \
+  nodevel \
+  opt:doc:%{gem_docdir} \
+  opt:doc:%{gem_instdir}/README.md \
+  opt:doc:%{gem_instdir}/Rakefile \
+  opt:doc:%{gem_instdir}/test
 
 %check
 pushd .%{gem_instdir}
@@ -82,24 +90,10 @@ sed -i '/simplecov/,/^end$/ s/^/#/' test/helper.rb
 LANG=C.UTF-8 ruby -Ilib -e 'Dir.glob "./test/**/*_test.rb", &method(:require)'
 popd
 
-%files
-%dir %{gem_instdir}
+%oreon_files
 %doc *.html
-%{_bindir}/mustache
-%license %{gem_instdir}/LICENSE
-%{gem_instdir}/bin
-%{gem_libdir}
-%exclude %{gem_instdir}/man
-%doc %{_mandir}/man1/*
-%doc %{_mandir}/man5/*
-%exclude %{gem_cache}
-%{gem_spec}
 
-%files doc
-%doc %{gem_docdir}
-%doc %{gem_instdir}/README.md
-%{gem_instdir}/Rakefile
-%{gem_instdir}/test
+%oreon_files doc
 
 %changelog
 %autochangelog
