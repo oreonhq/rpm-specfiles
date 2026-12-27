@@ -220,119 +220,118 @@ mv %{buildroot}/multilib%{_bindir}/%{mingw64_nm} %{buildroot}%{_bindir}/%{mingw_
 rm -rf %{buildroot}/multilib
 
 rm -rf %{buildroot}%{_mandir}/man1/*
+%oreon_autosplit \
+  nodevel \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-addr2line \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-ar \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-as \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-c++filt \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-dlltool \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-dllwrap \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-elfedit \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-gprof \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-ld \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-ld.bfd \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-nm \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-objcopy \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-objdump \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-ranlib \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-readelf \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-size \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-strings \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-strip \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-windmc \
+  opt:mingw32-binutils:%{_bindir}/%{mingw32_target}-windres \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/ar \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/as \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/dlltool \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/ld \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/ld.bfd \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/nm \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/objcopy \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/objdump \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/ranlib \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/readelf \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/strip \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/bin/windres \
+  opt:mingw32-binutils:%{_prefix}/%{mingw32_target}/lib/ldscripts \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-addr2line \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-ar \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-as \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-c++filt \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-dlltool \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-dllwrap \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-elfedit \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-gprof \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-ld \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-ld.bfd \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-nm \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-objcopy \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-objdump \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-ranlib \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-readelf \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-size \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-strings \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-strip \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-windmc \
+  opt:mingw64-binutils:%{_bindir}/%{mingw64_target}-windres \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/ar \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/as \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/dlltool \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/ld \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/ld.bfd \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/nm \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/objcopy \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/objdump \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/ranlib \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/readelf \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/strip \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/bin/windres \
+  opt:mingw64-binutils:%{_prefix}/%{mingw64_target}/lib/ldscripts \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-addr2line \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-ar \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-as \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-c++filt \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-dlltool \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-dllwrap \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-elfedit \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-gprof \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-ld \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-ld.bfd \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-nm \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-objcopy \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-objdump \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-ranlib \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-readelf \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-size \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-strings \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-strip \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-windmc \
+  opt:ucrt64-binutils:%{_bindir}/%{ucrt64_target}-windres \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/ar \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/as \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/dlltool \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/ld \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/ld.bfd \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/nm \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/objcopy \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/objdump \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/ranlib \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/readelf \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/strip \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/bin/windres \
+  opt:ucrt64-binutils:%{_prefix}/%{ucrt64_target}/lib/ldscripts \
+  opt:mingw-binutils-generic:/*
 
 
-%files -n mingw-binutils-generic
+%oreon_files -n mingw-binutils-generic
 %license COPYING
-%{_bindir}/%{mingw_strip}
-%{_bindir}/%{mingw_objdump}
-%{_bindir}/%{mingw_objcopy}
-%{_bindir}/%{mingw_nm}
 
-%files -n mingw32-binutils
-%{_bindir}/%{mingw32_target}-addr2line
-%{_bindir}/%{mingw32_target}-ar
-%{_bindir}/%{mingw32_target}-as
-%{_bindir}/%{mingw32_target}-c++filt
-%{_bindir}/%{mingw32_target}-dlltool
-%{_bindir}/%{mingw32_target}-dllwrap
-%{_bindir}/%{mingw32_target}-elfedit
-%{_bindir}/%{mingw32_target}-gprof
-%{_bindir}/%{mingw32_target}-ld
-%{_bindir}/%{mingw32_target}-ld.bfd
-%{_bindir}/%{mingw32_target}-nm
-%{_bindir}/%{mingw32_target}-objcopy
-%{_bindir}/%{mingw32_target}-objdump
-%{_bindir}/%{mingw32_target}-ranlib
-%{_bindir}/%{mingw32_target}-readelf
-%{_bindir}/%{mingw32_target}-size
-%{_bindir}/%{mingw32_target}-strings
-%{_bindir}/%{mingw32_target}-strip
-%{_bindir}/%{mingw32_target}-windmc
-%{_bindir}/%{mingw32_target}-windres
-%{_prefix}/%{mingw32_target}/bin/ar
-%{_prefix}/%{mingw32_target}/bin/as
-%{_prefix}/%{mingw32_target}/bin/dlltool
-%{_prefix}/%{mingw32_target}/bin/ld
-%{_prefix}/%{mingw32_target}/bin/ld.bfd
-%{_prefix}/%{mingw32_target}/bin/nm
-%{_prefix}/%{mingw32_target}/bin/objcopy
-%{_prefix}/%{mingw32_target}/bin/objdump
-%{_prefix}/%{mingw32_target}/bin/ranlib
-%{_prefix}/%{mingw32_target}/bin/readelf
-%{_prefix}/%{mingw32_target}/bin/strip
-%{_prefix}/%{mingw32_target}/bin/windres
-%{_prefix}/%{mingw32_target}/lib/ldscripts
+%oreon_files -n mingw32-binutils
 
-%files -n mingw64-binutils
-%{_bindir}/%{mingw64_target}-addr2line
-%{_bindir}/%{mingw64_target}-ar
-%{_bindir}/%{mingw64_target}-as
-%{_bindir}/%{mingw64_target}-c++filt
-%{_bindir}/%{mingw64_target}-dlltool
-%{_bindir}/%{mingw64_target}-dllwrap
-%{_bindir}/%{mingw64_target}-elfedit
-%{_bindir}/%{mingw64_target}-gprof
-%{_bindir}/%{mingw64_target}-ld
-%{_bindir}/%{mingw64_target}-ld.bfd
-%{_bindir}/%{mingw64_target}-nm
-%{_bindir}/%{mingw64_target}-objcopy
-%{_bindir}/%{mingw64_target}-objdump
-%{_bindir}/%{mingw64_target}-ranlib
-%{_bindir}/%{mingw64_target}-readelf
-%{_bindir}/%{mingw64_target}-size
-%{_bindir}/%{mingw64_target}-strings
-%{_bindir}/%{mingw64_target}-strip
-%{_bindir}/%{mingw64_target}-windmc
-%{_bindir}/%{mingw64_target}-windres
-%{_prefix}/%{mingw64_target}/bin/ar
-%{_prefix}/%{mingw64_target}/bin/as
-%{_prefix}/%{mingw64_target}/bin/dlltool
-%{_prefix}/%{mingw64_target}/bin/ld
-%{_prefix}/%{mingw64_target}/bin/ld.bfd
-%{_prefix}/%{mingw64_target}/bin/nm
-%{_prefix}/%{mingw64_target}/bin/objcopy
-%{_prefix}/%{mingw64_target}/bin/objdump
-%{_prefix}/%{mingw64_target}/bin/ranlib
-%{_prefix}/%{mingw64_target}/bin/readelf
-%{_prefix}/%{mingw64_target}/bin/strip
-%{_prefix}/%{mingw64_target}/bin/windres
-%{_prefix}/%{mingw64_target}/lib/ldscripts
+%oreon_files -n mingw64-binutils
 
-%files -n ucrt64-binutils
-%{_bindir}/%{ucrt64_target}-addr2line
-%{_bindir}/%{ucrt64_target}-ar
-%{_bindir}/%{ucrt64_target}-as
-%{_bindir}/%{ucrt64_target}-c++filt
-%{_bindir}/%{ucrt64_target}-dlltool
-%{_bindir}/%{ucrt64_target}-dllwrap
-%{_bindir}/%{ucrt64_target}-elfedit
-%{_bindir}/%{ucrt64_target}-gprof
-%{_bindir}/%{ucrt64_target}-ld
-%{_bindir}/%{ucrt64_target}-ld.bfd
-%{_bindir}/%{ucrt64_target}-nm
-%{_bindir}/%{ucrt64_target}-objcopy
-%{_bindir}/%{ucrt64_target}-objdump
-%{_bindir}/%{ucrt64_target}-ranlib
-%{_bindir}/%{ucrt64_target}-readelf
-%{_bindir}/%{ucrt64_target}-size
-%{_bindir}/%{ucrt64_target}-strings
-%{_bindir}/%{ucrt64_target}-strip
-%{_bindir}/%{ucrt64_target}-windmc
-%{_bindir}/%{ucrt64_target}-windres
-%{_prefix}/%{ucrt64_target}/bin/ar
-%{_prefix}/%{ucrt64_target}/bin/as
-%{_prefix}/%{ucrt64_target}/bin/dlltool
-%{_prefix}/%{ucrt64_target}/bin/ld
-%{_prefix}/%{ucrt64_target}/bin/ld.bfd
-%{_prefix}/%{ucrt64_target}/bin/nm
-%{_prefix}/%{ucrt64_target}/bin/objcopy
-%{_prefix}/%{ucrt64_target}/bin/objdump
-%{_prefix}/%{ucrt64_target}/bin/ranlib
-%{_prefix}/%{ucrt64_target}/bin/readelf
-%{_prefix}/%{ucrt64_target}/bin/strip
-%{_prefix}/%{ucrt64_target}/bin/windres
-%{_prefix}/%{ucrt64_target}/lib/ldscripts
+%oreon_files -n ucrt64-binutils
 
 %changelog
 %autochangelog
