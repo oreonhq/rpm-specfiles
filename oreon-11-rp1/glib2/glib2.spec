@@ -161,7 +161,7 @@ touch %{buildroot}%{_libdir}/gio/modules/giomodule.cache
 
 %oreon_autosplit \
   skip:%{_libdir}/gio/modules/giomodule.cache \
-  attr(0755,root,root):%{_bindir}/gtester-report \
+  "attr(0755,root,root):%{_bindir}/gtester-report" \
   tests:%{_libexecdir}/installed-tests \
   tests:%{_datadir}/installed-tests \
   static:%{_libdir}/*.a \
