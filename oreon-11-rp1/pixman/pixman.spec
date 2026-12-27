@@ -42,6 +42,7 @@ Pixel manipulation library for X and Cairo development package.
 
 %install
 %meson_install
+%oreon_autosplit
 
 %check
 %meson_test
@@ -49,16 +50,10 @@ Pixel manipulation library for X and Cairo development package.
 %ldconfig_post
 %ldconfig_postun
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libpixman-1*.so.*
 
-%files devel
-%dir %{_includedir}/pixman-1
-%{_includedir}/pixman-1/pixman.h
-%{_includedir}/pixman-1/pixman-version.h
-%{_libdir}/libpixman-1*.so
-%{_libdir}/pkgconfig/pixman-1.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
