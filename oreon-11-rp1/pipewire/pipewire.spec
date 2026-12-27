@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 73dd5d5c7e67993d33de0930df5189bd5cb8883d8e3c81ab7866b1370f029eb3
+%global source0_hash 21f8e48f8cd0eaf9ade514c5088c267317d2e99c947277841a8480e721147e23
 %global source1_hash 49d3bbef87c2cf21e49479e044dd7cd4fc7457d551266914e86d9a45c2b3d984
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -64,7 +64,7 @@ URL:            https://pipewire.org/
 %if 0%{?snapdate}
 Source0:        https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/%{gitcommit}/pipewire-%{shortcommit}.tar.gz
 %else
-Source0:        https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/%{version}/pipewire-%{version}.tar.gz
+Source0:        https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/%{version}/pipewire-%{version}.tar.bz2
 %endif
 Source1:        pipewire.sysusers
 
