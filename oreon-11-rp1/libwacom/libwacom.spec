@@ -73,43 +73,32 @@ Utilities to handle and/or debug libwacom devices.
 %install
 %meson_install
 install -d ${RPM_BUILD_ROOT}/%{_udevrulesdir}
+%oreon_autosplit \
+  opt:data:%{_udevrulesdir}/65-libwacom.rules \
+  opt:data:%{_udevhwdbdir}/65-libwacom.hwdb \
+  opt:data:%{_datadir}/libwacom/*.tablet \
+  opt:data:%{_datadir}/libwacom/*.stylus \
+  opt:data:%{_datadir}/libwacom/layouts/*.svg \
+  opt:utils:%{_bindir}/libwacom-list-devices \
+  opt:utils:%{_bindir}/libwacom-show-stylus \
+  opt:utils:%{_mandir}/man1/libwacom-list-devices.1* \
+  opt:utils:%{_mandir}/man1/libwacom-show-stylus.1*
 
 %check
 %meson_test
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md
-%{_libdir}/libwacom.so.*
-%{_bindir}/libwacom-list-local-devices
-%{_bindir}/libwacom-update-db
 
-%{_mandir}/man1/libwacom-list-local-devices.1*
+%oreon_files devel
 
-%files devel
-%dir %{_includedir}/libwacom-1.0/
-%dir %{_includedir}/libwacom-1.0/libwacom
-%{_includedir}/libwacom-1.0/libwacom/libwacom.h
-%{_libdir}/libwacom.so
-%{_libdir}/pkgconfig/libwacom.pc
-
-%files data
+%oreon_files data
 %doc COPYING
-%{_udevrulesdir}/65-libwacom.rules
-%{_udevhwdbdir}/65-libwacom.hwdb
-%dir %{_datadir}/libwacom
-%{_datadir}/libwacom/*.tablet
-%{_datadir}/libwacom/*.stylus
-%dir %{_datadir}/libwacom/layouts
-%{_datadir}/libwacom/layouts/*.svg
 
-%files utils
-%{_bindir}/libwacom-list-devices
-%{_bindir}/libwacom-show-stylus
-%{_mandir}/man1/libwacom-list-devices.1*
-%{_mandir}/man1/libwacom-show-stylus.1*
+%oreon_files utils
 
 %changelog
 %autochangelog
