@@ -49,18 +49,15 @@ Headers and the pkg-config file for libtatsu.
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md
-%{_libdir}/libtatsu.so.0*
 
-%files devel
-%{_includedir}/libtatsu/
-%{_libdir}/libtatsu.so
-%{_libdir}/pkgconfig/libtatsu-1.0.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
