@@ -553,7 +553,7 @@ find . -type f -name protoc.py -execdir sed -r -i '1{/^#!/d}' '{}' '+'
 popd >/dev/null
 
 echo '===== Building Python xds_protos package =====' 2>&1
-pushd "tools/distrib/python/xds_protos" >/dev/null
+pushd "py_xds_protos" >/dev/null
 %pyproject_wheel
 %{__python3} %{py_setup} %{?py_setup_args} install \
       -O1 --skip-build --root "${PYROOT}" --prefix %{_prefix}
