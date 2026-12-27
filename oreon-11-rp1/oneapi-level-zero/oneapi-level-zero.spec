@@ -75,28 +75,17 @@ do
       --output="%{buildroot}%{_mandir}/man1/$(basename "${cmd}").1" \
       "${cmd}"
 done
+%oreon_autosplit \
+  opt:zello_world:%{_bindir}/zello_world \
+  opt:zello_world:%{_mandir}/man1/zello_world.1*
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md SECURITY.md
-%{_libdir}/libze_loader.so.%{version}
-%{_libdir}/libze_loader.so.1
-%{_libdir}/libze_validation_layer.so.%{version}
-%{_libdir}/libze_validation_layer.so.1
-%{_libdir}/libze_tracing_layer.so.%{version}
-%{_libdir}/libze_tracing_layer.so.1
 
-%files zello_world
-%{_bindir}/zello_world
-%{_mandir}/man1/zello_world.1.gz
+%oreon_files zello_world
 
-%files devel
-%{_includedir}/level_zero
-%{_libdir}/libze_loader.so
-%{_libdir}/libze_validation_layer.so
-%{_libdir}/libze_tracing_layer.so
-%{_libdir}/pkgconfig/libze_loader.pc
-%{_libdir}/pkgconfig/%{srcname}.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
