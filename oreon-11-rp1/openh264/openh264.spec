@@ -107,28 +107,19 @@ set -e dir
 EOF
 
 rm $RPM_BUILD_ROOT%{_libdir}/*.a
+%oreon_autosplit \
+  opt:mozilla-openh264:%{_sysconfdir}/profile.d/gmpopenh264.sh \
+  opt:mozilla-openh264:%{_libdir}/firefox/defaults/pref/gmpopenh264.js \
+  opt:mozilla-openh264:%{_libdir}/mozilla/plugins/gmp-gmpopenh264 \
+  opt:mozilla-openh264:%{_datadir}/fish/vendor_conf.d/gmpopenh264.fish
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_libdir}/libopenh264.so.8
-%{_libdir}/libopenh264.so.%{version}
 
-%files devel
-%{_includedir}/wels/
-%{_libdir}/libopenh264.so
-%{_libdir}/pkgconfig/openh264.pc
+%oreon_files devel
 
-%files -n mozilla-openh264
-%{_sysconfdir}/profile.d/gmpopenh264.sh
-%dir %{_libdir}/firefox
-%dir %{_libdir}/firefox/defaults
-%dir %{_libdir}/firefox/defaults/pref
-%{_libdir}/firefox/defaults/pref/gmpopenh264.js
-%{_libdir}/mozilla/plugins/gmp-gmpopenh264/
-%dir %{_datadir}/fish
-%dir %{_datadir}/fish/vendor_conf.d
-%{_datadir}/fish/vendor_conf.d/gmpopenh264.fish
+%oreon_files -n mozilla-openh264
 
 %changelog
 %autochangelog
