@@ -35,17 +35,14 @@ NASM is the Netwide Assembler, an 80x86 and x86-64 assembler.
 
 %install
 %make_install
+%oreon_autosplit nodevel
 
 %check
 %make_build test
 
-%files
+%oreon_files
 %license LICENSE
 %doc AUTHORS CHANGES README.md
-%{_bindir}/nasm
-%{_bindir}/ndisasm
-%{_mandir}/man1/nasm.1*
-%{_mandir}/man1/ndisasm.1*
 
 %changelog
 %autochangelog
