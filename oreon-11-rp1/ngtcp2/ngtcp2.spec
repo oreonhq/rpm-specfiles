@@ -144,44 +144,39 @@ rm -f doc/build/html/.buildinfo
 %make_install
 # Required on epel9
 rm -f ${RPM_BUILD_ROOT}%{_libdir}/lib%{name}*.la
+%oreon_autosplit \
+  opt:crypto-gnutls:%{_libdir}/libngtcp2_crypto_gnutls.so.8* \
+  opt:crypto-ossl:%{_libdir}/libngtcp2_crypto_ossl.so.0* \
+  opt:crypto-gnutls-devel:%{_libdir}/libngtcp2_crypto_gnutls.so \
+  opt:crypto-gnutls-devel:%{_libdir}/pkgconfig/libngtcp2_crypto_gnutls.pc \
+  opt:crypto-gnutls-devel:%{_includedir}/%{name}/ngtcp2_crypto_gnutls.h \
+  opt:crypto-ossl-devel:%{_libdir}/libngtcp2_crypto_ossl.so \
+  opt:crypto-ossl-devel:%{_libdir}/pkgconfig/libngtcp2_crypto_ossl.pc \
+  opt:crypto-ossl-devel:%{_includedir}/%{name}/ngtcp2_crypto_ossl.h
 
 %check
 %make_build check
 
-%files
+%oreon_files
 %license COPYING
 %doc README.rst
-#doc SECURITY.md
 %doc AUTHORS
-%{_libdir}/libngtcp2.so.16*
 
 
-%files crypto-gnutls
-%{_libdir}/libngtcp2_crypto_gnutls.so.8*
+%oreon_files crypto-gnutls
 
 
-%files crypto-ossl
-%{_libdir}/libngtcp2_crypto_ossl.so.0*
+%oreon_files crypto-ossl
 
 
-%files devel
+%oreon_files devel
 %doc ChangeLog
-%{_libdir}/libngtcp2.so
-%{_libdir}/pkgconfig/libngtcp2.pc
-%{_includedir}/%{name}/
-%exclude %{_includedir}/%{name}/ngtcp2_crypto_*.h
 
 
-%files crypto-gnutls-devel
-%{_libdir}/libngtcp2_crypto_gnutls.so
-%{_libdir}/pkgconfig/libngtcp2_crypto_gnutls.pc
-%{_includedir}/%{name}/ngtcp2_crypto_gnutls.h
+%oreon_files crypto-gnutls-devel
 
 
-%files crypto-ossl-devel
-%{_libdir}/libngtcp2_crypto_ossl.so
-%{_libdir}/pkgconfig/libngtcp2_crypto_ossl.pc
-%{_includedir}/%{name}/ngtcp2_crypto_ossl.h
+%oreon_files crypto-ossl-devel
 
 
 %files doc
