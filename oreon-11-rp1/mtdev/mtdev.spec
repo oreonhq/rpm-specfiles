@@ -49,20 +49,14 @@ autoreconf --force -v --install
 %install
 %make_install
 rm -f %{buildroot}%{_libdir}/*.la
+%oreon_autosplit opt:devel:%{_bindir}/mtdev-test
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %doc COPYING README
-%{_libdir}/libmtdev.so.*
 
-%files devel
-%{_includedir}/mtdev.h
-%{_includedir}/mtdev-plumbing.h
-%{_includedir}/mtdev-mapping.h
-%{_libdir}/libmtdev.so
-%{_libdir}/pkgconfig/mtdev.pc
-%{_bindir}/mtdev-test
+%oreon_files devel
 
 %changelog
 %autochangelog
