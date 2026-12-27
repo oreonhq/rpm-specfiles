@@ -55,6 +55,7 @@ BuildRequires:  pkgconfig(libcrypto)
 BuildRequires:  pkgconfig(libselinux)
 %endif
 BuildRequires:  pkgconfig(openssl)
+BuildRequires:  oreon-rpm-macros
 %if %{with zchunk}
 BuildRequires:  pkgconfig(zck) >= 0.9.11
 %endif
@@ -121,21 +122,17 @@ Python 3 bindings for the librepo library.
 
 %install
 %cmake_install
+%oreon_autosplit opt:python3-%{name}:%{python3_sitearch}/%{name}
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md
-%{_libdir}/%{name}.so.*
 
-%files devel
-%{_libdir}/%{name}.so
-%{_libdir}/pkgconfig/%{name}.pc
-%{_includedir}/%{name}/
+%oreon_files devel
 
-%files -n python3-%{name}
-%{python3_sitearch}/%{name}/
+%oreon_files -n python3-%{name}
 
 
 %changelog
