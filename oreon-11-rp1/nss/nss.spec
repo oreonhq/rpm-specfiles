@@ -826,7 +826,7 @@ done
 
 %oreon_autosplit \
   config:%{_sysconfdir}/pki/nssdb/* \
-  verify(not md5 size mtime):%{_sysconfdir}/pki/nssdb/* \
+  "verify(not md5 size mtime):%{_sysconfdir}/pki/nssdb/*" \
   nspr:%{_libdir}/libnspr4.so \
   nspr:%{_libdir}/libplc4.so \
   nspr:%{_libdir}/libplds4.so \
