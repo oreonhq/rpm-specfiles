@@ -634,6 +634,32 @@ install -D -t '%{buildroot}%{_pkgdocdir}' -m 0644 -p \
     TROUBLESHOOTING.md
 cp -rvp doc examples '%{buildroot}%{_pkgdocdir}'
 hardlink -v '%{buildroot}%{_pkgdocdir}/examples/'
+%oreon_autosplit \
+  data:%{_datadir}/grpc \
+  doc:%{_pkgdocdir} \
+  plugins:%{_bindir}/grpc_*_plugin \
+  opt:cli:%{_bindir}/grpc_cli \
+  opt:cli:%{_libdir}/libgrpc++_test_config.so.* \
+  opt:cli:%{_mandir}/man1/grpc_cli* \
+  cpp:%{_libdir}/libgrpc++*.so.* \
+  cpp:%{_libdir}/libgrpcpp*.so.* \
+  cpp:%{_libdir}/libgrpc_authorization_provider.so.* \
+  cpp:%{_libdir}/libgrpc_plugin_support.so.* \
+  python3-grpcio-tools:%{_bindir}/python-grpc-tools-protoc \
+  python3-grpcio-tools:%{python3_sitearch}/grpc_tools \
+  python3-grpcio-tools:%{python3_sitearch}/grpcio_tools-*.dist-info \
+  python3-grpcio:%{python3_sitearch}/grpc \
+  python3-grpcio:%{python3_sitearch}/grpcio-*.dist-info \
+  python3-grpcio-channelz:%{python3_sitelib}/grpc_channelz \
+  python3-grpcio-channelz:%{python3_sitelib}/grpcio_channelz-*.dist-info \
+  python3-grpcio-health-checking:%{python3_sitelib}/grpc_health \
+  python3-grpcio-health-checking:%{python3_sitelib}/grpcio_health_checking-*.dist-info \
+  python3-grpcio-reflection:%{python3_sitelib}/grpc_reflection \
+  python3-grpcio-reflection:%{python3_sitelib}/grpcio_reflection-*.dist-info \
+  python3-grpcio-status:%{python3_sitelib}/grpc_status \
+  python3-grpcio-status:%{python3_sitelib}/grpcio_status-*.dist-info \
+  python3-grpcio-testing:%{python3_sitelib}/grpc_testing \
+  python3-grpcio-testing:%{python3_sitelib}/grpcio_testing-*.dist-info
 
 %check
 %ifarch %{ix86} s390x
@@ -753,109 +779,41 @@ then
 fi
 %endif
 
-%files
-%license LICENSE NOTICE.txt
-%{_libdir}/libaddress_sorting.so.%{c_so_version}{,.*}
-%{_libdir}/libgpr.so.%{c_so_version}{,.*}
-%{_libdir}/libgrpc.so.%{c_so_version}{,.*}
-%{_libdir}/libgrpc_unsecure.so.%{c_so_version}{,.*}
-
-%files data
-%license LICENSE NOTICE.txt
-%dir %{_datadir}/grpc/
-%{_datadir}/grpc/roots.pem
-
-%files doc
+%oreon_files
 %license LICENSE NOTICE.txt
 
-%doc %{_pkgdocdir}/AUTHORS
-%doc %{_pkgdocdir}/CONCEPTS.md
-%doc %{_pkgdocdir}/MAINTAINERS.md
-%doc %{_pkgdocdir}/README.md
-%doc %{_pkgdocdir}/SECURITY.md
-%doc %{_pkgdocdir}/TROUBLESHOOTING.md
+%oreon_files data
+%license LICENSE NOTICE.txt
 
-%doc %{_pkgdocdir}/doc/
-%doc %{_pkgdocdir}/examples/
+%oreon_files doc
+%license LICENSE NOTICE.txt
 
-%files cpp
-%{_libdir}/libgrpc++.so.%{cpp_so_version}{,.*}
-%{_libdir}/libgrpc++_alts.so.%{cpp_so_version}{,.*}
-%{_libdir}/libgrpc++_error_details.so.%{cpp_so_version}{,.*}
-%{_libdir}/libgrpc++_reflection.so.%{cpp_so_version}{,.*}
-%{_libdir}/libgrpc++_unsecure.so.%{cpp_so_version}{,.*}
-%{_libdir}/libgrpc_authorization_provider.so.%{cpp_so_version}{,.*}
-%{_libdir}/libgrpc_plugin_support.so.%{cpp_so_version}{,.*}
-
-%{_libdir}/libgrpcpp_channelz.so.%{cpp_so_version}{,.*}
+%oreon_files cpp
 
 %if %{with core_tests}
-%files cli
-%{_bindir}/grpc_cli
-%{_libdir}/libgrpc++_test_config.so.%{cpp_so_version}
-%{_mandir}/man1/grpc_cli.1*
-%{_mandir}/man1/grpc_cli-*.1*
+%oreon_files cli
 %endif
 
-%files plugins
-%{_bindir}/grpc_*_plugin
+%oreon_files plugins
 
-%files devel
-%{_libdir}/libaddress_sorting.so
-%{_libdir}/libgpr.so
-%{_libdir}/libgrpc.so
-%{_libdir}/libgrpc_authorization_provider.so
-%{_libdir}/libgrpc_unsecure.so
+%oreon_files devel
 
-%{_includedir}/grpc/
-%{_libdir}/pkgconfig/gpr.pc
-%{_libdir}/pkgconfig/grpc.pc
-%{_libdir}/pkgconfig/grpc_unsecure.pc
-%{_libdir}/cmake/grpc/
-
-%{_libdir}/libgrpc++.so
-%{_libdir}/libgrpc++_alts.so
-%{_libdir}/libgrpc++_error_details.so
-%{_libdir}/libgrpc++_reflection.so
-%{_libdir}/libgrpc++_unsecure.so
-%{_libdir}/libgrpc_plugin_support.so
-%{_includedir}/grpc++/
-%{_libdir}/pkgconfig/grpc++.pc
-%{_libdir}/pkgconfig/grpc++_unsecure.pc
-
-%{_libdir}/libgrpcpp_channelz.so
-%{_includedir}/grpcpp/
-
-%files -n python3-grpcio
-%{python3_sitearch}/grpc/
-%{python3_sitearch}/grpcio-%{pyversion}.dist-info/
+%oreon_files -n python3-grpcio
 %license LICENSE NOTICE.txt
 
-%files -n python3-grpcio-tools
-%{_bindir}/python-grpc-tools-protoc
-%{python3_sitearch}/grpc_tools/
-%{python3_sitearch}/grpcio_tools-%{pyversion}.dist-info/
+%oreon_files -n python3-grpcio-tools
 %license LICENSE NOTICE.txt
 
-%files -n python3-grpcio-channelz
-%{python3_sitelib}/grpc_channelz/
-%{python3_sitelib}/grpcio_channelz-%{pyversion}.dist-info/
+%oreon_files -n python3-grpcio-channelz
 
-%files -n python3-grpcio-health-checking
-%{python3_sitelib}/grpc_health/
-%{python3_sitelib}/grpcio_health_checking-%{pyversion}.dist-info/
+%oreon_files -n python3-grpcio-health-checking
 
-%files -n python3-grpcio-reflection
-%{python3_sitelib}/grpc_reflection/
-%{python3_sitelib}/grpcio_reflection-%{pyversion}.dist-info/
+%oreon_files -n python3-grpcio-reflection
 
-%files -n python3-grpcio-status
-%{python3_sitelib}/grpc_status/
-%{python3_sitelib}/grpcio_status-%{pyversion}.dist-info/
+%oreon_files -n python3-grpcio-status
 
-%files -n python3-grpcio-testing
-%{python3_sitelib}/grpc_testing/
-%{python3_sitelib}/grpcio_testing-%{pyversion}.dist-info/
+%oreon_files -n python3-grpcio-testing
+
 
 %changelog
 %autochangelog
