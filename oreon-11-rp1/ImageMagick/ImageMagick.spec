@@ -313,6 +313,27 @@ if [ $? -ne 0 ]; then
     echo Error: No files containing %{subsover} found
     exit 1
 fi
+%oreon_autosplit \
+  config:%{_sysconfdir}/%{name}-7/*.xml \
+  opt:perl:%{perl_vendorarch} \
+  opt:perl:%{_mandir}/man3 \
+  djvu:%{_libdir}/%{name}-%{VER}/modules-Q16HDRI/coders/djvu.* \
+  dot:%{_libdir}/%{name}-%{VER}/modules-Q16HDRI/coders/dot.* \
+  opt:heic:%{_libdir}/%{name}-%{VER}/modules-Q16HDRI/coders/heic.* \
+  c++:%{_libdir}/libMagick++-7.Q16HDRI.so.* \
+  c++-devel:%{_bindir}/Magick++-config \
+  c++-devel:%{_includedir}/%{name}-7/Magick++* \
+  c++-devel:%{_libdir}/libMagick++-7.Q16HDRI.so \
+  c++-devel:%{_libdir}/pkgconfig/Magick++*.pc \
+  c++-devel:%{_mandir}/man1/Magick++-config.* \
+  c++-devel:%{_docdir}/%{name}-c++-devel \
+  devel:%{_bindir}/Magick*-config \
+  devel:%{_mandir}/man1/Magick*-config.* \
+  doc:%{_datadir}/doc/%{name}-7 \
+  libs:%{_libdir}/libMagick*.so.* \
+  libs:%{_libdir}/%{name}-%{VER} \
+  libs:%{_datadir}/%{name}-7 \
+  libs:%{_sysconfdir}/%{name}-7
 
 %check
 %if %{with tests}
@@ -321,80 +342,42 @@ export LD_LIBRARY_PATH=%{buildroot}/%{_libdir}
 %endif
 rm PerlMagick/demo/Generic.ttf
 
-%files
+%oreon_files
 %doc NOTICE AUTHORS.txt
 %license LICENSE
-%{_bindir}/[a-z]*
-%{_bindir}/convert
-%{_mandir}/man[145]/[a-z]*
-%{_mandir}/man1/%{name}.*
 
-%files libs -f libs-modules.list
+%oreon_files libs
 %doc NOTICE AUTHORS.txt
 %license LICENSE
-%{_libdir}/libMagickCore-7.Q16HDRI.so.%{libsover}{,.*}
-%{_libdir}/libMagickWand-7.Q16HDRI.so.%{libsover}{,.*}
-%{_datadir}/%{name}-7
 %dir %{_sysconfdir}/%{name}-7
-%config(noreplace) %{_sysconfdir}/%{name}-7/*.xml
 
-%files devel
-%{_bindir}/MagickCore-config
-%{_bindir}/MagickWand-config
-%{_libdir}/libMagickCore-7.Q16HDRI.so
-%{_libdir}/libMagickWand-7.Q16HDRI.so
-%{_libdir}/pkgconfig/MagickCore.pc
-%{_libdir}/pkgconfig/MagickCore-7.Q16HDRI.pc
-%{_libdir}/pkgconfig/ImageMagick.pc
-%{_libdir}/pkgconfig/ImageMagick-7.Q16HDRI.pc
-%{_libdir}/pkgconfig/MagickWand.pc
-%{_libdir}/pkgconfig/MagickWand-7.Q16HDRI.pc
-%dir %{_includedir}/%{name}-7
-%{_includedir}/%{name}-7/MagickCore/
-%{_includedir}/%{name}-7/MagickWand/
-%{_includedir}/%{name}-7/magick
-%{_includedir}/%{name}-7/wand
-%{_mandir}/man1/MagickCore-config.*
-%{_mandir}/man1/MagickWand-config.*
+%oreon_files devel
 
-%files djvu
+%oreon_files djvu
 %doc NOTICE AUTHORS.txt
 %license LICENSE
-%{_libdir}/%{name}-%{VER}/modules-Q16HDRI/coders/djvu.*
 
-%files dot
-%{_libdir}/%{name}-%{VER}/modules-Q16HDRI/coders/dot.*
+%oreon_files dot
 
 %if %{with libheif}
-%files heic
+%oreon_files heic
 %doc NOTICE AUTHORS.txt
 %license LICENSE
-%{_libdir}/%{name}-%{VER}/modules-Q16HDRI/coders/heic.*
 %endif
 
-%files doc
-%doc %{_datadir}/doc/%{name}-7
+%oreon_files doc
 
-%files c++
+%oreon_files c++
 %doc Magick++/AUTHORS
 %license Magick++/LICENSE
-%{_libdir}/libMagick++-7.Q16HDRI.so.%{libcxxsover}{,.*}
 
-%files c++-devel
-%doc %{_docdir}/%{name}-c++-devel
-%{_bindir}/Magick++-config
-%{_includedir}/%{name}-7/Magick++/
-%{_includedir}/%{name}-7/Magick++.h
-%{_libdir}/libMagick++-7.Q16HDRI.so
-%{_libdir}/pkgconfig/Magick++.pc
-%{_libdir}/pkgconfig/Magick++-7.Q16HDRI.pc
-%{_mandir}/man1/Magick++-config.*
+%oreon_files c++-devel
 
 %if %{with perl}
-%files perl -f perl-pkg-files
-%{_mandir}/man3/*
+%oreon_files perl
 %doc PerlMagick/demo/ PerlMagick/Changelog PerlMagick/README.txt
 %endif
+
 
 %changelog
 %autochangelog
