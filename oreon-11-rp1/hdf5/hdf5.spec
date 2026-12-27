@@ -304,6 +304,44 @@ EOF
 %if %{with java}
 rm %{buildroot}%{_jnidir}/slf*.jar
 %endif
+%oreon_autosplit \
+  opt:mpich-static:%{_libdir}/mpich/lib/*.a \
+  opt:mpich-static:%{_libdir}/mpich/lib/cmake/%{name}/*_static*.cmake \
+  opt:mpich-devel:%{_includedir}/mpich-%{_arch} \
+  opt:mpich-devel:%{_fmoddir}/mpich \
+  opt:mpich-devel:%{_libdir}/mpich/bin/h5cc \
+  opt:mpich-devel:%{_libdir}/mpich/bin/h5fc \
+  opt:mpich-devel:%{_libdir}/mpich/bin/h5pcc \
+  opt:mpich-devel:%{_libdir}/mpich/bin/h5pfc \
+  opt:mpich-devel:%{_libdir}/mpich/lib/lib*.so \
+  opt:mpich-devel:%{_libdir}/mpich/lib/lib*.settings \
+  opt:mpich-devel:%{_libdir}/mpich/lib/cmake \
+  opt:mpich-devel:%{_libdir}/mpich/lib/pkgconfig \
+  opt:mpich:%{_libdir}/mpich \
+  opt:openmpi-static:%{_libdir}/openmpi/lib/*.a \
+  opt:openmpi-static:%{_libdir}/openmpi/lib/cmake/%{name}/*_static*.cmake \
+  opt:openmpi-devel:%{_includedir}/openmpi-%{_arch} \
+  opt:openmpi-devel:%{_fmoddir}/openmpi \
+  opt:openmpi-devel:%{_libdir}/openmpi/bin/h5cc \
+  opt:openmpi-devel:%{_libdir}/openmpi/bin/h5fc \
+  opt:openmpi-devel:%{_libdir}/openmpi/bin/h5pcc \
+  opt:openmpi-devel:%{_libdir}/openmpi/bin/h5pfc \
+  opt:openmpi-devel:%{_libdir}/openmpi/lib/lib*.so \
+  opt:openmpi-devel:%{_libdir}/openmpi/lib/lib*.settings \
+  opt:openmpi-devel:%{_libdir}/openmpi/lib/cmake \
+  opt:openmpi-devel:%{_libdir}/openmpi/lib/pkgconfig \
+  opt:openmpi:%{_libdir}/openmpi \
+  opt:java-hdf5:%{_jnidir} \
+  opt:java-hdf5:%{_libdir}/cmake/%{name}/*_java*.cmake \
+  opt:java-hdf5:%{_libdir}/%{name}/lib%{name}_java.so \
+  static:%{_libdir}/*.a \
+  static:%{_libdir}/cmake/%{name}/*_static*.cmake \
+  devel:%{_rpmmacrodir}/macros.hdf5 \
+  devel:%{_bindir}/h5c++* \
+  devel:%{_bindir}/h5cc* \
+  devel:%{_bindir}/h5fc* \
+  devel:%{_libdir}/lib*.settings \
+  devel:%{_fmoddir}/*.mod
 
 %check
 %ifarch %{ix86} ppc64le s390x
@@ -334,154 +372,38 @@ do
   fi
 done
 
-%files
+%oreon_files
 %license LICENSE
-%doc ACKNOWLEDGMENTS README.md
-%{_bindir}/h5clear
-%{_bindir}/h5copy
-%{_bindir}/h5debug
-%{_bindir}/h5diff
-%{_bindir}/h5delete
-%{_bindir}/h5dump
-%{_bindir}/h5format_convert
-%{_bindir}/h5import
-%{_bindir}/h5jam
-%{_bindir}/h5ls
-%{_bindir}/h5mkgrp
-%{_bindir}/h5perf_serial
-%{_bindir}/h5repack
-%{_bindir}/h5repart
-%{_bindir}/h5stat
-%{_bindir}/h5unjam
-%{_bindir}/h5watch
-%{_datadir}/%{name}/
-%dir %{_libdir}/%{name}
-%{plugin_dir}/
-%{_libdir}/libhdf5.so.%{so_version}*
-%{_libdir}/libhdf5_cpp.so.%{so_version}*
-%{_libdir}/libhdf5_fortran.so.%{so_version}*
-%{_libdir}/libhdf5_f90cstub.so.%{so_version}*
-%{_libdir}/libhdf5_hl_f90cstub.so.%{so_version}*
-%{_libdir}/libhdf5_hl_fortran.so.%{so_version}*
-%{_libdir}/libhdf5_hl.so.%{so_version}*
-%{_libdir}/libhdf5_hl_cpp.so.%{so_version}*
-%{_libdir}/libhdf5_tools.so.%{so_version}*
+%doc README.md
 
-%files devel
-%{_rpmmacrodir}/macros.hdf5
-%{_bindir}/h5c++*
-%{_bindir}/h5cc*
-%{_bindir}/h5fc*
-%{_includedir}/*.h
-%{_includedir}/*.inc
-%{_libdir}/lib*.so
-%{_libdir}/lib*.settings
-%{_fmoddir}/*.mod
-%{_libdir}/cmake/%{name}/
-%exclude %{_libdir}/cmake/%{name}/*_java*.cmake
-%exclude %{_libdir}/cmake/%{name}/*_static*.cmake
-%{_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
-%files static
-%{_libdir}/*.a
-%{_libdir}/cmake/%{name}/*_static*.cmake
+%oreon_files static
 
 %if %{with java}
-%files -n java-hdf5
-%{_jnidir}/hdf5.jar
-%{_libdir}/cmake/%{name}/*_java*.cmake
-%{_libdir}/%{name}/lib%{name}_java.so
+%oreon_files -n java-hdf5
 %endif
 
 %if %{with_mpich}
-%files mpich
+%oreon_files mpich
 %license LICENSE
 %doc README.md
-%{_libdir}/mpich/bin/h5clear
-%{_libdir}/mpich/bin/h5copy
-%{_libdir}/mpich/bin/h5debug
-%{_libdir}/mpich/bin/h5delete
-%{_libdir}/mpich/bin/h5diff
-%{_libdir}/mpich/bin/h5dump
-%{_libdir}/mpich/bin/h5format_convert
-%{_libdir}/mpich/bin/h5import
-%{_libdir}/mpich/bin/h5jam
-%{_libdir}/mpich/bin/h5ls
-%{_libdir}/mpich/bin/h5mkgrp
-%{_libdir}/mpich/bin/h5perf
-%{_libdir}/mpich/bin/h5perf_serial
-%{_libdir}/mpich/bin/h5repack
-%{_libdir}/mpich/bin/h5repart
-%{_libdir}/mpich/bin/h5stat
-%{_libdir}/mpich/bin/h5unjam
-%{_libdir}/mpich/bin/h5watch
-%{_libdir}/mpich/bin/ph5diff
-%{_libdir}/mpich/%{name}/
-%{_libdir}/mpich/lib/*.so.%{so_version}*
-%{_libdir}/mpich/share/%{name}/
 
-%files mpich-devel
-%{_includedir}/mpich-%{_arch}
-%{_fmoddir}/mpich/*.mod
-%{_libdir}/mpich/bin/h5cc
-%{_libdir}/mpich/bin/h5fc
-%{_libdir}/mpich/bin/h5pcc
-%{_libdir}/mpich/bin/h5pfc
-%{_libdir}/mpich/lib/lib*.so
-%{_libdir}/mpich/lib/lib*.settings
-%{_libdir}/mpich/lib/cmake/%{name}/
-%exclude %{_libdir}/mpich/lib/cmake/%{name}/*_static*.cmake
-%{_libdir}/mpich/lib/pkgconfig/*.pc
+%oreon_files mpich-devel
 
-%files mpich-static
-%{_libdir}/mpich/lib/*.a
-%{_libdir}/mpich/lib/cmake/%{name}/*_static*.cmake
+%oreon_files mpich-static
 %endif
 
 %if %{with_openmpi}
-%files openmpi
+%oreon_files openmpi
 %license LICENSE
 %doc README.md
-%{_libdir}/openmpi/bin/h5clear
-%{_libdir}/openmpi/bin/h5copy
-%{_libdir}/openmpi/bin/h5debug
-%{_libdir}/openmpi/bin/h5delete
-%{_libdir}/openmpi/bin/h5diff
-%{_libdir}/openmpi/bin/h5dump
-%{_libdir}/openmpi/bin/h5format_convert
-%{_libdir}/openmpi/bin/h5import
-%{_libdir}/openmpi/bin/h5jam
-%{_libdir}/openmpi/bin/h5ls
-%{_libdir}/openmpi/bin/h5mkgrp
-%{_libdir}/openmpi/bin/h5perf
-%{_libdir}/openmpi/bin/h5perf_serial
-%{_libdir}/openmpi/bin/h5repack
-%{_libdir}/openmpi/bin/h5repart
-%{_libdir}/openmpi/bin/h5stat
-%{_libdir}/openmpi/bin/h5unjam
-%{_libdir}/openmpi/bin/h5watch
-%{_libdir}/openmpi/bin/ph5diff
-%{_libdir}/openmpi/%{name}/
-%{_libdir}/openmpi/lib/*.so.%{so_version}*
-%{_libdir}/openmpi/share/%{name}/
 
-%files openmpi-devel
-%{_includedir}/openmpi-%{_arch}
-%{_fmoddir}/openmpi/*.mod
-%{_libdir}/openmpi/bin/h5cc
-%{_libdir}/openmpi/bin/h5fc
-%{_libdir}/openmpi/bin/h5pcc
-%{_libdir}/openmpi/bin/h5pfc
-%{_libdir}/openmpi/lib/lib*.so
-%{_libdir}/openmpi/lib/lib*.settings
-%{_libdir}/openmpi/lib/cmake/%{name}/
-%exclude %{_libdir}/openmpi/lib/cmake/%{name}/*_static*.cmake
-%{_libdir}/openmpi/lib/pkgconfig/*.pc
+%oreon_files openmpi-devel
 
-%files openmpi-static
-%{_libdir}/openmpi/lib/*.a
-%{_libdir}/openmpi/lib/cmake/%{name}/*_static*.cmake
+%oreon_files openmpi-static
 %endif
+
 
 %changelog
 %autochangelog
