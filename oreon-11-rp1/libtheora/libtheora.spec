@@ -94,7 +94,7 @@ install -m 755 examples/.libs/png2theora $RPM_BUILD_ROOT/%{_bindir}/png2theora
 %ldconfig_scriptlets
 
 %oreon_files
-%doc README COPYING
+%doc README.md COPYING
 
 %oreon_files devel
 
