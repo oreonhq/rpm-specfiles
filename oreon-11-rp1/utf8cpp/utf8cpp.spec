@@ -74,25 +74,16 @@ for f in {{un,}checked,core,cpp{11,17,20}}.h ; do
     ln -s ../utf8cpp/utf8/${f} utf8/
 done
 popd
+%oreon_autosplit devel:/usr/*
 
 %check
 pushd tests
 %ctest
 popd
 
-%files devel
+%oreon_files devel
 %doc API_REFERENCE.md README.md
 %license LICENSE
-%{_includedir}/utf8.h
-%dir %{_includedir}/utf8
-%{_includedir}/utf8/checked.h
-%{_includedir}/utf8/core.h
-%{_includedir}/utf8/cpp11.h
-%{_includedir}/utf8/cpp17.h
-%{_includedir}/utf8/cpp20.h
-%{_includedir}/utf8/unchecked.h
-%{_includedir}/utf8cpp
-%{_datadir}/cmake/utf8cpp
 
 %changelog
 %autochangelog
