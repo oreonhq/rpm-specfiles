@@ -50,16 +50,13 @@ Headers and the pkg-config file for signon-plugin-oauth2.
 %make_install INSTALL_ROOT=%{buildroot}
 rm -f %{buildroot}%{_bindir}/signon-oauth2plugin-tests
 rm -rf %{buildroot}%{_datadir}/signon-oauth2plugin-tests
+%oreon_autosplit main:%{_libdir}/signon/liboauth2plugin.so
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md
-%{_libdir}/signon/liboauth2plugin.so
 
-%files devel
-%{_includedir}/signon-plugins/oauth1data.h
-%{_includedir}/signon-plugins/oauth2data.h
-%{_libdir}/pkgconfig/signon-oauth2plugin.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
