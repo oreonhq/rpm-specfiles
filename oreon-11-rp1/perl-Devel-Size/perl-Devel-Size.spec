@@ -29,6 +29,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Tie::Scalar)
+BuildRequires:  oreon-rpm-macros
 %if %{with perl_Devel_Size_enables_optional_test}
 BuildRequires:  perl(Test::Pod)
 BuildRequires:  perl(Test::Pod::Coverage) >= 1.08
@@ -78,19 +79,18 @@ cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
 cd %{_libexecdir}/%{name} && exec prove -I . -j "$(getconf _NPROCESSORS_ONLN)"
 EOF
 chmod +x %{buildroot}%{_libexecdir}/%{name}/test
+%oreon_autosplit \
+  nodevel \
+  opt:tests:%{_libexecdir}/%{name}
 
 %check
 export HARNESS_OPTIONS=j$(perl -e 'if ($ARGV[0] =~ /.*-j([0-9][0-9]*).*/) {print $1} else {print 1}' -- '%{?_smp_mflags}')
 make test
 
-%files
+%oreon_files
 %doc CHANGES
-%{perl_vendorarch}/auto/Devel*
-%{perl_vendorarch}/Devel*
-%{_mandir}/man3/Devel::Size*
 
-%files tests
-%{_libexecdir}/%{name}
+%oreon_files tests
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 0.86-1
