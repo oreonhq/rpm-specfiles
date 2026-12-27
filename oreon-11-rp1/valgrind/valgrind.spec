@@ -202,6 +202,31 @@ done
 %endif
 
 chmod 644 %{buildroot}%{_libexecdir}/valgrind/vgpreload*-%{valarch}-*so
+%oreon_autosplit \
+  "attr(0755,root,root):%{_libexecdir}/valgrind/vgpreload_*-%{valarch}-linux.so" \
+  opt:docs:%{_mandir}/man1/* \
+  opt:scripts:%{_bindir}/callgrind_annotate \
+  opt:scripts:%{_bindir}/callgrind_control \
+  opt:scripts:%{_bindir}/cg_annotate \
+  opt:scripts:%{_bindir}/cg_diff \
+  opt:scripts:%{_bindir}/cg_merge \
+  opt:scripts:%{_bindir}/ms_print \
+  opt:scripts:%{_libexecdir}/valgrind/dh_view.css \
+  opt:scripts:%{_libexecdir}/valgrind/dh_view.html \
+  opt:scripts:%{_libexecdir}/valgrind/dh_view.js \
+  opt:gdb:%{_bindir}/valgrind-di-server \
+  opt:gdb:%{_bindir}/valgrind-listener \
+  opt:gdb:%{_bindir}/vgdb \
+  opt:gdb:%{_bindir}/vgstack \
+  opt:gdb:%{_libexecdir}/valgrind/*.xml \
+  opt:gdb:%{_datadir}/gdb/auto-load/valgrind-monitor.py \
+  opt:gdb:%{_datadir}/gdb/auto-load/valgrind-monitor-def.py \
+  opt:tools-devel:%{_includedir}/valgrind/config.h \
+  opt:tools-devel:%{_includedir}/valgrind/libvex*h \
+  opt:tools-devel:%{_includedir}/valgrind/pub_tool_*h \
+  opt:tools-devel:%{_includedir}/valgrind/vki \
+  opt:tools-devel:%{_libdir}/valgrind/*.a \
+  main:%{_libexecdir}/valgrind/vgpreload_*-%{valarch}-linux.so
 
 %check
 LD_SHOW_AUXV=1 /bin/true
@@ -214,61 +239,24 @@ if ! make CFLAGS="$vg_check_cflags" CXXFLAGS="$vg_check_cflags" LDFLAGS="" regte
   exit 1
 fi
 
-%files
+%oreon_files
 %license COPYING
-%{_bindir}/valgrind
-%dir %{_libexecdir}/valgrind
-%{_libexecdir}/valgrind/default.supp
-%{_libexecdir}/valgrind/*-*-linux
-%attr(0755,root,root) %{_libexecdir}/valgrind/vgpreload_*-%{valarch}-linux.so
 
-%files docs
+%oreon_files docs
 %license COPYING.DOCS
 %doc NEWS README_*
 %doc docs/installed/html docs/installed/*.pdf
-%{_mandir}/man1/*
 
-%files scripts
+%oreon_files scripts
 %license COPYING
-%{_bindir}/callgrind_annotate
-%{_bindir}/callgrind_control
-%{_bindir}/cg_annotate
-%{_bindir}/cg_diff
-%{_bindir}/cg_merge
-%{_bindir}/ms_print
-%{_libexecdir}/valgrind/dh_view.css
-%{_libexecdir}/valgrind/dh_view.html
-%{_libexecdir}/valgrind/dh_view.js
 
-%files gdb
+%oreon_files gdb
 %license COPYING
-%{_bindir}/valgrind-di-server
-%{_bindir}/valgrind-listener
-%{_bindir}/vgdb
-%{_bindir}/vgstack
-%{_libexecdir}/valgrind/*.xml
-%{_datadir}/gdb/auto-load/valgrind-monitor.py
-%{_datadir}/gdb/auto-load/valgrind-monitor-def.py
 
-%files devel
-%dir %{_includedir}/valgrind
-%{_includedir}/valgrind/valgrind.h
-%{_includedir}/valgrind/cachegrind.h
-%{_includedir}/valgrind/callgrind.h
-%{_includedir}/valgrind/drd.h
-%{_includedir}/valgrind/helgrind.h
-%{_includedir}/valgrind/memcheck.h
-%{_includedir}/valgrind/dhat.h
-%{_libdir}/pkgconfig/valgrind.pc
+%oreon_files devel
 
-%files tools-devel
+%oreon_files tools-devel
 %license COPYING
-%{_includedir}/valgrind/config.h
-%{_includedir}/valgrind/libvex*h
-%{_includedir}/valgrind/pub_tool_*h
-%{_includedir}/valgrind/vki
-%dir %{_libdir}/valgrind
-%{_libdir}/valgrind/*.a
 
 %changelog
 %autochangelog
