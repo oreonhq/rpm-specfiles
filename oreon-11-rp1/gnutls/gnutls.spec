@@ -498,6 +498,16 @@ rm -f $RPM_BUILD_ROOT%{mingw64_libdir}/ncrypt.dll*
 
 %mingw_debug_install_post
 %endif
+%oreon_autosplit \
+  opt:mingw32-%{name}:%{mingw32_prefix} \
+  opt:mingw64-%{name}:%{mingw64_prefix} \
+  c++:%{_libdir}/libgnutlsxx.so.* \
+  opt:dane:%{_libdir}/libgnutls-dane.so.* \
+  utils:%{_bindir} \
+  utils:%{_mandir}/man1 \
+  devel:%{_mandir}/man3 \
+  devel:%{_infodir} \
+  opt:devel:%{_docdir}/manual
 
 %check
 %if %{with tests}
@@ -506,48 +516,19 @@ make check %{?_smp_mflags} GNUTLS_SYSTEM_PRIORITY_FILE=/dev/null || { cat tests/
 popd
 %endif
 
-%files -f native_build/gnutls.lang
-%{_libdir}/libgnutls.so.30*
-%if %{with fips}
-%{_libdir}/.libgnutls.so.30*.hmac
-%endif
+%oreon_files
 %doc README.md AUTHORS NEWS THANKS
 %license COPYING COPYING.LESSERv2
 
-%files c++
-%{_libdir}/libgnutlsxx.so.*
+%oreon_files c++
 
-%files devel
-%{_includedir}/*
-%{_libdir}/libgnutls*.so
+%oreon_files devel
 
-%{_libdir}/pkgconfig/*.pc
-%{_mandir}/man3/*
-%{_infodir}/gnutls*
-%{_infodir}/pkcs11-vision*
-%{_docdir}/manual/*
-
-%files utils
-%{_bindir}/certtool
-%if %{with tpm12}
-%{_bindir}/tpmtool
-%endif
-%{_bindir}/ocsptool
-%{_bindir}/psktool
-%{_bindir}/p11tool
-%if %{with srp}
-%{_bindir}/srptool
-%endif
-%if %{with dane}
-%{_bindir}/danetool
-%endif
-%{_bindir}/gnutls*
-%{_mandir}/man1/*
+%oreon_files utils
 %doc doc/certtool.cfg
 
 %if %{with dane}
-%files dane
-%{_libdir}/libgnutls-dane.so.*
+%oreon_files dane
 %endif
 
 %if %{with fips}
@@ -555,41 +536,11 @@ popd
 %endif
 
 %if %{with mingw}
-%files -n mingw32-%{name}
+%oreon_files -n mingw32-%{name}
 %license COPYING COPYING.LESSERv2
-%{mingw32_bindir}/certtool.exe
-%{mingw32_bindir}/gnutls-cli-debug.exe
-%{mingw32_bindir}/gnutls-cli.exe
-%{mingw32_bindir}/gnutls-serv.exe
-%{mingw32_bindir}/libgnutls-30.dll
-%{mingw32_bindir}/ocsptool.exe
-#%%{mingw32_bindir}/p11tool.exe
-%{mingw32_bindir}/psktool.exe
-%if %{with srp}
-%{mingw32_bindir}/srptool.exe
-%endif
-%{mingw32_libdir}/libgnutls.dll.a
-%{mingw32_libdir}/libgnutls-30.def
-%{mingw32_libdir}/pkgconfig/gnutls.pc
-%{mingw32_includedir}/gnutls/
 
-%files -n mingw64-%{name}
+%oreon_files -n mingw64-%{name}
 %license COPYING COPYING.LESSERv2
-%{mingw64_bindir}/certtool.exe
-%{mingw64_bindir}/gnutls-cli-debug.exe
-%{mingw64_bindir}/gnutls-cli.exe
-%{mingw64_bindir}/gnutls-serv.exe
-%{mingw64_bindir}/libgnutls-30.dll
-%{mingw64_bindir}/ocsptool.exe
-#%%{mingw64_bindir}/p11tool.exe
-%{mingw64_bindir}/psktool.exe
-%if %{with srp}
-%{mingw64_bindir}/srptool.exe
-%endif
-%{mingw64_libdir}/libgnutls.dll.a
-%{mingw64_libdir}/libgnutls-30.def
-%{mingw64_libdir}/pkgconfig/gnutls.pc
-%{mingw64_includedir}/gnutls/
 %endif
 
 
