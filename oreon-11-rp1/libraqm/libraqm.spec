@@ -71,22 +71,17 @@ export LC_ALL=C.utf8
 %install
 %meson_install
 rm -f %{buildroot}%{_libdir}/*.{la,a}
+%oreon_autosplit opt:docs:%{_datadir}/gtk-doc/html/raqm
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libraqm.so.*
 
-%files devel
+%oreon_files devel
 %license COPYING
-%{_includedir}/raqm.h
-%{_includedir}/raqm-version.h
-%{_libdir}/libraqm.so
-%{_libdir}/pkgconfig/raqm.pc
 
-%files docs
+%oreon_files docs
 %license COPYING
 %doc AUTHORS NEWS README.md
-%{_datadir}/gtk-doc/html/raqm
 
 %changelog
 %autochangelog
