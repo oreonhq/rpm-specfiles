@@ -47,19 +47,16 @@ developing applications that use %{name}.
 
 %install
 %meson_install
+%oreon_autosplit
 
 %check
 %meson_test
 
-%files
+%oreon_files
 %license LICENSE
 %doc CHANGES README.md
-%{_libdir}/*.so.*
 
-%files devel
-%{_includedir}/srtp2/
-%{_libdir}/pkgconfig/libsrtp2.pc
-%{_libdir}/*.so
+%oreon_files devel
 
 %changelog
 %autochangelog
