@@ -173,92 +173,43 @@ cp -a doc/*.5 %{buildroot}%{_mandir}/man5/
 %mingw_make_install
 %mingw_debug_install_post
 %endif
+%oreon_autosplit \
+  opt:mingw32-%{name}-tools:%{mingw32_bindir}/*.exe \
+  opt:mingw32-%{name}:%{mingw32_prefix} \
+  opt:mingw64-%{name}-tools:%{mingw64_bindir}/*.exe \
+  opt:mingw64-%{name}:%{mingw64_prefix} \
+  main:%{_bindir}/%{name} \
+  main:%{_mandir}/man1/tesseract.1* \
+  tools:%{_bindir} \
+  tools:%{_mandir} \
+  libs:%{_libdir}/lib%{name}.so.* \
+  common:%{_datadir}/%{name}
 
-%files
+%oreon_files
 %license LICENSE
 %doc AUTHORS ChangeLog README.md
-%{_bindir}/%{name}
-%{_mandir}/man1/tesseract.1*
 
-%files devel
-%{_includedir}/%{name}
-%{_libdir}/lib%{name}.so
-%{_libdir}/libcommon_training.a
-%{_libdir}/libunicharset_training.a
-%{_libdir}/cmake/%{name}/
-%{_libdir}/pkgconfig/%{name}.pc
+%oreon_files devel
 
-%files libs
-%{_libdir}/lib%{name}.so.5.5
-%{_libdir}/lib%{name}.so.%{version}
+%oreon_files libs
 
-%files common
+%oreon_files common
 %license LICENSE
-%{_datadir}/%{name}/
 
-%files tools
-%{_bindir}/ambiguous_words
-%{_bindir}/classifier_tester
-%{_bindir}/cntraining
-%{_bindir}/combine_lang_model
-%{_bindir}/combine_tessdata
-%{_bindir}/dawg2wordlist
-%{_bindir}/lstmeval
-%{_bindir}/lstmtraining
-%{_bindir}/merge_unicharsets
-%{_bindir}/mftraining
-%{_bindir}/set_unicharset_properties
-%{_bindir}/shapeclustering
-%{_bindir}/text2image
-%{_bindir}/unicharset_extractor
-%{_bindir}/wordlist2dawg
-%{_mandir}/man1/ambiguous_words.1*
-%{_mandir}/man1/classifier_tester.1*
-%{_mandir}/man1/cntraining.1*
-%{_mandir}/man1/combine_lang_model.1*
-%{_mandir}/man1/combine_tessdata.1*
-%{_mandir}/man1/dawg2wordlist.1*
-%{_mandir}/man1/lstmeval.1*
-%{_mandir}/man1/lstmtraining.1*
-%{_mandir}/man1/merge_unicharsets.1*
-%{_mandir}/man1/mftraining.1*
-%{_mandir}/man1/set_unicharset_properties.1*
-%{_mandir}/man1/shapeclustering.1*
-%{_mandir}/man1/text2image.1*
-%{_mandir}/man1/unicharset_extractor.1*
-%{_mandir}/man1/wordlist2dawg.1*
-%{_mandir}/man5/unicharambigs.5.gz*
-%{_mandir}/man5/unicharset.5.gz*
+%oreon_files tools
 
 %if %{with mingw}
-%files -n mingw32-%{name}
+%oreon_files -n mingw32-%{name}
 %license LICENSE
-%{mingw32_bindir}/libtesseract-55.dll
-%{mingw32_includedir}/tesseract/
-%{mingw32_libdir}/libtesseract.dll.a
-%{mingw32_libdir}/libcommon_training.a
-%{mingw32_libdir}/libunicharset_training.a
-%{mingw32_libdir}/pkgconfig/tesseract.pc
-%{mingw32_libdir}/cmake/%{name}/
-%{mingw32_datadir}/%{name}/
 
-%files -n mingw32-%{name}-tools
-%{mingw32_bindir}/*.exe
+%oreon_files -n mingw32-%{name}-tools
 
-%files -n mingw64-%{name}
+%oreon_files -n mingw64-%{name}
 %license LICENSE
-%{mingw64_bindir}/libtesseract-55.dll
-%{mingw64_includedir}/tesseract/
-%{mingw64_libdir}/libtesseract.dll.a
-%{mingw64_libdir}/libcommon_training.a
-%{mingw64_libdir}/libunicharset_training.a
-%{mingw64_libdir}/pkgconfig/tesseract.pc
-%{mingw64_libdir}/cmake/%{name}/
-%{mingw64_datadir}/%{name}/
 
-%files -n mingw64-%{name}-tools
-%{mingw64_bindir}/*.exe
+%oreon_files -n mingw64-%{name}-tools
 %endif
+
 
 %changelog
 %autochangelog
