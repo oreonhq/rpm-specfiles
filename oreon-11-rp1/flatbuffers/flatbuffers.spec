@@ -146,6 +146,10 @@ export VERSION='%{version}'
 %endif
 install -D --preserve-timestamps --mode=0644 \
     --target='%{buildroot}%{_mandir}/man1' '%{SOURCE1}'
+%oreon_autosplit \
+  skip:%{python3_sitelib} \
+  compiler:%{_bindir}/flatc \
+  compiler:%{_mandir}/man1/flatc*
 
 %check
 %if %{with cpp_tests}
@@ -158,19 +162,12 @@ install -D --preserve-timestamps --mode=0644 \
 %pyproject_check_import
 %endif
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libflatbuffers.so.%{so_version}
 
-%files devel
-%{_includedir}/flatbuffers/
-%{_libdir}/libflatbuffers.so
-%{_libdir}/cmake/flatbuffers/
-%{_libdir}/pkgconfig/flatbuffers.pc
+%oreon_files devel
 
-%files compiler
-%{_bindir}/flatc
-%{_mandir}/man1/flatc.1*
+%oreon_files compiler
 
 %files doc
 %license LICENSE
@@ -183,6 +180,7 @@ install -D --preserve-timestamps --mode=0644 \
 %files -n python3-flatbuffers -f %{pyproject_files}
 %license LICENSE
 %endif
+
 
 %changelog
 %autochangelog
