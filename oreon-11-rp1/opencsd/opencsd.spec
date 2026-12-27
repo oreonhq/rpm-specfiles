@@ -45,23 +45,17 @@ LIB_PATH=%{_lib} %make_build MASTER_CC=%{__cc} MASTER_CXX=%{__cxx} MASTER_LINKER
 %install
 cd decoder/build/linux
 PREFIX=%{buildroot}%{_prefix} LIB_PATH=%{_lib} make MASTER_CC=%{__cc} MASTER_CXX=%{__cxx} MASTER_LINKER=%{__cxx} install install_man DISABLE_STATIC=1 DEF_SO_PERM=755
+%oreon_autosplit
 
 %check
 LD_LIBRARY_PATH=%{buildroot}%{_libdir} %{python3} decoder/tests/run_pkt_decode_tests.py --bin-dir %{buildroot}%{_bindir}
 
-%files
+%oreon_files
 %license LICENSE
 %doc HOWTO.md README.md
-%{_libdir}/libopencsd.so.1*
-%{_libdir}/libopencsd_c_api.so.1*
-%{_bindir}/trc_pkt_lister
-%{_mandir}/man1/trc_pkt_lister.1*
 
-%files devel
+%oreon_files devel
 %doc decoder/docs/prog_guide/*
-%{_includedir}/opencsd/
-%{_libdir}/libopencsd.so
-%{_libdir}/libopencsd_c_api.so
 
 %changelog
 %autochangelog
