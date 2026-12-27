@@ -65,18 +65,14 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1 OPTIMIZE="%{opt
 find %{buildroot} -type f -name '*.bs' -empty -delete
 find %{buildroot} -type d -empty -delete
 %{_fixperms} %{buildroot}/*
+%oreon_autosplit nodevel
 
 %check
 make test
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changes README.md samples
-%{perl_vendorarch}/XML/
-%{perl_vendorarch}/auto/XML/
-%{perl_vendorarch}/auto/share/dist/XML-Parser/
-%{_mandir}/man3/XML::Parser.3*
-%{_mandir}/man3/XML::Parser::*.3*
 
 %changelog
 %autochangelog
