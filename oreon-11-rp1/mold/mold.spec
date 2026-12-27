@@ -92,10 +92,11 @@ DESTDIR="%{buildroot}" PREFIX="%{_prefix}" MOLD_LIBDIR="%{_libdir}" \
 rm -r "%{buildroot}%{_docdir}/mold"
 touch %{buildroot}%{_bindir}/ld
 
-%if %{with check}
 %oreon_autosplit \
   skip:%{_bindir}/ld \
   nodevel
+
+%if %{with check}
 
 %check
 export MOLD_LIBDIR="%{_libdir}"
