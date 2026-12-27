@@ -176,6 +176,7 @@ for f in ChangeLog ChangeLog-CVS; do
 	gzip -9n < "$f" > "$f".gz &
 done
 wait
+%oreon_autosplit nodevel
 
 %check
 width=$(echo __LONG_WIDTH__ |%__cc -E -P -)
@@ -192,12 +193,8 @@ if [ "${width}" != 32 ] || [ "${skip_32bit}" != 1 ]; then
 	echo 'END OF TEST SUITE INFORMATION'
 fi
 
-%files
-%maybe_use_defattr
+%oreon_files
 %doc CREDITS ChangeLog.gz ChangeLog-CVS.gz COPYING NEWS README
-%{_bindir}/strace
-%{_bindir}/strace-log-merge
-%{_mandir}/man1/*
 
 
 %changelog
