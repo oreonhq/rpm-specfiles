@@ -295,7 +295,10 @@ sed -i -e "s/^\\(complete.*\\) pip%{python3_version}\$/\\1 pip%{python3_version}
 mkdir -p %{buildroot}%{python_wheel_dir}
 install -p %{_pyproject_wheeldir}/%{python_wheel_name} -t %{buildroot}%{python_wheel_dir}
 %{?python_wheel_inject_sbom:%python_wheel_inject_sbom %{buildroot}%{python_wheel_dir}/%{python_wheel_name}}
-
+%oreon_autosplit \
+  nodevel \
+  %{python_wheel_pkg_prefix}-%{srcname}-wheel:%{python_wheel_dir} \
+  python%{python3_pkgversion}-%{srcname}:/*
 
 %check
 # Verify bundled provides are up to date
@@ -335,32 +338,12 @@ pytest_k="$pytest_k and not debundled"
 %endif
 
 
-%files -n python%{python3_pkgversion}-%{srcname} -f %{pyproject_files}
+%oreon_files -n python%{python3_pkgversion}-%{srcname}
 %doc README.rst
-%if %{with man}
-%if "%{python3_pkgversion}" == "3"
-%{_mandir}/man1/pip{,3,-3}.1.*
-%{_mandir}/man1/pip{,3,-3}-[^3]*.1.*
-%endif
-%{_mandir}/man1/pip{,-}%{python3_version}.1.*
-%{_mandir}/man1/pip{,-}%{python3_version}-*.1.*
-%endif
-%if "%{python3_pkgversion}" == "3"
-%{_bindir}/pip
-%{_bindir}/pip3
-%{_bindir}/pip-3
-%endif
-%{_bindir}/pip%{python3_version}
-%{_bindir}/pip-%{python3_version}
-%dir %{bash_completions_dir}
-%{bash_completions_dir}/pip%{python3_version}
 
-
-%files -n %{python_wheel_pkg_prefix}-%{srcname}-wheel
+%oreon_files -n %{python_wheel_pkg_prefix}-%{srcname}-wheel
 %license LICENSE.txt
-# we own the dir for simplicity
 %dir %{python_wheel_dir}/
-%{python_wheel_dir}/%{python_wheel_name}
 
 
 %changelog
