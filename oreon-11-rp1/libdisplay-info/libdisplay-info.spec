@@ -57,23 +57,18 @@ developing applications that use %{name}.
 
 %install
 %meson_install
+%oreon_autosplit opt:tools:%{_bindir}/di-edid-decode
 
 %check
 %meson_test
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_libdir}/%{name}.so.%{sover}
-%{_libdir}/%{name}.so.%{version}
 
-%files tools
-%{_bindir}/di-edid-decode
+%oreon_files tools
 
-%files devel
-%{_includedir}/%{name}
-%{_libdir}/%{name}.so
-%{_libdir}/pkgconfig/%{name}.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
