@@ -196,6 +196,22 @@ mkdir -p %{buildroot}%{_libdir}/%{name}/include
 find %{buildroot} -type f -name "*.la" -delete
 
 rm %{buildroot}%{_libdir}/%{name}/bin/parkill
+%oreon_autosplit \
+  config:%{_sysconfdir}/mpixxx_opts.conf \
+  opt:autoload:%{_sysconfdir}/profile.d/mpich-%{_arch}.* \
+  opt:doc:%{_datadir}/%{name}/doc \
+  opt:python3-mpich:%{python3_sitearch}/%{name}.pth \
+  opt:devel:%{_libdir}/%{name}/bin/mpicc \
+  opt:devel:%{_libdir}/%{name}/bin/mpicc_abi \
+  opt:devel:%{_libdir}/%{name}/bin/mpic++ \
+  opt:devel:%{_libdir}/%{name}/bin/mpicxx \
+  opt:devel:%{_libdir}/%{name}/bin/mpicxx_abi \
+  opt:devel:%{_libdir}/%{name}/bin/mpif77 \
+  opt:devel:%{_libdir}/%{name}/bin/mpif90 \
+  opt:devel:%{_libdir}/%{name}/bin/mpifort \
+  opt:devel:%{_fmoddir}/%{name} \
+  opt:devel:%{_rpmconfigdir}/macros.d/macros.%{name} \
+  opt:devel:%{_mandir}/%{name}-%{_arch}/man3
 
 %check
 make check VERBOSE=1 \
@@ -205,65 +221,17 @@ make check VERBOSE=1 \
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYRIGHT
-%config(noreplace) %{_sysconfdir}/mpixxx_opts.conf
 %doc CHANGES README README.envvar
-%dir %{_libdir}/%{name}
-%dir %{_libdir}/%{name}/lib
-%dir %{_libdir}/%{name}/bin
-%dir %{_libdir}/%{name}/lib/cmake
-%dir %{_libdir}/%{name}/include
-%dir %{_fmoddir}/mpich
-%{_libdir}/%{name}/lib/libmpi.so.%{somajor}{,.*}
-%{_libdir}/%{name}/lib/libmpicxx.so.%{somajor}{,.*}
-%{_libdir}/%{name}/lib/libmpifort.so.%{somajor}{,.*}
-%{_libdir}/%{name}/lib/libmpi_abi.so.%{mpi_abi_somajor}{,.*}
-%{_libdir}/%{name}/bin/hydra*
-%{_libdir}/%{name}/bin/mpichversion
-%{_libdir}/%{name}/bin/mpiexec*
-%{_libdir}/%{name}/bin/mpirun
-%{_libdir}/%{name}/bin/mpivars
-%dir %{_mandir}/%{name}-%{_arch}
-%doc %{_mandir}/%{name}-%{_arch}/man1/
-%{_datadir}/modulefiles/mpi/
 
-%files autoload
-%{_sysconfdir}/profile.d/mpich-%{_arch}.*
+%oreon_files autoload
 
-%files devel
-%{_includedir}/%{name}-%{_arch}/
-%{_libdir}/%{name}/lib/pkgconfig/
-%{_libdir}/%{name}/lib/cmake/
-%{_libdir}/%{name}/lib/libmpi.so
-%{_libdir}/%{name}/lib/libmpicxx.so
-%{_libdir}/%{name}/lib/libmpifort.so
-%{_libdir}/%{name}/lib/libmpi_abi.so
-%{_libdir}/%{name}/lib/libmpich.so
-%{_libdir}/%{name}/lib/libmpichcxx.so
-%{_libdir}/%{name}/lib/libmpichf90.so
-%{_libdir}/%{name}/lib/libfmpich.so
-%{_libdir}/%{name}/lib/libmpl.so
-%{_libdir}/%{name}/lib/libopa.so
-%{_libdir}/%{name}/bin/mpicc
-%{_libdir}/%{name}/bin/mpicc_abi
-%{_libdir}/%{name}/bin/mpic++
-%{_libdir}/%{name}/bin/mpicxx
-%{_libdir}/%{name}/bin/mpicxx_abi
-%{_libdir}/%{name}/bin/mpif77
-%{_libdir}/%{name}/bin/mpif90
-%{_libdir}/%{name}/bin/mpifort
-%{_fmoddir}/%{name}/
-%{_rpmconfigdir}/macros.d/macros.%{name}
-%{_mandir}/%{name}-%{_arch}/man3/
+%oreon_files devel
 
-%files doc
-%dir %{_datadir}/%{name}
-%doc %{_datadir}/%{name}/doc/
+%oreon_files doc
 
-%files -n python3-mpich
-%dir %{python3_sitearch}/%{name}
-%{python3_sitearch}/%{name}.pth
+%oreon_files -n python3-mpich
 
 %changelog
 %autochangelog
