@@ -107,11 +107,11 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/libdrop_ambient.a
 rm -f $RPM_BUILD_ROOT%{_libdir}/python%{python3_version}/site-packages/_capng.a
 rm -f $RPM_BUILD_ROOT%{_libdir}/python%{python3_version}/site-packages/_capng.la
 %oreon_autosplit \
-  attr(0644,root,root):%{_mandir}/* \
-  attr(0644,root,root):%{_includedir}/* \
-  attr(0644,root,root):%{_datadir}/aclocal/* \
-  attr(0755,root,root):%{python3_sitearch}/* \
-  attr(0755,root,root):%{_bindir}/* \
+  "attr(0644,root,root):%{_mandir}/*" \
+  "attr(0644,root,root):%{_includedir}/*" \
+  "attr(0644,root,root):%{_datadir}/aclocal/*" \
+  "attr(0755,root,root):%{python3_sitearch}/*" \
+  "attr(0755,root,root):%{_bindir}/*" \
   devel:%{_mandir}/man3 \
   python3:%{python3_sitearch} \
   utils:%{_bindir} \
