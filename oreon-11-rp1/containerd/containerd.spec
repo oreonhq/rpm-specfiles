@@ -9,7 +9,7 @@
 
 Name:           containerd
 Version:        2.4.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An industry-standard container runtime
 License:        Apache-2.0
 URL:            https://containerd.io/
@@ -37,6 +37,7 @@ GOFLAGS="-mod=vendor" %make_build
 %install
 %make_install PREFIX=%{_prefix}
 install -D -p -m 0644 containerd.service %{buildroot}%{_unitdir}/containerd.service
+sed -i 's|/usr/local/bin/containerd|%{_bindir}/containerd|g' %{buildroot}%{_unitdir}/containerd.service
 %oreon_autosplit nodevel
 
 %post

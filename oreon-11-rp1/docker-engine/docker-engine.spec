@@ -9,7 +9,7 @@
 
 Name:           docker-engine
 Version:        29.3.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        The open-source application container engine
 License:        Apache-2.0
 URL:            https://github.com/moby/moby
@@ -28,6 +28,8 @@ Requires:       runc
 Requires:       tini
 Requires:       pigz
 Requires:       iptables
+Requires:       docker-cli
+Requires(pre):  shadow-utils
 
 %description
 Docker is an open-source project to automate the deployment of applications
@@ -47,8 +49,12 @@ export AUTO_GOPATH=1
 
 %install
 install -D -p -m 0755 bundles/dynbinary-daemon/dockerd %{buildroot}%{_bindir}/dockerd
+install -D -p -m 0755 bundles/dynbinary-daemon/docker-proxy %{buildroot}%{_bindir}/docker-proxy
 install -D -p -m 0644 contrib/init/systemd/docker.service %{buildroot}%{_unitdir}/docker.service
 install -D -p -m 0644 contrib/init/systemd/docker.socket %{buildroot}%{_unitdir}/docker.socket
+
+%pre
+getent group docker >/dev/null || groupadd -r docker
 
 %post
 %systemd_post docker.service docker.socket
@@ -63,6 +69,7 @@ install -D -p -m 0644 contrib/init/systemd/docker.socket %{buildroot}%{_unitdir}
 %license LICENSE
 %doc README.md
 %{_bindir}/dockerd
+%{_bindir}/docker-proxy
 %{_unitdir}/docker.service
 %{_unitdir}/docker.socket
 
