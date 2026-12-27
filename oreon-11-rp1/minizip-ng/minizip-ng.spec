@@ -132,34 +132,25 @@ _EOF_
 %global __cmake_builddir %{_vpath_builddir}-compat
 %cmake_install
 %endif
+%oreon_autosplit \
+  opt:compat:%{_libdir}/libminizip.so.* \
+  opt:compat-devel:%{_libdir}/libminizip.so \
+  opt:compat-devel:%{_libdir}/pkgconfig/minizip.pc \
+  opt:compat-devel:%{_libdir}/cmake/minizip \
+  opt:compat-devel:%{_includedir}/minizip
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_libdir}/libminizip-ng.so.4{,.*}
 
-%files devel
-%{_libdir}/libminizip-ng.so
-%{_libdir}/pkgconfig/minizip-ng.pc
-%{_libdir}/cmake/minizip-ng/
-%{_includedir}/minizip-ng/mz*.h
+%oreon_files devel
 
 %if %{with compat}
+%oreon_files compat
 
-%files compat
-%{_libdir}/%{compat_soname}
-%{_libdir}/libminizip.so.4{,.*}
-
-%files compat-devel
-%{_libdir}/libminizip.so
-%{_libdir}/pkgconfig/minizip.pc
-%{_libdir}/cmake/minizip/
-%{_includedir}/minizip/mz*.h
-%{_includedir}/minizip/unzip.h
-%{_includedir}/minizip/zip.h
-%{_includedir}/minizip/ioapi.h
-
+%oreon_files compat-devel
 %endif
+
 
 %changelog
 %autochangelog
