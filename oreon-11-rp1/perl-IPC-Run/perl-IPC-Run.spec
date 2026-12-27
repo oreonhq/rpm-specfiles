@@ -57,6 +57,7 @@ BuildRequires:  perl(Encode)
 BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(IO::Tty)
 BuildRequires:  perl(Test::More) >= 0.47
+BuildRequires:  oreon-rpm-macros
 %if %{with perl_IPC_Run_enables_optional_test}
 # Optional Tests
 BuildRequires:  perl(Readonly)
@@ -99,18 +100,14 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 %install
 %{make_install}
 %{_fixperms} -c %{buildroot}
+%oreon_autosplit nodevel
 
 %check
 make test
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changelog eg/ README.md
-%{perl_vendorlib}/IPC/
-%{_mandir}/man3/IPC::Run.3*
-%{_mandir}/man3/IPC::Run::Debug.3*
-%{_mandir}/man3/IPC::Run::IO.3*
-%{_mandir}/man3/IPC::Run::Timer.3*
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 20250809.0-2
