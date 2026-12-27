@@ -72,6 +72,8 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %cmake_install
 
 %if %{with ctest}
+%oreon_autosplit devel:/usr/*
+
 %check
 xdir='%{_vpath_builddir}/_deps/earcut_js-src'
 mkdir --parents "${xdir}"
@@ -83,12 +85,9 @@ tar --extract --gzip --verbose '--file=%{SOURCE1}' \
 %ctest
 %endif
 
-%files devel
+%oreon_files devel
 %license LICENSE
 %doc README.md
-%dir %{_includedir}/mapbox
-%{_includedir}/mapbox/earcut.hpp
-%{_datadir}/cmake/earcut_hpp/
 
 %changelog
 %autochangelog
