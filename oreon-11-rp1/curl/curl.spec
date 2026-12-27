@@ -439,12 +439,25 @@ rm -f ${RPM_BUILD_ROOT}%{_libdir}/libcurl.la
 # it is provided by the wcurl package
 rm -f ${RPM_BUILD_ROOT}%{_bindir}/wcurl
 rm -f ${RPM_BUILD_ROOT}%{_mandir}/man1/wcurl.1*
+%oreon_autosplit \
+  nodevel \
+  opt:libcurl:%{_libdir}/libcurl.so.4 \
+  opt:libcurl:%{_libdir}/libcurl.so.4.[0-9].[0-9] \
+  opt:libcurl-devel:%{_bindir}/curl-config* \
+  opt:libcurl-devel:%{_includedir}/curl \
+  opt:libcurl-devel:%{_libdir}/*.so \
+  opt:libcurl-devel:%{_libdir}/pkgconfig/*.pc \
+  opt:libcurl-devel:%{_mandir}/man1/curl-config.1* \
+  opt:libcurl-devel:%{_mandir}/man3/* \
+  opt:libcurl-devel:%{_datadir}/aclocal/libcurl.m4 \
+  opt:libcurl-minimal:%{_libdir}/libcurl.so.4.minimal \
+  opt:libcurl-minimal:%{_libdir}/libcurl.so.4.[0-9].[0-9].minimal
 
 %ldconfig_scriptlets -n libcurl
 
 %ldconfig_scriptlets -n libcurl-minimal
 
-%files
+%oreon_files
 %doc CHANGES.md
 %doc README
 %doc docs/BUGS.md
@@ -454,30 +467,16 @@ rm -f ${RPM_BUILD_ROOT}%{_mandir}/man1/wcurl.1*
 %doc docs/KNOWN_BUGS.md
 %doc docs/TODO.md
 %doc docs/TheArtOfHttpScripting.md
-%{_bindir}/curl
-%{_mandir}/man1/curl.1*
-%{_datadir}/zsh
 
-%files -n libcurl
+%oreon_files -n libcurl
 %license COPYING
-%{_libdir}/libcurl.so.4
-%{_libdir}/libcurl.so.4.[0-9].[0-9]
 
-%files -n libcurl-devel
+%oreon_files -n libcurl-devel
 %doc docs/examples/*.c docs/examples/Makefile.example docs/DEPENDENCIES.md
 %doc docs/CONTRIBUTE.md docs/libcurl/ABI.md
-%{_bindir}/curl-config*
-%{_includedir}/curl
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/*.pc
-%{_mandir}/man1/curl-config.1*
-%{_mandir}/man3/*
-%{_datadir}/aclocal/libcurl.m4
 
-%files -n libcurl-minimal
+%oreon_files -n libcurl-minimal
 %license COPYING
-%{_libdir}/libcurl.so.4.minimal
-%{_libdir}/libcurl.so.4.[0-9].[0-9].minimal
 
 
 %changelog
