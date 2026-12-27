@@ -54,16 +54,14 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 
 %install
 %meson_install
+%oreon_autosplit nodevel
 
 %check
 %meson_test
 
-%files
-
-%{_bindir}/ipcalc
+%oreon_files
 %license COPYING
 %doc README.md
-%{_mandir}/man1/ipcalc.1*
 
 %changelog
 %autochangelog
