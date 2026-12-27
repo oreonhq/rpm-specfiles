@@ -256,13 +256,13 @@ make %{?_smp_mflags} check VERBOSE=yes
 
 %oreon_files devel
 %doc doc/*.txt doc/html
-%doc README HACKING ./src/pcre2demo.c
+%doc README.md HACKING ./src/pcre2demo.c
 
 %oreon_files static
-%license COPYING LICENCE.md
+%license LICENCE.md
 
 %oreon_files syntax
-%license COPYING LICENCE.md
+%license LICENCE.md
 %doc AUTHORS.md ChangeLog NEWS
 
 %oreon_files tools
