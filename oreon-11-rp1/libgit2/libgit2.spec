@@ -78,21 +78,16 @@ popd
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 %ctest
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libgit2.so.2.0*
 
-%files devel
+%oreon_files devel
 %doc AUTHORS docs examples README.md
-%{_libdir}/libgit2.so
-%{_libdir}/cmake/libgit2/
-%{_libdir}/pkgconfig/libgit2.pc
-%{_includedir}/git2.h
-%{_includedir}/git2/
 
 %changelog
 %autochangelog
