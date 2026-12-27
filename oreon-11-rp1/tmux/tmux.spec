@@ -56,6 +56,7 @@ cp %{SOURCE3} .
 %make_install
 # Install the systemd file
 install -Dpm 644 %{SOURCE2} %{buildroot}%{_unitdir}/tmux@.service
+%oreon_autosplit nodevel
 
 
 %check
@@ -81,12 +82,9 @@ if [ "$1" = 0 ] && [ -f %{_sysconfdir}/shells ]; then
   sed -i -e '\!^%{_bindir}/tmux$!d' -e '\!^/bin/tmux$!d' %{_sysconfdir}/shells
 fi
 
-%files
+%oreon_files
 %license COPYING
 %doc CHANGES README* example_tmux.conf
-%{_bindir}/tmux
-%{_mandir}/man1/tmux.1.*
-%{_unitdir}/tmux@.service
 
 
 %changelog
