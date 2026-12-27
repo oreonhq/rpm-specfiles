@@ -46,6 +46,7 @@ BuildRequires:  perl(utf8)
 BuildRequires:  perl(vars)
 # Optional Tests
 BuildRequires:  perl(CPAN::Meta) >= 2.120900
+BuildRequires:  oreon-rpm-macros
 %if %{with perl_YAML_Tiny_enables_JSON_MaybeX_test}
 BuildRequires:  perl(JSON::MaybeXS) >= 1.001000
 %endif
@@ -71,15 +72,14 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 %install
 %{make_install}
 %{_fixperms} -c %{buildroot}
+%oreon_autosplit nodevel
 
 %check
 make test
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changes CONTRIBUTING README
-%{perl_vendorlib}/YAML/
-%{_mandir}/man3/YAML::Tiny.3*
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 1.76-4
