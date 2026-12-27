@@ -120,66 +120,52 @@ mv %{buildroot}/sbin/* %{buildroot}/%{_sbindir}
 rmdir %{buildroot}/sbin
 
 rm -rf %{buildroot}%{_defaultdocdir}/%{name}/README
+%oreon_autosplit \
+  skip:%{_mandir}/man8/ntfs-3g* \
+  opt:libs:%{_libdir}/libntfs-3g.so.* \
+  opt:ntfsprogs:%{_bindir}/ntfscat \
+  opt:ntfsprogs:%{_bindir}/ntfscluster \
+  opt:ntfsprogs:%{_bindir}/ntfscmp \
+  opt:ntfsprogs:%{_bindir}/ntfsfix \
+  opt:ntfsprogs:%{_bindir}/ntfsinfo \
+  opt:ntfsprogs:%{_bindir}/ntfsls \
+  opt:ntfsprogs:%{_bindir}/ntfssecaudit \
+  opt:ntfsprogs:%{_bindir}/ntfsusermap \
+  opt:ntfsprogs:%{_bindir}/ntfsck \
+  opt:ntfsprogs:%{_bindir}/ntfsdecrypt \
+  opt:ntfsprogs:%{_bindir}/ntfsdump_logfile \
+  opt:ntfsprogs:%{_bindir}/ntfsfallocate \
+  opt:ntfsprogs:%{_bindir}/ntfsmftalloc \
+  opt:ntfsprogs:%{_bindir}/ntfsmove \
+  opt:ntfsprogs:%{_bindir}/ntfsrecover \
+  opt:ntfsprogs:%{_bindir}/ntfstruncate \
+  opt:ntfsprogs:%{_bindir}/ntfswipe \
+  opt:ntfsprogs:%{_sbindir}/fsck.ntfs \
+  opt:ntfsprogs:%{_sbindir}/mkfs.ntfs \
+  opt:ntfsprogs:%{_sbindir}/mkntfs \
+  opt:ntfsprogs:%{_sbindir}/ntfsclone \
+  opt:ntfsprogs:%{_sbindir}/ntfscp \
+  opt:ntfsprogs:%{_sbindir}/ntfslabel \
+  opt:ntfsprogs:%{_sbindir}/ntfsresize \
+  opt:ntfsprogs:%{_sbindir}/ntfsundelete \
+  opt:ntfsprogs:%{_mandir}/man8/mkntfs.8* \
+  opt:ntfsprogs:%{_mandir}/man8/mkfs.ntfs.8* \
+  opt:ntfsprogs:%{_mandir}/man8/ntfs[^m][^o]*.8*
 
 %ldconfig_scriptlets libs
 
-%files
+%oreon_files
 %doc AUTHORS ChangeLog CREDITS NEWS README
 %license COPYING
-%{_sbindir}/mount.ntfs
-%{_sbindir}/mount.ntfs-3g
-%{_sbindir}/mount.ntfs-fuse
-%{_sbindir}/mount.lowntfs-3g
-%{_bindir}/ntfs-3g
-%{_bindir}/ntfs-3g-mount
-%{_bindir}/ntfsmount
-%{_bindir}/ntfs-3g.probe
-%{_bindir}/lowntfs-3g
-%{_mandir}/man8/mount.lowntfs-3g.*
-%{_mandir}/man8/mount.ntfs-3g.*
-%{_mandir}/man8/ntfs-3g*
 
-%files libs
+%oreon_files libs
 %license COPYING
-%{_libdir}/libntfs-3g.so.*
 
-%files devel
-%{_includedir}/ntfs-3g/
-%{_libdir}/libntfs-3g.so
-%{_libdir}/pkgconfig/libntfs-3g.pc
+%oreon_files devel
 
-%files -n ntfsprogs
+%oreon_files -n ntfsprogs
 %doc AUTHORS CREDITS ChangeLog NEWS README
 %license COPYING
-%{_bindir}/ntfscat
-%{_bindir}/ntfscluster
-%{_bindir}/ntfscmp
-%{_bindir}/ntfsfix
-%{_bindir}/ntfsinfo
-%{_bindir}/ntfsls
-%{_bindir}/ntfssecaudit
-%{_bindir}/ntfsusermap
-%{_bindir}/ntfsck
-%{_bindir}/ntfsdecrypt
-%{_bindir}/ntfsdump_logfile
-%{_bindir}/ntfsfallocate
-%{_bindir}/ntfsmftalloc
-%{_bindir}/ntfsmove
-%{_bindir}/ntfsrecover
-%{_bindir}/ntfstruncate
-%{_bindir}/ntfswipe
-%{_sbindir}/fsck.ntfs
-%{_sbindir}/mkfs.ntfs
-%{_sbindir}/mkntfs
-%{_sbindir}/ntfsclone
-%{_sbindir}/ntfscp
-%{_sbindir}/ntfslabel
-%{_sbindir}/ntfsresize
-%{_sbindir}/ntfsundelete
-%{_mandir}/man8/mkntfs.8*
-%{_mandir}/man8/mkfs.ntfs.8*
-%{_mandir}/man8/ntfs[^m][^o]*.8*
-%exclude %{_mandir}/man8/ntfs-3g*
 
 %changelog
 %autochangelog
