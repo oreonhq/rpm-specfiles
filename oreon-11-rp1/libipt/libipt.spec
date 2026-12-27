@@ -41,18 +41,16 @@ Headers and libraries for %{name}.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 %ctest
 
-%files
+%oreon_files
 %license LICENSE
 %doc README
-%{_libdir}/libipt.so.*
 
-%files devel
-%{_libdir}/libipt.so
-%{_includedir}/intel-pt.h
+%oreon_files devel
 
 %changelog
 %autochangelog
