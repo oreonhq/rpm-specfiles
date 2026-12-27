@@ -845,6 +845,42 @@ for spec in %{buildroot}%{gem_dir}/specifications/default/*.gemspec; do
     echo "%{gem_dir}/gems/$full" >> %{_builddir}/%{name}-default-gems.files
   fi
 done
+ruby_gem_splits=""
+for g in abbrev base64 benchmark bigdecimal csv debug drb fiddle getoptlong irb logger matrix minitest mutex_m net-ftp net-imap net-pop net-smtp nkf observer ostruct power_assert prime pstore racc rake rbs rdoc readline reline repl_type_completor resolv-replace rexml rinda rss syslog test-unit typeprof; do
+  ruby_gem_splits="$ruby_gem_splits opt:rubygem-$g:%{gem_dir}/gems/${g}-[0-9]* opt:rubygem-$g:%{gem_dir}/specifications/${g}-[0-9]*.gemspec opt:rubygem-$g:%{gem_dir}/cache/${g}-[0-9]*.gem opt:rubygem-$g:%{gem_extdir_mri}/${g}-[0-9]*"
+done
+%oreon_autosplit \
+  rubygems-devel:%{_rpmmacrodir}/macros.rubygems \
+  rubygems-devel:%{_rpmconfigdir}/fileattrs/rubygems.attr \
+  rubygems-devel:%{_rpmconfigdir}/rubygems* \
+  devel:%{ruby_libdir}/mkmf.rb \
+  devel:%{_rpmmacrodir}/macros.ruby \
+  doc:%{_docdir}/ruby \
+  doc:%{_datadir}/ri \
+  rubygem-bundler:%{_bindir}/bundle \
+  rubygem-bundler:%{_bindir}/bundler \
+  rubygem-bundler:%{ruby_libdir}/bundler* \
+  rubygem-bundler:%{gem_dir}/specifications/default/bundler-* \
+  rubygem-bundler:%{gem_dir}/gems/bundler-* \
+  rubygem-debug:%{_bindir}/rdbg \
+  rubygem-irb:%{_bindir}/irb \
+  rubygem-minitest:%{_bindir}/minitest \
+  rubygem-racc:%{_bindir}/racc \
+  rubygem-rake:%{_bindir}/rake \
+  rubygem-rbs:%{_bindir}/rbs \
+  rubygem-rdoc:%{_bindir}/rdoc \
+  rubygem-rdoc:%{_bindir}/ri \
+  rubygem-rdoc:%{gem_dir}/plugins/rdoc_plugin.rb \
+  rubygem-test-unit:%{_bindir}/test-unit \
+  rubygem-typeprof:%{_bindir}/typeprof \
+  $ruby_gem_splits \
+  default-gems:%{gem_dir}/specifications/default \
+  default-gems:%{_bindir}/syntax_suggest \
+  rubygems:%{_bindir}/gem \
+  rubygems:%{ruby_libdir}/rubygems* \
+  rubygems:%{ruby_vendorlibdir}/rubygems \
+  libs:%{_libdir}/libruby.so.* \
+  libs:%{ruby_libdir}
 
 %check
 export LANG=C.UTF-8
@@ -858,49 +894,27 @@ make check PREPARE_SYNTAX_SUGGEST=
 
 %ldconfig_scriptlets libs
 
-%files
+%oreon_files
 %license BSDL COPYING GPL LEGAL
 %doc README.md NEWS.md
-%{_bindir}/ruby
-%{_bindir}/erb
-%{_mandir}/man1/ruby.1*
-%{_mandir}/man1/erb.1*
 
-%files libs
+%oreon_files libs
 %license BSDL COPYING GPL LEGAL
 %dir %{_libdir}/ruby
-%{_libdir}/libruby.so.%{major_minor_version}*
-%{ruby_libdir}
-%exclude %{ruby_libdir}/mkmf.rb
-%exclude %{ruby_libdir}/rubygems.rb
-%exclude %{ruby_libdir}/rubygems
-%exclude %{ruby_libdir}/bundler.rb
-%exclude %{ruby_libdir}/bundler
 %dir %{ruby_vendordir}
 %dir %{ruby_vendorlibdir}
 %dir %{ruby_vendorarchdir}
 %dir %{_libdir}/gems
 %dir %{gem_extdir_mri}
 
-%files devel
-%{_includedir}/ruby-%{ruby_abi}
-%{_libdir}/libruby.so
-%{_libdir}/pkgconfig/ruby.pc
-%{ruby_libdir}/mkmf.rb
-%{_rpmmacrodir}/macros.ruby
+%oreon_files devel
 
-%files doc
-%{_docdir}/ruby
-%{_datadir}/ri
+%oreon_files doc
 
-%files -n rubygems
+%oreon_files -n rubygems
 %license BSDL COPYING GPL LEGAL
-%{_bindir}/gem
-%{ruby_libdir}/rubygems.rb
-%{ruby_libdir}/rubygems
 %dir %{ruby_vendorlibdir}/rubygems
 %dir %{ruby_vendorlibdir}/rubygems/defaults
-%{ruby_vendorlibdir}/rubygems/defaults/operating_system.rb
 %dir %{gem_dir}
 %dir %{gem_dir}/build_info
 %dir %{gem_dir}/cache
@@ -910,231 +924,88 @@ make check PREPARE_SYNTAX_SUGGEST=
 %dir %{gem_dir}/specifications
 %dir %{gem_dir}/specifications/default
 
-%files -n rubygems-devel
-%{_rpmmacrodir}/macros.rubygems
-%{_rpmconfigdir}/fileattrs/rubygems.attr
-%{_rpmconfigdir}/rubygems.prov
-%{_rpmconfigdir}/rubygems.req
-%{_rpmconfigdir}/rubygemsdeps.rb
+%oreon_files -n rubygems-devel
 
-%files default-gems -f %{_builddir}/%{name}-default-gems.files
-%{_bindir}/syntax_suggest
+%oreon_files default-gems
 
-%files -n rubygem-bundler
-%{_bindir}/bundle
-%{_bindir}/bundler
-%{ruby_libdir}/bundler.rb
-%{ruby_libdir}/bundler
-%{gem_dir}/specifications/default/bundler-%{bundler_version}.gemspec
-%{gem_dir}/gems/bundler-%{bundler_version}
+%oreon_files -n rubygem-bundler
 
-%files -n rubygem-abbrev
-%{gem_dir}/gems/abbrev-0.1.2
-%{gem_dir}/specifications/abbrev-0.1.2.gemspec
-%{gem_dir}/cache/abbrev-0.1.2.gem
+%oreon_files -n rubygem-abbrev
 
-%files -n rubygem-base64
-%{gem_dir}/gems/base64-0.3.0
-%{gem_dir}/specifications/base64-0.3.0.gemspec
-%{gem_dir}/cache/base64-0.3.0.gem
+%oreon_files -n rubygem-base64
 
-%files -n rubygem-benchmark
-%{gem_dir}/gems/benchmark-0.5.0
-%{gem_dir}/specifications/benchmark-0.5.0.gemspec
-%{gem_dir}/cache/benchmark-0.5.0.gem
+%oreon_files -n rubygem-benchmark
 
-%files -n rubygem-bigdecimal
-%{gem_dir}/gems/bigdecimal-4.0.1
-%{gem_dir}/specifications/bigdecimal-4.0.1.gemspec
-%{gem_dir}/cache/bigdecimal-4.0.1.gem
-%{gem_extdir_mri}/bigdecimal-4.0.1
+%oreon_files -n rubygem-bigdecimal
 
-%files -n rubygem-csv
-%{gem_dir}/gems/csv-3.3.5
-%{gem_dir}/specifications/csv-3.3.5.gemspec
-%{gem_dir}/cache/csv-3.3.5.gem
+%oreon_files -n rubygem-csv
 
-%files -n rubygem-debug
-%{gem_dir}/gems/debug-1.11.1
-%{gem_dir}/specifications/debug-1.11.1.gemspec
-%{gem_dir}/cache/debug-1.11.1.gem
-%{gem_extdir_mri}/debug-1.11.1
-%{_bindir}/rdbg
+%oreon_files -n rubygem-debug
 
-%files -n rubygem-drb
-%{gem_dir}/gems/drb-2.2.3
-%{gem_dir}/specifications/drb-2.2.3.gemspec
-%{gem_dir}/cache/drb-2.2.3.gem
+%oreon_files -n rubygem-drb
 
-%files -n rubygem-fiddle
-%{gem_dir}/gems/fiddle-1.1.8
-%{gem_dir}/specifications/fiddle-1.1.8.gemspec
-%{gem_dir}/cache/fiddle-1.1.8.gem
-%{gem_extdir_mri}/fiddle-1.1.8
+%oreon_files -n rubygem-fiddle
 
-%files -n rubygem-getoptlong
-%{gem_dir}/gems/getoptlong-0.2.1
-%{gem_dir}/specifications/getoptlong-0.2.1.gemspec
-%{gem_dir}/cache/getoptlong-0.2.1.gem
+%oreon_files -n rubygem-getoptlong
 
-%files -n rubygem-irb
-%{gem_dir}/gems/irb-1.16.0
-%{gem_dir}/specifications/irb-1.16.0.gemspec
-%{gem_dir}/cache/irb-1.16.0.gem
-%{_bindir}/irb
+%oreon_files -n rubygem-irb
 
-%files -n rubygem-logger
-%{gem_dir}/gems/logger-1.7.0
-%{gem_dir}/specifications/logger-1.7.0.gemspec
-%{gem_dir}/cache/logger-1.7.0.gem
+%oreon_files -n rubygem-logger
 
-%files -n rubygem-matrix
-%{gem_dir}/gems/matrix-0.4.3
-%{gem_dir}/specifications/matrix-0.4.3.gemspec
-%{gem_dir}/cache/matrix-0.4.3.gem
+%oreon_files -n rubygem-matrix
 
-%files -n rubygem-minitest
-%{gem_dir}/gems/minitest-6.0.0
-%{gem_dir}/specifications/minitest-6.0.0.gemspec
-%{gem_dir}/cache/minitest-6.0.0.gem
-%{_bindir}/minitest
+%oreon_files -n rubygem-minitest
 
-%files -n rubygem-mutex_m
-%{gem_dir}/gems/mutex_m-0.3.0
-%{gem_dir}/specifications/mutex_m-0.3.0.gemspec
-%{gem_dir}/cache/mutex_m-0.3.0.gem
+%oreon_files -n rubygem-mutex_m
 
-%files -n rubygem-net-ftp
-%{gem_dir}/gems/net-ftp-0.3.9
-%{gem_dir}/specifications/net-ftp-0.3.9.gemspec
-%{gem_dir}/cache/net-ftp-0.3.9.gem
+%oreon_files -n rubygem-net-ftp
 
-%files -n rubygem-net-imap
-%{gem_dir}/gems/net-imap-0.6.4.1
-%{gem_dir}/specifications/net-imap-0.6.4.1.gemspec
-%{gem_dir}/cache/net-imap-0.6.4.1.gem
+%oreon_files -n rubygem-net-imap
 
-%files -n rubygem-net-pop
-%{gem_dir}/gems/net-pop-0.1.2
-%{gem_dir}/specifications/net-pop-0.1.2.gemspec
-%{gem_dir}/cache/net-pop-0.1.2.gem
+%oreon_files -n rubygem-net-pop
 
-%files -n rubygem-net-smtp
-%{gem_dir}/gems/net-smtp-0.5.1
-%{gem_dir}/specifications/net-smtp-0.5.1.gemspec
-%{gem_dir}/cache/net-smtp-0.5.1.gem
+%oreon_files -n rubygem-net-smtp
 
-%files -n rubygem-nkf
-%{gem_dir}/gems/nkf-0.2.0
-%{gem_dir}/specifications/nkf-0.2.0.gemspec
-%{gem_dir}/cache/nkf-0.2.0.gem
-%{gem_extdir_mri}/nkf-0.2.0
+%oreon_files -n rubygem-nkf
 
-%files -n rubygem-observer
-%{gem_dir}/gems/observer-0.1.2
-%{gem_dir}/specifications/observer-0.1.2.gemspec
-%{gem_dir}/cache/observer-0.1.2.gem
+%oreon_files -n rubygem-observer
 
-%files -n rubygem-ostruct
-%{gem_dir}/gems/ostruct-0.6.3
-%{gem_dir}/specifications/ostruct-0.6.3.gemspec
-%{gem_dir}/cache/ostruct-0.6.3.gem
+%oreon_files -n rubygem-ostruct
 
-%files -n rubygem-power_assert
-%{gem_dir}/gems/power_assert-3.0.1
-%{gem_dir}/specifications/power_assert-3.0.1.gemspec
-%{gem_dir}/cache/power_assert-3.0.1.gem
+%oreon_files -n rubygem-power_assert
 
-%files -n rubygem-prime
-%{gem_dir}/gems/prime-0.1.4
-%{gem_dir}/specifications/prime-0.1.4.gemspec
-%{gem_dir}/cache/prime-0.1.4.gem
+%oreon_files -n rubygem-prime
 
-%files -n rubygem-pstore
-%{gem_dir}/gems/pstore-0.2.1
-%{gem_dir}/specifications/pstore-0.2.1.gemspec
-%{gem_dir}/cache/pstore-0.2.1.gem
+%oreon_files -n rubygem-pstore
 
-%files -n rubygem-racc
-%{gem_dir}/gems/racc-1.8.1
-%{gem_dir}/specifications/racc-1.8.1.gemspec
-%{gem_dir}/cache/racc-1.8.1.gem
-%{gem_extdir_mri}/racc-1.8.1
-%{_bindir}/racc
+%oreon_files -n rubygem-racc
 
-%files -n rubygem-rake
-%{gem_dir}/gems/rake-13.3.1
-%{gem_dir}/specifications/rake-13.3.1.gemspec
-%{gem_dir}/cache/rake-13.3.1.gem
-%{_bindir}/rake
+%oreon_files -n rubygem-rake
 
-%files -n rubygem-rbs
-%{gem_dir}/gems/rbs-3.10.0
-%{gem_dir}/specifications/rbs-3.10.0.gemspec
-%{gem_dir}/cache/rbs-3.10.0.gem
-%{gem_extdir_mri}/rbs-3.10.0
-%{_bindir}/rbs
+%oreon_files -n rubygem-rbs
 
-%files -n rubygem-rdoc
-%{gem_dir}/gems/rdoc-7.0.4
-%{gem_dir}/specifications/rdoc-7.0.4.gemspec
-%{gem_dir}/cache/rdoc-7.0.4.gem
-%{gem_dir}/plugins/rdoc_plugin.rb
-%{_bindir}/rdoc
-%{_bindir}/ri
+%oreon_files -n rubygem-rdoc
 
-%files -n rubygem-readline
-%{gem_dir}/gems/readline-0.0.4
-%{gem_dir}/specifications/readline-0.0.4.gemspec
-%{gem_dir}/cache/readline-0.0.4.gem
+%oreon_files -n rubygem-readline
 
-%files -n rubygem-reline
-%{gem_dir}/gems/reline-0.6.3
-%{gem_dir}/specifications/reline-0.6.3.gemspec
-%{gem_dir}/cache/reline-0.6.3.gem
+%oreon_files -n rubygem-reline
 
-%files -n rubygem-repl_type_completor
-%{gem_dir}/gems/repl_type_completor-0.1.12
-%{gem_dir}/specifications/repl_type_completor-0.1.12.gemspec
-%{gem_dir}/cache/repl_type_completor-0.1.12.gem
+%oreon_files -n rubygem-repl_type_completor
 
-%files -n rubygem-resolv-replace
-%{gem_dir}/gems/resolv-replace-0.1.1
-%{gem_dir}/specifications/resolv-replace-0.1.1.gemspec
-%{gem_dir}/cache/resolv-replace-0.1.1.gem
+%oreon_files -n rubygem-resolv-replace
 
-%files -n rubygem-rexml
-%{gem_dir}/gems/rexml-3.4.4
-%{gem_dir}/specifications/rexml-3.4.4.gemspec
-%{gem_dir}/cache/rexml-3.4.4.gem
+%oreon_files -n rubygem-rexml
 
-%files -n rubygem-rinda
-%{gem_dir}/gems/rinda-0.2.0
-%{gem_dir}/specifications/rinda-0.2.0.gemspec
-%{gem_dir}/cache/rinda-0.2.0.gem
+%oreon_files -n rubygem-rinda
 
-%files -n rubygem-rss
-%{gem_dir}/gems/rss-0.3.2
-%{gem_dir}/specifications/rss-0.3.2.gemspec
-%{gem_dir}/cache/rss-0.3.2.gem
+%oreon_files -n rubygem-rss
 
-%files -n rubygem-syslog
-%{gem_dir}/gems/syslog-0.3.0
-%{gem_dir}/specifications/syslog-0.3.0.gemspec
-%{gem_dir}/cache/syslog-0.3.0.gem
-%{gem_extdir_mri}/syslog-0.3.0
+%oreon_files -n rubygem-syslog
 
-%files -n rubygem-test-unit
-%{gem_dir}/gems/test-unit-3.7.5
-%{gem_dir}/specifications/test-unit-3.7.5.gemspec
-%{gem_dir}/cache/test-unit-3.7.5.gem
-%{_bindir}/test-unit
+%oreon_files -n rubygem-test-unit
 
-%files -n rubygem-typeprof
-%{gem_dir}/gems/typeprof-0.31.1
-%{gem_dir}/specifications/typeprof-0.31.1.gemspec
-%{gem_dir}/cache/typeprof-0.31.1.gem
-%{_bindir}/typeprof
+%oreon_files -n rubygem-typeprof
+
 
 %changelog
 %autochangelog
