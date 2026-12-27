@@ -57,29 +57,19 @@ find . -name '*.h' -or -name '*.cpp' -or -name '*.hpp'| xargs chmod a-x
 rm -rf %{buildroot}%{_includedir}/SPIRV
 
 %ifnarch s390x ppc64
+%oreon_autosplit
+
 %check
 pushd Test
 ./runtests localResults ../%{_vpath_builddir}/StandAlone/glslangValidator ../%{_vpath_builddir}/StandAlone/spirv-remap
 popd
 %endif
 
-%files
+%oreon_files
 %license LICENSE.txt
 %doc README.md
-%{_bindir}/glslang
-%{_bindir}/glslangValidator
 
-%files devel
-%{_includedir}/glslang/
-%{_libdir}/libOSDependent.a
-%{_libdir}/libSPIRV.a
-%{_libdir}/libglslang.a
-%{_libdir}/libGenericCodeGen.a
-%{_libdir}/libMachineIndependent.a
-%{_libdir}/libglslang-default-resource-limits.a
-%{_libdir}/pkgconfig/glslang.pc
-%{_libdir}/pkgconfig/spirv.pc
-%{_libdir}/cmake/*
+%oreon_files devel
 
 %changelog
 %autochangelog
