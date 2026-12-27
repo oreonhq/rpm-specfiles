@@ -383,432 +383,73 @@ done
 %endif
 
 %if 0%{run_tests}
+gdal_py_splits=""
+for t in gdal2tiles gdal2xyz gdalattachpct gdal_calc gdalcompare gdal_edit gdal_fillnodata gdal_merge gdalmove gdal_pansharpen gdal_polygonize gdal_proximity gdal_retile gdal_sieve ogr_layer_algebra ogrmerge pct2rgb rgb2pct; do
+  gdal_py_splits="$gdal_py_splits opt:python-tools:%{_bindir}/${t} opt:python-tools:%{_bindir}/${t}.py opt:python-tools:%{_datadir}/bash-completion/completions/${t} opt:python-tools:%{_datadir}/bash-completion/completions/${t}.py opt:python-tools:%{_mandir}/man1/${t}.1*"
+done
+%oreon_autosplit \
+  opt:mingw32-python3-%{name}:%{mingw32_libdir}/python* \
+  opt:mingw32-python3-%{name}:%{mingw32_bindir}/*.py \
+  opt:mingw32-%{name}-tools:%{mingw32_bindir}/*.exe \
+  opt:mingw32-%{name}:%{mingw32_prefix} \
+  opt:mingw64-python3-%{name}:%{mingw64_libdir}/python* \
+  opt:mingw64-python3-%{name}:%{mingw64_bindir}/*.py \
+  opt:mingw64-%{name}-tools:%{mingw64_bindir}/*.exe \
+  opt:mingw64-%{name}:%{mingw64_prefix} \
+  opt:javadoc:%{_jnidir}/%{name}/gdal-*-javadoc.jar \
+  opt:java:%{_jnidir}/%{name} \
+  opt:python3-gdal:%{python3_sitearch} \
+  $gdal_py_splits \
+  devel:%{_bindir}/%{name}-config* \
+  devel:%{_datadir}/bash-completion/completions/gdal-config \
+  devel:%{_mandir}/man1/gdal-config.* \
+  libs:%{_libdir}/libgdal.so.* \
+  libs:%{_datadir}/%{name} \
+  libs:%{_libdir}/gdalplugins
+
 %check
 %ifnarch s390x ppc64le
 %ctest || :
 %endif
 %endif
 
-%files
-%{_bindir}/gdal
-%{_bindir}/gdal_contour
-%{_bindir}/gdal_create
-%{_bindir}/gdal_footprint
-%{_bindir}/gdal_grid
-%{_bindir}/gdal_rasterize
-%{_bindir}/gdal_translate
-%{_bindir}/gdal_viewshed
-%{_bindir}/gdaladdo
-%{_bindir}/gdalbuildvrt
-%{_bindir}/gdaldem
-%{_bindir}/gdalenhance
-%{_bindir}/gdalinfo
-%{_bindir}/gdallocationinfo
-%{_bindir}/gdalmanage
-%{_bindir}/gdalmdiminfo
-%{_bindir}/gdalmdimtranslate
-%{_bindir}/gdalsrsinfo
-%{_bindir}/gdaltindex
-%{_bindir}/gdaltransform
-%{_bindir}/gdalwarp
-%{_bindir}/gnmanalyse
-%{_bindir}/gnmmanage
-%{_bindir}/nearblack
-%{_bindir}/ogr2ogr
-%{_bindir}/ogrinfo
-%{_bindir}/ogrlineref
-%{_bindir}/ogrtindex
-%{_bindir}/sozip
-%{_datadir}/bash-completion/completions/gdal
-%{_datadir}/bash-completion/completions/gdal_contour
-%{_datadir}/bash-completion/completions/gdal_create
-%{_datadir}/bash-completion/completions/gdal_footprint
-%{_datadir}/bash-completion/completions/gdal_grid
-%{_datadir}/bash-completion/completions/gdal_rasterize
-%{_datadir}/bash-completion/completions/gdal_translate
-%{_datadir}/bash-completion/completions/gdal_viewshed
-%{_datadir}/bash-completion/completions/gdaladdo
-%{_datadir}/bash-completion/completions/gdalbuildvrt
-%{_datadir}/bash-completion/completions/gdaldem
-%{_datadir}/bash-completion/completions/gdalenhance
-%{_datadir}/bash-completion/completions/gdalinfo
-%{_datadir}/bash-completion/completions/gdallocationinfo
-%{_datadir}/bash-completion/completions/gdalmanage
-%{_datadir}/bash-completion/completions/gdalsrsinfo
-%{_datadir}/bash-completion/completions/gdaltindex
-%{_datadir}/bash-completion/completions/gdaltransform
-%{_datadir}/bash-completion/completions/gdalwarp
-%{_datadir}/bash-completion/completions/ogr2ogr
-%{_datadir}/bash-completion/completions/ogrinfo
-%{_datadir}/bash-completion/completions/ogrlineref
-%{_datadir}/bash-completion/completions/ogrtindex
-%{_datadir}/bash-completion/completions/sozip
-%{_mandir}/man1/gdal.1*
-%{_mandir}/man1/gdaladdo.1*
-%{_mandir}/man1/gdalbuildvrt.1*
-%{_mandir}/man1/gdal_contour.1*
-%{_mandir}/man1/gdal-convert.1*
-%{_mandir}/man1/gdal_create.1*
-%{_mandir}/man1/gdal-dataset.1.gz
-%{_mandir}/man1/gdal-dataset-check.1.gz
-%{_mandir}/man1/gdal-dataset-copy.1.gz
-%{_mandir}/man1/gdal-dataset-delete.1.gz
-%{_mandir}/man1/gdal-dataset-identify.1.gz
-%{_mandir}/man1/gdal-dataset-rename.1.gz
-%{_mandir}/man1/gdaldem.1*
-%{_mandir}/man1/gdal_footprint.1*
-%{_mandir}/man1/gdal_grid.1*
-%{_mandir}/man1/gdal-info.1*
-%{_mandir}/man1/gdalinfo.1*
-%{_mandir}/man1/gdallocationinfo.1*
-%{_mandir}/man1/gdalmanage.1*
-%{_mandir}/man1/gdal-mdim.1*
-%{_mandir}/man1/gdal-mdim-convert.1*
-%{_mandir}/man1/gdal-mdim-info.1*
-%{_mandir}/man1/gdalmdiminfo.1*
-%{_mandir}/man1/gdal-mdim-mosaic.1.gz
-%{_mandir}/man1/gdalmdimtranslate.1*
-%{_mandir}/man1/gdal-pipeline.1.gz
-%{_mandir}/man1/gdal-raster.1*
-%{_mandir}/man1/gdal-raster-as-features.1.gz
-%{_mandir}/man1/gdal-raster-aspect.1.gz
-%{_mandir}/man1/gdal-raster-calc.1*
-%{_mandir}/man1/gdal-raster-clean-collar.1*
-%{_mandir}/man1/gdal-raster-clip.1*
-%{_mandir}/man1/gdal-raster-color-blend.1.gz
-%{_mandir}/man1/gdal-raster-color-map.1*
-%{_mandir}/man1/gdal-raster-compare.1.gz
-%{_mandir}/man1/gdal-raster-contour.1*
-%{_mandir}/man1/gdal-raster-convert.1*
-%{_mandir}/man1/gdal-raster-create.1*
-%{_mandir}/man1/gdal-raster-edit.1*
-%{_mandir}/man1/gdal-raster-fill-nodata.1*
-%{_mandir}/man1/gdal-raster-footprint.1*
-%{_mandir}/man1/gdal-raster-hillshade.1*
-%{_mandir}/man1/gdal-raster-index.1*
-%{_mandir}/man1/gdal-raster-info.1*
-%{_mandir}/man1/gdal_rasterize.1*
-%{_mandir}/man1/gdal-raster-mosaic.1*
-%{_mandir}/man1/gdal-raster-neighbors.1.gz
-%{_mandir}/man1/gdal-raster-nodata-to-alpha.1.gz
-%{_mandir}/man1/gdal-raster-overview-add.1*
-%{_mandir}/man1/gdal-raster-overview-delete.1*
-%{_mandir}/man1/gdal-raster-overview-refresh.1.gz
-%{_mandir}/man1/gdal-raster-pansharpen.1.gz
-%{_mandir}/man1/gdal-raster-pipeline.1*
-%{_mandir}/man1/gdal-raster-pixel-info.1*
-%{_mandir}/man1/gdal-raster-polygonize.1*
-%{_mandir}/man1/gdal-raster-proximity.1.gz
-%{_mandir}/man1/gdal-raster-read.1*
-%{_mandir}/man1/gdal-raster-reclassify.1*
-%{_mandir}/man1/gdal-raster-reproject.1*
-%{_mandir}/man1/gdal-raster-resize.1*
-%{_mandir}/man1/gdal-raster-rgb-to-palette.1.gz
-%{_mandir}/man1/gdal-raster-roughness.1*
-%{_mandir}/man1/gdal-raster-scale.1*
-%{_mandir}/man1/gdal-raster-select.1*
-%{_mandir}/man1/gdal-raster-set-type.1*
-%{_mandir}/man1/gdal-raster-sieve.1*
-%{_mandir}/man1/gdal-raster-slope.1*
-%{_mandir}/man1/gdal-raster-stack.1*
-%{_mandir}/man1/gdal-raster-tile.1*
-%{_mandir}/man1/gdal-raster-tpi.1*
-%{_mandir}/man1/gdal-raster-tri.1*
-%{_mandir}/man1/gdal-raster-unscale.1*
-%{_mandir}/man1/gdal-raster-update.1.gz
-%{_mandir}/man1/gdal-raster-viewshed.1*
-%{_mandir}/man1/gdal-raster-write.1*
-%{_mandir}/man1/gdal-raster-zonal-stats.1.gz
-%{_mandir}/man1/gdalsrsinfo.1*
-%{_mandir}/man1/gdaltindex.1*
-%{_mandir}/man1/gdaltransform.1*
-%{_mandir}/man1/gdal_translate.1*
-%{_mandir}/man1/gdal-vector.1*
-%{_mandir}/man1/gdal-vector-buffer.1.gz
-%{_mandir}/man1/gdal-vector-check-coverage.1.gz
-%{_mandir}/man1/gdal-vector-check-geometry.1.gz
-%{_mandir}/man1/gdal-vector-clean-coverage.1.gz
-%{_mandir}/man1/gdal-vector-clip.1*
-%{_mandir}/man1/gdal-vector-combine.1*
-%{_mandir}/man1/gdal-vector-concat.1*
-%{_mandir}/man1/gdal-vector-convert.1*
-%{_mandir}/man1/gdal-vector-create.1*
-%{_mandir}/man1/gdal-vector-dissolve.1*
-%{_mandir}/man1/gdal-vector-edit.1*
-%{_mandir}/man1/gdal-vector-explode-collections.1.gz
-%{_mandir}/man1/gdal-vector-export-schema.1*
-%{_mandir}/man1/gdal-vector-filter.1*
-%{_mandir}/man1/gdal-vector-grid.1*
-%{_mandir}/man1/gdal-vector-index.1.gz
-%{_mandir}/man1/gdal-vector-info.1*
-%{_mandir}/man1/gdal-vector-layer-algebra.1.gz
-%{_mandir}/man1/gdal-vector-make-point.1.gz
-%{_mandir}/man1/gdal-vector-make-valid.1.gz
-%{_mandir}/man1/gdal-vector-partition.1.gz
-%{_mandir}/man1/gdal-vector-pipeline.1*
-%{_mandir}/man1/gdal-vector-rasterize.1*
-%{_mandir}/man1/gdal-vector-read.1*
-%{_mandir}/man1/gdal-vector-rename-layer.1*
-%{_mandir}/man1/gdal-vector-segmentize.1.gz
-%{_mandir}/man1/gdal-vector-select.1*
-%{_mandir}/man1/gdal-vector-set-field-type.1.gz
-%{_mandir}/man1/gdal-vector-set-geom-type.1.gz
-%{_mandir}/man1/gdal-vector-simplify.1.gz
-%{_mandir}/man1/gdal-vector-sort.1*
-%{_mandir}/man1/gdal-vector-sql.1*
-%{_mandir}/man1/gdal-vector-swap-xy.1.gz
-%{_mandir}/man1/gdal-vector-update.1*
-%{_mandir}/man1/gdal-vector-write.1*
-%{_mandir}/man1/gdal_viewshed.1*
-%{_mandir}/man1/gdal-vsi.1*
-%{_mandir}/man1/gdal-vsi-copy.1*
-%{_mandir}/man1/gdal-vsi-delete.1*
-%{_mandir}/man1/gdal-vsi-list.1*
-%{_mandir}/man1/gdal-vsi-move.1*
-%{_mandir}/man1/gdal-vsi-sozip.1*
-%{_mandir}/man1/gdal-vsi-sync.1*
-%{_mandir}/man1/gdalwarp.1*
-%{_mandir}/man1/gnmanalyse.1*
-%{_mandir}/man1/gnmmanage.1*
-%{_mandir}/man1/nearblack.1*
-%{_mandir}/man1/ogr2ogr.1*
-%{_mandir}/man1/ogrinfo.1*
-%{_mandir}/man1/ogrlineref.1*
-%{_mandir}/man1/ogrtindex.1*
-%{_mandir}/man1/sozip.1*
+%oreon_files
 
-%files libs
+%oreon_files libs
 %license LICENSE.TXT
 %doc NEWS.md PROVENANCE.TXT COMMITTERS
-%{_libdir}/libgdal.so.39
-%{_libdir}/libgdal.so.39.*
-%{_datadir}/%{name}/
-%{_libdir}/gdalplugins/
 
-%files devel
-%{_bindir}/%{name}-config
-%{_bindir}/%{name}-config-%{cpuarch}
-%{_includedir}/%{name}/
-%{_libdir}/lib%{name}.so
-%{_libdir}/cmake/gdal/
-%{_libdir}/pkgconfig/%{name}.pc
-%{_datadir}/bash-completion/completions/gdal-config
-%{_mandir}/man1/gdal-config.1*
+%oreon_files devel
 
 %if %{with java}
-%files java
-%{_jnidir}/%{name}/gdal-%{version}-sources.jar
-%{_jnidir}/%{name}/gdal-%{version}.jar
-%{_jnidir}/%{name}/gdal-%{version}.pom
-%{_jnidir}/%{name}/libgdalalljni.so
+%oreon_files java
 
-%files javadoc
-%{_jnidir}/%{name}/gdal-%{version}-javadoc.jar
+%oreon_files javadoc
 %endif
 
 %if %{with python3}
-%files -n python3-gdal
+%oreon_files -n python3-gdal
 %doc swig/python/README.rst
-%{python3_sitearch}/GDAL-%{version}-py*.egg-info/
-%{python3_sitearch}/osgeo/
-%{python3_sitearch}/osgeo_utils/
 
-%files python-tools
-%{_bindir}/gdal2tiles
-%{_bindir}/gdal2tiles.py
-%{_bindir}/gdal2xyz
-%{_bindir}/gdal2xyz.py
-%{_bindir}/gdalattachpct
-%{_bindir}/gdalattachpct.py
-%{_bindir}/gdal_calc
-%{_bindir}/gdal_calc.py
-%{_bindir}/gdalcompare
-%{_bindir}/gdalcompare.py
-%{_bindir}/gdal_edit
-%{_bindir}/gdal_edit.py
-%{_bindir}/gdal_fillnodata
-%{_bindir}/gdal_fillnodata.py
-%{_bindir}/gdal_merge
-%{_bindir}/gdal_merge.py
-%{_bindir}/gdalmove
-%{_bindir}/gdalmove.py
-%{_bindir}/gdal_pansharpen
-%{_bindir}/gdal_pansharpen.py
-%{_bindir}/gdal_polygonize
-%{_bindir}/gdal_polygonize.py
-%{_bindir}/gdal_proximity
-%{_bindir}/gdal_proximity.py
-%{_bindir}/gdal_retile
-%{_bindir}/gdal_retile.py
-%{_bindir}/gdal_sieve
-%{_bindir}/gdal_sieve.py
-%{_bindir}/ogr_layer_algebra
-%{_bindir}/ogr_layer_algebra.py
-%{_bindir}/ogrmerge
-%{_bindir}/ogrmerge.py
-%{_bindir}/pct2rgb
-%{_bindir}/pct2rgb.py
-%{_bindir}/rgb2pct
-%{_bindir}/rgb2pct.py
-%{_datadir}/bash-completion/completions/gdal2tiles.py
-%{_datadir}/bash-completion/completions/gdal2tiles
-%{_datadir}/bash-completion/completions/gdal2xyz.py
-%{_datadir}/bash-completion/completions/gdal2xyz
-%{_datadir}/bash-completion/completions/gdalcompare.py
-%{_datadir}/bash-completion/completions/gdalcompare
-%{_datadir}/bash-completion/completions/gdalmove.py
-%{_datadir}/bash-completion/completions/gdalmove
-%{_datadir}/bash-completion/completions/gdal_calc.py
-%{_datadir}/bash-completion/completions/gdal_calc
-%{_datadir}/bash-completion/completions/gdal_edit.py
-%{_datadir}/bash-completion/completions/gdal_edit
-%{_datadir}/bash-completion/completions/gdal_fillnodata.py
-%{_datadir}/bash-completion/completions/gdal_fillnodata
-%{_datadir}/bash-completion/completions/gdal_merge.py
-%{_datadir}/bash-completion/completions/gdal_merge
-%{_datadir}/bash-completion/completions/gdal_polygonize.py
-%{_datadir}/bash-completion/completions/gdal_polygonize
-%{_datadir}/bash-completion/completions/gdal_proximity.py
-%{_datadir}/bash-completion/completions/gdal_proximity
-%{_datadir}/bash-completion/completions/gdal_retile.py
-%{_datadir}/bash-completion/completions/gdal_retile
-%{_datadir}/bash-completion/completions/gdal_sieve.py
-%{_datadir}/bash-completion/completions/gdal_sieve
-%{_datadir}/bash-completion/completions/ogrmerge.py
-%{_datadir}/bash-completion/completions/ogrmerge
-%{_datadir}/bash-completion/completions/ogr_layer_algebra.py
-%{_datadir}/bash-completion/completions/ogr_layer_algebra
-%{_mandir}/man1/gdal2tiles.1*
-%{_mandir}/man1/gdal_calc.1*
-%{_mandir}/man1/gdalcompare.1*
-%{_mandir}/man1/gdal_edit.1*
-%{_mandir}/man1/gdal_fillnodata.1*
-%{_mandir}/man1/gdal_merge.1*
-%{_mandir}/man1/gdalmove.1*
-%{_mandir}/man1/gdal_pansharpen.1*
-%{_mandir}/man1/gdal_polygonize.1*
-%{_mandir}/man1/gdal_proximity.1*
-%{_mandir}/man1/gdal_retile.1*
-%{_mandir}/man1/gdal_sieve.1*
-%{_mandir}/man1/ogr_layer_algebra.1*
-%{_mandir}/man1/ogrmerge.1*
-%{_mandir}/man1/pct2rgb.1*
-%{_mandir}/man1/rgb2pct.1*
+%oreon_files python-tools
 %endif
 
 %if %{with mingw}
-%files -n mingw32-%{name}
+%oreon_files -n mingw32-%{name}
 %license LICENSE.TXT
-%{mingw32_bindir}/libgdal-39.dll
-%{mingw32_bindir}/gdal-config
-%{mingw32_libdir}/libgdal.dll.a
-%{mingw32_libdir}/cmake/gdal/
-%{mingw32_libdir}/pkgconfig/gdal.pc
-%{mingw32_libdir}/gdalplugins/
-%{mingw32_includedir}/%{name}/
 
-%files -n mingw32-%{name}-tools
-%{mingw32_bindir}/*.exe
+%oreon_files -n mingw32-%{name}-tools
 
-%if %{with python3}
-%files -n mingw32-python3-%{name}
-%{mingw32_bindir}/gdal2tiles
-%{mingw32_bindir}/gdal2tiles.py
-%{mingw32_bindir}/gdal2xyz
-%{mingw32_bindir}/gdal2xyz.py
-%{mingw32_bindir}/gdal_calc
-%{mingw32_bindir}/gdal_calc.py
-%{mingw32_bindir}/gdal_edit
-%{mingw32_bindir}/gdal_edit.py
-%{mingw32_bindir}/gdal_fillnodata
-%{mingw32_bindir}/gdal_fillnodata.py
-%{mingw32_bindir}/gdal_merge
-%{mingw32_bindir}/gdal_merge.py
-%{mingw32_bindir}/gdal_pansharpen
-%{mingw32_bindir}/gdal_pansharpen.py
-%{mingw32_bindir}/gdal_polygonize
-%{mingw32_bindir}/gdal_polygonize.py
-%{mingw32_bindir}/gdal_proximity
-%{mingw32_bindir}/gdal_proximity.py
-%{mingw32_bindir}/gdal_retile
-%{mingw32_bindir}/gdal_retile.py
-%{mingw32_bindir}/gdal_sieve
-%{mingw32_bindir}/gdal_sieve.py
-%{mingw32_bindir}/gdalattachpct
-%{mingw32_bindir}/gdalattachpct.py
-%{mingw32_bindir}/gdalcompare
-%{mingw32_bindir}/gdalcompare.py
-%{mingw32_bindir}/gdalmove
-%{mingw32_bindir}/gdalmove.py
-%{mingw32_bindir}/ogr_layer_algebra
-%{mingw32_bindir}/ogr_layer_algebra.py
-%{mingw32_bindir}/ogrmerge
-%{mingw32_bindir}/ogrmerge.py
-%{mingw32_bindir}/pct2rgb
-%{mingw32_bindir}/pct2rgb.py
-%{mingw32_bindir}/rgb2pct
-%{mingw32_bindir}/rgb2pct.py
-%{mingw32_python3_sitearch}/GDAL-%{version}-py%{mingw32_python3_version}.egg-info/
-%{mingw32_python3_sitearch}/osgeo/
-%{mingw32_python3_sitearch}/osgeo_utils/
-%endif
+%oreon_files -n mingw32-python3-%{name}
 
-%files -n mingw64-%{name}
+%oreon_files -n mingw64-%{name}
 %license LICENSE.TXT
-%{mingw64_bindir}/libgdal-39.dll
-%{mingw64_bindir}/gdal-config
-%{mingw64_libdir}/libgdal.dll.a
-%{mingw64_libdir}/cmake/gdal/
-%{mingw64_libdir}/pkgconfig/gdal.pc
-%{mingw64_libdir}/gdalplugins/
-%{mingw64_includedir}/%{name}/
 
-%files -n mingw64-%{name}-tools
-%{mingw64_bindir}/*.exe
+%oreon_files -n mingw64-%{name}-tools
 
-%if %{with python3}
-%files -n mingw64-python3-%{name}
-%{mingw64_bindir}/gdal2tiles
-%{mingw64_bindir}/gdal2tiles.py
-%{mingw64_bindir}/gdal2xyz
-%{mingw64_bindir}/gdal2xyz.py
-%{mingw64_bindir}/gdal_calc
-%{mingw64_bindir}/gdal_calc.py
-%{mingw64_bindir}/gdal_edit
-%{mingw64_bindir}/gdal_edit.py
-%{mingw64_bindir}/gdal_fillnodata
-%{mingw64_bindir}/gdal_fillnodata.py
-%{mingw64_bindir}/gdal_merge
-%{mingw64_bindir}/gdal_merge.py
-%{mingw64_bindir}/gdal_pansharpen
-%{mingw64_bindir}/gdal_pansharpen.py
-%{mingw64_bindir}/gdal_polygonize
-%{mingw64_bindir}/gdal_polygonize.py
-%{mingw64_bindir}/gdal_proximity
-%{mingw64_bindir}/gdal_proximity.py
-%{mingw64_bindir}/gdal_retile
-%{mingw64_bindir}/gdal_retile.py
-%{mingw64_bindir}/gdal_sieve
-%{mingw64_bindir}/gdal_sieve.py
-%{mingw64_bindir}/gdalattachpct
-%{mingw64_bindir}/gdalattachpct.py
-%{mingw64_bindir}/gdalcompare
-%{mingw64_bindir}/gdalcompare.py
-%{mingw64_bindir}/gdalmove
-%{mingw64_bindir}/gdalmove.py
-%{mingw64_bindir}/ogr_layer_algebra
-%{mingw64_bindir}/ogr_layer_algebra.py
-%{mingw64_bindir}/ogrmerge
-%{mingw64_bindir}/ogrmerge.py
-%{mingw64_bindir}/pct2rgb
-%{mingw64_bindir}/pct2rgb.py
-%{mingw64_bindir}/rgb2pct
-%{mingw64_bindir}/rgb2pct.py
-%{mingw64_python3_sitearch}/GDAL-%{version}-py%{mingw32_python3_version}.egg-info/
-%{mingw64_python3_sitearch}/osgeo/
-%{mingw64_python3_sitearch}/osgeo_utils/
+%oreon_files -n mingw64-python3-%{name}
 %endif
-%endif
+
 
 %changelog
 %autochangelog
