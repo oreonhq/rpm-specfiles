@@ -46,14 +46,13 @@ developing developing applications that use %{name}.
 
 %install
 %meson_install
+%oreon_autosplit
 
-%files
-%{_datadir}/%{name}
+%oreon_files
 %doc README
 %license COPYING
 
-%files devel
-%{_datadir}/pkgconfig/%{name}.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
