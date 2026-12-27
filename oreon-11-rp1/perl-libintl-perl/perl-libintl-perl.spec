@@ -46,16 +46,14 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 %install
 %{make_install}
 %{_fixperms} %{buildroot}/*
+%oreon_autosplit nodevel
 
 %check
 %{make_build} test
 
-%files
+%oreon_files
 %license COPYING
 %doc README Changes
-%{perl_vendorlib}/Locale
-%{perl_vendorarch}/auto
-%{_mandir}/man3/*
 
 %changelog
 %autochangelog
