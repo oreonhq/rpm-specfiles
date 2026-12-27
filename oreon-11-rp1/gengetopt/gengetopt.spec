@@ -67,19 +67,16 @@ pushd ./doc
   cp -p main1.cc sample1.ggo ../examples
   cp -p main2.c sample2.ggo ../examples
 popd
+%oreon_autosplit nodevel
 
 %check
 make check
 
-%files
+%oreon_files
 %doc AUTHORS ChangeLog NEWS README THANKS TODO
 %doc doc/index.html doc/%{name}.html
 %doc examples/
 %license COPYING LICENSE
-%{_bindir}/%{name}
-%{_datadir}/%{name}/
-%{_infodir}/*.info*
-%{_mandir}/man1/%{name}.1*
 
 %changelog
 %autochangelog
