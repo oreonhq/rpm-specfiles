@@ -273,29 +273,27 @@ grep LC_TIME %name.lang | cut -d'/' -f1-6 | sed -e 's/) /) %%dir /g' >>%name.lan
 
 # (sb) Deal with Installed (but unpackaged) file(s) found
 rm -f $RPM_BUILD_ROOT%{_infodir}/dir
+%oreon_autosplit \
+  nodevel \
+  config:%{_sysconfdir}/DIR_COLORS* \
+  config:%{_sysconfdir}/profile.d/* \
+  single:%{_bindir}/*.single \
+  opt:single:%{_sbindir}/chroot.single \
+  single:%{_libexecdir}/coreutils/*.so.single \
+  common:%{_sysconfdir} \
+  common:%{_infodir} \
+  common:%{_mandir} \
+  common:%{_datadir}/locale
 
-%files -f supported_utils
+%oreon_files
 %dir %{_libexecdir}/coreutils
-%{_libexecdir}/coreutils/*.so
 
-# The *.single files are picked up here so they must not be in supported_utils
-%files single
-%{_bindir}/*.single
-%if "%{_sbindir}" != "%{_bindir}"
-%{_sbindir}/chroot.single
-%endif
+%oreon_files single
 %dir %{_libexecdir}/coreutils
-%{_libexecdir}/coreutils/*.so.single
-# duplicate the license because coreutils-common does not need to be installed
 %{!?_licensedir:%global license %%doc}
 %license COPYING
 
-%files common -f %{name}.lang
-%config(noreplace) %{_sysconfdir}/DIR_COLORS*
-%config(noreplace) %{_sysconfdir}/profile.d/*
-%{_infodir}/coreutils*
-%{_mandir}/man*/*
-# The following go to /usr/share/doc/coreutils-common
+%oreon_files common
 %doc ABOUT-NLS NEWS README THANKS TODO
 %license COPYING
 
