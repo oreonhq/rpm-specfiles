@@ -65,6 +65,9 @@ sed -i -e 's|"/lib /usr/lib|"/%{_lib} %{_libdir}|' configure
 %make_install
 
 rm -fv %{buildroot}%{_libdir}/lib*.la
+%oreon_autosplit \
+  opt:devel:%{_mandir}/man3/libraptor2* \
+  opt:devel:%{_datadir}/gtk-doc/html/raptor2/
 
 %check
 export PKG_CONFIG_PATH=%{buildroot}%{_datadir}/pkgconfig:%{buildroot}%{_libdir}/pkgconfig
@@ -73,22 +76,12 @@ make check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %doc AUTHORS ChangeLog NEWS README
 %license COPYING* LICENSE.txt LICENSE-2.0.txt
-%{_libdir}/libraptor2.so.0*
-%{_bindir}/rapper
-%{_mandir}/man1/rapper*
 
-%files devel
+%oreon_files devel
 %doc UPGRADING.html
-%{_includedir}/raptor2/
-%{_libdir}/libraptor2.so
-%{_libdir}/pkgconfig/raptor2.pc
-%{_mandir}/man3/libraptor2*
-%dir %{_datadir}/gtk-doc
-%dir %{_datadir}/gtk-doc/html/
-%{_datadir}/gtk-doc/html/raptor2/
 
 %changelog
 %autochangelog
