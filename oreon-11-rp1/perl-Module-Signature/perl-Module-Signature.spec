@@ -85,7 +85,7 @@ make test TEST_SIGNATURE=0
 rm -rf %{buildroot} %{gnupghome}
 
 %oreon_files
-%doc AUTHORS Changes SECURITY.md *.pub
+%doc AUTHORS Changes *.pub
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 0.93-3
