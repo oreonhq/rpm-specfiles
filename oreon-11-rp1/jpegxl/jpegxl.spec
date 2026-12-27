@@ -166,71 +166,48 @@ cp -p %{_libdir}/libjxl.so.%{sover_old}*     \
   %{_libdir}/libjxl_cms.so.%{sover_old}* \
   %{buildroot}%{_libdir}
 %endif
+%oreon_autosplit \
+  nodevel \
+  opt:gimp-jxl-plugin:%{_libdir}/gimp \
+  libjxl-utils:%{_bindir}/cjxl \
+  libjxl-utils:%{_bindir}/djxl \
+  libjxl-utils:%{_bindir}/jxlinfo \
+  libjxl-utils:%{_mandir}/man1/cjxl.* \
+  libjxl-utils:%{_mandir}/man1/djxl.* \
+  libjxl-devtools:%{_bindir} \
+  libjxl-devel:%{_includedir} \
+  libjxl-devel:%{_libdir}/pkgconfig \
+  libjxl-devel:%{_libdir}/*.so \
+  libjxl-devel:%{_libdir}/*.a \
+  libjxl:%{_libdir}/libjxl*.so.* \
+  libjxl:%{_datadir}/mime
 
 %check
 %ifnarch s390x
 %ctest
 %endif
 
-%files -n libjxl-utils
+%oreon_files -n libjxl-utils
 %doc CONTRIBUTING.md CONTRIBUTORS README.md
-%{_bindir}/cjxl
-%{_bindir}/djxl
-%{_bindir}/jxlinfo
-%{_mandir}/man1/cjxl.1*
-%{_mandir}/man1/djxl.1*
 
-%files -n libjxl-devtools
-%{_bindir}/djxl_fuzzer_corpus
-%{_bindir}/butteraugli_main
-%{_bindir}/decode_and_encode
-%{_bindir}/display_to_hlg
-%{_bindir}/exr_to_pq
-%{_bindir}/icc_simplify
-%{_bindir}/pq_to_hlg
-%{_bindir}/render_hlg
-%{_bindir}/tone_map
-%{_bindir}/texture_to_cube
-%{_bindir}/generate_lut_template
-%{_bindir}/ssimulacra_main
-%{_bindir}/ssimulacra2
-%{_bindir}/xyb_range
-%{_bindir}/jxl_from_tree
-%{_bindir}/local_tone_map
+%oreon_files -n libjxl-devtools
 
 %files doc
 %doc doc/*.md
 %doc %{_vpath_builddir}/html
 %license LICENSE
 
-%files -n libjxl
+%oreon_files -n libjxl
 %license LICENSE
-%{_libdir}/libjxl.so.%{sover}*
-%{_libdir}/libjxl_threads.so.%{sover}*
-%{_libdir}/libjxl_cms.so.%{sover}*
-%if 0%{?new_soname}
-%{_libdir}/libjxl.so.%{sover_old}*
-%{_libdir}/libjxl_threads.so.%{sover_old}*
-%{_libdir}/libjxl_cms.so.%{sover_old}*
-%endif
-%{_datadir}/mime/packages/image-jxl.xml
 
-%files -n libjxl-devel
+%oreon_files -n libjxl-devel
 %doc CONTRIBUTING.md
-%{_includedir}/jxl/
-%{_libdir}/libjxl.so
-%{_libdir}/libjxl_threads.so
-%{_libdir}/libjxl_cms.so
-%{_libdir}/libjxl_extras_codec.a
-%{_libdir}/pkgconfig/libjxl.pc
-%{_libdir}/pkgconfig/libjxl_threads.pc
-%{_libdir}/pkgconfig/libjxl_cms.pc
 
 %if %{with gimp_plugin}
-%files -n gimp-jxl-plugin
+%oreon_files -n gimp-jxl-plugin
 %license LICENSE
-%{_libdir}/gimp/2.0/plug-ins/file-jxl/
 %endif
+
 
 %changelog
 %autochangelog
