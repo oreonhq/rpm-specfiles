@@ -68,26 +68,20 @@ install -m 755 woff2_decompress %{buildroot}%{_bindir}/
 install -m 755 woff2_compress %{buildroot}%{_bindir}/
 install -m 755 woff2_info %{buildroot}%{_bindir}/
 cd -
+%oreon_autosplit \
+  "attr(755,root,root):%{_bindir}/woff2_compress" \
+  "attr(755,root,root):%{_bindir}/woff2_decompress" \
+  "attr(755,root,root):%{_bindir}/woff2_info" \
+  opt:tools:%{_bindir}/woff2_compress \
+  opt:tools:%{_bindir}/woff2_decompress \
+  opt:tools:%{_bindir}/woff2_info
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libwoff2common.so.*
-%{_libdir}/libwoff2dec.so.*
-%{_libdir}/libwoff2enc.so.*
 
-%files tools
-%attr(755, root, root) %{_bindir}/woff2_compress
-%attr(755, root, root) %{_bindir}/woff2_decompress
-%attr(755, root, root) %{_bindir}/woff2_info
+%oreon_files tools
 
-%files devel
-%{_includedir}/woff2
-%{_libdir}/libwoff2common.so
-%{_libdir}/libwoff2dec.so
-%{_libdir}/libwoff2enc.so
-%{_libdir}/pkgconfig/libwoff2common.pc
-%{_libdir}/pkgconfig/libwoff2dec.pc
-%{_libdir}/pkgconfig/libwoff2enc.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
