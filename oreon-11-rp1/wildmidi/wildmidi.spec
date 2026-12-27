@@ -60,26 +60,20 @@ developing applications that use %{name}.
 %cmake_install
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/%{name}
 ln -s ../timidity.cfg $RPM_BUILD_ROOT%{_sysconfdir}/%{name}/%{name}.cfg
+%oreon_autosplit \
+  opt:libs:%{_libdir}/libWildMidi.so.2* \
+  opt:libs:%{_mandir}/man5/* \
+  opt:devel:%{_mandir}/man3/*
 
 %ldconfig_scriptlets libs
 
-%files
+%oreon_files
 %license docs/license/GPLv3.txt
-%{_sysconfdir}/%{name}
-%{_bindir}/%{name}
-%{_mandir}/man1/*
 
-%files libs
+%oreon_files libs
 %license docs/license/LGPLv3.txt
-%{_libdir}/libWildMidi.so.2*
-%{_mandir}/man5/*
 
-%files devel
-%{_includedir}/*
-%{_libdir}/cmake/WildMidi
-%{_libdir}/libWildMidi.so
-%{_libdir}/pkgconfig/wildmidi.pc
-%{_mandir}/man3/*
+%oreon_files devel
 
 %changelog
 %autochangelog
