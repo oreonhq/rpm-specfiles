@@ -90,20 +90,15 @@ rm -rfv %{buildroot}%{_libdir}/*.{a,la}
 install -dm0755 %{buildroot}/%{_mandir}/man1
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:%{buildroot}%{_libdir}
 help2man -N --help-option=--help --no-discard-stderr --version-string=%{version} %{buildroot}%{_bindir}/SvtAv1EncApp > %{buildroot}%{_mandir}/man1/SvtAv1EncApp.1
+%oreon_autosplit opt:libs:%{_libdir}/libSvtAv1Enc.so.4*
 
-%files
-%{_bindir}/SvtAv1EncApp
-%{_mandir}/man1/SvtAv1EncApp.1*
+%oreon_files
 
-%files libs
+%oreon_files libs
 %license LICENSE.md PATENTS.md LICENSE.fastfeat LICENSE.safestringlib
 %doc CHANGELOG.md CONTRIBUTING.md README.md
-%{_libdir}/libSvtAv1Enc.so.4*
 
-%files devel
-%{_includedir}/svt-av1
-%{_libdir}/libSvtAv1Enc.so
-%{_libdir}/pkgconfig/SvtAv1Enc.pc
+%oreon_files devel
 
 %files devel-docs
 %license LICENSE.md PATENTS.md LICENSE.fastfeat LICENSE.safestringlib
