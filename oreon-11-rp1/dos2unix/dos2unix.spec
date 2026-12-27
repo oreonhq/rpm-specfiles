@@ -45,21 +45,16 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %make_install prefix=%{_prefix}
 
 rm -rf %{buildroot}%{_docdir}
+%oreon_autosplit nodevel
 
-%find_lang %{name} --with-man --all-name
 
 %check
 make test
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING.txt
 %doc man/man1/dos2unix.htm ChangeLog.txt
 %doc NEWS.txt README.txt TODO.txt
-%{_bindir}/dos2unix
-%{_bindir}/mac2unix
-%{_bindir}/unix2dos
-%{_bindir}/unix2mac
-%{_mandir}/man1/*.1*
 
 %changelog
 %autochangelog
