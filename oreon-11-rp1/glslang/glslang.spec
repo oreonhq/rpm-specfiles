@@ -56,8 +56,9 @@ find . -name '*.h' -or -name '*.cpp' -or -name '*.hpp'| xargs chmod a-x
 
 rm -rf %{buildroot}%{_includedir}/SPIRV
 
-%ifnarch s390x ppc64
 %oreon_autosplit
+
+%ifnarch s390x ppc64
 
 %check
 pushd Test
