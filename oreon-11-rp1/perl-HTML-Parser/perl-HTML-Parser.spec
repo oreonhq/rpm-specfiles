@@ -101,20 +101,19 @@ popd
 rm -rf "$DIR"
 EOF
 chmod +x %{buildroot}/%{_libexecdir}/%{name}/test
+%oreon_autosplit \
+  nodevel \
+  opt:tests:%{_libexecdir}/%{name}
 
 %check
 export HARNESS_OPTIONS=j$(perl -e 'if ($ARGV[0] =~ /.*-j([0-9][0-9]*).*/) {print $1} else {print 1}' -- '%{?_smp_mflags}')
 make test
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changes README TODO eg/
-%{perl_vendorarch}/HTML/
-%{perl_vendorarch}/auto/HTML/
-%{_mandir}/man3/HTML::*.3pm*
 
-%files tests
-%{_libexecdir}/%{name}
+%oreon_files tests
 
 %changelog
 %autochangelog
