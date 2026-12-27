@@ -37,14 +37,10 @@ with the host, sharing HOME, external storage, USB devices, audio, and X11.
 
 %install
 ./install --prefix %{buildroot}%{_prefix}
+%oreon_autosplit nodevel
 
-%files
+%oreon_files
 %license COPYING.md
-%{_bindir}/distrobox*
-%{_datadir}/bash-completion/completions/distrobox*
-%{_datadir}/zsh/site-functions/_distrobox*
-%{_datadir}/icons/hicolor/*/apps/terminal-distrobox-icon.*
-%{_mandir}/man1/distrobox*.1*
 
 %changelog
 %autochangelog
