@@ -41,13 +41,10 @@ PAM module to automatically unlock KWallet using the login password.
 
 %install
 %cmake_install
+%oreon_autosplit nodevel
 
-%files
+%oreon_files
 %license LICENSES/*
-%{_libdir}/security/pam_kwallet5.so
-%{_libdir}/libexec/pam_kwallet_init
-%{_sysconfdir}/xdg/autostart/pam_kwallet_init.desktop
-%{_userunitdir}/plasma-kwallet-pam.service
 
 %changelog
 %autochangelog
