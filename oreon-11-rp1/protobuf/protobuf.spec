@@ -438,6 +438,22 @@ install -p -m 0644 editors/protobuf-mode.el %{buildroot}%{_emacs_sitelispdir}/pr
 install -p -m 0644 editors/protobuf-mode.elc %{buildroot}%{_emacs_sitelispdir}/protobuf
 mkdir -p %{buildroot}%{_emacs_sitestartdir}
 install -p -m 0644 %{SOURCE2} %{buildroot}%{_emacs_sitestartdir}
+%oreon_autosplit \
+  skip:%{_javadir} \
+  skip:%{_datadir}/maven-metadata \
+  skip:%{_datadir}/maven-poms \
+  skip:%{_javadocdir} \
+  lite:%{_libdir}/libprotobuf-lite.so.* \
+  cpp:%{_libdir}/libprotobuf.so.* \
+  cpp:%{_libdir}/libutf8_*.so.* \
+  compiler:%{_bindir}/protoc* \
+  compiler:%{_mandir}/man1/protoc.* \
+  compiler:%{_libdir}/libprotoc.so.* \
+  static:%{_libdir}/libprotobuf*.a \
+  static:%{_libdir}/libprotoc.a \
+  emacs:%{_emacs_sitelispdir} \
+  emacs:%{_emacs_sitestartdir} \
+  vim:%{_datadir}/vim
 
 %check
 %if %{with check}
@@ -446,79 +462,33 @@ install -p -m 0644 %{SOURCE2} %{buildroot}%{_emacs_sitestartdir}
 
 %files
 
-%files cpp
+%oreon_files cpp
 %license LICENSE
 %doc CONTRIBUTORS.txt
 %doc README.md
 
-%{_libdir}/libprotobuf.so.%{so_version}{,.*}
-%{_libdir}/libutf8_range.so.%{so_version}{,.*}
-%{_libdir}/libutf8_validity.so.%{so_version}{,.*}
+%oreon_files compiler
 
-%files compiler
-%{_bindir}/protoc
-%{_bindir}/protoc-%{version_protoc}*
-%{_mandir}/man1/protoc.1*
-
-%{_bindir}/protoc-gen-upb
-%{_bindir}/protoc-gen-upb-%{version_protoc}*
-%{_bindir}/protoc-gen-upbdefs
-%{_bindir}/protoc-gen-upbdefs-%{version_protoc}*
-%{_bindir}/protoc-gen-upb_minitable
-%{_bindir}/protoc-gen-upb_minitable-%{version_protoc}*
-
-%{_libdir}/libprotoc.so.%{so_version}{,.*}
-
-%files devel
+%oreon_files devel
 %doc examples/Makefile
 %doc examples/README.md
 %doc examples/add_person.cc
 %doc examples/addressbook.proto
 %doc examples/list_people.cc
 
-%dir %{_includedir}/google/
-%{_includedir}/google/protobuf/
+%oreon_files static
 
-%{_includedir}/upb/
-%{_libdir}/pkgconfig/upb.pc
-%{_libdir}/libupb.a
-
-%{_libdir}/cmake/protobuf/
-%{_libdir}/pkgconfig/protobuf.pc
-%{_libdir}/pkgconfig/protobuf-lite.pc
-%{_libdir}/libprotobuf-lite.so
-%{_libdir}/libprotobuf.so
-%{_libdir}/libprotoc.so
-
-%{_includedir}/utf8_range.h
-%{_includedir}/utf8_validity.h
-%{_libdir}/cmake/utf8_range/
-%{_libdir}/pkgconfig/utf8_range.pc
-%{_libdir}/libutf8_range.so
-%{_libdir}/libutf8_validity.so
-
-%files static
-%{_libdir}/libprotobuf-lite.a
-%{_libdir}/libprotobuf.a
-%{_libdir}/libprotoc.a
-
-%files emacs
+%oreon_files emacs
 %license LICENSE
-%{_emacs_sitelispdir}/protobuf/
-%{_emacs_sitestartdir}/protobuf-init.el
 
-%files lite
+%oreon_files lite
 %license LICENSE
-%{_libdir}/libprotobuf-lite.so.%{so_version}{,.*}
 
-%files vim
+%oreon_files vim
 %license LICENSE
-%{_datadir}/vim/vimfiles/ftdetect/proto.vim
-%{_datadir}/vim/vimfiles/syntax/proto.vim
 
 %if %{with java}
 %ifarch %{java_arches}
-
 %files java -f .mfiles-protobuf-java
 %license LICENSE
 %doc examples/AddPerson.java
@@ -539,9 +509,9 @@ install -p -m 0644 %{SOURCE2} %{buildroot}%{_emacs_sitestartdir}
 
 %files javalite -f .mfiles-protobuf-javalite
 %license LICENSE
+%endif
+%endif
 
-%endif
-%endif
 
 %changelog
 %autochangelog
