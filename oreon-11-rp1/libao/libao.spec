@@ -55,22 +55,15 @@ make %{?_smp_mflags}
 %make_install INSTALL="install -p"
 find $RPM_BUILD_ROOT -name '*.la' -exec rm -rf {} \;
 rm -rf $RPM_BUILD_ROOT%{_docdir}/%{name}*
+%oreon_autosplit opt:devel:%{_libdir}/ckport
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %doc AUTHORS CHANGES COPYING README
-%{_libdir}/libao.so.*
-%{_libdir}/ao
-%{_mandir}/man5/*
 
-%files devel
+%oreon_files devel
 %doc doc/*.html doc/*.c doc/*.css
-%{_includedir}/ao
-%{_libdir}/ckport
-%{_libdir}/libao.so
-%{_libdir}/pkgconfig/ao.pc
-%{_datadir}/aclocal/ao.m4
 
 %changelog
 %autochangelog
