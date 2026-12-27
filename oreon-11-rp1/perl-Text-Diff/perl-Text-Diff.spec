@@ -30,6 +30,7 @@ BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(IO::File)
 BuildRequires:  perl(Test)
 BuildRequires:  perl(Test::More)
+BuildRequires:  oreon-rpm-macros
 Requires:       perl(Algorithm::Diff) >= 1.19
 
 # Remove under-specified dependencies
@@ -54,15 +55,14 @@ make %{?_smp_mflags}
 %install
 make pure_install DESTDIR=%{buildroot}
 %{_fixperms} %{buildroot}/*
+%oreon_autosplit nodevel
 
 %check
 make test
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changes README
-%{perl_vendorlib}/*
-%{_mandir}/man3/*
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 1.45-25
