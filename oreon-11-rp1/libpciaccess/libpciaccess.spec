@@ -54,22 +54,18 @@ Development package for libpciaccess.
 
 %install
 %meson_install
+%oreon_autosplit
 
 %check
 %meson_test
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS
-%{_libdir}/libpciaccess.so.0
-%{_libdir}/libpciaccess.so.0.11.*
 
-%files devel
-%{_includedir}/pciaccess.h
-%{_libdir}/libpciaccess.so
-%{_libdir}/pkgconfig/pciaccess.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
