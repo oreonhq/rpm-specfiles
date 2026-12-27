@@ -164,42 +164,20 @@ install -pm 755 %{SOURCE1} $RPM_BUILD_ROOT%{_sbindir}/weak-modules
 %if %{with dist_conf}
 install -m 0644 %{SOURCE2} $RPM_BUILD_ROOT%{_sysconfdir}/depmod.d/dist.conf
 %endif
+%oreon_autosplit \
+  main:%{_datadir}/pkgconfig/kmod.pc \
+  libs:%{_libdir}/libkmod.so.*
 
-%files
+%oreon_files
 %dir %{_sysconfdir}/depmod.d
 %dir %{_sysconfdir}/modprobe.d
 %dir %{_prefix}/lib/modprobe.d
-%{_bindir}/kmod
-%{_sbindir}/modprobe
-%{_sbindir}/modinfo
-%{_sbindir}/insmod
-%{_sbindir}/rmmod
-%{_sbindir}/lsmod
-%{_sbindir}/depmod
-%if %{with weak_modules}
-%{_sbindir}/weak-modules
-%endif
-%{_datadir}/bash-completion/
-%{_datadir}/fish/vendor_functions.d/*
-%{_datadir}/zsh/site-functions/*
-%if %{with dist_conf}
-%{_sysconfdir}/depmod.d/dist.conf
-%endif
-%{_datadir}/pkgconfig/kmod.pc
-%attr(0644,root,root) %{_mandir}/man5/mod*.d*.5*
-%attr(0644,root,root) %{_mandir}/man5/depmod.d.5*
-%{_mandir}/man5/modprobe.conf.5*
-%attr(0644,root,root) %{_mandir}/man8/*.8*
 %doc NEWS README.md
 
-%files libs
+%oreon_files libs
 %license COPYING
-%{_libdir}/libkmod.so.*
 
-%files devel
-%{_includedir}/libkmod.h
-%{_libdir}/pkgconfig/libkmod.pc
-%{_libdir}/libkmod.so
+%oreon_files devel
 
 
 %changelog
