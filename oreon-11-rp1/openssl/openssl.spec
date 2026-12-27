@@ -384,19 +384,29 @@ install -m644 %{SOURCE9} \
 	$RPM_BUILD_ROOT/%{_prefix}/include/openssl/configuration.h
 %endif
 ln -s /etc/crypto-policies/back-ends/openssl_fips.config $RPM_BUILD_ROOT%{_sysconfdir}/pki/tls/fips_local.cnf
+%oreon_autosplit \
+  skip:%{_sysconfdir}/pki/tls/fips_local.cnf \
+  config:%{_sysconfdir}/pki/tls/openssl.cnf \
+  config:%{_sysconfdir}/pki/tls/ct_log_list.cnf \
+  attr(0755,root,root):%{_libdir}/libcrypto.so.%{version} \
+  attr(0755,root,root):%{_libdir}/libssl.so.%{version} \
+  perl:%{_bindir}/*.pl \
+  perl:%{_bindir}/tsget \
+  perl:%{_mandir}/man1/*.pl* \
+  perl:%{_mandir}/man1/tsget* \
+  devel:%{_mandir}/man3 \
+  devel:%{_datadir}/openssl/valgrind.suppression \
+  libs:%{_sysconfdir}/pki/tls \
+  libs:%{_libdir}/libcrypto.so.* \
+  libs:%{_libdir}/libssl.so.* \
+  libs:%{_libdir}/ossl-modules
 
-%files
+%oreon_files
 %{!?_licensedir:%global license %%doc}
 %license LICENSE.txt
 %doc NEWS.md README.md
-%{_bindir}/openssl
-%{_mandir}/man1/*
-%{_mandir}/man5/*
-%{_mandir}/man7/*
-%exclude %{_mandir}/man1/*.pl*
-%exclude %{_mandir}/man1/tsget*
 
-%files libs
+%oreon_files libs
 %{!?_licensedir:%global license %%doc}
 %license LICENSE.txt
 %dir %{_sysconfdir}/pki/tls
@@ -404,30 +414,13 @@ ln -s /etc/crypto-policies/back-ends/openssl_fips.config $RPM_BUILD_ROOT%{_sysco
 %dir %{_sysconfdir}/pki/tls/misc
 %dir %{_sysconfdir}/pki/tls/private
 %dir %{_sysconfdir}/pki/tls/openssl.d
-%config(noreplace) %{_sysconfdir}/pki/tls/openssl.cnf
-%config(noreplace) %{_sysconfdir}/pki/tls/ct_log_list.cnf
 %config %{_sysconfdir}/pki/tls/fips_local.cnf
-%attr(0755,root,root) %{_libdir}/libcrypto.so.%{version}
-%{_libdir}/libcrypto.so.%{soversion}
-%attr(0755,root,root) %{_libdir}/libssl.so.%{version}
-%{_libdir}/libssl.so.%{soversion}
-%attr(0755,root,root) %{_libdir}/ossl-modules
+%dir %attr(0755,root,root) %{_libdir}/ossl-modules
 
-%files devel
+%oreon_files devel
 %doc CHANGES.md doc/dir-locals.example.el doc/openssl-c-indent.el
-%{_prefix}/include/openssl
-%{_libdir}/*.so
-%{_mandir}/man3/*
-%{_libdir}/pkgconfig/*.pc
-%{_libdir}/cmake/OpenSSL/OpenSSLConfig.cmake
-%{_libdir}/cmake/OpenSSL/OpenSSLConfigVersion.cmake
-%{_datadir}/openssl/valgrind.suppression
 
-%files perl
-%{_bindir}/*.pl
-%{_bindir}/tsget
-%{_mandir}/man1/*.pl*
-%{_mandir}/man1/tsget*
+%oreon_files perl
 %dir %{_sysconfdir}/pki/CA
 %dir %{_sysconfdir}/pki/CA/private
 %dir %{_sysconfdir}/pki/CA/certs
