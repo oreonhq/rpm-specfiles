@@ -125,6 +125,19 @@ install -D -p -m 0644 %{SOURCE6} $RPM_BUILD_ROOT%{_unitdir}/man-db-restart-cache
 
 %find_lang %{name}
 %find_lang %{name}-gnulib
+%oreon_autosplit \
+  nodevel \
+  skip:%{_bindir}/man \
+  skip:%{_bindir}/apropos \
+  skip:%{_bindir}/whatis \
+  skip:%{_mandir}/man1/man.1* \
+  skip:%{_mandir}/man1/apropos.1* \
+  skip:%{_mandir}/man1/whatis.1* \
+  config:%{_sysconfdir}/man_db.conf \
+  config:%{_sysconfdir}/sysconfig/man-db \
+  config:%{_tmpfilesdir}/man-db.conf \
+  config:%{_sysconfdir}/cron.daily/man-db.cron \
+  cron:%{_sysconfdir}/cron.daily/man-db.cron
 
 %pre
 # remove alternativized files if they are not symlinks
@@ -178,71 +191,21 @@ if [ -x /usr/bin/systemd-run -a -x /usr/bin/systemctl ]; then
     /usr/bin/systemd-run /usr/bin/systemctl start man-db-cache-update >/dev/null 2>&1 || :
 fi
 
-%files -f %{name}.lang -f %{name}-gnulib.lang
+%oreon_files
 %{!?_licensedir:%global license %%doc}
 %license COPYING
 %doc README.md man-db-manual.txt man-db-manual.ps ChangeLog NEWS.md
-%config(noreplace) %{_sysconfdir}/man_db.conf
-%config(noreplace) %{_sysconfdir}/sysconfig/man-db
-%config(noreplace) %{_tmpfilesdir}/man-db.conf
-%{_unitdir}/man-db-cache-update.service
-%{_unitdir}/man-db-restart-cache-update.service
-%{_sbindir}/accessdb
 %ghost %{_bindir}/man
 %ghost %{_bindir}/apropos
 %ghost %{_bindir}/whatis
-%{_bindir}/man.%{name}
-%{_bindir}/apropos.%{name}
-%{_bindir}/whatis.%{name}
-%{_bindir}/man-recode
-%{_bindir}/manpath
-%{_bindir}/lexgrog
-%{_bindir}/catman
-%{_bindir}/mandb
-%dir %{_libdir}/man-db
-%{_libdir}/man-db/*.so
-%dir %{_libexecdir}/man-db
-%{_libexecdir}/man-db/globbing
-%{_libexecdir}/man-db/manconv
-%{_libexecdir}/man-db/zsoelim
-%verify(not mtime) %dir %{cache}
-# documentation and translation
 %ghost %{_mandir}/man1/man.1*
 %ghost %{_mandir}/man1/apropos.1*
 %ghost %{_mandir}/man1/whatis.1*
-%{_mandir}/man1/man.%{name}.1*
-%{_mandir}/man1/apropos.%{name}.1*
-%{_mandir}/man1/whatis.%{name}.1*
-%{_mandir}/man1/man-recode.1*
-%{_mandir}/man1/lexgrog.1*
-%{_mandir}/man1/manconv.1*
-%{_mandir}/man1/manpath.1*
-%{_mandir}/man5/manpath.5*
-%{_mandir}/man8/accessdb.8*
-%{_mandir}/man8/catman.8*
-%{_mandir}/man8/mandb.8*
-%lang(da)       %{_datadir}/man/da/man*/*
-%lang(de)       %{_datadir}/man/de/man*/*
-%lang(es)       %{_datadir}/man/es/man*/*
-%lang(fr)       %{_datadir}/man/fr/man*/*
-%lang(id)       %{_datadir}/man/id/man*/*
-%lang(it)       %{_datadir}/man/it/man*/*
-%lang(ja)       %{_datadir}/man/ja/man*/*
-%lang(ko)	%{_datadir}/man/ko/man*/*
-%lang(nl)       %{_datadir}/man/nl/man*/*
-%lang(pl)       %{_datadir}/man/pl/man*/*
-%lang(pt)       %{_datadir}/man/pt/man*/*
-%lang(pt_BR)    %{_datadir}/man/pt_BR/man*/*
-%lang(ro)       %{_datadir}/man/ro/man*/*
-%lang(ru)       %{_datadir}/man/ru/man*/*
-%lang(sr)       %{_datadir}/man/sr/man*/*
-%lang(sv)       %{_datadir}/man/sv/man*/*
-%lang(tr)       %{_datadir}/man/tr/man*/*
-%lang(zh_CN)    %{_datadir}/man/zh_CN/man*/*
-%lang(uk)	%{_datadir}/man/uk/man*/*
+%dir %{_libdir}/man-db
+%dir %{_libexecdir}/man-db
+%verify(not mtime) %dir %{cache}
 
-%files cron
-%config(noreplace) %{_sysconfdir}/cron.daily/man-db.cron
+%oreon_files cron
 
 
 %changelog
