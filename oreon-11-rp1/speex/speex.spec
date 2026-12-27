@@ -55,27 +55,23 @@ sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 %install
 %make_install
 rm -f $RPM_BUILD_ROOT%{_docdir}/speex/manual.pdf
+%oreon_autosplit \
+  skip:%{_libdir}/libspeex.la \
+  opt:tools:%{_bindir}/speexenc \
+  opt:tools:%{_bindir}/speexdec \
+  opt:tools:%{_mandir}/man1/speexenc.1* \
+  opt:tools:%{_mandir}/man1/speexdec.1*
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS TODO ChangeLog README NEWS
-%{_libdir}/libspeex.so.1*
 
-%files devel
+%oreon_files devel
 %doc doc/manual.pdf
-%{_includedir}/speex
-%{_datadir}/aclocal/speex.m4
-%{_libdir}/pkgconfig/speex.pc
-%{_libdir}/libspeex.so
-%exclude %{_libdir}/libspeex.la
 
-%files tools
-%{_bindir}/speexenc
-%{_bindir}/speexdec
-%{_mandir}/man1/speexenc.1*
-%{_mandir}/man1/speexdec.1*
+%oreon_files tools
 
 %changelog
 %autochangelog
