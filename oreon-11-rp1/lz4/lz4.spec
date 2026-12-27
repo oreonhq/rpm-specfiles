@@ -66,31 +66,21 @@ contains static libraries for static linking of applications.
 
 %install
 %meson_install
+%oreon_autosplit \
+  opt:libs:%{_libdir}/liblz4.so.* \
+  opt:static:%{_libdir}/liblz4.a
 
-%files
+%oreon_files
 %license programs/COPYING
 %doc NEWS
-%{_bindir}/lz4
-%{_bindir}/lz4c
-%{_bindir}/lz4cat
-%{_bindir}/unlz4
-%{_mandir}/man1/lz4.1*
-%{_mandir}/man1/lz4c.1*
-%{_mandir}/man1/lz4cat.1*
-%{_mandir}/man1/unlz4.1*
 
-%files libs
+%oreon_files libs
 %doc lib/LICENSE
-%{_libdir}/liblz4.so.*
 
-%files devel
-%{_includedir}/lz4*.h
-%{_libdir}/liblz4.so
-%{_libdir}/pkgconfig/liblz4.pc
+%oreon_files devel
 
-%files static
+%oreon_files static
 %doc lib/LICENSE
-%{_libdir}/liblz4.a
 
 
 %changelog
