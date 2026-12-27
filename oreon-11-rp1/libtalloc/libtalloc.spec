@@ -90,26 +90,23 @@ doxygen doxy.config
 %make_install
 
 cp -a doc/man/man3 %{buildroot}%{_mandir}
+%oreon_autosplit \
+  opt:python3-talloc:%{_libdir}/libpytalloc-util.cpython*.so.* \
+  opt:python3-talloc:%{python3_sitearch}/talloc.cpython*.so \
+  opt:python3-talloc-devel:%{_includedir}/pytalloc.h \
+  opt:python3-talloc-devel:%{_libdir}/pkgconfig/pytalloc-util.cpython-*.pc \
+  opt:python3-talloc-devel:%{_libdir}/libpytalloc-util.cpython*.so \
+  opt:devel:%{_mandir}/man3/talloc*.3* \
+  opt:devel:%{_mandir}/man3/libtalloc*.3*
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libtalloc.so.*
 
-%files devel
-%{_includedir}/talloc.h
-%{_libdir}/libtalloc.so
-%{_libdir}/pkgconfig/talloc.pc
-%{_mandir}/man3/talloc*.3*
-%{_mandir}/man3/libtalloc*.3*
+%oreon_files devel
 
-%files -n python3-talloc
-%{_libdir}/libpytalloc-util.cpython*.so.*
-%{python3_sitearch}/talloc.cpython*.so
+%oreon_files -n python3-talloc
 
-%files -n python3-talloc-devel
-%{_includedir}/pytalloc.h
-%{_libdir}/pkgconfig/pytalloc-util.cpython-*.pc
-%{_libdir}/libpytalloc-util.cpython*.so
+%oreon_files -n python3-talloc-devel
 
 %ldconfig_scriptlets
 %ldconfig_scriptlets -n python3-talloc
