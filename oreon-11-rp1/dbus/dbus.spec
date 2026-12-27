@@ -292,7 +292,7 @@ install -pm 755 -t %{buildroot}%{_libexecdir}/dbus-1 dbus-run-installed-tests
 %oreon_autosplit \
   config-replace:%{_sysconfdir}/dbus-1/session.conf \
   config-replace:%{_sysconfdir}/dbus-1/system.conf \
-  attr(4750,root,dbus):%{_libexecdir}/dbus-1/dbus-daemon-launch-helper \
+  "attr(4750,root,dbus):%{_libexecdir}/dbus-1/dbus-daemon-launch-helper" \
   common:%{_sysconfdir}/dbus-1 \
   common:%{_datadir}/dbus-1 \
   common:%{_sysusersdir} \
