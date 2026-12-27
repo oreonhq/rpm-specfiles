@@ -97,31 +97,33 @@ sed -i 's|SPIRV/GlslangToSpv.h|glslang/SPIRV/GlslangToSpv.h|' libshaderc_util/sr
 
 %install
 %cmake_install
+%oreon_autosplit \
+  nodevel \
+  opt:libshaderc:%{_libdir}/libshaderc_shared.so.1* \
+  opt:libshaderc-devel:%{_includedir}/%{name} \
+  opt:libshaderc-devel:%{_libdir}/libshaderc_shared.so \
+  opt:libshaderc-devel:%{_libdir}/pkgconfig/shaderc.pc \
+  opt:libshaderc-static:%{_libdir}/libshaderc.a \
+  opt:libshaderc-static:%{_libdir}/libshaderc_combined.a \
+  opt:libshaderc-static:%{_libdir}/pkgconfig/shaderc_static.pc \
+  opt:libshaderc-static:%{_libdir}/pkgconfig/shaderc_combined.pc \
+  opt:glslc:/*
 
 %check
 %ctest
 
-%files -n glslc
+%oreon_files -n glslc
 %doc glslc/README.asciidoc
 %license LICENSE
-%{_bindir}/glslc
 
-%files -n libshaderc
+%oreon_files -n libshaderc
 %doc AUTHORS CHANGES CONTRIBUTORS README.md
 %license LICENSE
-%{_libdir}/libshaderc_shared.so.1*
 
-%files -n libshaderc-devel
-%{_includedir}/%{name}/
-%{_libdir}/libshaderc_shared.so
-%{_libdir}/pkgconfig/shaderc.pc
+%oreon_files -n libshaderc-devel
 
-%files -n libshaderc-static
+%oreon_files -n libshaderc-static
 %license LICENSE
-%{_libdir}/libshaderc.a
-%{_libdir}/libshaderc_combined.a
-%{_libdir}/pkgconfig/shaderc_static.pc
-%{_libdir}/pkgconfig/shaderc_combined.pc
 
 %changelog
 %autochangelog
