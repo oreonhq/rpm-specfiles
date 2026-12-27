@@ -164,29 +164,31 @@ chrpath -d %{buildroot}%{_libdir}/ucx/libucx_perftest_rocm.so.0.0.0
 chrpath -d %{buildroot}%{_libdir}/ucx/libucm_rocm.so.0.0.0
 chrpath -d %{buildroot}%{_libdir}/ucx/libuct_rocm.so.0.0.0
 %endif
+%oreon_autosplit \
+  devel:%{_datadir}/ucx/examples \
+  opt:cma:%{_libdir}/ucx/libuct_cma.so.* \
+  opt:gdrcopy:%{_libdir}/ucx/libuct_cuda_gdrcopy.so.* \
+  opt:cuda:%{_libdir}/ucx/lib*_cuda.so.* \
+  opt:ib-mlx5:%{_libdir}/ucx/libuct_ib_mlx5.so.* \
+  opt:ib-efa:%{_libdir}/ucx/libuct_ib_efa.so.* \
+  opt:ib:%{_libdir}/ucx/libuct_ib.so.* \
+  opt:knem:%{_libdir}/ucx/libuct_knem.so.* \
+  opt:rdmacm:%{_libdir}/ucx/libuct_rdmacm.so.* \
+  opt:rocmgdr:%{_libdir}/ucx/libuct_rocm_gdr.so.* \
+  opt:rocm:%{_libdir}/ucx/lib*_rocm.so.* \
+  opt:ugni:%{_libdir}/ucx/libuct_ugni.so.* \
+  opt:xpmem:%{_libdir}/ucx/libuct_xpmem.so.* \
+  opt:vfs:%{_libdir}/ucx/libucs_fuse.so.* \
+  opt:vfs:%{_bindir}/ucx_vfs \
+  opt:mad:%{_libdir}/ucx/libucx_perftest_mad.so.*
 
-%files
-%{_libdir}/lib*.so.*
-%{_bindir}/ucx_info
-%{_bindir}/ucx_perftest
-%{_bindir}/ucx_perftest_daemon
-%{_bindir}/ucx_read_profile
-%{_bindir}/io_demo
-%{_datadir}/ucx
+%oreon_files
 %dir %{_sysconfdir}/ucx
-%{_sysconfdir}/ucx/ucx.conf
-%exclude %{_datadir}/ucx/examples
 %doc README AUTHORS NEWS
 %{!?_licensedir:%global license %%doc}
 %license LICENSE
 
-%files devel
-%{_includedir}/uc*
-%{_libdir}/lib*.so
-%{_libdir}/pkgconfig/ucx*.pc
-%dir %{_libdir}/cmake/ucx
-%{_libdir}/cmake/ucx/*.cmake
-%{_datadir}/ucx/examples
+%oreon_files devel
 
 %if %{with cma}
 %package cma
@@ -198,9 +200,8 @@ Provides CMA (Linux cross-memory-attach) transport for UCX. It utilizes the
 system calls process_vm_readv/writev() for one-shot memory copy from another
 process.
 
-%files cma
+%oreon_files cma
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libuct_cma.so.*
 %endif
 
 %if %{with cuda}
@@ -213,11 +214,8 @@ Provide CUDA (NVIDIA GPU) support for UCX. Enables passing GPU memory pointers
 to UCX communication routines, and transports taking advantage of GPU-Direct
 technology for direct data transfer between GPU and RDMA devices.
 
-%files cuda
+%oreon_files cuda
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libucx_perftest_cuda.so.*
-%{_libdir}/ucx/libucm_cuda.so.*
-%{_libdir}/ucx/libuct_cuda.so.*
 %endif
 
 %if %{with gdrcopy}
@@ -229,9 +227,8 @@ Summary: UCX GDRCopy support
 Provide GDRCopy support for UCX. GDRCopy is a low-latency GPU memory copy
 library, built on top of the NVIDIA GPUDirect RDMA technology.
 
-%files gdrcopy
+%oreon_files gdrcopy
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libuct_cuda_gdrcopy.so.*
 %endif
 
 %if %{with ib}
@@ -245,9 +242,8 @@ InfiniBand, OmniPath, and any other transport supported by IB Verbs API.
 Typically these transports provide RDMA support, which enables a fast and
 hardware-offloaded data transfer.
 
-%files ib
+%oreon_files ib
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libuct_ib.so.*
 %endif
 
 %if %{with knem}
@@ -260,9 +256,8 @@ Provides KNEM (fast inter-process copy) transport for UCX. KNEM is a Linux
 kernel module that enables high-performance intra-node MPI communication
 for large messages.
 
-%files knem
+%oreon_files knem
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libuct_knem.so.*
 %endif
 
 %if %{with rdmacm}
@@ -275,9 +270,8 @@ Summary: UCX RDMA connection manager support
 Provides RDMA connection-manager support to UCX, which enables client/server
 based connection establishment for RDMA-capable transports.
 
-%files rdmacm
+%oreon_files rdmacm
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libuct_rdmacm.so.*
 %endif
 
 %if %{with rocm}
@@ -288,11 +282,8 @@ Summary: UCX ROCm GPU support
 %description rocm
 Provides Radeon Open Compute (ROCm) Runtime support for UCX.
 
-%files rocm
+%oreon_files rocm
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libucm_rocm.so.*
-%{_libdir}/ucx/libuct_rocm.so.*
-%{_libdir}/ucx/libucx_perftest_rocm.so.*
 
 %if %{with gdrcopy}
 %package rocmgdr
@@ -304,9 +295,8 @@ Provide GDRCopy support for UCX ROCM. GDRCopy is a low-latency GPU
 memory copy library, built on top of the NVIDIA GPUDirect RDMA
 technology.
 
-%files rocmgdr
+%oreon_files rocmgdr
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libuct_rocm_gdr.so.*
 %endif
 %endif
 
@@ -318,9 +308,8 @@ Summary: UCX Gemini/Aries transport support.
 %description ugni
 Provides Gemini/Aries transport for UCX.
 
-%files ugni
+%oreon_files ugni
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libuct_ugni.so.*
 %endif
 
 %if %{with xpmem}
@@ -332,9 +321,8 @@ Summary: UCX XPMEM transport support.
 Provides XPMEM transport for UCX. XPMEM is a Linux kernel module that enables a
 process to map the memory of another process into its virtual address space.
 
-%files xpmem
+%oreon_files xpmem
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libuct_xpmem.so.*
 %endif
 
 %if %{with vfs}
@@ -347,10 +335,8 @@ Provides a virtual filesystem over FUSE which allows real-time
 monitoring of UCX library internals, protocol objects, transports
 status, and more.
 
-%files vfs
+%oreon_files vfs
 %dir %{_libdir}/ucx
-%{_libdir}/ucx/libucs_fuse.so.*
-%{_bindir}/ucx_vfs
 %endif
 
 %if %{with mlx5}
@@ -363,8 +349,7 @@ Group: System Environment/Libraries
 Provides support for DevX, Direct Verbs and DC transports for Infiniband
 devices.
 
-%files ib-mlx5
-%{_libdir}/ucx/libuct_ib_mlx5.so.*
+%oreon_files ib-mlx5
 %endif
 
 %if %{with efa}
@@ -376,8 +361,7 @@ Group: System Environment/Libraries
 %description ib-efa
 Provides support for EFA device as an IBTA transport for UCX.
 
-%files ib-efa
-%{_libdir}/ucx/libuct_ib_efa.so.*
+%oreon_files ib-efa
 %endif
 
 %if %{with mad}
@@ -390,8 +374,7 @@ Group: System Environment/Libraries
 Provide Infiniband MAD support for UCX. Enables running perftest using
 Infiniband datagrams for out-of-band communications.
 
-%files mad
-%{_libdir}/ucx/libucx_perftest_mad.so.*
+%oreon_files mad
 %endif
 
 %changelog
