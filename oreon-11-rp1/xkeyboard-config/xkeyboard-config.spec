@@ -41,20 +41,14 @@ including keymaps, rules, and symbols for many keyboards and layouts.
 
 %install
 %meson_install
-%find_lang %{name} --with-man --all-name
+%oreon_autosplit nodevel
 
 %check
 %meson_test
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
 %doc README.md
-%{_datadir}/X11/xkb
-%{_datadir}/xkeyboard-config-2/
-%{_datadir}/pkgconfig/xkeyboard-config.pc
-%{_datadir}/pkgconfig/xkeyboard-config-2.pc
-%{_mandir}/man7/xkeyboard-config.7*
-%{_mandir}/man7/xkeyboard-config-2.7*
 
 %changelog
 %autochangelog
