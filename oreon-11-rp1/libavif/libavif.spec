@@ -100,25 +100,22 @@ tar --strip-components=1 -xvf %{S:1} -C ext/libargparse
 %cmake_install
 
 %if %{with check}
+%oreon_autosplit \
+  opt:tools:%{_bindir}/avifdec \
+  opt:tools:%{_bindir}/avifenc \
+  opt:tools:%{_bindir}/avifgainmaputil
+
 %check
 %ctest %["%_arch" == "s390x" ? "|| :" : ""]
 %endif
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libavif.so.16*
 
-%files devel
-%{_libdir}/libavif.so
-%{_includedir}/avif/
-%{_libdir}/cmake/libavif/
-%{_libdir}/pkgconfig/libavif.pc
+%oreon_files devel
 
-%files tools
+%oreon_files tools
 %doc CHANGELOG.md README.md
-%{_bindir}/avifdec
-%{_bindir}/avifenc
-%{_bindir}/avifgainmaputil
 
 %changelog
 %autochangelog
