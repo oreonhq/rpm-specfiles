@@ -79,22 +79,16 @@ INSTALL_INCDIR=%{_includedir} ./configure \
 %make_install
 make DESTDIR=%{buildroot} install-pkg-config
 make DESTDIR=%{buildroot} -C librhash install-so-link install-lib-headers
+%oreon_autosplit config:%{_sysconfdir}/rhashrc
 
 %check
 make test-shared
 
-%files
+%oreon_files
 %license COPYING
 %doc ChangeLog README.md
-%config(noreplace) %{_sysconfdir}/rhashrc
-%{_bindir}/*
-%{_libdir}/librhash.so.%{sover}{,.*}
-%{_mandir}/man1/*.1*
 
-%files devel
-%{_includedir}/*
-%{_libdir}/librhash.so
-%{_libdir}/pkgconfig/librhash.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
