@@ -21,6 +21,7 @@ BuildRequires:  cmake >= 3.14
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig(libsystemd) >= 238
 BuildRequires:  pkgconfig(gmock) >= 1.10.0
+BuildRequires:  oreon-rpm-macros
 
 %description
 High-level C++ D-Bus library for Linux designed to provide easy-to-use
@@ -93,53 +94,41 @@ mkdir -p %{buildroot}%{_datadir}/dbus-1/system.d/
 mv %{buildroot}%{_sysconfdir}/dbus-1/system.d/org.sdbuscpp.integrationtests.conf %{buildroot}%{_datadir}/dbus-1/system.d/
 rm -rf %{buildroot}%{_sysconfdir}
 rm %{buildroot}%{_docdir}/sdbus-c++/COPYING
+%oreon_autosplit \
+  skip:%{_docdir}/sdbus-c++/AUTHORS \
+  skip:%{_docdir}/sdbus-c++/ChangeLog \
+  skip:%{_docdir}/sdbus-c++/NEWS \
+  skip:%{_docdir}/sdbus-c++/README.md \
+  opt:devel-doc:%{_docdir}/sdbus-c++/* \
+  opt:tools:%{_bindir}/sdbus-c++-xml2cpp \
+  opt:tools:%{_libdir}/cmake/sdbus-c++-tools/*.cmake \
+  opt:tests:%{_datadir}/dbus-1/system.d/org.sdbuscpp.integrationtests.conf \
+  opt:tests:%{_libexecdir}/installed-tests/sdbus*
 
 
-%files
+%oreon_files
 %license COPYING
 %license COPYING-LGPL-Exception
-%dir %{_docdir}/sdbus-c++
-%doc %{_docdir}/sdbus-c++/AUTHORS
-%doc %{_docdir}/sdbus-c++/ChangeLog
-%doc %{_docdir}/sdbus-c++/NEWS
-%doc %{_docdir}/sdbus-c++/README.md
-%{_libdir}/libsdbus-c++.so.%{libso_major}{,.*}
 
 
-%files devel
+%oreon_files devel
 %license COPYING
 %license COPYING-LGPL-Exception
-%{_libdir}/pkgconfig/sdbus-c++.pc
-%{_libdir}/pkgconfig/sdbus-c++-tools.pc
-%{_libdir}/libsdbus-c++.so
-%{_includedir}/sdbus-c++/
-%dir %{_libdir}/cmake/sdbus-c++
-%{_libdir}/cmake/sdbus-c++/*.cmake
 
 
-%files devel-doc
+%oreon_files devel-doc
 %license COPYING
 %license COPYING-LGPL-Exception
-%doc %{_docdir}/sdbus-c++/*
-%exclude %{_docdir}/sdbus-c++/AUTHORS
-%exclude %{_docdir}/sdbus-c++/ChangeLog
-%exclude %{_docdir}/sdbus-c++/NEWS
-%exclude %{_docdir}/sdbus-c++/README.md
 
 
-%files tools
+%oreon_files tools
 %license COPYING
 %license COPYING-LGPL-Exception
-%{_bindir}/sdbus-c++-xml2cpp
-%dir %{_libdir}/cmake/sdbus-c++-tools
-%{_libdir}/cmake/sdbus-c++-tools/*.cmake
 
 
-%files tests
+%oreon_files tests
 %license COPYING
 %license COPYING-LGPL-Exception
-%{_datadir}/dbus-1/system.d/org.sdbuscpp.integrationtests.conf
-%{_libexecdir}/installed-tests/sdbus*
 
 
 
