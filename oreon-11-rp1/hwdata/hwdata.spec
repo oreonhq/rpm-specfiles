@@ -41,16 +41,13 @@ The %{name}-devel package contains files for developing applications that use
 
 %install
 %make_install libdir=%{_prefix}/lib
+%oreon_autosplit
 
-%files
+%oreon_files
 %license COPYING
 %doc LICENSE
-%dir %{_datadir}/%{name}
-%{_prefix}/lib/modprobe.d/dist-blacklist.conf
-%{_datadir}/%{name}/*
 
-%files devel
-%{_datadir}/pkgconfig/%{name}.pc
+%oreon_files devel
 
 
 %changelog
