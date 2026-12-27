@@ -86,82 +86,62 @@ intended to be run by users.
 
 %install
 %meson_install
+%oreon_autosplit \
+  opt:utils:%{_libexecdir}/libinput/libinput-analyze \
+  opt:utils:%{_libexecdir}/libinput/libinput-analyze-buttons \
+  opt:utils:%{_libexecdir}/libinput/libinput-analyze-per-slot-delta \
+  opt:utils:%{_libexecdir}/libinput/libinput-analyze-recording \
+  opt:utils:%{_libexecdir}/libinput/libinput-analyze-touch-down-state \
+  opt:utils:%{_libexecdir}/libinput/libinput-debug-tablet \
+  opt:utils:%{_libexecdir}/libinput/libinput-debug-tablet-pad \
+  opt:utils:%{_libexecdir}/libinput/libinput-list-kernel-devices \
+  opt:utils:%{_libexecdir}/libinput/libinput-measure \
+  opt:utils:%{_libexecdir}/libinput/libinput-measure-fuzz \
+  opt:utils:%{_libexecdir}/libinput/libinput-measure-touchpad-tap \
+  opt:utils:%{_libexecdir}/libinput/libinput-measure-touchpad-pressure \
+  opt:utils:%{_libexecdir}/libinput/libinput-measure-touchpad-size \
+  opt:utils:%{_libexecdir}/libinput/libinput-measure-touch-size \
+  opt:utils:%{_libexecdir}/libinput/libinput-quirks \
+  opt:utils:%{_libexecdir}/libinput/libinput-record \
+  opt:utils:%{_libexecdir}/libinput/libinput-replay \
+  opt:utils:%{_mandir}/man1/libinput-analyze.1* \
+  opt:utils:%{_mandir}/man1/libinput-analyze-buttons.1* \
+  opt:utils:%{_mandir}/man1/libinput-analyze-per-slot-delta.1* \
+  opt:utils:%{_mandir}/man1/libinput-analyze-recording.1* \
+  opt:utils:%{_mandir}/man1/libinput-analyze-touch-down-state.1* \
+  opt:utils:%{_mandir}/man1/libinput-debug-tablet.1* \
+  opt:utils:%{_mandir}/man1/libinput-debug-tablet-pad.1* \
+  opt:utils:%{_mandir}/man1/libinput-list-kernel-devices.1* \
+  opt:utils:%{_mandir}/man1/libinput-measure.1* \
+  opt:utils:%{_mandir}/man1/libinput-measure-fuzz.1* \
+  opt:utils:%{_mandir}/man1/libinput-measure-touchpad-tap.1* \
+  opt:utils:%{_mandir}/man1/libinput-measure-touch-size.1* \
+  opt:utils:%{_mandir}/man1/libinput-measure-touchpad-pressure.1* \
+  opt:utils:%{_mandir}/man1/libinput-measure-touchpad-size.1* \
+  opt:utils:%{_mandir}/man1/libinput-quirks.1* \
+  opt:utils:%{_mandir}/man1/libinput-quirks-list.1* \
+  opt:utils:%{_mandir}/man1/libinput-quirks-validate.1* \
+  opt:utils:%{_mandir}/man1/libinput-record.1* \
+  opt:utils:%{_mandir}/man1/libinput-replay.1* \
+  opt:test:%{_libexecdir}/libinput/libinput-test \
+  opt:test:%{_libexecdir}/libinput/libinput-test-suite \
+  opt:test:%{_libexecdir}/libinput/libinput-test-utils \
+  opt:test:%{_mandir}/man1/libinput-test.1* \
+  opt:test:%{_mandir}/man1/libinput-test-suite.1*
 
 %post
 %{?ldconfig}
 
 %ldconfig_postun
 
-%files
+%oreon_files
 %doc COPYING
-%{_libdir}/libinput.so.*
-%{udevdir}/libinput-device-group
-%{udevdir}/libinput-fuzz-to-zero
-%{udevdir}/libinput-fuzz-extract
-%{udevdir}/rules.d/80-libinput-device-groups.rules
-%{udevdir}/rules.d/90-libinput-fuzz-override.rules
-%{_bindir}/libinput
-%dir %{_libexecdir}/libinput/
-%{_libexecdir}/libinput/libinput-debug-events
-%{_libexecdir}/libinput/libinput-list-devices
-%{_mandir}/man1/libinput.1*
-%dir %{_datadir}/libinput
-%{_datadir}/libinput/*.quirks
-%dir %{_datadir}/zsh
-%dir %{_datadir}/zsh/site-functions
-%{_datadir}/zsh/site-functions/*
-%{_mandir}/man1/libinput-list-devices.1*
-%{_mandir}/man1/libinput-debug-events.1*
 
-%files devel
-%{_includedir}/libinput.h
-%{_libdir}/libinput.so
-%{_libdir}/pkgconfig/libinput.pc
+%oreon_files devel
 
-%files utils
-%{_libexecdir}/libinput/libinput-analyze
-%{_libexecdir}/libinput/libinput-analyze-buttons
-%{_libexecdir}/libinput/libinput-analyze-per-slot-delta
-%{_libexecdir}/libinput/libinput-analyze-recording
-%{_libexecdir}/libinput/libinput-analyze-touch-down-state
-%{_libexecdir}/libinput/libinput-debug-tablet
-%{_libexecdir}/libinput/libinput-debug-tablet-pad
-%{_libexecdir}/libinput/libinput-list-kernel-devices
-%{_libexecdir}/libinput/libinput-measure
-%{_libexecdir}/libinput/libinput-measure-fuzz
-%{_libexecdir}/libinput/libinput-measure-touchpad-tap
-%{_libexecdir}/libinput/libinput-measure-touchpad-pressure
-%{_libexecdir}/libinput/libinput-measure-touchpad-size
-%{_libexecdir}/libinput/libinput-measure-touch-size
-%{_libexecdir}/libinput/libinput-quirks
-%{_libexecdir}/libinput/libinput-record
-%{_libexecdir}/libinput/libinput-replay
-%{_mandir}/man1/libinput-analyze.1*
-%{_mandir}/man1/libinput-analyze-buttons.1*
-%{_mandir}/man1/libinput-analyze-per-slot-delta.1*
-%{_mandir}/man1/libinput-analyze-recording.1*
-%{_mandir}/man1/libinput-analyze-touch-down-state.1*
-%{_mandir}/man1/libinput-debug-tablet.1*
-%{_mandir}/man1/libinput-debug-tablet-pad.1*
-%{_mandir}/man1/libinput-list-kernel-devices.1*
-%{_mandir}/man1/libinput-measure.1*
-%{_mandir}/man1/libinput-measure-fuzz.1*
-%{_mandir}/man1/libinput-measure-touchpad-tap.1*
-%{_mandir}/man1/libinput-measure-touch-size.1*
-%{_mandir}/man1/libinput-measure-touchpad-pressure.1*
-%{_mandir}/man1/libinput-measure-touchpad-size.1*
-%{_mandir}/man1/libinput-quirks.1*
-%{_mandir}/man1/libinput-quirks-list.1*
-%{_mandir}/man1/libinput-quirks-validate.1*
-%{_mandir}/man1/libinput-record.1*
-%{_mandir}/man1/libinput-replay.1*
+%oreon_files utils
 
-%files test
-%{_libexecdir}/libinput/libinput-test
-%{_libexecdir}/libinput/libinput-test-suite
-%{_libexecdir}/libinput/libinput-test-utils
-%{_mandir}/man1/libinput-test.1*
-%{_mandir}/man1/libinput-test-suite.1*
+%oreon_files test
 
 %changelog
 %autochangelog
