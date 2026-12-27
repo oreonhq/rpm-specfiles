@@ -219,7 +219,7 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gst-play-1.0
 
 %oreon_files
 %license COPYING
-%doc AUTHORS README.md REQUIREMENTS
+%doc README.md README.static-linking RELEASE
 
 %oreon_files tools
 
