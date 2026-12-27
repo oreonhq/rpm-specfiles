@@ -66,40 +66,36 @@ sed -i -e 's! -shared ! -Wl,--as-needed\0!g' libtool
 %make_install
 find %{buildroot} -name '*.la' -delete
 rm -f %{buildroot}%{_libdir}/libfyaml.a
+%oreon_autosplit \
+  opt:fyaml-utils:%{_bindir}/fy-compose \
+  opt:fyaml-utils:%{_bindir}/fy-dump \
+  opt:fyaml-utils:%{_bindir}/fy-filter \
+  opt:fyaml-utils:%{_bindir}/fy-join \
+  opt:fyaml-utils:%{_bindir}/fy-testsuite \
+  opt:fyaml-utils:%{_bindir}/fy-tool \
+  opt:fyaml-utils:%{_bindir}/fy-ypath \
+  opt:fyaml-utils:%{_mandir}/man1/fy-compose.1* \
+  opt:fyaml-utils:%{_mandir}/man1/fy-dump.1* \
+  opt:fyaml-utils:%{_mandir}/man1/fy-filter.1* \
+  opt:fyaml-utils:%{_mandir}/man1/fy-join.1* \
+  opt:fyaml-utils:%{_mandir}/man1/fy-testsuite.1* \
+  opt:fyaml-utils:%{_mandir}/man1/fy-tool.1* \
+  opt:fyaml-utils:%{_mandir}/man1/fy-ypath.1* \
+  opt:devel:%{_mandir}/man3/libfyaml*.3*
 
 %check
 make check
 
-%files
+%oreon_files
 %license LICENSE
 %license LICENSE-GPL-2.0
 %license LICENSE-BSD-2-Clause
 %doc README.md
 %doc AUTHORS
-%{_libdir}/libfyaml.so.2*
 
-%files -n fyaml-utils
-%{_bindir}/fy-compose
-%{_bindir}/fy-dump
-%{_bindir}/fy-filter
-%{_bindir}/fy-join
-%{_bindir}/fy-testsuite
-%{_bindir}/fy-tool
-%{_bindir}/fy-ypath
-%{_mandir}/man1/fy-compose.1*
-%{_mandir}/man1/fy-dump.1*
-%{_mandir}/man1/fy-filter.1*
-%{_mandir}/man1/fy-join.1*
-%{_mandir}/man1/fy-testsuite.1*
-%{_mandir}/man1/fy-tool.1*
-%{_mandir}/man1/fy-ypath.1*
+%oreon_files -n fyaml-utils
 
-%files devel
-%{_includedir}/libfyaml.h
-%{_includedir}/libfyaml/
-%{_libdir}/libfyaml.so
-%{_libdir}/pkgconfig/libfyaml.pc
-%{_mandir}/man3/libfyaml*.3*
+%oreon_files devel
 
 %changelog
 %autochangelog
