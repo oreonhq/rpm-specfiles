@@ -52,21 +52,18 @@ autoreconf -fi
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit
 
 %check
 %make_build check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc README NEWS
-%{_libdir}/libepubgen-0.1.so.1*
 
-%files devel
-%{_includedir}/libepubgen-0.1/
-%{_libdir}/libepubgen-0.1.so
-%{_libdir}/pkgconfig/libepubgen-0.1.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
