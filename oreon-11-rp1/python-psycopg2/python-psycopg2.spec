@@ -109,18 +109,21 @@ cmd="import tests; tests.unittest.main(defaultTest='tests.test_suite')"
 
 cp -r tests/ %{buildroot}%{python3_sitearch}/%{srcname}/tests/
 %py3_shebang_fix %{buildroot}%{python3_sitearch}/%{srcname}/tests/
+%oreon_autosplit \
+  nodevel \
+  python3-%{srcname}-tests:%{python3_sitearch}/psycopg2/tests
 
 %files -n python3-psycopg2 -f %{pyproject_files}
 %doc AUTHORS NEWS README.rst
 
-%files -n python3-%{srcname}-tests
+%oreon_files -n python3-%{srcname}-tests
 %license LICENSE
 %doc README.rst
-%{python3_sitearch}/psycopg2/tests
 
 %files doc
 %license LICENSE
 %doc doc/src/_build/html
+
 
 %changelog
 %autochangelog
