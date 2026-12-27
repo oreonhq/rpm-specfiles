@@ -107,6 +107,14 @@ export CPPFLAGS=-DZSTD_DISABLE_ASM
 %if %{with pzstd}
 install -D -m644 programs/%{name}.1 %{buildroot}%{_mandir}/man1/p%{name}.1
 %endif
+%oreon_autosplit \
+  nodevel \
+  lib%{name}:%{_libdir}/libzstd.so.* \
+  lib%{name}-static:%{_libdir}/libzstd.a \
+  lib%{name}-devel:%{_includedir} \
+  lib%{name}-devel:%{_libdir}/pkgconfig \
+  lib%{name}-devel:%{_libdir}/cmake \
+  lib%{name}-devel:%{_libdir}/libzstd.so
 
 %check
 %if %{with execstack}
@@ -123,40 +131,16 @@ export CXXFLAGS="$RPM_OPT_FLAGS"
 make PZSTD_CXX_STD=-std=c++17 -C contrib/pzstd tests check
 %endif
 
-%files
+%oreon_files
 %doc CHANGELOG README.md
-%{_bindir}/%{name}
-%if %{with pzstd}
-%{_bindir}/p%{name}
-%{_mandir}/man1/p%{name}.1*
-%endif
-%{_bindir}/%{name}mt
-%{_bindir}/un%{name}
-%{_bindir}/%{name}cat
-%{_bindir}/%{name}grep
-%{_bindir}/%{name}less
-%{_mandir}/man1/%{name}.1*
-%{_mandir}/man1/un%{name}.1*
-%{_mandir}/man1/%{name}cat.1*
-%{_mandir}/man1/%{name}grep.1*
-%{_mandir}/man1/%{name}less.1*
-%{_pkgdocdir}/zstd_manual.html
 %license COPYING LICENSE
 
-%files -n lib%{name}
-%{_libdir}/libzstd.so.*
+%oreon_files -n lib%{name}
 %license COPYING LICENSE
 
-%files -n lib%{name}-devel
-%{_includedir}/zdict.h
-%{_includedir}/zstd.h
-%{_includedir}/zstd_errors.h
-%{_libdir}/pkgconfig/libzstd.pc
-%{_libdir}/libzstd.so
-%{_libdir}/cmake/zstd/
+%oreon_files -n lib%{name}-devel
 
-%files -n lib%{name}-static
-%{_libdir}/libzstd.a
+%oreon_files -n lib%{name}-static
 
 %ldconfig_scriptlets -n lib%{name}
 
