@@ -111,48 +111,38 @@ BuildArch:     noarch
 
 %mingw_debug_install_post
 %endif
+%oreon_autosplit \
+  nodevel \
+  opt:mingw32-%{name}:%{mingw32_bindir}/*.exe \
+  opt:mingw32-lib%{name}:%{mingw32_prefix} \
+  opt:mingw64-%{name}:%{mingw64_bindir}/*.exe \
+  opt:mingw64-lib%{name}:%{mingw64_prefix} \
+  lib%{name}:%{_libdir}/lib%{name}.so.* \
+  lib%{name}-devel:%{_includedir} \
+  lib%{name}-devel:%{_libdir}/cmake \
+  lib%{name}-devel:%{_libdir}/pkgconfig \
+  lib%{name}-devel:%{_libdir}/lib%{name}.so
 
-%files
+%oreon_files
 %doc README.md
-%{_bindir}/ojph_compress
-%{_bindir}/ojph_expand
 
-%files -n lib%{name}
+%oreon_files -n lib%{name}
 %license LICENSE
-%{_libdir}/lib%{name}.so.0.32
-%{_libdir}/lib%{name}.so.%{version}
 
-%files -n lib%{name}-devel
-%{_includedir}/%{name}
-%{_libdir}/cmake/%{name}
-%{_libdir}/lib%{name}.so
-%{_libdir}/pkgconfig/%{name}.pc
+%oreon_files -n lib%{name}-devel
 
 %if %{with mingw}
-%files -n mingw32-lib%{name}
+%oreon_files -n mingw32-lib%{name}
 %license LICENSE
-%{mingw32_bindir}/lib%{name}-0.32.dll
-%{mingw32_libdir}/lib%{name}.dll.a
-%{mingw32_libdir}/cmake/%{name}
-%{mingw32_libdir}/pkgconfig/%{name}.pc
-%{mingw32_includedir}/%{name}/
 
-%files -n mingw32-%{name}
-%{mingw32_bindir}/ojph_compress.exe
-%{mingw32_bindir}/ojph_expand.exe
+%oreon_files -n mingw32-%{name}
 
-%files -n mingw64-lib%{name}
+%oreon_files -n mingw64-lib%{name}
 %license LICENSE
-%{mingw64_bindir}/lib%{name}-0.32.dll
-%{mingw64_libdir}/lib%{name}.dll.a
-%{mingw64_libdir}/cmake/%{name}
-%{mingw64_libdir}/pkgconfig/%{name}.pc
-%{mingw64_includedir}/%{name}/
 
-%files -n mingw64-%{name}
-%{mingw64_bindir}/ojph_compress.exe
-%{mingw64_bindir}/ojph_expand.exe
+%oreon_files -n mingw64-%{name}
 %endif
+
 
 %changelog
 %autochangelog
