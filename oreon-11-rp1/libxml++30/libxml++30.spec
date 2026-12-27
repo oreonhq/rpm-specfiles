@@ -59,23 +59,18 @@ This package contains the full API documentation for %{name}.
 
 %install
 %meson_install
+%oreon_autosplit \
+  opt:doc:%{_datadir}/devhelp/books/libxml++-%{api_ver} \
+  opt:doc:%{_docdir}/libxml++-%{api_ver} \
+  opt:devel:%{_libdir}/libxml++-%{api_ver}
 
-%files
+%oreon_files
 %license COPYING
 %doc NEWS README.md
-%{_libdir}/libxml++-%{api_ver}.so.1*
 
-%files devel
-%{_includedir}/libxml++-%{api_ver}/
-%{_libdir}/libxml++-%{api_ver}.so
-%{_libdir}/libxml++-%{api_ver}/
-%{_libdir}/pkgconfig/libxml++-%{api_ver}.pc
+%oreon_files devel
 
-%files doc
-%dir %{_datadir}/devhelp
-%dir %{_datadir}/devhelp/books
-%{_datadir}/devhelp/books/libxml++-%{api_ver}
-%{_docdir}/libxml++-%{api_ver}
+%oreon_files doc
 
 %changelog
 %autochangelog
