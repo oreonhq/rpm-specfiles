@@ -57,23 +57,18 @@ The openapv-libs package contains the shared library files
 %install
 %cmake_install
 rm -v %{buildroot}%{_libdir}/liboapv.a
+%oreon_autosplit opt:libs:%{_libdir}/liboapv.so.%{abi}{,.*}
 
 %check
 %ctest
 
-%files
-%{_bindir}/oapv_app_dec
-%{_bindir}/oapv_app_enc
+%oreon_files
 
-%files devel
-%{_libdir}/liboapv.so
-%{_libdir}/pkgconfig/oapv.pc
-%{_includedir}/oapv/
+%oreon_files devel
 
-%files libs
+%oreon_files libs
 %license LICENSE
 %doc README.md
-%{_libdir}/liboapv.so.%{abi}{,.*}
 
 %changelog
 %autochangelog
