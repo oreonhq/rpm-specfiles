@@ -223,18 +223,18 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.a
   config:%{_sysconfdir}/login.defs \
   config:%{_sysconfdir}/default/useradd \
   config:%{_sysconfdir}/pam.d/* \
-  attr(0644,root,root):%{_sysconfdir}/login.defs \
-  attr(0644,root,root):%{_sysconfdir}/default/useradd \
-  attr(4755,root,root):%{_bindir}/chage \
-  attr(4755,root,root):%{_bindir}/gpasswd \
-  attr(4755,root,root):%{_bindir}/newgrp \
-  attr(4755,root,root):%{_bindir}/passwd \
-  attr(0755,root,root):%{_bindir}/newgidmap \
-  attr(0755,root,root):%{_bindir}/newuidmap \
-  caps(cap_setgid=ep):%{_bindir}/newgidmap \
-  caps(cap_setuid=ep):%{_bindir}/newuidmap \
-  attr(0755,root,root):%{_sbindir}/user* \
-  attr(0755,root,root):%{_sbindir}/group* \
+  "attr(0644,root,root):%{_sysconfdir}/login.defs" \
+  "attr(0644,root,root):%{_sysconfdir}/default/useradd" \
+  "attr(4755,root,root):%{_bindir}/chage" \
+  "attr(4755,root,root):%{_bindir}/gpasswd" \
+  "attr(4755,root,root):%{_bindir}/newgrp" \
+  "attr(4755,root,root):%{_bindir}/passwd" \
+  "attr(0755,root,root):%{_bindir}/newgidmap" \
+  "attr(0755,root,root):%{_bindir}/newuidmap" \
+  "caps(cap_setgid=ep):%{_bindir}/newgidmap" \
+  "caps(cap_setuid=ep):%{_bindir}/newuidmap" \
+  "attr(0755,root,root):%{_sbindir}/user*" \
+  "attr(0755,root,root):%{_sbindir}/group*" \
   subid:%{_libdir}/libsubid.so.* \
   subid:%{_bindir}/getsubids \
   subid:%{_mandir}/man1/getsubids.* \
