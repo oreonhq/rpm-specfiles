@@ -24,6 +24,7 @@ BuildRequires: flex
 BuildRequires: gcc
 BuildRequires: git
 BuildRequires: glibc-kernheaders >= 2.2.0
+BuildRequires:  oreon-rpm-macros
 #rdma-core-devel not available on arm
 %ifnarch %{arm}
 BuildRequires: rdma-core-devel
@@ -87,24 +88,19 @@ export CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing"
 %install
 %make_install
 rm -f $RPM_BUILD_ROOT%{_libdir}/libpcap.a
+%oreon_autosplit \
+  opt:devel:%{_bindir}/pcap-config \
+  opt:devel:%{_mandir}/man1/pcap-config.1* \
+  opt:devel:%{_mandir}/man3/pcap*.3* \
+  opt:devel:%{_mandir}/man5/pcap*.5*
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md CHANGES CREDITS
-%{_libdir}/libpcap.so.*
-%{_mandir}/man7/pcap*.7*
 
-%files devel
-%{_bindir}/pcap-config
-%{_includedir}/pcap*.h
-%{_includedir}/pcap
-%{_libdir}/libpcap.so
-%{_libdir}/pkgconfig/libpcap.pc
-%{_mandir}/man1/pcap-config.1*
-%{_mandir}/man3/pcap*.3*
-%{_mandir}/man5/pcap*.5*
+%oreon_files devel
 
 
 %changelog
