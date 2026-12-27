@@ -46,16 +46,14 @@ rm -f %{buildroot}%{_infodir}/dir
 help2man --no-info --name 'run a command and summarize its system resource usage' -o time.1 %{buildroot}%{_bindir}/time
 mkdir -p %{buildroot}%{_mandir}/man1
 install -p -m 644 time.1 %{buildroot}%{_mandir}/man1/time.1
+%oreon_autosplit nodevel
 
 %check
 %make_build check
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS ChangeLog NEWS README
-%{_bindir}/time
-%{_infodir}/time.info*
-%{_mandir}/man1/time.1*
 
 %changelog
 %autochangelog
