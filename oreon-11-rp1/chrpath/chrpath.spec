@@ -39,15 +39,14 @@ autoreconf -fi
 %install
 %make_install
 rm -fr %{buildroot}%{_prefix}/doc
+%oreon_autosplit nodevel
 
 %check
 make check
 
-%files
+%oreon_files
 %doc AUTHORS README NEWS ChangeLog*
 %license COPYING
-%{_bindir}/chrpath
-%{_mandir}/man1/chrpath.1*
 
 %changelog
 %autochangelog
