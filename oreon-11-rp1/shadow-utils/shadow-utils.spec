@@ -242,7 +242,7 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.a
   subid-devel:%{_libdir}/libsubid.so
 
 %oreon_files
-%doc NEWS doc/HOWTO README
+%doc NEWS doc/HOWTO README.md
 %license gpl-2.0.txt shadow-bsd.txt
 
 %oreon_files subid
