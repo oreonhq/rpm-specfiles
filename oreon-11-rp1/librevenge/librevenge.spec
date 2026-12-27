@@ -52,27 +52,18 @@ autoreconf -fi
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit
 
 %check
 %make_build check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING.MPL COPYING.LGPL
 %doc README NEWS
-%{_libdir}/librevenge-0.0.so.0*
-%{_libdir}/librevenge-stream-0.0.so.0*
-%{_libdir}/librevenge-generators-0.0.so.0*
 
-%files devel
-%{_includedir}/librevenge-0.0/
-%{_libdir}/librevenge-0.0.so
-%{_libdir}/librevenge-stream-0.0.so
-%{_libdir}/librevenge-generators-0.0.so
-%{_libdir}/pkgconfig/librevenge-0.0.pc
-%{_libdir}/pkgconfig/librevenge-stream-0.0.pc
-%{_libdir}/pkgconfig/librevenge-generators-0.0.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
