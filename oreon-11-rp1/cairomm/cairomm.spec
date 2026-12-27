@@ -124,26 +124,22 @@ install -t %{buildroot}%{_docdir}/cairomm-%{apiver} -m 0644 -p \
 cp -rp examples %{buildroot}%{_docdir}/cairomm-%{apiver}/
 
 %{doxygen_unbundle_buildroot}
+%oreon_autosplit \
+  opt:doc:%{_docdir}/cairomm-%{apiver} \
+  opt:doc:%{_datadir}/devhelp \
+  opt:devel:%{_libdir}/cairomm-%{apiver}
 
 %check
 fc-cache -f
 %meson_test
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libcairomm-%{apiver}.so.%{so_version}{,.*}
 
-%files devel
-%{_includedir}/cairomm-%{apiver}/
-%{_libdir}/libcairomm-%{apiver}.so
-%{_libdir}/pkgconfig/cairomm-%{apiver}.pc
-%{_libdir}/pkgconfig/cairomm-*-%{apiver}.pc
-%{_libdir}/cairomm-%{apiver}/
+%oreon_files devel
 
-%files doc
+%oreon_files doc
 %license COPYING
-%doc %{_docdir}/cairomm-%{apiver}/
-%doc %{_datadir}/devhelp/
 
 %changelog
 %autochangelog
