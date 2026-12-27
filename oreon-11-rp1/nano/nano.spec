@@ -104,7 +104,6 @@ install -m 0644 ./nanorc %{buildroot}%{_sysconfdir}/nanorc
 mv %{buildroot}%{_datadir}/nano/extra/* %{buildroot}%{_datadir}/nano
 rm -rf %{buildroot}%{_datadir}/nano/extra
 
-%find_lang %{name}
 
 %if %{with default_editor}
 # install nano-default-editor snippets
@@ -112,29 +111,24 @@ install -Dpm 0644 %{SOURCE11} %{buildroot}%{_sysconfdir}/profile.d/%{basename:%{
 install -Dpm 0644 %{SOURCE12} %{buildroot}%{_sysconfdir}/profile.d/%{basename:%{S:12}}
 install -Dpm 0644 %{SOURCE13} %{buildroot}%{_datadir}/fish/vendor_conf.d/%{basename:%{S:13}}
 %endif
+%oreon_autosplit \
+  nodevel \
+  config:%{_sysconfdir}/nanorc \
+  config:%{_sysconfdir}/profile.d/nano-default-editor.* \
+  opt:default-editor:%{_sysconfdir}/profile.d/nano-default-editor.* \
+  opt:default-editor:%{_datadir}/fish/vendor_conf.d/nano-default-editor.fish
 
-%files -f build/%{name}.lang
+%oreon_files
 %license COPYING
 %doc AUTHORS ChangeLog NEWS README THANKS TODO
 %doc build/doc/sample.nanorc
 %doc doc/{faq,nano}.html
-%{_bindir}/{,r}nano
-%config(noreplace) %{_sysconfdir}/nanorc
-%{_mandir}/man1/{,r}nano.1*
-%{_mandir}/man5/nanorc.5*
-%{_infodir}/nano.info*
-%{_datadir}/nano
 
 %if %{with default_editor}
-%files default-editor
-%dir %{_sysconfdir}/profile.d
-%config(noreplace) %{_sysconfdir}/profile.d/nano-default-editor.*
-%dir %{_datadir}/fish/vendor_conf.d
-%{_datadir}/fish/vendor_conf.d/nano-default-editor.fish
+%oreon_files default-editor
 
 %files -n default-editor
 %endif
-
 
 
 %changelog
