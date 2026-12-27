@@ -123,6 +123,12 @@ mkdir -p $RPM_BUILD_ROOT%{_libdir}/pcsc/drivers
 mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/run/pcscd
 
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
+%oreon_autosplit \
+  libs:%{_libdir}/libpcsclite*.so.* \
+  libs:%{_sysusersdir} \
+  devel:%{_bindir}/pcsc-spy \
+  devel:%{_libdir}/libpcscspy.so* \
+  devel:%{_mandir}/man1/pcsc-spy.*
 
 %post
 %systemd_post pcscd.socket pcscd.service
@@ -140,45 +146,23 @@ fi
 
 %ldconfig_scriptlets libs
 
-%files
+%oreon_files
 %doc AUTHORS ChangeLog HELP README SECURITY
 %doc doc/README.polkit
 %doc src/spy/setup_spy.sh
 %dir %{_sysconfdir}/reader.conf.d/
-%{_unitdir}/pcscd.service
-%{_unitdir}/pcscd.socket
-%{_sbindir}/pcscd
 %dir %{_libdir}/pcsc/
 %dir %{_libdir}/pcsc/drivers/
-%{_mandir}/man5/reader.conf.5*
-%{_mandir}/man8/pcscd.8*
 %ghost %dir %{_localstatedir}/run/pcscd/
-%if %{with_polkit}
-%dir %{_datadir}/polkit-1/
-%dir %{_datadir}/polkit-1/actions/
-%{_datadir}/polkit-1/actions/org.debian.pcsc-lite.policy
-%endif
-%{_metainfodir}/fr.apdu.pcsclite.metainfo.xml
-%{_sysconfdir}/default/pcscd
 
-%files libs
+%oreon_files libs
 %license COPYING
-%{_libdir}/libpcsclite.so.*
-%{_libdir}/libpcsclite_real.so.*
-%{_sysusersdir}/pcscd-sysusers.conf
 
-%files devel
-%{_bindir}/pcsc-spy
-%{_includedir}/PCSC/
-%{_libdir}/libpcsclite.so
-%{_libdir}/libpcsclite_real.so
-%{_libdir}/libpcscspy.so*
-%dir %{_libdir}/pkgconfig/
-%{_libdir}/pkgconfig/libpcsclite.pc
-%{_mandir}/man1/pcsc-spy.1*
+%oreon_files devel
 
 %files doc
 %doc %{_vpath_builddir}/doc/api/ doc/example/pcsc_demo.c
+
 
 %changelog
 %autochangelog
