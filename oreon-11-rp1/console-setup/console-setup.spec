@@ -81,23 +81,22 @@ install -p Fonts/bdf2psf $RPM_BUILD_ROOT%{_bindir}
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/bdf2psf
 cp -a Fonts/fontsets Fonts/*.equivalents Fonts/*.set \
 	$RPM_BUILD_ROOT%{_datadir}/bdf2psf/
+%oreon_autosplit \
+  config:%{_sysconfdir}/default/console-setup \
+  config:%{_sysconfdir}/default/keyboard \
+  nodevel \
+  opt:ckbcomp:%{_bindir}/ckbcomp \
+  opt:ckbcomp:%{_datadir}/consoletrans \
+  opt:bdf2psf:%{_bindir}/bdf2psf \
+  opt:bdf2psf:%{_mandir}/man1/bdf2psf.1* \
+  opt:bdf2psf:%{_datadir}/bdf2psf
 
-%files
+%oreon_files
 %doc README COPYRIGHT CHANGES copyright.fonts copyright.xkb Fonts/copyright
-%{_bindir}/setupcon
-%config(noreplace) %{_sysconfdir}/default/console-setup
-%config(noreplace) %{_sysconfdir}/default/keyboard
-%{_datadir}/consolefonts
-%{_mandir}/*/*
 
-%files -n ckbcomp
-%{_bindir}/ckbcomp
-%{_datadir}/consoletrans
+%oreon_files -n ckbcomp
 
-%files -n bdf2psf
-%{_bindir}/bdf2psf
-%{_mandir}/man1/bdf2psf.1*
-%{_datadir}/bdf2psf
+%oreon_files -n bdf2psf
 %license GPL-2
 
 %changelog
