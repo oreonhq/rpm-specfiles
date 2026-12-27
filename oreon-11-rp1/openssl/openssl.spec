@@ -388,8 +388,8 @@ ln -s /etc/crypto-policies/back-ends/openssl_fips.config $RPM_BUILD_ROOT%{_sysco
   skip:%{_sysconfdir}/pki/tls/fips_local.cnf \
   config:%{_sysconfdir}/pki/tls/openssl.cnf \
   config:%{_sysconfdir}/pki/tls/ct_log_list.cnf \
-  attr(0755,root,root):%{_libdir}/libcrypto.so.%{version} \
-  attr(0755,root,root):%{_libdir}/libssl.so.%{version} \
+  "attr(0755,root,root):%{_libdir}/libcrypto.so.%{version}" \
+  "attr(0755,root,root):%{_libdir}/libssl.so.%{version}" \
   perl:%{_bindir}/*.pl \
   perl:%{_bindir}/tsget \
   perl:%{_mandir}/man1/*.pl* \
