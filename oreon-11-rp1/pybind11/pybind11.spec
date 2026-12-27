@@ -86,19 +86,19 @@ This package contains the Python 3 files.
 %cmake_install
 %pyproject_install
 %pyproject_save_files -l pybind11
+%oreon_autosplit \
+  skip:%{python3_sitelib} \
+  devel:%{_bindir}/pybind11-config
 
 %check
 %cmake_build --target check
 
-%files devel
+%oreon_files devel
 %license LICENSE
 %doc README.rst
-%{_includedir}/pybind11/
-%{_datadir}/cmake/pybind11/
-%{_bindir}/pybind11-config
-%{_datadir}/pkgconfig/%{name}.pc
 
 %files -n python3-%{name} -f %{pyproject_files}
+
 
 %changelog
 %autochangelog
