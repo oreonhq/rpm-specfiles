@@ -75,6 +75,9 @@ done
 
 rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 rm -f $RPM_BUILD_ROOT%{_libdir}/lib*.la
+%oreon_autosplit \
+  opt:devel:%{_bindir}/ksba-config \
+  opt:devel:%{_infodir}/ksba.info*
 
 
 %check
@@ -83,18 +86,11 @@ make check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING COPYING.GPLv2 COPYING.GPLv3 COPYING.LGPLv3
 %doc AUTHORS ChangeLog NEWS README* THANKS TODO
-%{_libdir}/libksba.so.8*
 
-%files devel
-%{_bindir}/ksba-config
-%{_libdir}/libksba.so
-%{_includedir}/ksba.h
-%{_datadir}/aclocal/ksba.m4
-%{_libdir}/pkgconfig/ksba.pc
-%{_infodir}/ksba.info*
+%oreon_files devel
 
 
 
