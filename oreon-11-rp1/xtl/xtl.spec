@@ -61,16 +61,14 @@ popd
 
 %install
 %cmake_install
+%oreon_autosplit devel:/*
 
 %check
 %cmake_build --target xtest
 
-%files devel
+%oreon_files devel
 %doc README.md
 %license LICENSE
-%{_includedir}/xtl/
-%{_datadir}/cmake/xtl/
-%{_datadir}/pkgconfig/xtl.pc
 
 %files doc
 %doc docs/build/html
