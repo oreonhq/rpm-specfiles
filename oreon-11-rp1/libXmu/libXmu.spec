@@ -55,9 +55,9 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 
 rm -rf $RPM_BUILD_ROOT%{_docdir}
 
+%oreon_autosplit
 %ldconfig_post
 %ldconfig_postun
-%oreon_autosplit
 
 %oreon_files
 %doc COPYING README.md ChangeLog
