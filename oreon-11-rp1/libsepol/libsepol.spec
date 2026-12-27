@@ -91,33 +91,25 @@ mkdir -p ${RPM_BUILD_ROOT}%{_mandir}/man8
 %make_install LIBDIR="%{_libdir}" SHLIBDIR="%{_libdir}"
 rm -rf ${RPM_BUILD_ROOT}%{_mandir}/man8/gen*
 rm -rf ${RPM_BUILD_ROOT}%{_mandir}/ru/man8
+%oreon_autosplit \
+  opt:static:%{_libdir}/libsepol.a \
+  opt:utils:%{_bindir}/chkcon \
+  opt:utils:%{_bindir}/sepol_check_access \
+  opt:utils:%{_bindir}/sepol_compute_av \
+  opt:utils:%{_bindir}/sepol_compute_member \
+  opt:utils:%{_bindir}/sepol_compute_relabel \
+  opt:utils:%{_bindir}/sepol_validate_transition \
+  opt:utils:%{_mandir}/man8/chkcon.8* \
+  opt:devel:%{_mandir}/man3/*.3*
 
-%files static
-%{_libdir}/libsepol.a
+%oreon_files static
 
-%files devel
-%{_libdir}/libsepol.so
-%{_libdir}/pkgconfig/libsepol.pc
-%{_includedir}/sepol/*.h
-%{_mandir}/man3/*.3*
-%dir %{_includedir}/sepol
-%dir %{_includedir}/sepol/policydb
-%{_includedir}/sepol/policydb/*.h
-%dir %{_includedir}/sepol/cil
-%{_includedir}/sepol/cil/*.h
+%oreon_files devel
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libsepol.so.2
 
-%files utils
-%{_bindir}/chkcon
-%{_bindir}/sepol_check_access
-%{_bindir}/sepol_compute_av
-%{_bindir}/sepol_compute_member
-%{_bindir}/sepol_compute_relabel
-%{_bindir}/sepol_validate_transition
-%{_mandir}/man8/chkcon.8*
+%oreon_files utils
 
 
 %changelog
