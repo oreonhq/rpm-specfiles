@@ -68,6 +68,13 @@ socket_wrapper_enabled().
 
 %install
 %cmake_install
+%oreon_autosplit \
+  nodevel \
+  opt:libsocket_wrapper_noop:%{_libdir}/libsocket_wrapper_noop.so.* \
+  opt:libsocket_wrapper_noop-devel:%{_includedir}/socket_wrapper.h \
+  opt:libsocket_wrapper_noop-devel:%{_libdir}/libsocket_wrapper_noop.so \
+  opt:libsocket_wrapper_noop-devel:%{_libdir}/cmake/socket_wrapper/socket_wrapper_noop-config*.cmake \
+  opt:libsocket_wrapper_noop-devel:%{_libdir}/pkgconfig/socket_wrapper_noop.pc
 
 %check
 %ctest
@@ -78,24 +85,13 @@ LD_PRELOAD=%{__cmake_builddir}/src/libsocket_wrapper.so bash -c '>/dev/null'
 
 %ldconfig_scriptlets -n libsocket_wrapper_noop
 
-%files
+%oreon_files
 %doc AUTHORS README.md CHANGELOG.md
 %license LICENSE
-%{_libdir}/libsocket_wrapper.so*
-%dir %{_libdir}/cmake/socket_wrapper
-%{_libdir}/cmake/socket_wrapper/socket_wrapper-config-version.cmake
-%{_libdir}/cmake/socket_wrapper/socket_wrapper-config.cmake
-%{_libdir}/pkgconfig/socket_wrapper.pc
-%{_mandir}/man1/socket_wrapper.1*
 
-%files -n libsocket_wrapper_noop
-%{_libdir}/libsocket_wrapper_noop.so.*
+%oreon_files -n libsocket_wrapper_noop
 
-%files -n libsocket_wrapper_noop-devel
-%{_includedir}/socket_wrapper.h
-%{_libdir}/libsocket_wrapper_noop.so
-%{_libdir}/cmake/socket_wrapper/socket_wrapper_noop-config*.cmake
-%{_libdir}/pkgconfig/socket_wrapper_noop.pc
+%oreon_files -n libsocket_wrapper_noop-devel
 
 %changelog
 %autochangelog
