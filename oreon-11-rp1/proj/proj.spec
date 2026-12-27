@@ -81,9 +81,7 @@ Supplements:  proj\
 %description data-%{countrycode}\
 %{countryname} datum grids for Proj.\
 \
-%files data-%{countrycode}\
-%{wildcard}\
-%{extrafile}
+%oreon_files data-%{countrycode}
 
 %data_subpkg -c ar -n Argentina
 %data_subpkg -c at -n Austria
@@ -176,80 +174,40 @@ rm -rf %{buildroot}%{mingw64_datadir}/bash-completion
 
 %mingw_debug_install_post
 %endif
+proj_data_splits=""
+for cc in ar at au be br ca ch co cz de dk es eur fi fo fr hu is jp lv mx no nc nl nz pl pt se sk si uk us za; do
+  proj_data_splits="$proj_data_splits opt:data-$cc:%{_datadir}/%{name}/${cc}_*"
+done
+%oreon_autosplit \
+  opt:mingw32-%{name}:%{mingw32_prefix} \
+  opt:mingw64-%{name}:%{mingw64_prefix} \
+  opt:data-ch:%{_datadir}/%{name}/CH \
+  opt:data-dk:%{_datadir}/%{name}/DK \
+  opt:data-eur:%{_datadir}/%{name}/NKG \
+  opt:data-fo:%{_datadir}/%{name}/FO \
+  opt:data-is:%{_datadir}/%{name}/ISL \
+  $proj_data_splits \
+  data:%{_datadir}/%{name} \
+  data:%{_docdir}/%{name} \
+  data:%{_mandir}/man1
 
-%files
-%{_bindir}/cct
-%{_bindir}/cs2cs
-%{_bindir}/geod
-%{_bindir}/gie
-%{_bindir}/invgeod
-%{_bindir}/invproj
-%{_bindir}/proj
-%{_bindir}/projinfo
-%{_bindir}/projsync
-%{_libdir}/libproj.so.25*
-%{_datadir}/bash-completion/completions/projinfo
+%oreon_files
 
-%files devel
-%{_includedir}/*.h
-%{_includedir}/proj/
-%{_libdir}/libproj.so
-%{_libdir}/cmake/proj/
-%{_libdir}/cmake/proj4/
-%{_libdir}/pkgconfig/%{name}.pc
+%oreon_files devel
 
-%files data
+%oreon_files data
 %doc README.md
 %dir %{_docdir}/%{name}/
-%doc %{_docdir}/%{name}/AUTHORS.md
-%doc %{_docdir}/%{name}/NEWS.md
-%license %{_docdir}/%{name}/COPYING
 %dir %{_datadir}/%{name}
-%{_datadir}/%{name}/CH
-%{_datadir}/%{name}/GL27
-%{_datadir}/%{name}/ITRF2000
-%{_datadir}/%{name}/ITRF2008
-%{_datadir}/%{name}/ITRF2014
-%{_datadir}/%{name}/ITRF2020
-%{_datadir}/%{name}/nad.lst
-%{_datadir}/%{name}/nad27
-%{_datadir}/%{name}/nad83
-%{_datadir}/%{name}/other.extra
-%{_datadir}/%{name}/proj.db
-%{_datadir}/%{name}/proj.ini
-%{_datadir}/%{name}/world
-%{_datadir}/%{name}/README.DATA
-%{_datadir}/%{name}/copyright_and_licenses.csv
-%{_datadir}/%{name}/deformation_model.schema.json
-%{_datadir}/%{name}/projjson.schema.json
-%{_datadir}/%{name}/triangulation.schema.json
-%{_mandir}/man1/*.1*
 
 %if %{with mingw}
-%files -n mingw32-%{name}
+%oreon_files -n mingw32-%{name}
 %license COPYING
-%{mingw32_bindir}/libproj_9.dll
-%{mingw32_bindir}/*.exe
-%{mingw32_libdir}/libproj.dll.a
-%{mingw32_libdir}/cmake/proj/
-%{mingw32_libdir}/cmake/proj4/
-%{mingw32_libdir}/pkgconfig/proj.pc
-%{mingw32_includedir}/*.h
-%{mingw32_includedir}/proj/
-%{mingw32_datadir}/%{name}/
 
-%files -n mingw64-%{name}
+%oreon_files -n mingw64-%{name}
 %license COPYING
-%{mingw64_bindir}/libproj_9.dll
-%{mingw64_bindir}/*.exe
-%{mingw64_libdir}/libproj.dll.a
-%{mingw64_libdir}/cmake/proj/
-%{mingw64_libdir}/cmake/proj4/
-%{mingw64_libdir}/pkgconfig/proj.pc
-%{mingw64_includedir}/*.h
-%{mingw64_includedir}/proj/
-%{mingw64_datadir}/%{name}/
 %endif
+
 
 %changelog
 %autochangelog
