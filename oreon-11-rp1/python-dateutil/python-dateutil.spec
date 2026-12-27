@@ -41,6 +41,7 @@ Provides:  deprecated()
 %bcond tests 0
 
 BuildArch:      noarch
+BuildRequires:  oreon-rpm-macros
 BuildRequires:  python3-devel
 
 # For docs
@@ -55,7 +56,6 @@ BuildRequires:  python3dist(pytest)
 BuildRequires:  python3dist(freezegun)
 BuildRequires:  python3dist(hypothesis)
 BuildRequires:  python3dist(six)
-BuildRequires:  oreon-rpm-macros
 %endif
 
 %global _description \
