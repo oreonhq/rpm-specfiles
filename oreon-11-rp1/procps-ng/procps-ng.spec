@@ -138,37 +138,26 @@ rm -rf %{buildroot}%{_mandir}/{fr,de,pt_BR,pl,zh_CN}/man3
 rm -rf %{buildroot}%{_mandir}/{fr,de,pt_BR,ro,sv,uk}/man1/kill.1
 
 
-%find_lang %{name} --all-name --with-man
 
 %if "%{_sbindir}" != "%{_bindir}"
 ln -s %{_bindir}/pidof %{buildroot}%{_sbindir}/pidof
 %endif
+%oreon_autosplit \
+  skip:%{_pkgdocdir}/libproc.supp \
+  devel:%{_mandir}/man3 \
+  i18n:%{_datadir}/locale \
+  opt:i18n:%{_mandir}/*/man*
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %doc AUTHORS bugs.md FAQ NEWS README.md
 %license COPYING COPYING.LIB
-%{_libdir}/libproc2.so.1{,.*}
-%{_bindir}/*
-%if "%{_sbindir}" != "%{_bindir}"
-%{_sbindir}/pidof
-%{_sbindir}/sysctl
-%endif
-%{_mandir}/man1/*
-%{_mandir}/man8/*
-%{_mandir}/man5/*
 
-%exclude %{_pkgdocdir}/libproc.supp
-
-%files devel
+%oreon_files devel
 %license COPYING COPYING.LIB
-%{_libdir}/libproc2.so
-%{_libdir}/pkgconfig/libproc2.pc
-%{_includedir}/libproc2
-%{_mandir}/man3/*
 
-%files i18n -f %{name}.lang
+%oreon_files i18n
 
 
 %changelog
