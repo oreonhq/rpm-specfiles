@@ -137,29 +137,16 @@ rm -rf %{buildroot}%{_mandir}/fr/man8
 %endif
 
 install -D -p -m 644 %{SOURCE9} %{buildroot}%{_unitdir}/arp-ethers.service
+%oreon_autosplit \
+  "attr(0644,root,root):%{_unitdir}/arp-ethers.service" \
+  nodevel
 
-%find_lang %{name} --all-name --with-man
 
 %post
 %systemd_post arp-ethers.service
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
-%{_bindir}/netstat
-%{_sbindir}/ifconfig
-%{_sbindir}/route
-%{_sbindir}/arp
-%{_sbindir}/ether-wake
-%{_sbindir}/ipmaddr
-%{_sbindir}/iptunnel
-%{_sbindir}/mii-diag
-%{_sbindir}/mii-tool
-%{_sbindir}/nameif
-%{_sbindir}/plipconfig
-%{_sbindir}/slattach
-%{_mandir}/man[58]/*
-
-%attr(0644,root,root)   %{_unitdir}/arp-ethers.service
 
 %changelog
 %autochangelog
