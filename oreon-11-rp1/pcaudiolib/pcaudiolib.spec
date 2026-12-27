@@ -58,7 +58,7 @@ rm -vf %{buildroot}%{_libdir}/*.{a,la}
 %license COPYING
 %doc README.md
 %doc AUTHORS
-%doc CHANGELOG.md
+%doc ChangeLog.md
 
 %oreon_files devel
 
