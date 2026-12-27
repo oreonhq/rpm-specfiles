@@ -81,24 +81,21 @@ chrpath --delete %{buildroot}%{python3_sitearch}/zxingcpp.*.so
 pushd wrappers/python
 %pyproject_save_files zxingcpp
 popd
+%oreon_autosplit \
+  opt:python3-%{name}:%{_libdir}/zxingcpp* \
+  python3-%{name}:%{python3_sitearch}
 
 %check
 %ctest
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libZXing.so.4
-%{_libdir}/libZXing.so.%{version}
 
-%files devel
+%oreon_files devel
 %doc README.md
-%{_includedir}/ZXing/
-%{_libdir}/libZXing.so
-%{_libdir}/cmake/ZXing/
-%{_libdir}/pkgconfig/zxing.pc
 
-%files -n python3-%{name} -f %{pyproject_files}
-%{_libdir}/zxingcpp%{python3_ext_suffix}
+%oreon_files -n python3-%{name}
+
 
 %changelog
 %autochangelog
