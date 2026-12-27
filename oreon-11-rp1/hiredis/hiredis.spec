@@ -53,26 +53,19 @@ developing applications that use %{name}.
 find %{buildroot} -name '*.a' -delete -print
 
 %ifnarch %{ix86}
+%oreon_autosplit
+
 %check
 %if %{with check}
 make check REDIS_SERVER=valkey-server
 %endif
 %endif
 
-%files
+%oreon_files
 %doc COPYING
-%{_libdir}/libhiredis.so.1
-%{_libdir}/libhiredis.so.1.5.0
-%{_libdir}/libhiredis_ssl.so.1
-%{_libdir}/libhiredis_ssl.so.1.5.0
 
-%files devel
+%oreon_files devel
 %doc CHANGELOG.md README.md
-%{_includedir}/%{name}/
-%{_libdir}/libhiredis.so
-%{_libdir}/libhiredis_ssl.so
-%{_libdir}/pkgconfig/hiredis.pc
-%{_libdir}/pkgconfig/hiredis_ssl.pc
 
 
 %changelog
