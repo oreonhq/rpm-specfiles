@@ -62,13 +62,11 @@ cp -a api bin doc lib misc pkg src VERSION go.env %{buildroot}%{_prefix}/lib/gol
 install -d -m 0755 %{buildroot}%{_bindir}
 ln -s ../lib/golang/bin/go %{buildroot}%{_bindir}/go
 ln -s ../lib/golang/bin/gofmt %{buildroot}%{_bindir}/gofmt
+%oreon_autosplit nodevel
 
-%files
+%oreon_files
 %license LICENSE PATENTS
 %doc README.md
-%{_bindir}/go
-%{_bindir}/gofmt
-%{_prefix}/lib/golang
 
 %changelog
 %autochangelog
