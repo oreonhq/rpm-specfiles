@@ -69,29 +69,21 @@ export DOCBOOK_TO_MAN="xmlto man"
 %make_install
 
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
+%oreon_autosplit opt:static:%{_libdir}/libexpat.a
 
 %check
 make check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %doc AUTHORS Changes
 %license COPYING
-%{_bindir}/*
-%{_libdir}/libexpat.so.1
-%{_libdir}/libexpat.so.1.*
-%{_mandir}/*/*
 
-%files devel
+%oreon_files devel
 %doc doc/reference.html doc/*.css examples/*.c
-%{_libdir}/libexpat.so
-%{_libdir}/pkgconfig/*.pc
-%{_includedir}/*.h
-%{_libdir}/cmake/expat-%{version}
 
-%files static
-%{_libdir}/libexpat.a
+%oreon_files static
 
 
 %changelog
