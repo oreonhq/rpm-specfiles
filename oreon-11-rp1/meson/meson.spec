@@ -141,10 +141,11 @@ install -Dpm0644 -t %{buildroot}%{rpmmacrodir} data/macros.%{name}
 install -Dpm0644 -t %{buildroot}%{_datadir}/bash-completion/completions/ data/shell-completions/bash/meson
 install -Dpm0644 -t %{buildroot}%{_datadir}/zsh/site-functions/ data/shell-completions/zsh/_meson
 
-%if %{with check}
 %oreon_autosplit \
   nodevel \
   srpm-macros:%{rpmmacrodir}/macros.%{name}
+
+%if %{with check}
 
 %check
 export MESON_PRINT_TEST_OUTPUT=1
