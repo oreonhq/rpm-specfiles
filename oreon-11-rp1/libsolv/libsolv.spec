@@ -304,6 +304,19 @@ find %{buildroot} -path '*/site-packages/*' | while read -r f; do
   esac
 done
 %endif
+%oreon_autosplit \
+  devel:%{_mandir}/man3 \
+  tools-base:%{_bindir}/repo2solv \
+  tools-base:%{_bindir}/rpmdb2solv \
+  tools-base:%{_mandir}/man1/repo2solv.* \
+  tools-base:%{_mandir}/man1/rpmdb2solv.* \
+  demo:%{_bindir}/solv \
+  demo:%{_mandir}/man1/solv.* \
+  tools:%{_bindir} \
+  tools:%{_mandir}/man1 \
+  opt:perl-%{libname}:%{perl_vendorarch} \
+  opt:ruby-%{libname}:%{ruby_vendorarchdir} \
+  opt:python3-%{libname}:%{python3_sitearch}
 
 %check
 %ctest
@@ -314,84 +327,29 @@ export PYTHONPATH="%{buildroot}$pyplat"
 export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
 %python3 -c 'import solv'
 
-%files
+%oreon_files
 %license LICENSE*
 %doc NEWS README TODO
-%{_libdir}/%{name}.so.*
-%{_libdir}/%{name}ext.so.*
 
-%files devel
-%{_libdir}/%{name}.so
-%{_libdir}/%{name}ext.so
-%{_includedir}/%{libname}/
-%{_libdir}/pkgconfig/%{name}.pc
-%{_libdir}/pkgconfig/%{name}ext.pc
-# Own directory because we don't want to depend on cmake
+%oreon_files devel
 %dir %{_datadir}/cmake/Modules/
-%{_datadir}/cmake/Modules/FindLibSolv.cmake
-%{_mandir}/man3/%{name}*.3*
 
-# Some small macro to list tools with mans
-%global solv_tool() \
-%{_bindir}/%{1}\
-%{_mandir}/man1/%{1}.1*
+%oreon_files tools-base
 
-%files tools-base
-%solv_tool repo2solv
-%solv_tool rpmdb2solv
+%oreon_files tools
 
-%files tools
-%solv_tool deltainfoxml2solv
-%solv_tool dumpsolv
-%solv_tool installcheck
-%solv_tool mergesolv
-%solv_tool repomdxml2solv
-%solv_tool rpmmd2solv
-%solv_tool rpms2solv
-%solv_tool testsolv
-%solv_tool updateinfoxml2solv
-%if %{with comps}
-  %solv_tool comps2solv
-%endif
-%if %{with appdata}
-  %solv_tool appdata2solv
-%endif
-%if %{with debian_repo}
-  %solv_tool deb2solv
-%endif
-%if %{with arch_repo}
-  %solv_tool archpkgs2solv
-  %solv_tool archrepo2solv
-%endif
-%if %{with apk_repo}
-  %solv_tool apk2solv
-%endif
-%if %{with helix_repo}
-  %solv_tool helix2solv
-%endif
-%if %{with suse_repo}
-  %solv_tool susetags2solv
-%endif
-%if %{with conda}
-  %{_bindir}/conda2solv
-%endif
-
-%files demo
-%solv_tool solv
+%oreon_files demo
 
 %if %{with perl_bindings}
-%files -n perl-%{libname}
-%{perl_vendorarch}/%{libname}.pm
-%{perl_vendorarch}/%{libname}.so
+%oreon_files -n perl-%{libname}
 %endif
 
 %if %{with ruby_bindings}
-%files -n ruby-%{libname}
-%{ruby_vendorarchdir}/%{libname}.so
+%oreon_files -n ruby-%{libname}
 %endif
 
 %if %{with python_bindings}
-%files -n python3-%{libname} -f python3-solv.files
+%oreon_files -n python3-%{libname}
 %endif
 
 
