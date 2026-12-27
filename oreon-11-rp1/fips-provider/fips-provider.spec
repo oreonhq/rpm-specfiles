@@ -89,11 +89,7 @@ Provides:       bundled(openssl) = %{osslver}
 This package provides a cryptographic module that is both an OpenSSL provider
 as well as a PKCS#11 software token.
 
-%files
-%attr(0755,root,root) %{_libdir}/pkcs11
-%attr(0755,root,root) %{_libdir}/ossl-modules
-%{_libdir}/ossl-modules/fips.so
-%{_libdir}/pkcs11/fipstokn.so
+%oreon_files
 %license LICENSE.txt
 %license LICENSE.dependencies
 
@@ -198,3 +194,8 @@ ln -s ../ossl-modules/fips.so $RPM_BUILD_ROOT%{_libdir}/pkcs11/fipstokn.so
 
 %changelog
 %autochangelog
+%oreon_autosplit \
+  "attr(0755,root,root):%{_libdir}/pkcs11" \
+  "attr(0755,root,root):%{_libdir}/ossl-modules" \
+  nodevel
+
