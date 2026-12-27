@@ -134,31 +134,21 @@ chrpath -d %{buildroot}%{_bindir}/%{name}-json
 chrpath -d %{buildroot}%{_bindir}/gnupg-key-manage
 
 %if %{with check}
+%oreon_autosplit \
+  devel:%{_bindir}/%{name}-config* \
+  devel:%{_bindir}/%{name}-tool \
+  devel:%{_infodir}
+
 %check
 cd build
 make check
 %endif
 
-%files
+%oreon_files
 %license COPYING* LICENSES
 %doc AUTHORS NEWS README*
-%{_bindir}/%{name}-json
-%{_bindir}/gnupg-key-manage
-%{_libdir}/lib%{name}.so.45*
-%{_mandir}/man1/%{name}-json.*
 
-%files devel
-%{_bindir}/%{name}-config
-%{_bindir}/%{name}-tool
-%ifarch %{multilib_arches}
-%{_bindir}/%{name}-config.%{_target_cpu}
-%{_includedir}/%{name}-%{__isa_bits}.h
-%endif
-%{_includedir}/%{name}.h
-%{_libdir}/lib%{name}.so
-%{_datadir}/aclocal/%{name}.m4
-%{_infodir}/%{name}.info*
-%{_libdir}/pkgconfig/%{name}*.pc
+%oreon_files devel
 
 
 %changelog
