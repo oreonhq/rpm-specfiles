@@ -229,47 +229,37 @@ pushd build-py3
   %cmake_install
 popd
 %endif
-
-%find_lang %{name}
+%oreon_autosplit \
+  devel:%{_datadir}/gtk-doc \
+  opt:python2-%{name}:%{python2_sitearch}/%{name} \
+  opt:python3-%{name}:%{python3_sitearch}/%{name}* \
+  opt:python2-hawkey:%{python2_sitearch}/hawkey \
+  opt:python3-hawkey:%{python3_sitearch}/hawkey
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
 %doc README.md AUTHORS
-%{_libdir}/%{name}.so.*
 %dir %{_libdir}/libdnf/
 %dir %{_libdir}/libdnf/plugins/
-%{_libdir}/libdnf/plugins/README
-%if %{with sanitizers}
-%{_sysconfdir}/profile.d/dnf-sanitizers.sh
-%endif
 
-%files devel
-%doc %{_datadir}/gtk-doc/html/%{name}/
-%{_libdir}/%{name}.so
-%{_libdir}/pkgconfig/%{name}.pc
-%{_includedir}/%{name}/
+%oreon_files devel
 
 %if %{with python2}
-%files -n python2-%{name}
-%{python2_sitearch}/%{name}/
+%oreon_files -n python2-%{name}
 %endif
 
 %if %{with python3}
-%files -n python3-%{name}
-%{python3_sitearch}/%{name}-*.dist-info
-%{python3_sitearch}/%{name}/
+%oreon_files -n python3-%{name}
 %endif
 
 %if %{with python2}
-%files -n python2-hawkey
-%{python2_sitearch}/hawkey/
+%oreon_files -n python2-hawkey
 %endif
 
 %if %{with python3}
-%files -n python3-hawkey
-%{python3_sitearch}/hawkey/
+%oreon_files -n python3-hawkey
 %endif
 
 
