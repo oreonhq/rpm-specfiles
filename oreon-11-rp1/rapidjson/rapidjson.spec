@@ -105,22 +105,19 @@ find . -type f -name CMakeLists.txt -print0 | \
 %cmake_install
 install -pm 644 CHANGELOG.md readme*.md %{buildroot}%{_pkgdocdir}/
 find %{buildroot} -type f -name 'CMake*.txt' -delete
+%oreon_autosplit \
+  opt:devel:%{_pkgdocdir}/CHANGELOG.md \
+  opt:devel:%{_pkgdocdir}/readme*.md \
+  opt:doc:/*
 
 %check
 %ctest
 
-%files devel
+%oreon_files devel
 %license license.txt
-%dir %{_pkgdocdir}
-%{_pkgdocdir}/CHANGELOG.md
-%{_pkgdocdir}/readme*.md
-%{_libdir}/cmake/RapidJSON/
-%{_libdir}/pkgconfig/*.pc
-%{_includedir}/%{name}/
 
-%files doc
+%oreon_files doc
 %license license.txt
-%{_pkgdocdir}/
 
 %changelog
 %autochangelog
