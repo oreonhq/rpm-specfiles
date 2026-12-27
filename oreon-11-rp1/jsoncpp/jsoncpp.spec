@@ -94,6 +94,8 @@ find %{buildroot}%{_docdir} -type d -print0 | xargs -0 chmod -c 0755
 find %{buildroot}%{_docdir} -type f -print0 | xargs -0 chmod -c 0644
 hardlink -cfv %{buildroot}%{_docdir}/%{name}
 %endif
+%oreon_autosplit \
+  opt:doc:%{_docdir}/%{name}/html
 
 %check
 %global _smp_mflags -j1
@@ -101,27 +103,16 @@ hardlink -cfv %{buildroot}%{_docdir}/%{name}
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license AUTHORS LICENSE
-%doc %dir %{_docdir}/%{name}
-%doc %{_docdir}/%{name}/README.md
-%if %{with docs}
-%exclude %{_docdir}/%{name}/html
-%endif
-%{_libdir}/lib%{name}.so.%{sover}{,.*}
-%{_libdir}/lib%{name}.so.%{version}
 
-%files devel
-%{_libdir}/lib%{name}.so
-%{_includedir}/%{jsondir}
-%{_libdir}/cmake/%{name}/
-%{_libdir}/pkgconfig/%{name}.pc
+%oreon_files devel
 
 %if %{with docs}
-%files doc
-%license %{_datadir}/licenses/%{name}
-%doc %{_docdir}/%{name}
+%oreon_files doc
+%license AUTHORS LICENSE
 %endif
+
 
 %changelog
 %autochangelog
