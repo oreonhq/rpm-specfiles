@@ -41,17 +41,14 @@ Ragel compiles executable finite state machines from regular languages.
 %make_install
 rm -f %{buildroot}%{_libdir}/*.la %{buildroot}%{_libdir}/*.a
 install -D -p -m 644 ragel.vim %{buildroot}%{_datadir}/vim/vimfiles/syntax/ragel.vim
+%oreon_autosplit nodevel
 
 %check
 src/ragel -v
 
-%files
+%oreon_files
 %license COPYING
 %doc README
-%{_bindir}/ragel
-%{_libdir}/libragel.so*
-%{_mandir}/man1/ragel.1*
-%{_datadir}/vim/vimfiles/syntax/ragel.vim
 
 %changelog
 %autochangelog
