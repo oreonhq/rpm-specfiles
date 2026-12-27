@@ -230,118 +230,34 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 install -p -D %{SOURCE1} %{buildroot}%{_metainfodir}/gstreamer-good.appdata.xml
 
 find $RPM_BUILD_ROOT -name '*.la' -exec rm -fv {} ';'
+%oreon_autosplit \
+  nodevel \
+  gtk:%{_libdir}/gstreamer-%{majorminor}/libgstgtk.so \
+  opt:qt:%{_libdir}/gstreamer-%{majorminor}/libgstqmlgl.so \
+  opt:qt6:%{_libdir}/gstreamer-%{majorminor}/libgstqml6.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstjack.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstdv.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgst1394.so
 
-%find_lang gst-plugins-good-%{majorminor}
-
-%files -f gst-plugins-good-%{majorminor}.lang
+%oreon_files
 %license COPYING
 %doc README.md README.static-linking RELEASE
-%{_metainfodir}/gstreamer-good.appdata.xml
-%if 0
-%doc %{_datadir}/gtk-doc/html/gst-plugins-good-plugins-%{majorminor}
-%endif
-
 %dir %{_datadir}/gstreamer-%{majorminor}/presets/
-%{_datadir}/gstreamer-%{majorminor}/presets/GstVP8Enc.prs
-%{_datadir}/gstreamer-%{majorminor}/presets/GstIirEqualizer10Bands.prs
-%{_datadir}/gstreamer-%{majorminor}/presets/GstIirEqualizer3Bands.prs
-%{_datadir}/gstreamer-%{majorminor}/presets/GstQTMux.prs
 
-%{_libdir}/gstreamer-%{majorminor}/libgstadaptivedemux2.so
-%{_libdir}/gstreamer-%{majorminor}/libgstalaw.so
-%{_libdir}/gstreamer-%{majorminor}/libgstalphacolor.so
-%{_libdir}/gstreamer-%{majorminor}/libgstalpha.so
-%{_libdir}/gstreamer-%{majorminor}/libgstapetag.so
-%{_libdir}/gstreamer-%{majorminor}/libgstaudiofx.so
-%{_libdir}/gstreamer-%{majorminor}/libgstaudioparsers.so
-%{_libdir}/gstreamer-%{majorminor}/libgstauparse.so
-%{_libdir}/gstreamer-%{majorminor}/libgstautodetect.so
-%{_libdir}/gstreamer-%{majorminor}/libgstavi.so
-%{_libdir}/gstreamer-%{majorminor}/libgstcutter.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdebug.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdeinterlace.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdtmf.so
-%{_libdir}/gstreamer-%{majorminor}/libgsteffectv.so
-%{_libdir}/gstreamer-%{majorminor}/libgstequalizer.so
-%{_libdir}/gstreamer-%{majorminor}/libgstflv.so
-%{_libdir}/gstreamer-%{majorminor}/libgstflxdec.so
-%{_libdir}/gstreamer-%{majorminor}/libgstgoom2k1.so
-%{_libdir}/gstreamer-%{majorminor}/libgstgoom.so
-%{_libdir}/gstreamer-%{majorminor}/libgsticydemux.so
-%{_libdir}/gstreamer-%{majorminor}/libgstid3demux.so
-%{_libdir}/gstreamer-%{majorminor}/libgstimagefreeze.so
-%{_libdir}/gstreamer-%{majorminor}/libgstinterleave.so
-%{_libdir}/gstreamer-%{majorminor}/libgstisomp4.so
-%{_libdir}/gstreamer-%{majorminor}/libgstlevel.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmatroska.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmulaw.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmultifile.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmultipart.so
-%{_libdir}/gstreamer-%{majorminor}/libgstnavigationtest.so
-%{_libdir}/gstreamer-%{majorminor}/libgstoss4.so
-%{_libdir}/gstreamer-%{majorminor}/libgstreplaygain.so
-%{_libdir}/gstreamer-%{majorminor}/libgstrtp.so
-%{_libdir}/gstreamer-%{majorminor}/libgstrtsp.so
-%{_libdir}/gstreamer-%{majorminor}/libgstshapewipe.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsmpte.so
-%{_libdir}/gstreamer-%{majorminor}/libgstspectrum.so
-%{_libdir}/gstreamer-%{majorminor}/libgstudp.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvideobox.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvideocrop.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvideofilter.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvideomixer.so
-%{_libdir}/gstreamer-%{majorminor}/libgstwavenc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstwavparse.so
-%{_libdir}/gstreamer-%{majorminor}/libgstximagesrc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstxingmux.so
-%{_libdir}/gstreamer-%{majorminor}/libgsty4m.so
-
-%{_libdir}/gstreamer-%{majorminor}/libgstcairo.so
-%{_libdir}/gstreamer-%{majorminor}/libgstflac.so
-%{_libdir}/gstreamer-%{majorminor}/libgstgdkpixbuf.so
-%{_libdir}/gstreamer-%{majorminor}/libgstjpeg.so
-%{_libdir}/gstreamer-%{majorminor}/libgstossaudio.so
-%{_libdir}/gstreamer-%{majorminor}/libgstpng.so
-%{_libdir}/gstreamer-%{majorminor}/libgstpulseaudio.so
-%{_libdir}/gstreamer-%{majorminor}/libgstrtpmanager.so
-%{_libdir}/gstreamer-%{majorminor}/libgstshout2.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsoup.so
-%{_libdir}/gstreamer-%{majorminor}/libgstspeex.so
-%{_libdir}/gstreamer-%{majorminor}/libgsttaglib.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvideo4linux2.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvpx.so
-%{_libdir}/gstreamer-%{majorminor}/libgstwavpack.so
-%{_libdir}/gstreamer-%{majorminor}/libgstlame.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmpg123.so
-%{_libdir}/gstreamer-%{majorminor}/libgsttwolame.so
-
-%if %{with amr}
-%{_libdir}/gstreamer-%{majorminor}/libgstamrnb.so
-%{_libdir}/gstreamer-%{majorminor}/libgstamrwbdec.so
-%{_datadir}/gstreamer-%{majorminor}/presets/GstAmrnbEnc.prs
-%endif
-
-%files gtk
-%{_libdir}/gstreamer-%{majorminor}/libgstgtk.so
+%oreon_files gtk
 
 %if %{with qt5}
-%files qt
-%{_libdir}/gstreamer-%{majorminor}/libgstqmlgl.so
+%oreon_files qt
 %endif
 
 %if %{with qt6}
-%files qt6
-%{_libdir}/gstreamer-%{majorminor}/libgstqml6.so
+%oreon_files qt6
 %endif
 
 %if %{with extras}
-%files extras
-%{_libdir}/gstreamer-%{majorminor}/libgstjack.so
-%ifnarch s390 s390x
-%{_libdir}/gstreamer-%{majorminor}/libgstdv.so
-%{_libdir}/gstreamer-%{majorminor}/libgst1394.so
+%oreon_files extras
 %endif
-%endif
+
 
 %changelog
 %autochangelog
