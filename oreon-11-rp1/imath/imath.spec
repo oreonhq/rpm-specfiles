@@ -75,28 +75,21 @@ Requires:       python3-devel
 
 %install
 %cmake_install
+%oreon_autosplit \
+  opt:python3-%{name}:%{_libdir}/libPyImath_Python%{pyver_under}-3_2.so.%{sover}* \
+  opt:python3-%{name}:%{python3_sitearch}/imath.so \
+  opt:python3-%{name}:%{python3_sitearch}/imathnumpy.so
 
 %check
 %ctest
 
-%files
+%oreon_files
 %license LICENSE.md
 %doc CHANGES.md CODE_OF_CONDUCT.md CONTRIBUTING.md CONTRIBUTORS.md README.md SECURITY.md
-%{_libdir}/libImath-3_2.so.%{sover}*
 
-%files -n python3-%{name}
-%{_libdir}/libPyImath_Python%{pyver_under}-3_2.so.%{sover}*
-%{python3_sitearch}/imath.so
-%{python3_sitearch}/imathnumpy.so
+%oreon_files -n python3-%{name}
 
-%files devel
-%{_includedir}/Imath/
-%{_libdir}/pkgconfig/Imath.pc
-%{_libdir}/pkgconfig/PyImath.pc
-%{_libdir}/cmake/Imath/
-%{_libdir}/libImath.so
-%{_libdir}/libImath-3_1.so
-%{_libdir}/libPyImath_Python%{pyver_under}-3_1.so
+%oreon_files devel
 
 %changelog
 %autochangelog
