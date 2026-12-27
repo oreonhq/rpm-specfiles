@@ -45,19 +45,15 @@ Headers and libraries for %{name}.
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit
 
 %check
 make check
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libXdamage.so.1
-%{_libdir}/libXdamage.so.1.*
 
-%files devel
-%{_libdir}/libXdamage.so
-%{_includedir}/X11/extensions/Xdamage.h
-%{_libdir}/pkgconfig/xdamage.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
