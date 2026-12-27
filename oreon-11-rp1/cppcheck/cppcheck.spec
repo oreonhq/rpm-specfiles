@@ -95,7 +95,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/cppcheck-gui.desktop
 install -D -p -m 644 gui/cppcheck-gui.png %{buildroot}%{_datadir}/pixmaps/cppcheck-gui.png
 install -D -p -m 644 gui/help/online-help.qhc %{buildroot}%{_datadir}/Cppcheck/help/online-help.qhc
 install -D -p -m 644 gui/help/online-help.qch %{buildroot}%{_datadir}/Cppcheck/help/online-help.qch
-install -D -p -m 755 htmlreport/cppcheck-htmlreport %{buildroot}%{_bindir}/cppcheck-htmlreport
+install -D -p -m 755 reports/htmlreport/cppcheck-htmlreport %{buildroot}%{_bindir}/cppcheck-htmlreport
 grep -l "#\!/usr/bin/env python3" %{buildroot}%{_datadir}/Cppcheck/addons/*.py | xargs chmod +x
 %oreon_autosplit \
   nodevel \
