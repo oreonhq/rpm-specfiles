@@ -62,16 +62,14 @@ chmod a-x include/spirv/1.2/spirv.py
 
 %install
 %cmake_install
+%oreon_autosplit devel:/usr/*
 
 %check
 %ctest
 
-%files devel
+%oreon_files devel
 %license LICENSE
 %doc README.md
-%{_includedir}/spirv/
-%{_datadir}/cmake/SPIRV-Headers/*.cmake
-%{_datadir}/pkgconfig/SPIRV-Headers.pc
 
 %changelog
 %autochangelog
