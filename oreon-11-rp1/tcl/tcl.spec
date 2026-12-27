@@ -103,6 +103,13 @@ sed -i -e "s|$PWD/unix|%{_libdir}|; s|$PWD|%{_includedir}/%{name}-private|" %{bu
 rm -rf %{buildroot}%{_datadir}/%{name}%{majorver}/ldAix
 
 install -m 0644 -D %{SOURCE1} %{buildroot}%{_rpmmacrodir}/macros.%{name}
+%oreon_autosplit \
+  opt:doc:%{_mandir}/man3/* \
+  opt:doc:%{_mandir}/mann/* \
+  main:%{_libdir}/lib%{name}%{majorver}.so \
+  opt:devel:%{_libdir}/%{name}Config.sh \
+  opt:devel:%{_libdir}/%{name}ooConfig.sh \
+  opt:devel:%{_libdir}/%{name}%{majorver}/%{name}Config.sh
 
 %check
 cd unix
@@ -110,29 +117,13 @@ make test
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license license.terms
 %doc README.md changes.md
-%{_bindir}/tclsh*
-%{_rpmmacrodir}/macros.%{name}
-%{_datadir}/%{name}%{xver}
-%{_datadir}/%{name}%{majorver}
-%{_libdir}/lib%{name}%{majorver}.so
-%{_mandir}/man1/*
-%dir %{_libdir}/%{name}%{majorver}
 
-%files doc
-%{_mandir}/man3/*
-%{_mandir}/mann/*
+%oreon_files doc
 
-%files devel
-%{_includedir}/*
-%{_libdir}/lib%{name}stub.a
-%{_libdir}/lib%{name}.so
-%{_libdir}/%{name}Config.sh
-%{_libdir}/%{name}ooConfig.sh
-%{_libdir}/%{name}%{majorver}/%{name}Config.sh
-%{_libdir}/pkgconfig/tcl.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
