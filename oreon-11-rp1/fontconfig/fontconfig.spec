@@ -127,9 +127,13 @@ echo ".so man1/fc-cache.1" > %{buildroot}%{_mandir}/man1/fc-cache-%{__isa_bits}.
 
 install -p -m 0755 %{SOURCE2} %{buildroot}%{_bindir}/fc-cache
 
-%find_lang %{name}
-%find_lang %{name}-conf
 cat %{name}-conf.lang >> %{name}.lang
+%oreon_autosplit \
+  config-replace:%{_fontconfig_masterdir}/fonts.conf \
+  config:%{_fontconfig_confdir}/*.conf \
+  opt:devel:%{_mandir}/man3/* \
+  opt:devel:%{_datadir}/gettext/its/fontconfig.its \
+  opt:devel:%{_datadir}/gettext/its/fontconfig.loc
 
 %check
 %meson_test
@@ -164,43 +168,12 @@ if [ $1 == 0 ] && [ -e %{_sysconfdir}/xml/catalog ]; then
   %{_bindir}/xmlcatalog --noout --del "urn:fontconfig:fonts.dtd" %{_sysconfdir}/xml/catalog
 fi
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
 %doc README.md AUTHORS
 %doc fontconfig-user.txt fontconfig-user.html fontconfig-user.pdf
-%doc %{_fontconfig_confdir}/README
-%{_libdir}/libfontconfig.so.*
-%{_bindir}/fc-cache*
-%{_bindir}/fc-cat
-%{_bindir}/fc-conflist
-%{_bindir}/fc-genconf
-%{_bindir}/fc-list
-%{_bindir}/fc-match
-%{_bindir}/fc-pattern
-%{_bindir}/fc-query
-%{_bindir}/fc-scan
-%{_bindir}/fc-validate
-%dir %{_fontbasedir}
-%dir %{_fontconfig_masterdir}
-%dir %{_fontconfig_confdir}
-%dir %{_datadir}/fontconfig
-%dir %{_fontconfig_templatedir}
-%{_fontconfig_templatedir}/*.conf
-%{_datadir}/xml/fontconfig
-%config %{_fontconfig_masterdir}/fonts.conf
-%config(noreplace) %{_fontconfig_confdir}/*.conf
-%dir /usr/lib/fontconfig
-%dir /usr/lib/fontconfig/cache
-%{_mandir}/man1/*
-%{_mandir}/man5/*
 
-%files devel
-%{_libdir}/libfontconfig.so
-%{_libdir}/pkgconfig/*
-%{_includedir}/fontconfig
-%{_mandir}/man3/*
-%{_datadir}/gettext/its/fontconfig.its
-%{_datadir}/gettext/its/fontconfig.loc
+%oreon_files devel
 
 %files devel-doc
 %doc fontconfig-devel.txt fontconfig-devel.html fontconfig-devel.pdf
