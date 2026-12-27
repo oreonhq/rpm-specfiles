@@ -102,19 +102,19 @@ rm -r "$DIR"
 EOF
 chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 %{_fixperms} -c %{buildroot}
+%oreon_autosplit \
+  nodevel \
+  opt:tests:%{_libexecdir}/%{name}
 
 %check
 unset PERL_JSON_BACKEND PERL_JSON_DEBUG PERL_JSON_PP_USE_B
 export HARNESS_OPTIONS=j$(perl -e 'if ($ARGV[0] =~ /.*-j([0-9][0-9]*).*/) {print $1} else {print 1}' -- '%{?_smp_mflags}')
 %{make_build} test
 
-%files
+%oreon_files
 %doc Changes README
-%{perl_vendorlib}/*
-%{_mandir}/man3/*
 
-%files tests
-%{_libexecdir}/%{name}
+%oreon_files tests
 
 %changelog
 %autochangelog
