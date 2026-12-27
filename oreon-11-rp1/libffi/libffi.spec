@@ -55,6 +55,7 @@ Source2:	ffitarget-multilib.h
 
 BuildRequires: make
 BuildRequires: gcc
+BuildRequires:  oreon-rpm-macros
 %if %{without bootstrap}
 BuildRequires: gcc-c++
 BuildRequires: dejagnu
@@ -137,17 +138,15 @@ done
 install -m644 %{SOURCE1} $RPM_BUILD_ROOT%{_includedir}/ffi.h
 install -m644 %{SOURCE2} $RPM_BUILD_ROOT%{_includedir}/ffitarget.h
 %endif
+%oreon_autosplit \
+  opt:devel:%{_mandir}/man3/* \
+  opt:devel:%{_infodir}/libffi.info*
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_libdir}/libffi.so.8*
 
-%files devel
-%{_libdir}/pkgconfig/*.pc
-%{_includedir}/ffi*.h
-%{_libdir}/*.so
-%{_mandir}/man3/*.gz
-%{_infodir}/libffi.info.*
+%oreon_files devel
+
