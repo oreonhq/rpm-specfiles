@@ -102,8 +102,8 @@ install -Dpm 0644 %{SOURCE1} %{buildroot}%{_sysusersdir}/polkit.conf
 
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %oreon_autosplit \
-  attr(4755,root,root):%{_bindir}/pkexec \
-  attr(4755,root,root):%{_prefix}/lib/polkit-1/polkit-agent-helper-1 \
+  "attr(4755,root,root):%{_bindir}/pkexec" \
+  "attr(4755,root,root):%{_prefix}/lib/polkit-1/polkit-agent-helper-1" \
   docs:%{_datadir}/gtk-doc \
   devel:%{_datadir}/gettext/its \
   libs:%{_libdir}/lib*.so.* \
