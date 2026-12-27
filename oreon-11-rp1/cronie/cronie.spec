@@ -132,6 +132,30 @@ install -m 644 -D contrib/cronie.systemd $RPM_BUILD_ROOT/usr/lib/systemd/system/
 # install tmpfiles.d configuration for bootc compatibility
 install -m 644 -D %{SOURCE1} $RPM_BUILD_ROOT%{_tmpfilesdir}/cronie.conf
 install -m 644 -D %{SOURCE2} $RPM_BUILD_ROOT%{_tmpfilesdir}/cronie-anacron.conf
+%oreon_autosplit \
+  nodevel \
+  skip:%{_sysconfdir}/cron.deny \
+  skip:/var/spool/anacron \
+  config:%{_sysconfdir}/pam.d/crond \
+  config:%{_sysconfdir}/sysconfig/crond \
+  config:%{_sysconfdir}/cron.d/0hourly \
+  config:%{_sysconfdir}/anacrontab \
+  config:%{_sysconfdir}/cron.d/dailyjobs \
+  attr(4755,root,root):%{_bindir}/crontab \
+  attr(0755,root,root):%{_bindir}/crond \
+  attr(0755,root,root):%{_bindir}/cronnext \
+  attr(0644,root,root):%{_sysconfdir}/pam.d/crond \
+  attr(0644,root,root):%{_sysconfdir}/cron.d/0hourly \
+  attr(0644,root,root):/usr/lib/systemd/system/crond.service \
+  attr(0755,root,root):%{_sysconfdir}/cron.hourly/0anacron \
+  attr(0644,root,root):%{_sysconfdir}/cron.d/dailyjobs \
+  anacron:%{_bindir}/anacron \
+  anacron:%{_sysconfdir}/cron.hourly/0anacron \
+  anacron:%{_sysconfdir}/anacrontab \
+  anacron:%{_mandir}/man5/anacrontab.* \
+  anacron:%{_mandir}/man8/anacron.* \
+  anacron:%{_tmpfilesdir}/cronie-anacron.conf \
+  noanacron:%{_sysconfdir}/cron.d/dailyjobs
 
 %post
 # run after an installation
@@ -178,43 +202,21 @@ exit 0
 # when it calls pam
 /bin/systemctl try-restart crond.service >/dev/null 2>&1 || :
 
-%files
+%oreon_files
 %doc AUTHORS README ChangeLog
 %{!?_licensedir:%global license %%doc}
 %license COPYING
-%attr(755,root,root) %{_bindir}/crond
-%attr(4755,root,root) %{_bindir}/crontab
-%attr(755,root,root) %{_bindir}/cronnext
-%{_mandir}/man8/crond.*
-%{_mandir}/man8/cron.*
-%{_mandir}/man5/crontab.*
-%{_mandir}/man1/crontab.*
-%{_mandir}/man1/cronnext.*
 %dir %{_sysconfdir}/cron.d
-%if %{with pam}
-%attr(0644,root,root) %config(noreplace) %{_sysconfdir}/pam.d/crond
-%endif
-%config(noreplace) %{_sysconfdir}/sysconfig/crond
 %config(noreplace,missingok) %{_sysconfdir}/cron.deny
-%attr(0644,root,root) %config(noreplace) %{_sysconfdir}/cron.d/0hourly
-%attr(0644,root,root) /usr/lib/systemd/system/crond.service
-%{_tmpfilesdir}/cronie.conf
 %ghost %dir %attr(0700,root,root) %{_localstatedir}/spool/cron
 
-%files anacron
-%{_bindir}/anacron
-%attr(0755,root,root) %{_sysconfdir}/cron.hourly/0anacron
-%config(noreplace) %{_sysconfdir}/anacrontab
+%oreon_files anacron
 %ghost %dir %attr(0755,root,root) /var/spool/anacron
 %ghost %attr(0600,root,root) %verify(not md5 size mtime) /var/spool/anacron/cron.daily
 %ghost %attr(0600,root,root) %verify(not md5 size mtime) /var/spool/anacron/cron.weekly
 %ghost %attr(0600,root,root) %verify(not md5 size mtime) /var/spool/anacron/cron.monthly
-%{_mandir}/man5/anacrontab.*
-%{_mandir}/man8/anacron.*
-%{_tmpfilesdir}/cronie-anacron.conf
 
-%files noanacron
-%attr(0644,root,root) %config(noreplace) %{_sysconfdir}/cron.d/dailyjobs
+%oreon_files noanacron
 
 
 %changelog
