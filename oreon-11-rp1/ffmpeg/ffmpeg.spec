@@ -308,17 +308,9 @@ This build of ffmpeg is limited in the number of codecs supported.
 
 %endif
 
-%files -n %{pkg_name}
+%oreon_files -n %{pkg_name}
 %doc CREDITS README.md
-%{_bindir}/ffmpeg
-%if !%{with bootstrap}
-%{_bindir}/ffplay
-%endif
-%{_bindir}/ffprobe
-%{_mandir}/man1/ff*.1*
 %dir %{_datadir}/%{name}
-%{_datadir}/%{name}/ffprobe.xsd
-%{_datadir}/%{name}/libvpx-*.ffpreset
 
 %dnl --------------------------------------------------------------------------------
 
@@ -362,9 +354,8 @@ subtitle streams, and several bitstream filters.
 This build of ffmpeg is limited in the number of codecs supported.
 %endif
 
-%files -n libavcodec%{?pkg_suffix}
+%oreon_files -n libavcodec%{?pkg_suffix}
 %license COPYING.GPLv2 LICENSE.md
-%{_libdir}/libavcodec.so.%{av_codec_soversion}{,.*}
 
 %dnl --------------------------------------------------------------------------------
 
@@ -381,11 +372,7 @@ subtitle streams, and several bitstream filters.
 
 This subpackage contains the headers for FFmpeg libavcodec.
 
-%files -n libavcodec%{?pkg_suffix}-devel
-%{_includedir}/%{name}/libavcodec
-%{_libdir}/pkgconfig/libavcodec.pc
-%{_libdir}/libavcodec.so
-%{_mandir}/man3/libavcodec.3*
+%oreon_files -n libavcodec%{?pkg_suffix}-devel
 
 %dnl --------------------------------------------------------------------------------
 
@@ -402,9 +389,8 @@ and rendering to many common multimedia input/output devices, and
 supports several input and output devices, including Video4Linux2, VfW,
 DShow, and ALSA.
 
-%files -n libavdevice%{?pkg_suffix}
+%oreon_files -n libavdevice%{?pkg_suffix}
 %license COPYING.GPLv2 LICENSE.md
-%{_libdir}/libavdevice.so.%{av_device_soversion}{,.*}
 
 %dnl --------------------------------------------------------------------------------
 
@@ -427,11 +413,7 @@ DShow, and ALSA.
 
 This subpackage contains the headers for FFmpeg libavdevice.
 
-%files -n libavdevice%{?pkg_suffix}-devel
-%{_includedir}/%{name}/libavdevice
-%{_libdir}/pkgconfig/libavdevice.pc
-%{_libdir}/libavdevice.so
-%{_mandir}/man3/libavdevice.3*
+%oreon_files -n libavdevice%{?pkg_suffix}-devel
 
 %dnl --------------------------------------------------------------------------------
 
@@ -447,9 +429,8 @@ Requires:       libswscale%{?pkg_suffix}%{_isa} = %{version}-%{release}
 The libavfilter library provides a generic audio/video filtering
 framework containing several filters, sources and sinks.
 
-%files -n libavfilter%{?pkg_suffix}
+%oreon_files -n libavfilter%{?pkg_suffix}
 %license COPYING.GPLv2 LICENSE.md
-%{_libdir}/libavfilter.so.%{av_filter_soversion}{,.*}
 
 %dnl --------------------------------------------------------------------------------
 
@@ -469,11 +450,7 @@ framework containing several filters, sources and sinks.
 
 This subpackage contains the headers for FFmpeg libavfilter.
 
-%files -n libavfilter%{?pkg_suffix}-devel
-%{_includedir}/%{name}/libavfilter
-%{_libdir}/pkgconfig/libavfilter.pc
-%{_libdir}/libavfilter.so
-%{_mandir}/man3/libavfilter.3*
+%oreon_files -n libavfilter%{?pkg_suffix}-devel
 
 %dnl --------------------------------------------------------------------------------
 
@@ -492,9 +469,8 @@ container formats.
 This build of ffmpeg is limited in the number of codecs supported.
 %endif
 
-%files -n libavformat%{?pkg_suffix}
+%oreon_files -n libavformat%{?pkg_suffix}
 %license COPYING.GPLv2 LICENSE.md
-%{_libdir}/libavformat.so.%{av_format_soversion}{,.*}
 
 %dnl --------------------------------------------------------------------------------
 
@@ -514,11 +490,7 @@ container formats.
 
 This subpackage contains the headers for FFmpeg libavformat.
 
-%files -n libavformat%{?pkg_suffix}-devel
-%{_includedir}/%{name}/libavformat
-%{_libdir}/pkgconfig/libavformat.pc
-%{_libdir}/libavformat.so
-%{_mandir}/man3/libavformat.3*
+%oreon_files -n libavformat%{?pkg_suffix}-devel
 
 %dnl --------------------------------------------------------------------------------
 
@@ -534,9 +506,8 @@ number generators, data structures, additional mathematics functions,
 cryptography and multimedia related functionality (like enumerations
 for pixel and sample formats).
 
-%files -n libavutil%{?pkg_suffix}
+%oreon_files -n libavutil%{?pkg_suffix}
 %license COPYING.GPLv2 LICENSE.md
-%{_libdir}/libavutil.so.%{av_util_soversion}{,.*}
 
 %dnl --------------------------------------------------------------------------------
 
@@ -555,11 +526,7 @@ for pixel and sample formats).
 
 This subpackage contains the headers for FFmpeg libavutil.
 
-%files -n libavutil%{?pkg_suffix}-devel
-%{_includedir}/%{name}/libavutil
-%{_libdir}/pkgconfig/libavutil.pc
-%{_libdir}/libavutil.so
-%{_mandir}/man3/libavutil.3*
+%oreon_files -n libavutil%{?pkg_suffix}-devel
 
 %dnl --------------------------------------------------------------------------------
 
@@ -571,9 +538,8 @@ Requires:       libavutil%{?pkg_suffix}%{_isa} = %{version}-%{release}
 The libswresample library performs audio conversion between different
 sample rates, channel layout and channel formats.
 
-%files -n libswresample%{?pkg_suffix}
+%oreon_files -n libswresample%{?pkg_suffix}
 %license COPYING.GPLv2 LICENSE.md
-%{_libdir}/libswresample.so.%{swresample_soversion}{,.*}
 
 %dnl --------------------------------------------------------------------------------
 
@@ -588,11 +554,7 @@ sample rates, channel layout and channel formats.
 
 This subpackage contains the headers for FFmpeg libswresample.
 
-%files -n libswresample%{?pkg_suffix}-devel
-%{_includedir}/%{name}/libswresample
-%{_libdir}/pkgconfig/libswresample.pc
-%{_libdir}/libswresample.so
-%{_mandir}/man3/libswresample.3*
+%oreon_files -n libswresample%{?pkg_suffix}-devel
 
 %dnl --------------------------------------------------------------------------------
 
@@ -604,9 +566,8 @@ Requires:       libavutil%{?pkg_suffix}%{_isa} = %{version}-%{release}
 The libswscale library performs image scaling and colorspace and
 pixel format conversion operations.
 
-%files -n libswscale%{?pkg_suffix}
+%oreon_files -n libswscale%{?pkg_suffix}
 %license COPYING.GPLv2 LICENSE.md
-%{_libdir}/libswscale.so.%{swscale_soversion}{,.*}
 
 %dnl --------------------------------------------------------------------------------
 
@@ -623,11 +584,7 @@ pixel format conversion operations.
 
 This subpackage contains the headers for FFmpeg libswscale.
 
-%files -n libswscale%{?pkg_suffix}-devel
-%{_includedir}/%{name}/libswscale
-%{_libdir}/pkgconfig/libswscale.pc
-%{_libdir}/libswscale.so
-%{_mandir}/man3/libswscale.3*
+%oreon_files -n libswscale%{?pkg_suffix}-devel
 
 %endif
 
@@ -649,9 +606,7 @@ subtitle streams, and several bitstream filters.
 
 This build includes the full range of codecs offered by ffmpeg.
 
-%files -n libavcodec-freeworld
-%{_sysconfdir}/ld.so.conf.d/%{name}-%{_lib}.conf
-%{_libdir}/%{name}/libavcodec.so.%{av_codec_soversion}{,.*}
+%oreon_files -n libavcodec-freeworld
 
 %{!?ldconfig:%global ldconfig /sbin/ldconfig}
 %ldconfig_scriptlets -n libavcodec-freeworld
@@ -978,6 +933,46 @@ rm -rf %{buildroot}%{_includedir}
 rm -rf %{buildroot}%{_bindir}
 rm -rf %{buildroot}%{_datadir}
 %endif
+%oreon_autosplit \
+  nodevel \
+  opt:libavcodec-freeworld:%{_sysconfdir}/ld.so.conf.d/%{name}-%{_lib}.conf \
+  opt:libavcodec-freeworld:%{_libdir}/%{name}/libavcodec.so.* \
+  opt:libavcodec%{?pkg_suffix}:%{_libdir}/libavcodec.so.* \
+  opt:libavcodec%{?pkg_suffix}-devel:%{_includedir}/%{name}/libavcodec \
+  opt:libavcodec%{?pkg_suffix}-devel:%{_libdir}/pkgconfig/libavcodec.pc \
+  opt:libavcodec%{?pkg_suffix}-devel:%{_libdir}/libavcodec.so \
+  opt:libavcodec%{?pkg_suffix}-devel:%{_mandir}/man3/libavcodec.3* \
+  opt:libavdevice%{?pkg_suffix}:%{_libdir}/libavdevice.so.* \
+  opt:libavdevice%{?pkg_suffix}-devel:%{_includedir}/%{name}/libavdevice \
+  opt:libavdevice%{?pkg_suffix}-devel:%{_libdir}/pkgconfig/libavdevice.pc \
+  opt:libavdevice%{?pkg_suffix}-devel:%{_libdir}/libavdevice.so \
+  opt:libavdevice%{?pkg_suffix}-devel:%{_mandir}/man3/libavdevice.3* \
+  opt:libavfilter%{?pkg_suffix}:%{_libdir}/libavfilter.so.* \
+  opt:libavfilter%{?pkg_suffix}-devel:%{_includedir}/%{name}/libavfilter \
+  opt:libavfilter%{?pkg_suffix}-devel:%{_libdir}/pkgconfig/libavfilter.pc \
+  opt:libavfilter%{?pkg_suffix}-devel:%{_libdir}/libavfilter.so \
+  opt:libavfilter%{?pkg_suffix}-devel:%{_mandir}/man3/libavfilter.3* \
+  opt:libavformat%{?pkg_suffix}:%{_libdir}/libavformat.so.* \
+  opt:libavformat%{?pkg_suffix}-devel:%{_includedir}/%{name}/libavformat \
+  opt:libavformat%{?pkg_suffix}-devel:%{_libdir}/pkgconfig/libavformat.pc \
+  opt:libavformat%{?pkg_suffix}-devel:%{_libdir}/libavformat.so \
+  opt:libavformat%{?pkg_suffix}-devel:%{_mandir}/man3/libavformat.3* \
+  opt:libavutil%{?pkg_suffix}:%{_libdir}/libavutil.so.* \
+  opt:libavutil%{?pkg_suffix}-devel:%{_includedir}/%{name}/libavutil \
+  opt:libavutil%{?pkg_suffix}-devel:%{_libdir}/pkgconfig/libavutil.pc \
+  opt:libavutil%{?pkg_suffix}-devel:%{_libdir}/libavutil.so \
+  opt:libavutil%{?pkg_suffix}-devel:%{_mandir}/man3/libavutil.3* \
+  opt:libswresample%{?pkg_suffix}:%{_libdir}/libswresample.so.* \
+  opt:libswresample%{?pkg_suffix}-devel:%{_includedir}/%{name}/libswresample \
+  opt:libswresample%{?pkg_suffix}-devel:%{_libdir}/pkgconfig/libswresample.pc \
+  opt:libswresample%{?pkg_suffix}-devel:%{_libdir}/libswresample.so \
+  opt:libswresample%{?pkg_suffix}-devel:%{_mandir}/man3/libswresample.3* \
+  opt:libswscale%{?pkg_suffix}:%{_libdir}/libswscale.so.* \
+  opt:libswscale%{?pkg_suffix}-devel:%{_includedir}/%{name}/libswscale \
+  opt:libswscale%{?pkg_suffix}-devel:%{_libdir}/pkgconfig/libswscale.pc \
+  opt:libswscale%{?pkg_suffix}-devel:%{_libdir}/libswscale.so \
+  opt:libswscale%{?pkg_suffix}-devel:%{_mandir}/man3/libswscale.3* \
+  opt:%{pkg_name}:/*
 
 %changelog
 %autochangelog
