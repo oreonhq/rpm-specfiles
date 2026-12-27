@@ -141,14 +141,14 @@ install -m 644 -D %{SOURCE2} $RPM_BUILD_ROOT%{_tmpfilesdir}/cronie-anacron.conf
   config:%{_sysconfdir}/cron.d/0hourly \
   config:%{_sysconfdir}/anacrontab \
   config:%{_sysconfdir}/cron.d/dailyjobs \
-  attr(4755,root,root):%{_bindir}/crontab \
-  attr(0755,root,root):%{_bindir}/crond \
-  attr(0755,root,root):%{_bindir}/cronnext \
-  attr(0644,root,root):%{_sysconfdir}/pam.d/crond \
-  attr(0644,root,root):%{_sysconfdir}/cron.d/0hourly \
-  attr(0644,root,root):/usr/lib/systemd/system/crond.service \
-  attr(0755,root,root):%{_sysconfdir}/cron.hourly/0anacron \
-  attr(0644,root,root):%{_sysconfdir}/cron.d/dailyjobs \
+  "attr(4755,root,root):%{_bindir}/crontab" \
+  "attr(0755,root,root):%{_bindir}/crond" \
+  "attr(0755,root,root):%{_bindir}/cronnext" \
+  "attr(0644,root,root):%{_sysconfdir}/pam.d/crond" \
+  "attr(0644,root,root):%{_sysconfdir}/cron.d/0hourly" \
+  "attr(0644,root,root):/usr/lib/systemd/system/crond.service" \
+  "attr(0755,root,root):%{_sysconfdir}/cron.hourly/0anacron" \
+  "attr(0644,root,root):%{_sysconfdir}/cron.d/dailyjobs" \
   anacron:%{_bindir}/anacron \
   anacron:%{_sysconfdir}/cron.hourly/0anacron \
   anacron:%{_sysconfdir}/anacrontab \
