@@ -1471,6 +1471,80 @@ done
 # ======================================================
 # Checks for packaging issues
 # ======================================================
+%oreon_autosplit \
+  nodevel \
+  opt:python-unversioned-command:%{_bindir}/python \
+  opt:python-unversioned-command:%{_mandir}/man1/python.1* \
+  opt:python%{pybasever}-freethreading-debug:%{_bindir}/python%{LDVERSION_freethreading_debug} \
+  opt:python%{pybasever}-freethreading-debug:%{_bindir}/python%{LDVERSION_freethreading_debug}-*config \
+  opt:python%{pybasever}-freethreading-debug:%{_libdir}/%{py_INSTSONAME_freethreading_debug} \
+  opt:python%{pybasever}-freethreading-debug:%{_libdir}/libpython%{LDVERSION_freethreading_debug}.so \
+  opt:python%{pybasever}-freethreading-debug:%{_libdir}/pkgconfig/python-%{LDVERSION_freethreading_debug}* \
+  opt:python%{pybasever}-freethreading-debug:%{_includedir}/python%{LDVERSION_freethreading_debug} \
+  opt:python%{pybasever}-freethreading-debug:%{pylibdir_freethreading}/config-%{LDVERSION_freethreading_debug}-* \
+  opt:python%{pybasever}-freethreading-debug:%{dynload_dir_freethreading}/*.%{SOABI_freethreading_debug}.so \
+  opt:python%{pybasever}-freethreading-debug:%{_datadir}/gdb/auto-load/%{_libdir}/%{py_INSTSONAME_freethreading_debug}* \
+  opt:python%{pybasever}-freethreading-idle:%{pylibdir_freethreading}/idlelib \
+  opt:python%{pybasever}-freethreading-tkinter:%{pylibdir_freethreading}/tkinter \
+  opt:python%{pybasever}-freethreading-tkinter:%{dynload_dir_freethreading}/_tkinter.%{SOABI_freethreading}.so \
+  opt:python%{pybasever}-freethreading-tkinter:%{pylibdir_freethreading}/turtle.py \
+  opt:python%{pybasever}-freethreading-tkinter:%{pylibdir_freethreading}/__pycache__/turtle* \
+  opt:python%{pybasever}-freethreading-tkinter:%{pylibdir_freethreading}/turtledemo \
+  opt:python%{pybasever}-freethreading-test:%{pylibdir_freethreading}/test \
+  opt:python%{pybasever}-freethreading-test:%{pylibdir_freethreading}/__phello__ \
+  opt:python%{pybasever}-freethreading-test:%{dynload_dir_freethreading}/_ctypes_test.%{SOABI_freethreading}.so \
+  opt:python%{pybasever}-freethreading-test:%{dynload_dir_freethreading}/_test*.%{SOABI_freethreading}.so \
+  opt:python%{pybasever}-freethreading-test:%{dynload_dir_freethreading}/xx*.%{SOABI_freethreading}.so \
+  opt:python%{pybasever}-freethreading-libs:%{pylibdir_freethreading}/config-%{LDVERSION_freethreading}-*/Makefile \
+  opt:python%{pybasever}-freethreading-libs:%{_includedir}/python%{LDVERSION_freethreading}/%{_pyconfig_h} \
+  opt:python%{pybasever}-freethreading-devel:%{pylibdir_freethreading}/config-%{LDVERSION_freethreading}-* \
+  opt:python%{pybasever}-freethreading-devel:%{_includedir}/python%{LDVERSION_freethreading} \
+  opt:python%{pybasever}-freethreading-devel:%{_bindir}/python%{LDVERSION_freethreading}-*config \
+  opt:python%{pybasever}-freethreading-devel:%{_libdir}/pkgconfig/python-%{LDVERSION_freethreading}* \
+  opt:python%{pybasever}-freethreading-devel:%{_libdir}/libpython%{LDVERSION_freethreading}.so \
+  opt:python%{pybasever}-freethreading:%{_bindir}/python%{LDVERSION_freethreading} \
+  opt:python%{pybasever}-freethreading-libs:%{pylibdir_freethreading} \
+  opt:python%{pybasever}-freethreading-libs:%{_libdir}/%{py_INSTSONAME_freethreading} \
+  opt:python%{pybasever}-freethreading-libs:%{_datadir}/gdb/auto-load/%{_libdir}/%{py_INSTSONAME_freethreading}* \
+  opt:%{pkgname}-debug:%{_bindir}/python3-debug \
+  opt:%{pkgname}-debug:%{_bindir}/python-debug \
+  opt:%{pkgname}-debug:%{_bindir}/python%{LDVERSION_debug} \
+  opt:%{pkgname}-debug:%{_bindir}/python%{LDVERSION_debug}-*config \
+  opt:%{pkgname}-debug:%{_libdir}/%{py_INSTSONAME_debug} \
+  opt:%{pkgname}-debug:%{_libdir}/libpython%{LDVERSION_debug}.so \
+  opt:%{pkgname}-debug:%{_libdir}/pkgconfig/python-%{LDVERSION_debug}* \
+  opt:%{pkgname}-debug:%{_includedir}/python%{LDVERSION_debug} \
+  opt:%{pkgname}-debug:%{pylibdir}/config-%{LDVERSION_debug}-* \
+  opt:%{pkgname}-debug:%{dynload_dir}/*.%{SOABI_debug}.so \
+  opt:%{pkgname}-debug:%{_datadir}/gdb/auto-load/%{_libdir}/%{py_INSTSONAME_debug}* \
+  %{pkgname}-idle:%{_bindir}/idle* \
+  %{pkgname}-idle:%{pylibdir}/idlelib \
+  opt:%{pkgname}-idle:%{_metainfodir}/idle3.appdata.xml \
+  opt:%{pkgname}-idle:%{_datadir}/applications/idle3.desktop \
+  opt:%{pkgname}-idle:%{_datadir}/icons \
+  %{pkgname}-tkinter:%{pylibdir}/tkinter \
+  opt:%{pkgname}-tkinter:%{dynload_dir}/_tkinter.%{SOABI_optimized}.so \
+  %{pkgname}-tkinter:%{pylibdir}/turtle.py \
+  %{pkgname}-tkinter:%{pylibdir}/__pycache__/turtle* \
+  %{pkgname}-tkinter:%{pylibdir}/turtledemo \
+  %{pkgname}-test:%{pylibdir}/test \
+  %{pkgname}-test:%{pylibdir}/__phello__ \
+  %{pkgname}-test:%{dynload_dir}/_ctypes_test.%{SOABI_optimized}.so \
+  %{pkgname}-test:%{dynload_dir}/_test*.%{SOABI_optimized}.so \
+  %{pkgname}-test:%{dynload_dir}/xx*.%{SOABI_optimized}.so \
+  %{pkgname}-libs:%{pylibdir}/config-%{LDVERSION_optimized}-*/Makefile \
+  %{pkgname}-libs:%{_includedir}/python%{LDVERSION_optimized}/%{_pyconfig_h} \
+  %{pkgname}-devel:%{pylibdir}/config-%{LDVERSION_optimized}-* \
+  %{pkgname}-devel:%{_includedir}/python%{LDVERSION_optimized} \
+  %{pkgname}-devel:%{_bindir}/python*-config \
+  %{pkgname}-devel:%{_bindir}/python3-config \
+  %{pkgname}-devel:%{_libdir}/pkgconfig \
+  %{pkgname}-devel:%{_libdir}/libpython*.so \
+  %{pkgname}-devel:%{_rpmconfigdir} \
+  %{pkgname}:%{_bindir}/pydoc* \
+  %{pkgname}:%{_bindir}/python* \
+  %{pkgname}:%{_mandir} \
+  %{pkgname}-libs:/*
 
 %check
 
@@ -1587,483 +1661,54 @@ CheckPython freethreading
 %endif
 
 
-%files -n %{pkgname}
+%oreon_files -n %{pkgname}
 %doc README.rst
 
 %if %{with main_python}
-%{_bindir}/pydoc*
-%{_bindir}/python3
-%else
-%{_bindir}/pydoc%{pybasever}
+%oreon_files -n python-unversioned-command
 %endif
 
-%{_bindir}/python%{pybasever}
-%{_bindir}/python%{LDVERSION_optimized}
-%{_mandir}/*/*3*
-
-
-%if %{with main_python}
-%files -n python-unversioned-command
-%{_bindir}/python
-%{_mandir}/*/python.1*
-%endif
-
-%files -n %{pkgname}-libs
+%oreon_files -n %{pkgname}-libs
 %doc README.rst
-
 %dir %{pylibdir}
 %dir %{dynload_dir}
-
 %license %{pylibdir}/LICENSE.txt
 
-# GDB auto-load script
-# This is macronized for reuse across the libs, debug, and freethreading packages
-%define gdb_autoload_script() \
-%dir %{_datadir}/gdb\
-%dir %{_datadir}/gdb/auto-load\
-%dir %{_datadir}/gdb/auto-load/%{_libdir}\
-%{_datadir}/gdb/auto-load/%{_libdir}/%{1}-gdb.py\
-%dir %{_datadir}/gdb/auto-load/%{_libdir}/__pycache__\
-%{_datadir}/gdb/auto-load/%{_libdir}/__pycache__/%{1}-gdb%{bytecode_suffixes}
-
-# Pure Python modules
-# This is macronized for reuse in the -freethreading package
-%define pure_python_modules() \
-%{1}/*.py\
-%dir %{1}/__pycache__/\
-%{1}/__pycache__/*%{bytecode_suffixes}\
-\
-%{1}/_pyrepl/\
-%{1}/asyncio/\
-%{1}/collections/\
-%{1}/compression/\
-%{1}/concurrent/\
-%{1}/ctypes/\
-%{1}/curses/\
-%{1}/dbm/\
-%{1}/encodings/\
-%{1}/html/\
-%{1}/http/\
-%{1}/importlib/\
-%{1}/json/\
-%{1}/logging/\
-%{1}/multiprocessing/\
-%{1}/pathlib/\
-%{1}/profiling/\
-%{1}/pydoc_data/\
-%{1}/re/\
-%{1}/sqlite3/\
-%{1}/string/\
-%{1}/sysconfig/\
-%{1}/tomllib/\
-%{1}/unittest/\
-%{1}/urllib/\
-%{1}/venv/\
-%{1}/wsgiref/\
-%{1}/xml/\
-%{1}/xmlrpc/\
-%{1}/zipfile/\
-%{1}/zoneinfo/\
-# Handle the email module in detail to mark architecture.rst as %%doc\
-%dir %{1}/email/\
-%dir %{1}/email/__pycache__/\
-%{1}/email/*.py\
-%{1}/email/__pycache__/*%{bytecode_suffixes}\
-%{1}/email/mime/\
-%doc %{1}/email/architecture.rst\
-# Handle the ensurepip module in detail to not accidentally ship wheels\
-%dir %{1}/ensurepip/\
-%dir %{1}/ensurepip/__pycache__/\
-%{1}/ensurepip/*.py\
-%{1}/ensurepip/__pycache__/*%{bytecode_suffixes}\
-%if %{with rpmwheels}\
-%exclude %{1}/ensurepip/_bundled\
-%else\
-%dir %{1}/ensurepip/_bundled\
-%{1}/ensurepip/_bundled/pip-%{pip_version}-py3-none-any.whl\
-%endif
-
-%pure_python_modules %{pylibdir}
-
-%{pylibdir}/_sysconfig_vars_%{ABIFLAGS_optimized}_linux_%{platform_triplet}.json
-# File defined by PEP 739 since Python 3.14:
-%{pylibdir}/build-details.json
-
-# This will be in the tkinter package
-%exclude %{pylibdir}/turtle.py
-%exclude %{pylibdir}/__pycache__/turtle*%{bytecode_suffixes}
-
-# This will be in the debug package
-%if %{with debug_build}
-%exclude %{pylibdir}/_sysconfigdata_%{ABIFLAGS_debug}_linux_%{platform_triplet}.py
-%exclude %{pylibdir}/__pycache__/_sysconfigdata_%{ABIFLAGS_debug}_linux_%{platform_triplet}%{bytecode_suffixes}
-%endif
-
-# Extension modules
-# This is macronized for reuse in the -debug package
-%define extension_modules() \
-%{1}/_bisect.%{2}.so\
-%{1}/_blake2.%{2}.so\
-%{1}/_bz2.%{2}.so\
-%{1}/_codecs_cn.%{2}.so\
-%{1}/_codecs_hk.%{2}.so\
-%{1}/_codecs_iso2022.%{2}.so\
-%{1}/_codecs_jp.%{2}.so\
-%{1}/_codecs_kr.%{2}.so\
-%{1}/_codecs_tw.%{2}.so\
-%{1}/_csv.%{2}.so\
-%{1}/_ctypes.%{2}.so\
-%{1}/_curses.%{2}.so\
-%{1}/_curses_panel.%{2}.so\
-%{1}/_dbm.%{2}.so\
-%{1}/_gdbm.%{2}.so\
-%{1}/_decimal.%{2}.so\
-%{1}/_elementtree.%{2}.so\
-%{1}/_hashlib.%{2}.so\
-%{1}/_heapq.%{2}.so\
-%{1}/_hmac.%{2}.so\
-%{1}/_interpchannels.%{2}.so\
-%{1}/_interpqueues.%{2}.so\
-%{1}/_interpreters.%{2}.so\
-%{1}/_json.%{2}.so\
-%{1}/_lsprof.%{2}.so\
-%{1}/_lzma.%{2}.so\
-%{1}/_math_integer.%{2}.so\
-%{1}/_md5.%{2}.so\
-%{1}/_multibytecodec.%{2}.so\
-%{1}/_multiprocessing.%{2}.so\
-%{1}/_pickle.%{2}.so\
-%{1}/_posixshmem.%{2}.so\
-%{1}/_posixsubprocess.%{2}.so\
-%{1}/_queue.%{2}.so\
-%{1}/_random.%{2}.so\
-%{1}/_remote_debugging.%{2}.so\
-%{1}/_sha1.%{2}.so\
-%{1}/_sha2.%{2}.so\
-%{1}/_sha3.%{2}.so\
-%{1}/_socket.%{2}.so\
-%{1}/_sqlite3.%{2}.so\
-%{1}/_ssl.%{2}.so\
-%{1}/_statistics.%{2}.so\
-%{1}/_struct.%{2}.so\
-%{1}/_uuid.%{2}.so\
-%{1}/_zoneinfo.%{2}.so\
-%{1}/_zstd.%{2}.so\
-%{1}/array.%{2}.so\
-%{1}/binascii.%{2}.so\
-%{1}/cmath.%{2}.so\
-%{1}/fcntl.%{2}.so\
-%{1}/grp.%{2}.so\
-%{1}/math.%{2}.so\
-%{1}/mmap.%{2}.so\
-%{1}/pyexpat.%{2}.so\
-%{1}/readline.%{2}.so\
-%{1}/resource.%{2}.so\
-%{1}/select.%{2}.so\
-%{1}/syslog.%{2}.so\
-%{1}/termios.%{2}.so\
-%{1}/unicodedata.%{2}.so\
-%{1}/zlib.%{2}.so
-
-%extension_modules %{dynload_dir} %{SOABI_optimized}
-
-%dir %{pylibdir}/site-packages/
-%dir %{pylibdir}/site-packages/__pycache__/
-%{pylibdir}/site-packages/README.txt
-
-%if "%{_lib}" == "lib64"
-%attr(0755,root,root) %dir %{_prefix}/lib/python%{pybasever}/
-%attr(0755,root,root) %dir %{_prefix}/lib/python%{pybasever}/site-packages/
-%attr(0755,root,root) %dir %{_prefix}/lib/python%{pybasever}/site-packages/__pycache__/
-%endif
-
-# "Makefile" and the config-32/64.h file are needed by
-# sysconfig.get_config_vars(), so we include them in the core
-# package, along with their parent directories (bug 531901):
-%dir %{pylibdir}/config-%{LDVERSION_optimized}-%{platform_triplet}/
-%{pylibdir}/config-%{LDVERSION_optimized}-%{platform_triplet}/Makefile
-%dir %{_includedir}/python%{LDVERSION_optimized}/
-%{_includedir}/python%{LDVERSION_optimized}/%{_pyconfig_h}
-
-# GDB auto-load script
-%gdb_autoload_script %{py_INSTSONAME_optimized}
-
-# Finally, libpython
-%{_libdir}/%{py_INSTSONAME_optimized}
-%if %{with main_python}
-%{_libdir}/libpython3.so
-%endif
-
-
-%files -n %{pkgname}-devel
-%{pylibdir}/config-%{LDVERSION_optimized}-%{platform_triplet}/*
-%exclude %{pylibdir}/config-%{LDVERSION_optimized}-%{platform_triplet}/Makefile
-%exclude %{_includedir}/python%{LDVERSION_optimized}/%{_pyconfig_h}
-%{_includedir}/python%{LDVERSION_optimized}/*.h
-%{_includedir}/python%{LDVERSION_optimized}/internal/
-%{_includedir}/python%{LDVERSION_optimized}/cpython/
+%oreon_files -n %{pkgname}-devel
 %doc Misc/README.valgrind Misc/valgrind-python.supp
 
-%if %{with main_python}
-%{_bindir}/python3-config
-%{_bindir}/python-config
-%{_libdir}/pkgconfig/python3.pc
-%{_libdir}/pkgconfig/python.pc
-%{_libdir}/pkgconfig/python3-embed.pc
-%{_bindir}/pygettext3.py
-%{_bindir}/pygettext.py
-%{_bindir}/msgfmt3.py
-%{_bindir}/msgfmt.py
-%endif
+%oreon_files -n %{pkgname}-idle
 
-%{_bindir}/pygettext%{pybasever}.py
-%{_bindir}/msgfmt%{pybasever}.py
+%oreon_files -n %{pkgname}-tkinter
 
-%{_bindir}/python%{pybasever}-config
-%{_bindir}/python%{LDVERSION_optimized}-config
-%{_bindir}/python%{LDVERSION_optimized}-*-config
-%{_libdir}/libpython%{LDVERSION_optimized}.so
-%{_libdir}/pkgconfig/python-%{LDVERSION_optimized}.pc
-%{_libdir}/pkgconfig/python-%{LDVERSION_optimized}-embed.pc
-%{_libdir}/pkgconfig/python-%{pybasever}.pc
-%{_libdir}/pkgconfig/python-%{pybasever}-embed.pc
+%oreon_files -n %{pkgname}-test
 
-
-%files -n %{pkgname}-idle
-%if %{with main_python}
-%{_bindir}/idle*
-%else
-%{_bindir}/idle%{pybasever}
-%endif
-
-%{pylibdir}/idlelib
-
-%if %{with main_python}
-%{_metainfodir}/idle3.appdata.xml
-%{_datadir}/applications/idle3.desktop
-%{_datadir}/icons/hicolor/*/apps/idle3.*
-%endif
-
-%files -n %{pkgname}-tkinter
-%{pylibdir}/tkinter
-%if %{with tk}
-%{dynload_dir}/_tkinter.%{SOABI_optimized}.so
-%endif
-%{pylibdir}/turtle.py
-%{pylibdir}/__pycache__/turtle*%{bytecode_suffixes}
-%dir %{pylibdir}/turtledemo
-%{pylibdir}/turtledemo/*.py
-%{pylibdir}/turtledemo/*.cfg
-%dir %{pylibdir}/turtledemo/__pycache__/
-%{pylibdir}/turtledemo/__pycache__/*%{bytecode_suffixes}
-
-
-%files -n %{pkgname}-test
-%{pylibdir}/test/
-
-# Pure Python modules
-%{pylibdir}/__phello__/
-
-# Extension modules
-# This is macronized for reuse in the -debug package
-%define extension_modules_test() \
-%{1}/_ctypes_test.%{2}.so\
-%{1}/_testbuffer.%{2}.so\
-%{1}/_testcapi.%{2}.so\
-%{1}/_testclinic.%{2}.so\
-%{1}/_testclinic_limited.%{2}.so\
-%{1}/_testimportmultiple.%{2}.so\
-%{1}/_testinternalcapi.%{2}.so\
-%{1}/_testlimitedcapi.%{2}.so\
-%{1}/_testmultiphase.%{2}.so\
-%{1}/_testsinglephase.%{2}.so\
-%{1}/_xxtestfuzz.%{2}.so\
-%{1}/xxlimited.%{2}.so\
-%{1}/xxlimited_35.%{2}.so\
-%{1}/xxlimited_3_13.%{2}.so\
-%{1}/xxsubtype.%{2}.so
-
-%extension_modules_test %{dynload_dir} %{SOABI_optimized}
-
-
-# We don't bother splitting the debug build out into further subpackages:
-# if you need it, you're debugging and you probably don't mind having it all.
-
-# Hence the manifest is the combination of analogous files in the manifests of
-# all of the other subpackages
 %if %{with debug_build}
-%files -n %{pkgname}-debug
-%if %{with main_python}
-%{_bindir}/python3-debug
-%{_bindir}/python-debug
-%endif
-
-# Analog of the core subpackage's files:
-%{_bindir}/python%{LDVERSION_debug}
-
-# Analog to the -libs subpackage's files:
-%gdb_autoload_script %{py_INSTSONAME_debug}
-%{_libdir}/%{py_INSTSONAME_debug}
-
-# Analog of the libs, test, and tkinter extension modules:
-%extension_modules %{dynload_dir} %{SOABI_debug}
-%extension_modules_test %{dynload_dir} %{SOABI_debug}
-%if %{with tk}
-%{dynload_dir}/_tkinter.%{SOABI_debug}.so
-%endif
-
-# Analog of the -devel subpackage's files:
-%{pylibdir}/config-%{LDVERSION_debug}-%{platform_triplet}/
-%{_includedir}/python%{LDVERSION_debug}/
-%{_bindir}/python%{LDVERSION_debug}-config
-%{_bindir}/python%{LDVERSION_debug}-*-config
-%{_libdir}/libpython%{LDVERSION_debug}.so
-%{_libdir}/pkgconfig/python-%{LDVERSION_debug}.pc
-%{_libdir}/pkgconfig/python-%{LDVERSION_debug}-embed.pc
-
-%{pylibdir}/_sysconfigdata_%{ABIFLAGS_debug}_linux_%{platform_triplet}.py
-%{pylibdir}/__pycache__/_sysconfigdata_%{ABIFLAGS_debug}_linux_%{platform_triplet}%{bytecode_suffixes}
-%{pylibdir}/_sysconfig_vars_%{ABIFLAGS_debug}_linux_%{platform_triplet}.json
-
+%oreon_files -n %{pkgname}-debug
 %endif
 
 %if %{with freethreading_build}
-%files -n python%{pybasever}-freethreading
-%{_bindir}/python%{LDVERSION_freethreading}
+%oreon_files -n python%{pybasever}-freethreading
 %doc README.rst
 
-
-%files -n python%{pybasever}-freethreading-libs
+%oreon_files -n python%{pybasever}-freethreading-libs
 %doc README.rst
-
 %dir %{pylibdir_freethreading}
 %dir %{dynload_dir_freethreading}
-
 %license %{pylibdir_freethreading}/LICENSE.txt
-%doc %{pylibdir_freethreading}/site-packages/README.txt
 
-# Pure Python modules
-%pure_python_modules %{pylibdir_freethreading}
+%oreon_files -n python%{pybasever}-freethreading-devel
 
-%{pylibdir_freethreading}/_sysconfig_vars_%{ABIFLAGS_freethreading}_linux_%{platform_triplet}.json
-# File defined by PEP 739 since Python 3.14:
-%{pylibdir_freethreading}/build-details.json
+%oreon_files -n python%{pybasever}-freethreading-idle
 
-# This will be in the -freethreading-tkinter package
-%exclude %{pylibdir_freethreading}/turtle.py
-%exclude %{pylibdir_freethreading}/__pycache__/turtle*%{bytecode_suffixes}
+%oreon_files -n python%{pybasever}-freethreading-tkinter
 
-# This will be in the -freethreading-debug package
-%if %{with debug_build}
-%exclude %{pylibdir_freethreading}/_sysconfigdata_%{ABIFLAGS_freethreading_debug}_linux_%{platform_triplet}.py
-%exclude %{pylibdir_freethreading}/__pycache__/_sysconfigdata_%{ABIFLAGS_freethreading_debug}_linux_%{platform_triplet}%{bytecode_suffixes}
-%endif
-
-# Extension modules
-%extension_modules %{dynload_dir_freethreading} %{SOABI_freethreading}
-
-%dir %{pylibdir_freethreading}/site-packages/
-%dir %{pylibdir_freethreading}/site-packages/__pycache__/
-
-%if "%{_lib}" == "lib64"
-%attr(0755,root,root) %dir %{_prefix}/lib/python%{pybasever}%{ABIFLAGS_freethreading}/
-%attr(0755,root,root) %dir %{_prefix}/lib/python%{pybasever}%{ABIFLAGS_freethreading}/site-packages/
-%attr(0755,root,root) %dir %{_prefix}/lib/python%{pybasever}%{ABIFLAGS_freethreading}/site-packages/__pycache__/
-%endif
-
-# "Makefile" and the config-32/64.h file are needed by
-# sysconfig.get_config_vars(), so we include them in the core
-# package, along with their parent directories:
-%dir %{pylibdir_freethreading}/config-%{LDVERSION_freethreading}-%{platform_triplet}/
-%{pylibdir_freethreading}/config-%{LDVERSION_freethreading}-%{platform_triplet}/Makefile
-%dir %{_includedir}/python%{LDVERSION_freethreading}/
-%{_includedir}/python%{LDVERSION_freethreading}/%{_pyconfig_h}
-
-# GDB auto-load script
-%gdb_autoload_script %{py_INSTSONAME_freethreading}
-
-# Finally, libpython
-%{_libdir}/%{py_INSTSONAME_freethreading}
-
-
-%files -n python%{pybasever}-freethreading-devel
-%{pylibdir_freethreading}/config-%{LDVERSION_freethreading}-%{platform_triplet}/*
-%exclude %{pylibdir_freethreading}/config-%{LDVERSION_freethreading}-%{platform_triplet}/Makefile
-%exclude %{_includedir}/python%{LDVERSION_freethreading}/%{_pyconfig_h}
-%{_includedir}/python%{LDVERSION_freethreading}/*.h
-%{_includedir}/python%{LDVERSION_freethreading}/internal/
-%{_includedir}/python%{LDVERSION_freethreading}/cpython/
-
-%{_bindir}/python%{LDVERSION_freethreading}-config
-%{_bindir}/python%{LDVERSION_freethreading}-*-config
-%{_libdir}/libpython%{LDVERSION_freethreading}.so
-%{_libdir}/pkgconfig/python-%{LDVERSION_freethreading}.pc
-%{_libdir}/pkgconfig/python-%{LDVERSION_freethreading}-embed.pc
-
-
-%files -n python%{pybasever}-freethreading-idle
-%{pylibdir_freethreading}/idlelib/
-
-
-%files -n python%{pybasever}-freethreading-tkinter
-%{pylibdir_freethreading}/tkinter/
-%if %{with tk}
-%{dynload_dir_freethreading}/_tkinter.%{SOABI_freethreading}.so
-%endif
-%{pylibdir_freethreading}/turtle.py
-%{pylibdir_freethreading}/__pycache__/turtle*%{bytecode_suffixes}
-%dir %{pylibdir_freethreading}/turtledemo/
-%{pylibdir_freethreading}/turtledemo/*.py
-%{pylibdir_freethreading}/turtledemo/*.cfg
-%dir %{pylibdir_freethreading}/turtledemo/__pycache__/
-%{pylibdir_freethreading}/turtledemo/__pycache__/*%{bytecode_suffixes}
-
-
-%files -n python%{pybasever}-freethreading-test
-%{pylibdir_freethreading}/test/
-
-# Pure Python modules
-%{pylibdir_freethreading}/__phello__/
-
-# Extension modules
-%extension_modules_test %{dynload_dir_freethreading} %{SOABI_freethreading}
-
+%oreon_files -n python%{pybasever}-freethreading-test
 %endif
 
 %if %{with freethreading_build} && %{with debug_build}
-%files -n python%{pybasever}-freethreading-debug
-# Analog of the core subpackage's files:
-%{_bindir}/python%{LDVERSION_freethreading_debug}
-
-# Analog to the -libs subpackage's files:
-%gdb_autoload_script %{py_INSTSONAME_freethreading_debug}
-%{_libdir}/%{py_INSTSONAME_freethreading_debug}
-
-# Analog of the libs, test, and tkinter extension modules:
-%extension_modules %{dynload_dir_freethreading} %{SOABI_freethreading_debug}
-%extension_modules_test %{dynload_dir_freethreading} %{SOABI_freethreading_debug}
-%if %{with tk}
-%{dynload_dir_freethreading}/_tkinter.%{SOABI_freethreading_debug}.so
+%oreon_files -n python%{pybasever}-freethreading-debug
 %endif
-
-# Analog of the -devel subpackage's files:
-%{pylibdir_freethreading}/config-%{LDVERSION_freethreading_debug}-%{platform_triplet}/
-%{_includedir}/python%{LDVERSION_freethreading_debug}/
-%{_bindir}/python%{LDVERSION_freethreading_debug}-config
-%{_bindir}/python%{LDVERSION_freethreading_debug}-*-config
-%{_libdir}/libpython%{LDVERSION_freethreading_debug}.so
-%{_libdir}/pkgconfig/python-%{LDVERSION_freethreading_debug}.pc
-%{_libdir}/pkgconfig/python-%{LDVERSION_freethreading_debug}-embed.pc
-
-%{pylibdir_freethreading}/_sysconfigdata_%{ABIFLAGS_freethreading_debug}_linux_%{platform_triplet}.py
-%{pylibdir_freethreading}/__pycache__/_sysconfigdata_%{ABIFLAGS_freethreading_debug}_linux_%{platform_triplet}%{bytecode_suffixes}
-%{pylibdir_freethreading}/_sysconfig_vars_%{ABIFLAGS_freethreading_debug}_linux_%{platform_triplet}.json
-
-%endif
-
-# ======================================================
-# Finally, the changelog:
-# ======================================================
 
 
 %changelog
