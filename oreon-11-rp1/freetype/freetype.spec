@@ -156,59 +156,34 @@ install -p -m 644 %{SOURCE3} %{buildroot}%{_includedir}/freetype2/freetype/confi
 
 rm -f %{buildroot}%{_libdir}/*.{a,la}
 
+%oreon_autosplit \
+  opt:qt-demos:%{_bindir}/ftinspect \
+  devel:%{_bindir}/freetype-config \
+  devel:%{_mandir}/man1/freetype-config.* \
+  demos:%{_bindir} \
+  demos:%{_mandir}/man1
+
 %ldconfig_post
 %ldconfig_postun
 
-%files
+%oreon_files
 %license LICENSE.TXT docs/FTL.TXT docs/GPLv2.TXT
 %doc README ChangeLog
-%{_libdir}/libfreetype.so.*
 
-%files demos
-%{_bindir}/ftbench
-%{_bindir}/ftdump
-%{_bindir}/ftlint
-%{_bindir}/ftvalid
-%{_bindir}/ttdebug
-%{_bindir}/ftdiff
-%{_bindir}/ftgamma
-%{_bindir}/ftgrid
-%{_bindir}/ftmulti
-%{_bindir}/ftsdf
-%{_bindir}/ftstring
-%{_bindir}/ftview
-%{_mandir}/man1/ftbench.1*
-%{_mandir}/man1/ftdump.1*
-%{_mandir}/man1/ftlint.1*
-%{_mandir}/man1/ftvalid.1*
-%{_mandir}/man1/ttdebug.1*
-%{_mandir}/man1/ftdiff.1*
-%{_mandir}/man1/ftgamma.1*
-%{_mandir}/man1/ftgrid.1*
-%{_mandir}/man1/ftmulti.1*
-%{_mandir}/man1/ftsdf.1*
-%{_mandir}/man1/ftstring.1*
-%{_mandir}/man1/ftview.1*
+%oreon_files demos
 
 %if %{with ftinspect}
-%files qt-demos
+%oreon_files qt-demos
 %license LICENSE.TXT docs/FTL.TXT docs/GPLv2.TXT
-%{_bindir}/ftinspect
 %endif
 
-%files devel
+%oreon_files devel
 %doc docs/CHANGES docs/formats.txt docs/ft2faq.html
 %doc docs/design
 %doc docs/glyphs
 %doc docs/reference
 %doc docs/tutorial
-%dir %{_includedir}/freetype2
-%{_datadir}/aclocal/freetype2.m4
-%{_includedir}/freetype2/*
-%{_libdir}/libfreetype.so
-%{_bindir}/freetype-config
-%{_libdir}/pkgconfig/freetype2.pc
-%{_mandir}/man1/freetype-config.1*
+
 
 %changelog
 %autochangelog
