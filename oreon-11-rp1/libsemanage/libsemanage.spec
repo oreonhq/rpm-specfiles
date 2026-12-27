@@ -140,34 +140,28 @@ InstallPythonWrapper \
   $(python3-config --extension-suffix)
   
 cp %{SOURCE3} ${RPM_BUILD_ROOT}%{_sysconfdir}/selinux/semanage.conf
+%oreon_autosplit \
+  config:%{_sysconfdir}/selinux/semanage.conf \
+  opt:static:%{_libdir}/libsemanage.a \
+  opt:python3-libsemanage:%{python3_sitearch}/*.so \
+  opt:python3-libsemanage:%{python3_sitearch}/semanage.py* \
+  opt:python3-libsemanage:%{python3_sitearch}/__pycache__/semanage* \
+  opt:python3-libsemanage:%{_libexecdir}/selinux/semanage_migrate_store \
+  opt:devel:%{_mandir}/man3/*
 
-%files
+%oreon_files
 %license LICENSE
 %dir %{_sysconfdir}/selinux
-%config(noreplace) %{_sysconfdir}/selinux/semanage.conf
-%{_libdir}/libsemanage.so.2
-%{_mandir}/man5/*
-%dir %{_libexecdir}/selinux
 %dir %{_sharedstatedir}/selinux
 %dir %{_sharedstatedir}/selinux/tmp
 
 %ldconfig_scriptlets
 
-%files static
-%{_libdir}/libsemanage.a
+%oreon_files static
 
-%files devel
-%{_libdir}/libsemanage.so
-%{_libdir}/pkgconfig/libsemanage.pc
-%dir %{_includedir}/semanage
-%{_includedir}/semanage/*.h
-%{_mandir}/man3/*
+%oreon_files devel
 
-%files -n python3-libsemanage
-%{python3_sitearch}/*.so
-%{python3_sitearch}/semanage.py*
-%{python3_sitearch}/__pycache__/semanage*
-%{_libexecdir}/selinux/semanage_migrate_store
+%oreon_files -n python3-libsemanage
 
 
 %changelog
