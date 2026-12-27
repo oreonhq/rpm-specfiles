@@ -346,6 +346,8 @@ make -k check
 %{_mandir}/man?/gnupg2.*
 %{_pkgdocdir}/
 %{_datadir}/gnupg/help*.txt
+%{_datadir}/gnupg/mail-tube*.txt
+%{_datadir}/gnupg/wks-utils*.txt
 
 %files dirmngr
 %license COPYING
@@ -356,7 +358,6 @@ make -k check
 %{_mandir}/man?/dirmngr.*
 %{_mandir}/man?/dirmngr-client.*
 %dir %{_datadir}/gnupg/
-%{_datadir}/gnupg/sks-keyservers.netCA.pem
 
 %files g13
 %{_bindir}/g13
@@ -403,6 +404,7 @@ make -k check
 %{_mandir}/man?/gpgsm.*
 
 %files utils
+%{_bindir}/gpg-authcode-sign.sh
 %{_bindir}/gpg-mail-tube
 %{_bindir}/gpgparsemail
 %{_bindir}/gpgsplit
