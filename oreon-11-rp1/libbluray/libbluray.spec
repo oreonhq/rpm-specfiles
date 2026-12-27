@@ -96,26 +96,23 @@ rm -rf contrib/libudfread
 %install
 %meson_install
 mv %{buildroot}%{_docdir}/%{name}/html .
+%oreon_autosplit \
+  opt:bdj:%{_javadir} \
+  utils:%{_bindir}
 
-%files
+%oreon_files
 %license COPYING
 %doc ChangeLog README.md
-%{_libdir}/*.so.3*
 
 %if %{build_bdj}
-%files bdj
-%{_javadir}/libbluray-j2se-%{version}.jar
-%{_javadir}/libbluray-awt-j2se-%{version}.jar
+%oreon_files bdj
 %endif
 
-%files utils
-%{_bindir}/*
+%oreon_files utils
 
-%files devel
+%oreon_files devel
 %doc html/
-%{_includedir}/*
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/%{name}.pc
+
 
 %changelog
 %autochangelog
