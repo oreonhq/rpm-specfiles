@@ -71,8 +71,9 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %install
 %cmake_install
 
-%if %{with ctest}
 %oreon_autosplit devel:/usr/*
+
+%if %{with ctest}
 
 %check
 xdir='%{_vpath_builddir}/_deps/earcut_js-src'
