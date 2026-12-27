@@ -511,6 +511,52 @@ do
 done
 
 %find_lang %{gettext_domain}
+%oreon_autosplit \
+  skip:%{_sysconfdir}/krb5.conf.d/crypto-policies \
+  config:%{_sysconfdir}/pam.d/ksu \
+  config:%{_sysconfdir}/sysconfig/krb5kdc \
+  config:%{_sysconfdir}/sysconfig/kadmin \
+  config:%{_sysconfdir}/sysconfig/kprop \
+  config:%{_sysconfdir}/logrotate.d/krb5kdc \
+  config:%{_sysconfdir}/logrotate.d/kadmind \
+  config:%{_var}/kerberos/krb5kdc/kdc.conf \
+  config:%{_var}/kerberos/krb5kdc/kadm5.acl \
+  config:%{_sysconfdir}/krb5.conf \
+  attr(4755,root,root):%{_bindir}/ksu \
+  tests:%{_libexecdir}/%{name}-tests-%{_arch} \
+  tests:%{_datarootdir}/%{name}-tests/%{_arch} \
+  pkinit:%{_libdir}/krb5/plugins/preauth/pkinit.so \
+  xrealmauthz:%{_libdir}/krb5/plugins/kdcpolicy/xrealmauthz.so \
+  server-ldap:%{_libdir}/krb5/plugins/kdb/kldap.so \
+  server-ldap:%{_libdir}/libkdb_ldap.so* \
+  server-ldap:%{_sbindir}/kdb5_ldap_util \
+  server-ldap:%{_mandir}/man8/kdb5_ldap_util.* \
+  libkadm5:%{_libdir}/libkadm5*.so* \
+  devel:%{_bindir}/krb5-config \
+  devel:%{_mandir}/man1/krb5-config.* \
+  server:%{_unitdir} \
+  server:%{_tmpfilesdir} \
+  server:%{_sysconfdir}/sysconfig \
+  server:%{_sysconfdir}/logrotate.d \
+  server:%{_var}/kerberos/krb5kdc \
+  server:%{_libdir}/krb5/plugins/preauth/otp.so \
+  server:%{_libdir}/krb5/plugins/kdb/db2.so \
+  server:%{_libdir}/krb5/plugins/kdb/klmdb.so \
+  server:%{_sbindir} \
+  server:%{_bindir}/sclient \
+  server:%{_mandir}/man1/sclient.* \
+  server:%{_mandir}/man5/kadm5.acl.* \
+  server:%{_mandir}/man5/kdc.conf.* \
+  server:%{_mandir}/man8 \
+  workstation:%{_bindir} \
+  workstation:%{_mandir}/man1 \
+  workstation:%{_sysconfdir}/pam.d \
+  libs:%{_sysconfdir}/krb5.conf \
+  libs:%{_mandir}/man5 \
+  libs:%{_mandir}/man7 \
+  libs:%{_libdir}/lib*.so.* \
+  libs:%{_libdir}/krb5/plugins \
+  libs:%{_datadir}/locale
 
 %ldconfig_scriptlets libs
 
@@ -533,92 +579,24 @@ exit 0
 
 %ldconfig_scriptlets -n libkadm5
 
-%files workstation
+%oreon_files workstation
 %doc src/config-files/services.append
 %doc src/config-files/krb5.conf
 %doc build-html/*
 
-# Clients of the KDC, including tools you're likely to need if you're running
-# app servers other than those built from this source package.
-%{_bindir}/kdestroy
-%{_mandir}/man1/kdestroy.1*
-%{_bindir}/kinit
-%{_mandir}/man1/kinit.1*
-%{_bindir}/klist
-%{_mandir}/man1/klist.1*
-%{_bindir}/kpasswd
-%{_mandir}/man1/kpasswd.1*
-%{_bindir}/kswitch
-%{_mandir}/man1/kswitch.1*
-
-%{_bindir}/kvno
-%{_mandir}/man1/kvno.1*
-%{_bindir}/kadmin
-%{_mandir}/man1/kadmin.1*
-%{_bindir}/k5srvutil
-%{_mandir}/man1/k5srvutil.1*
-%{_bindir}/ktutil
-%{_mandir}/man1/ktutil.1*
-
-# Doesn't really fit anywhere else.
-%attr(4755,root,root) %{_bindir}/ksu
-%{_mandir}/man1/ksu.1*
-%config(noreplace) %{_sysconfdir}/pam.d/ksu
-
-%files server
+%oreon_files server
 %docdir %{_mandir}
 %doc src/config-files/kdc.conf
-%{_unitdir}/krb5kdc.service
-%{_unitdir}/kadmin.service
-%{_unitdir}/kprop.service
-%{_tmpfilesdir}/krb5-krb5kdc.conf
 %dir %{_localstatedir}/run/krb5kdc
-%config(noreplace) %{_sysconfdir}/sysconfig/krb5kdc
-%config(noreplace) %{_sysconfdir}/sysconfig/kadmin
-%config(noreplace) %{_sysconfdir}/sysconfig/kprop
-%config(noreplace) %{_sysconfdir}/logrotate.d/krb5kdc
-%config(noreplace) %{_sysconfdir}/logrotate.d/kadmind
-
 %dir %{_var}/kerberos
 %dir %{_var}/kerberos/krb5kdc
-%config(noreplace) %{_var}/kerberos/krb5kdc/kdc.conf
-%config(noreplace) %{_var}/kerberos/krb5kdc/kadm5.acl
-
 %dir %{_libdir}/krb5
 %dir %{_libdir}/krb5/plugins
 %dir %{_libdir}/krb5/plugins/kdb
 %dir %{_libdir}/krb5/plugins/preauth
 %dir %{_libdir}/krb5/plugins/authdata
-%{_libdir}/krb5/plugins/preauth/otp.so
-%{_libdir}/krb5/plugins/kdb/db2.so
-%{_libdir}/krb5/plugins/kdb/klmdb.so
 
-# KDC binaries and configuration.
-%{_mandir}/man5/kadm5.acl.5*
-%{_mandir}/man5/kdc.conf.5*
-%{_sbindir}/kadmin.local
-%{_mandir}/man8/kadmin.local.8*
-%{_sbindir}/kadmind
-%{_mandir}/man8/kadmind.8*
-%{_sbindir}/kdb5_util
-%{_mandir}/man8/kdb5_util.8*
-%{_sbindir}/kprop
-%{_mandir}/man8/kprop.8*
-%{_sbindir}/kpropd
-%{_mandir}/man8/kpropd.8*
-%{_sbindir}/kproplog
-%{_mandir}/man8/kproplog.8*
-%{_sbindir}/krb5kdc
-%{_mandir}/man8/krb5kdc.8*
-
-# This is here for people who want to test their server.  It was formerly also
-# included in -devel.
-%{_bindir}/sclient
-%{_mandir}/man1/sclient.1*
-%{_sbindir}/sserver
-%{_mandir}/man8/sserver.8*
-
-%files server-ldap
+%oreon_files server-ldap
 %docdir %{_mandir}
 %doc src/plugins/kdb/ldap/libkdb_ldap/kerberos.ldif
 %doc src/plugins/kdb/ldap/libkdb_ldap/kerberos.schema
@@ -626,99 +604,39 @@ exit 0
 %dir %{_libdir}/krb5
 %dir %{_libdir}/krb5/plugins
 %dir %{_libdir}/krb5/plugins/kdb
-%{_libdir}/krb5/plugins/kdb/kldap.so
-%{_libdir}/libkdb_ldap.so
-%{_libdir}/libkdb_ldap.so.*
-%{_mandir}/man8/kdb5_ldap_util.8.gz
-%{_sbindir}/kdb5_ldap_util
 
-%files libs -f %{gettext_domain}.lang
+%oreon_files libs
 %doc README NOTICE
 %{!?_licensedir:%global license %%doc}
 %license LICENSE
 %docdir %{_mandir}
-# These are hard-coded, not-dependent-on-the-configure-script paths.
 %dir %{_sysconfdir}/gss
 %dir %{_sysconfdir}/gss/mech.d
 %dir %{_sysconfdir}/krb5.conf.d
-%config(noreplace) %{_sysconfdir}/krb5.conf
 %config(noreplace,missingok) %{_sysconfdir}/krb5.conf.d/crypto-policies
-%{_mandir}/man5/.k5identity.5*
-%{_mandir}/man5/.k5login.5*
-%{_mandir}/man5/k5identity.5*
-%{_mandir}/man5/k5login.5*
-%{_mandir}/man5/krb5.conf.5*
-%{_mandir}/man7/kerberos.7*
-%{_libdir}/libgssapi_krb5.so.*
-%{_libdir}/libgssrpc.so.*
-%{_libdir}/libk5crypto.so.*
-%{_libdir}/libkdb5.so.*
-%{_libdir}/libkrad.so.*
-%{_libdir}/libkrb5.so.*
-%{_libdir}/libkrb5support.so.*
 %dir %{_libdir}/krb5
 %dir %{_libdir}/krb5/plugins
 %dir %{_libdir}/krb5/plugins/*
-%{_libdir}/krb5/plugins/tls/k5tls.so
-%{_libdir}/krb5/plugins/preauth/spake.so
 %dir %{_var}/kerberos
 %dir %{_var}/kerberos/krb5
 %dir %{_var}/kerberos/krb5/user
 
-%files pkinit
+%oreon_files pkinit
 %dir %{_libdir}/krb5
 %dir %{_libdir}/krb5/plugins
 %dir %{_libdir}/krb5/plugins/preauth
-%{_libdir}/krb5/plugins/preauth/pkinit.so
 
-%files xrealmauthz
+%oreon_files xrealmauthz
 %dir %{_libdir}/krb5
 %dir %{_libdir}/krb5/plugins
 %dir %{_libdir}/krb5/plugins/kdcpolicy
-%{_libdir}/krb5/plugins/kdcpolicy/xrealmauthz.so
 
-%files devel
+%oreon_files devel
 %docdir %{_mandir}
 
-%{_includedir}/gssapi.h
-%{_includedir}/kdb.h
-%{_includedir}/krad.h
-%{_includedir}/krb5.h
-%{_includedir}/profile.h
-%{_includedir}/gssapi/
-%{_includedir}/gssrpc/
-%{_includedir}/kadm5/
-%{_includedir}/krb5/
-%{_libdir}/libgssapi_krb5.so
-%{_libdir}/libgssrpc.so
-%{_libdir}/libk5crypto.so
-%{_libdir}/libkdb5.so
-%{_libdir}/libkrad.so
-%{_libdir}/libkrb5.so
-%{_libdir}/libkrb5support.so
-%{_libdir}/pkgconfig/gssrpc.pc
-%{_libdir}/pkgconfig/kadm-client.pc
-%{_libdir}/pkgconfig/kadm-server.pc
-%{_libdir}/pkgconfig/kdb.pc
-%{_libdir}/pkgconfig/krb5-gssapi.pc
-%{_libdir}/pkgconfig/krb5.pc
-%{_libdir}/pkgconfig/mit-krb5-gssapi.pc
-%{_libdir}/pkgconfig/mit-krb5.pc
+%oreon_files -n libkadm5
 
-%{_bindir}/krb5-config
-%{_mandir}/man1/krb5-config.1*
-
-%files -n libkadm5
-%{_libdir}/libkadm5clnt.so
-%{_libdir}/libkadm5clnt_mit.so
-%{_libdir}/libkadm5srv.so
-%{_libdir}/libkadm5srv_mit.so
-%{_libdir}/libkadm5clnt_mit.so.*
-%{_libdir}/libkadm5srv_mit.so.*
-
-%files tests
-%{_libexecdir}/%{name}-tests-%{_arch}
-%{_datarootdir}/%{name}-tests/%{_arch}
+%oreon_files tests
 
 
 %changelog
