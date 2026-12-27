@@ -47,7 +47,7 @@ mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/profile.d
 rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %oreon_autosplit \
   nodevel \
-  attr(0644,root,root):%{_sysconfdir}/profile.d/which2.*
+  "attr(0644,root,root):%{_sysconfdir}/profile.d/which2.*"
 
 %oreon_files
 %license COPYING
