@@ -61,21 +61,17 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %make_install
 
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit \
+  opt:devel:%{_bindir}/cxpm \
+  opt:devel:%{_bindir}/sxpm \
+  opt:devel:%{_mandir}/man1/*.1* \
+  opt:devel:%{_mandir}/man3/*.3*
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS ChangeLog README.md
-%{_libdir}/libXpm.so.4
-%{_libdir}/libXpm.so.4.11.0
 
-%files devel
-%{_bindir}/cxpm
-%{_bindir}/sxpm
-%{_includedir}/X11/xpm.h
-%{_libdir}/libXpm.so
-%{_libdir}/pkgconfig/xpm.pc
-%{_mandir}/man1/*.1*
-%{_mandir}/man3/*.3*
+%oreon_files devel
 
 %changelog
 %autochangelog
