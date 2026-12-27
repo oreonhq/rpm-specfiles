@@ -113,6 +113,13 @@ unzip -o %{SOURCE1} -d %{_vpath_builddir}/src/test/bin/
 
 %install
 %cmake_install
+%oreon_autosplit \
+  opt:libs:%{_libdir}/libIex-3_5.so.%{sover}{,.*} \
+  opt:libs:%{_libdir}/libIlmThread-3_5.so.%{sover}{,.*} \
+  opt:libs:%{_libdir}/libOpenEXR-3_5.so.%{sover}{,.*} \
+  opt:libs:%{_libdir}/libOpenEXRCore-3_5.so.%{sover}{,.*} \
+  opt:libs:%{_libdir}/libOpenEXRUtil-3_5.so.%{sover}{,.*} \
+  opt:devel:%{_docdir}/OpenEXR
 
 %check
 %ifarch aarch64
@@ -126,38 +133,13 @@ EXCLUDE_REGEX='Iex'
 %endif
 %ctest --exclude-regex "$EXCLUDE_REGEX"
 
-%files
-%{_bindir}/exr2aces
-%{_bindir}/exrenvmap
-%{_bindir}/exrheader
-%{_bindir}/exrinfo
-%{_bindir}/exrmakepreview
-%{_bindir}/exrmaketiled
-%{_bindir}/exrmanifest
-%{_bindir}/exrmetrics
-%{_bindir}/exrmultipart
-%{_bindir}/exrmultiview
-%{_bindir}/exrstdattr
+%oreon_files
 
-%files libs
+%oreon_files libs
 %doc CHANGES.md CONTRIBUTING.md GOVERNANCE.md SECURITY.md CODE_OF_CONDUCT.md CONTRIBUTORS.md README.md
 %license LICENSE.md
-%{_libdir}/libIex-3_5.so.%{sover}{,.*}
-%{_libdir}/libIlmThread-3_5.so.%{sover}{,.*}
-%{_libdir}/libOpenEXR-3_5.so.%{sover}{,.*}
-%{_libdir}/libOpenEXRCore-3_5.so.%{sover}{,.*}
-%{_libdir}/libOpenEXRUtil-3_5.so.%{sover}{,.*}
 
-%files devel
-%{_docdir}/OpenEXR/
-%{_includedir}/OpenEXR/
-%{_libdir}/libIex{,-3_4}.so
-%{_libdir}/libIlmThread{,-3_4}.so
-%{_libdir}/libOpenEXR{,-3_4}.so
-%{_libdir}/libOpenEXRCore{,-3_4}.so
-%{_libdir}/libOpenEXRUtil{,-3_4}.so
-%{_libdir}/cmake/OpenEXR/
-%{_libdir}/pkgconfig/OpenEXR.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
