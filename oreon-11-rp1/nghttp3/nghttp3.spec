@@ -70,21 +70,23 @@ autoreconf -fiv
 find %{buildroot} -name '*.la' -exec rm -f {} ';'
 # will be installed via %%doc
 rm -f %{buildroot}%{_docdir}/nghttp3/README.rst
+%oreon_autosplit \
+  nodevel \
+  opt:libnghttp3-devel:%{_includedir}/nghttp3 \
+  opt:libnghttp3-devel:%{_libdir}/libnghttp3.so \
+  opt:libnghttp3-devel:%{_libdir}/pkgconfig/libnghttp3.pc \
+  opt:libnghttp3:/*
 
 
 %check
 %make_build check
 
 
-%files -n libnghttp3
+%oreon_files -n libnghttp3
 %license COPYING
 %doc README.rst
-%{_libdir}/libnghttp3.so.%{abi_ver}{,.*}
 
-%files -n libnghttp3-devel
-%{_includedir}/nghttp3
-%{_libdir}/libnghttp3.so
-%{_libdir}/pkgconfig/libnghttp3.pc
+%oreon_files -n libnghttp3-devel
 
 
 
