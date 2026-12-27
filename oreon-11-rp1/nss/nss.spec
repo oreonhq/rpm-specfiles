@@ -570,7 +570,7 @@ done
 %if %{with tests}
 pushd nspr_build/pr/tests
 %{make_build}
-perl ../../../nspr/pr/tests/runtests.pl 2>&1 | tee ../../output.log
+LD_LIBRARY_PATH="$PWD/../../dist/lib" perl ../../../nspr/pr/tests/runtests.pl 2>&1 | tee ../../output.log
 test "${PIPESTATUS[*]}" = "0 0"
 popd
 
