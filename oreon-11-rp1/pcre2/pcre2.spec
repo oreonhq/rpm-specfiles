@@ -215,61 +215,57 @@ autoreconf -vif
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 # These are handled by %%doc in %%files
 rm -rf $RPM_BUILD_ROOT%{_docdir}/pcre2
+%oreon_autosplit \
+  opt:utf16:%{_libdir}/libpcre2-16.so.0* \
+  opt:utf32:%{_libdir}/libpcre2-32.so.0* \
+  opt:static:%{_libdir}/*.a \
+  opt:syntax:%{_mandir}/man3/pcre2.* \
+  opt:syntax:%{_mandir}/man3/pcre2compat.* \
+  opt:syntax:%{_mandir}/man3/pcre2limits.* \
+  opt:syntax:%{_mandir}/man3/pcre2matching.* \
+  opt:syntax:%{_mandir}/man3/pcre2partial.* \
+  opt:syntax:%{_mandir}/man3/pcre2pattern.* \
+  opt:syntax:%{_mandir}/man3/pcre2perform.* \
+  opt:syntax:%{_mandir}/man3/pcre2syntax.* \
+  opt:syntax:%{_mandir}/man3/pcre2unicode.* \
+  opt:tools:%{_bindir}/pcre2grep \
+  opt:tools:%{_bindir}/pcre2test \
+  opt:tools:%{_mandir}/man1/pcre2grep.* \
+  opt:tools:%{_mandir}/man1/pcre2test.* \
+  opt:devel:%{_mandir}/man1/pcre2-config.* \
+  opt:devel:%{_mandir}/man3/pcre2_* \
+  opt:devel:%{_mandir}/man3/pcre2api.* \
+  opt:devel:%{_mandir}/man3/pcre2build.* \
+  opt:devel:%{_mandir}/man3/pcre2callout.* \
+  opt:devel:%{_mandir}/man3/pcre2convert.* \
+  opt:devel:%{_mandir}/man3/pcre2demo.* \
+  opt:devel:%{_mandir}/man3/pcre2jit.* \
+  opt:devel:%{_mandir}/man3/pcre2posix.* \
+  opt:devel:%{_mandir}/man3/pcre2sample.* \
+  opt:devel:%{_mandir}/man3/pcre2serialize* \
+  opt:devel:%{_bindir}/pcre2-config
 
 %check
 make %{?_smp_mflags} check VERBOSE=yes
 
-%files
-%{_libdir}/libpcre2-8.so.0*
-%{_libdir}/libpcre2-posix.so.3*
+%oreon_files
 
-%files utf16
-%{_libdir}/libpcre2-16.so.0*
+%oreon_files utf16
 
-%files utf32
-%{_libdir}/libpcre2-32.so.0*
+%oreon_files utf32
 
-%files devel
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/*
-%{_includedir}/*.h
-%{_mandir}/man1/pcre2-config.*
-%{_mandir}/man3/pcre2_*
-%{_mandir}/man3/pcre2api.*
-%{_mandir}/man3/pcre2build.*
-%{_mandir}/man3/pcre2callout.*
-%{_mandir}/man3/pcre2convert.*
-%{_mandir}/man3/pcre2demo.*
-%{_mandir}/man3/pcre2jit.*
-%{_mandir}/man3/pcre2posix.*
-%{_mandir}/man3/pcre2sample.*
-%{_mandir}/man3/pcre2serialize*
-%{_bindir}/pcre2-config
+%oreon_files devel
 %doc doc/*.txt doc/html
 %doc README HACKING ./src/pcre2demo.c
 
-%files static
-%{_libdir}/*.a
+%oreon_files static
 %license COPYING LICENCE.md
 
-%files syntax
+%oreon_files syntax
 %license COPYING LICENCE.md
 %doc AUTHORS.md ChangeLog NEWS
-%{_mandir}/man3/pcre2.*
-%{_mandir}/man3/pcre2compat.*
-%{_mandir}/man3/pcre2limits.*
-%{_mandir}/man3/pcre2matching.*
-%{_mandir}/man3/pcre2partial.*
-%{_mandir}/man3/pcre2pattern.*
-%{_mandir}/man3/pcre2perform.*
-%{_mandir}/man3/pcre2syntax.*
-%{_mandir}/man3/pcre2unicode.*
 
-%files tools
-%{_bindir}/pcre2grep
-%{_bindir}/pcre2test
-%{_mandir}/man1/pcre2grep.*
-%{_mandir}/man1/pcre2test.*
+%oreon_files tools
 
 
 %changelog
