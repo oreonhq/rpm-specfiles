@@ -306,7 +306,6 @@ chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqldiff
 chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqlite3_rsync
 chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqlite3_analyzer
 
-%if %{with check}
 %oreon_autosplit \
   libs:%{_libdir}/lib*.so.* \
   lemon:%{_bindir}/lemon \
@@ -316,6 +315,8 @@ chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqlite3_analyzer
   opt:tools:%{_bindir}/sqldiff \
   opt:tools:%{_bindir}/sqlite3_rsync \
   opt:analyzer:%{_bindir}/sqlite3_analyzer
+
+%if %{with check}
 
 %check
 # XXX shell tests are broken due to loading system libsqlite3, work around...
