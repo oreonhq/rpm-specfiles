@@ -111,33 +111,27 @@ sed -i -e '\#/%{name}/lib.*\.so#d' \
        -e '\#/%{name}/pkgconfig#d' \
        -e '\#^%%dir %{vsdir}$#d' \
        %{pyproject_files}
+%oreon_autosplit \
+  libs:%{vsdir}/lib*.so* \
+  libs:%{_libdir}/lib*.so.* \
+  tools:%{_bindir} \
+  tools:%{vsdir}/vspipe
 
 %check
 %pytest
 
-%files libs
+%oreon_files libs
 %doc ChangeLog
 %license COPYING.LESSER
 %dir %{vsdir}
 %dir %{vsdir}/plugins
-%{vsdir}/lib%{name}.so.*
-%{vsdir}/lib%{name}filters*.so
-%{vsdir}/libvsscript.so.*
-%{_libdir}/lib%{name}.so.*
-%{_libdir}/libvsscript.so.*
 
-%files devel
-%{_includedir}/%{name}/
-%{_libdir}/lib%{name}.so
-%{_libdir}/libvsscript.so
-%{_libdir}/pkgconfig/%{name}.pc
+%oreon_files devel
 
-%files tools
-%{_bindir}/%{name}
-%{_bindir}/vspipe
-%{vsdir}/vspipe
+%oreon_files tools
 
 %files -n python3-%{name} -f %{pyproject_files}
+
 
 %changelog
 %autochangelog
