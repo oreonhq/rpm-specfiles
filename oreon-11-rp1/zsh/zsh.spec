@@ -127,6 +127,11 @@ for i in checkmail harden run-help test-repo-git-rebase-{apply,merge} zcalc zkbd
     $RPM_BUILD_ROOT%{_datadir}/zsh/%{version}/functions/$i
     chmod +x $RPM_BUILD_ROOT%{_datadir}/zsh/%{version}/functions/$i
 done
+%oreon_autosplit \
+  "attr(755,root,root):%{_bindir}/zsh" \
+  config:%{_sysconfdir}/skel/.z* \
+  config:%{_sysconfdir}/z* \
+  nodevel
 
 %post
 if [ "$1" = 1 ]; then
@@ -145,16 +150,9 @@ if [ "$1" = 0 ] && [ -f %{_sysconfdir}/shells ] ; then
   sed -i '\!^/bin/%{name}$!d' %{_sysconfdir}/shells
 fi
 
-%files
+%oreon_files
 %doc README LICENCE Etc/BUGS Etc/CONTRIBUTORS Etc/FAQ FEATURES MACHINES
 %doc NEWS Etc/zsh-development-guide Etc/completion-style-guide
-%attr(755,root,root) %{_bindir}/zsh
-%{_mandir}/*/*
-%{_infodir}/*
-%{_datadir}/zsh
-%{_libdir}/zsh
-%config(noreplace) %{_sysconfdir}/skel/.z*
-%config(noreplace) %{_sysconfdir}/z*
 
 %files html
 %doc Doc/*.html
