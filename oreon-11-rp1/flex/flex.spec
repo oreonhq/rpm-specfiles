@@ -114,36 +114,30 @@ find %{buildroot} -name '*.la' -delete
   ln -s flex.1 .%{_mandir}/man1/flex++.1
   ln -s libfl.a .%{_libdir}/libl.a
 )
-
-%find_lang flex
+%oreon_autosplit \
+  nodevel \
+  libfl%{somajor}:%{_libdir}/libfl.so.%{somajor}* \
+  libfl-static:%{_libdir}/*.a \
+  libfl-devel:%{_libdir}/libfl.so \
+  libfl-devel:%{_libdir}/pkgconfig
 
 %check
 echo ============TESTING===============
 make check
 echo ============END TESTING===========
 
-%files -f flex.lang
+%oreon_files
 %dir %{_pkgdocdir}
 %license COPYING
-%{_pkgdocdir}/NEWS
-%{_pkgdocdir}/README.md
-%{_bindir}/*
-%{_mandir}/man1/*
+
+%oreon_files -n libfl%{somajor}
+
+%oreon_files -n libfl-devel
 %{_includedir}/FlexLexer.h
-%{_infodir}/flex.info*
 
-%files -n libfl%{somajor}
-%{_libdir}/libfl.so.%{somajor}*
-
-%files -n libfl-devel
-%{_includedir}/FlexLexer.h
-%{_libdir}/libfl.so
-%{_libdir}/pkgconfig/*
-
-%files -n libfl-static
+%oreon_files -n libfl-static
 %dir %{_pkgdocdir}
 %license COPYING
-%{_libdir}/*.a
 
 
 %changelog
