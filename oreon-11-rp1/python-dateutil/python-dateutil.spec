@@ -21,7 +21,7 @@ Summary:        Powerful extensions to the standard datetime module
 License:        (Apache-2.0 AND BSD-3-Clause) OR BSD-3-Clause
 
 URL:            https://github.com/dateutil/dateutil
-Source0:        https://files.pythonhosted.org/packages/source/p/python-dateutil/python-dateutil-%{version}.tar.gz
+Source0:        https://files.pythonhosted.org/packages/source/p/python-dateutil/python_dateutil-%{version}.tar.gz
 Source10:       https://files.pythonhosted.org/packages/source/m/markupsafe/markupsafe-3.0.4.tar.gz
 
 Provides:  deprecated()
@@ -94,7 +94,7 @@ This package contains %{summary}.
 %prep
 %oreon_sha256
 
-%autosetup -p1 -n %{name}-%{version}
+%autosetup -p1 -n python_%{modname}-%{version}
 
 iconv --from=ISO-8859-1 --to=UTF-8 NEWS > NEWS.new
 mv NEWS.new NEWS
