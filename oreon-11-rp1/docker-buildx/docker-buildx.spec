@@ -32,11 +32,11 @@ GOFLAGS="-mod=vendor" go build \
 
 %install
 install -D -p -m 0755 docker-buildx %{buildroot}%{_libexecdir}/docker/cli-plugins/docker-buildx
+%oreon_autosplit nodevel
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_libexecdir}/docker/cli-plugins/docker-buildx
 
 %changelog
 %autochangelog
