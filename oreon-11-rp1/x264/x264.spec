@@ -79,23 +79,17 @@ export AS="${CC}"
 
 %install
 %make_install
+%oreon_autosplit opt:libs:%{_libdir}/libx264.so.%{somajor}
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS
-%{_bindir}/x264
-%{_datadir}/bash-completion/completions/x264
 
-%files libs
+%oreon_files libs
 %license COPYING
-%{_libdir}/libx264.so.%{somajor}
 
-%files devel
+%oreon_files devel
 %doc doc/ratecontrol.txt doc/regression_test.txt doc/standards.txt doc/threads.txt doc/vui.txt
-%{_includedir}/x264.h
-%{_includedir}/x264_config.h
-%{_libdir}/libx264.so
-%{_libdir}/pkgconfig/x264.pc
 
 %changelog
 %autochangelog
