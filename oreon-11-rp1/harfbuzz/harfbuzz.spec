@@ -86,33 +86,24 @@ export CXXFLAGS="${CXXFLAGS} -fno-exceptions"
 
 %install
 %meson_install
+%oreon_autosplit \
+  opt:devel:%{_datadir}/gtk-doc \
+  tools:%{_bindir}/hb-* \
+  opt:tools:%{_mandir}/man1/hb-*
 
 %check
 %meson_test
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS NEWS README.md
-%{_libdir}/libharfbuzz*.so.0*
-%{_libdir}/girepository-1.0/HarfBuzz-0.0.typelib
 
-%files devel
-%{_includedir}/harfbuzz/
-%{_libdir}/libharfbuzz*.so
-%{_libdir}/pkgconfig/harfbuzz*.pc
-%{_libdir}/cmake/harfbuzz/
-%{_datadir}/gir-1.0/HarfBuzz-0.0.gir
-%if %{without bootstrap}
-%{_datadir}/gtk-doc/html/harfbuzz/
-%endif
+%oreon_files devel
 
-%files tools
-%{_bindir}/hb-*
-%if %{without bootstrap}
-%{_mandir}/man1/hb-*.1*
-%endif
+%oreon_files tools
+
 
 %changelog
 %autochangelog
