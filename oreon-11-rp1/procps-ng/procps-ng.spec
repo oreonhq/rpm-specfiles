@@ -151,7 +151,7 @@ ln -s %{_bindir}/pidof %{buildroot}%{_sbindir}/pidof
 %ldconfig_scriptlets
 
 %oreon_files
-%doc AUTHORS bugs.md FAQ NEWS README.md
+%doc AUTHORS doc/bugs.md doc/FAQ NEWS README.md
 %license COPYING COPYING.LIB
 
 %oreon_files devel
