@@ -151,7 +151,6 @@ This is the MinGW build of libsoup3
 %meson_install
 install -m 644 -D tests/libsoup.supp %{buildroot}%{_datadir}/libsoup-3.0/libsoup.supp
 
-%find_lang libsoup-3.0
 
 %if %{with_mingw}
 %mingw_ninja_install
@@ -160,50 +159,34 @@ install -m 644 -D tests/libsoup.supp %{buildroot}%{_datadir}/libsoup-3.0/libsoup
 %endif
 
 %ifnarch s390x
+%oreon_autosplit \
+  opt:mingw32-libsoup3:%{mingw32_prefix} \
+  opt:mingw64-libsoup3:%{mingw64_prefix} \
+  devel:%{_datadir}/libsoup-3.0/libsoup.supp \
+  opt:doc:%{_docdir}/libsoup-3.0
+
 %check
 %meson_test
 %endif
 
-%files -f libsoup-3.0.lang
+%oreon_files
 %license COPYING
 %doc README NEWS AUTHORS
-%{_libdir}/libsoup-3.0.so.0*
-%dir %{_libdir}/girepository-1.0
-%{_libdir}/girepository-1.0/Soup-3.0.typelib
 
-%files devel
-%{_includedir}/libsoup-3.0
-%{_libdir}/libsoup-3.0.so
-%{_libdir}/pkgconfig/libsoup-3.0.pc
-%dir %{_datadir}/libsoup-3.0
-%{_datadir}/libsoup-3.0/libsoup.supp
-%dir %{_datadir}/gir-1.0
-%{_datadir}/gir-1.0/Soup-3.0.gir
-%dir %{_datadir}/vala
-%dir %{_datadir}/vala/vapi
-%{_datadir}/vala/vapi/libsoup-3.0.deps
-%{_datadir}/vala/vapi/libsoup-3.0.vapi
+%oreon_files devel
 
-%files doc
-%{_docdir}/libsoup-3.0/
+%oreon_files doc
 
 %if %{with_mingw}
-%files -n mingw32-libsoup3 -f mingw32-libsoup-3.0.lang
+%oreon_files -n mingw32-libsoup3
 %license COPYING
 %doc README NEWS AUTHORS
-%{mingw32_bindir}/libsoup-3.0-0.dll
-%{mingw32_includedir}/libsoup-3.0
-%{mingw32_libdir}/libsoup-3.0.dll.a
-%{mingw32_libdir}/pkgconfig/libsoup-3.0.pc
 
-%files -n mingw64-libsoup3 -f mingw64-libsoup-3.0.lang
+%oreon_files -n mingw64-libsoup3
 %license COPYING
 %doc README NEWS AUTHORS
-%{mingw64_bindir}/libsoup-3.0-0.dll
-%{mingw64_includedir}/libsoup-3.0
-%{mingw64_libdir}/libsoup-3.0.dll.a
-%{mingw64_libdir}/pkgconfig/libsoup-3.0.pc
 %endif
+
 
 %changelog
 %autochangelog
