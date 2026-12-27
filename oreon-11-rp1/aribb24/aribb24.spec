@@ -61,17 +61,13 @@ autoreconf -vif
 rm -f %{buildroot}%{_libdir}/lib%{name}.la
 
 rm -fr %{buildroot}%{_docdir}/%{name}
+%oreon_autosplit
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md
-%{_libdir}/lib%{name}.so.0
-%{_libdir}/lib%{name}.so.0.0.0
 
-%files devel
-%{_includedir}/%{name}
-%{_libdir}/lib%{name}.so
-%{_libdir}/pkgconfig/%{name}.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
