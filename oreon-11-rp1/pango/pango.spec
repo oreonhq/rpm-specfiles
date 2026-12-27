@@ -72,26 +72,20 @@ sed -i -e '/test-font-data/d' tests/meson.build
 
 %install
 %meson_install
+%oreon_autosplit opt:tools:%{_bindir}/pango-*
 
 %check
 %meson_test
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc NEWS README.md
-%{_libdir}/libpango*.so.0*
-%{_libdir}/girepository-1.0/Pango*.typelib
 
-%files devel
-%{_includedir}/pango-1.0/
-%{_libdir}/libpango*.so
-%{_libdir}/pkgconfig/pango*.pc
-%{_datadir}/gir-1.0/Pango*.gir
+%oreon_files devel
 
-%files tools
-%{_bindir}/pango-*
+%oreon_files tools
 
 %changelog
 %autochangelog
