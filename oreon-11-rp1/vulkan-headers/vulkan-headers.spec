@@ -41,20 +41,15 @@ Vulkan Header files and API registry
 
 %install
 %cmake_install
+%oreon_autosplit nodevel
 
 %check
 test -f %{buildroot}%{_includedir}/vulkan/vulkan.h
 test -f %{buildroot}%{_datadir}/vulkan/registry/vk.xml
 
-%files
+%oreon_files
 %license LICENSE.md
 %doc README.md
-%{_includedir}/vulkan/
-%{_includedir}/vk_video/
-%dir %{_datadir}/vulkan/
-%dir %{_datadir}/cmake/VulkanHeaders/
-%{_datadir}/vulkan/registry/
-%{_datadir}/cmake/VulkanHeaders/*.cmake
 
 %changelog
 %autochangelog
