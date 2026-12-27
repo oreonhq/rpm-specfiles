@@ -45,6 +45,7 @@ BuildRequires:  perl(IPC::Run)
 BuildRequires:  perl(Pod::Usage)
 BuildRequires:  perl(Socket)
 BuildRequires:  perl(Test::More)
+BuildRequires:  oreon-rpm-macros
 # Dependencies
 Requires:       gnupg2
 Requires:       perl(Digest::SHA)
@@ -72,6 +73,7 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 %install
 %{make_install}
 %{_fixperms} -c %{buildroot}
+%oreon_autosplit nodevel
 
 %check
 export GNUPGHOME=%{gnupghome}
@@ -82,12 +84,8 @@ make test TEST_SIGNATURE=0
 %clean
 rm -rf %{buildroot} %{gnupghome}
 
-%files
+%oreon_files
 %doc AUTHORS Changes SECURITY.md *.pub
-%{_bindir}/cpansign
-%{perl_vendorlib}/Module/
-%{_mandir}/man1/cpansign.1*
-%{_mandir}/man3/Module::Signature.3*
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 0.93-3
