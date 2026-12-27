@@ -824,10 +824,6 @@ for f in %{dbfiles}; do
    install -c -m 644 ${f}.5 $RPM_BUILD_ROOT%{_mandir}/man5/${f}.5
 done
 
-%triggerpostun -n nss-sysinit -- nss-sysinit < 3.12.8-3
-# Reverse unwanted disabling of sysinit by faulty preun sysinit scriplet
-# from previous versions of nss.spec
-/usr/bin/setup-nsssysinit.sh on
 %oreon_autosplit \
   config:%{_sysconfdir}/pki/nssdb/* \
   verify(not md5 size mtime):%{_sysconfdir}/pki/nssdb/* \
@@ -906,6 +902,11 @@ done
   main:%{_libdir}/libnss3.so \
   main:%{_libdir}/libssl3.so \
   main:%{_libdir}/libsmime3.so
+
+%triggerpostun -n nss-sysinit -- nss-sysinit < 3.12.8-3
+# Reverse unwanted disabling of sysinit by faulty preun sysinit scriplet
+# from previous versions of nss.spec
+/usr/bin/setup-nsssysinit.sh on
 
 %post
 %if %{with dbm}
