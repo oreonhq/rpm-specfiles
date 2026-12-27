@@ -51,6 +51,7 @@ Linker and pkg-config files for applications using Vulkan.
 
 %install
 %cmake_install
+%oreon_autosplit
 
 %check
 %if %{with check}
@@ -70,15 +71,11 @@ gcc loader-smoke.c -L%{buildroot}%{_libdir} \
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE.txt
 %doc README.md
-%{_libdir}/libvulkan.so.1*
 
-%files devel
-%{_libdir}/libvulkan.so
-%{_libdir}/pkgconfig/vulkan.pc
-%{_libdir}/cmake/VulkanLoader/
+%oreon_files devel
 
 %changelog
 %autochangelog
