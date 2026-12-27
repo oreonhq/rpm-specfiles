@@ -71,35 +71,25 @@ printf '\nPREFIX=%s\nSBINDIR=%s\n' '%{_prefix}' '%{_sbindir}' >> config.mk
 install -Dpm0644 include/libnetlink.h %{buildroot}%{_includedir}/libnetlink.h
 install -Dpm0644 lib/libnetlink.a %{buildroot}%{_libdir}/libnetlink.a
 rm -rf %{buildroot}%{_docdir}
+%oreon_autosplit \
+  config:%{_datadir}/iproute2/* \
+  opt:tc:%{_sbindir}/tc \
+  opt:tc:%{_libdir}/tc \
+  opt:tc:%{_mandir}/man7/tc-* \
+  opt:tc:%{_mandir}/man8/tc* \
+  opt:tc:%{_datadir}/bash-completion/completions/tc
 
 %check
 make check PREFIX="unshare -r -n"
 
-%files
+%oreon_files
 %license COPYING
 %doc README README.devel
-%dir %{_datadir}/iproute2
-%config(noreplace) %{_datadir}/iproute2/*
-%{_sbindir}/*
-%exclude %{_sbindir}/tc
-%{_mandir}/man7/*
-%exclude %{_mandir}/man7/tc-*
-%{_mandir}/man8/*
-%exclude %{_mandir}/man8/tc*
-%{_datadir}/bash-completion/completions/*
 
-%files tc
+%oreon_files tc
 %license COPYING
-%{_sbindir}/tc
-%{_libdir}/tc/
-%{_mandir}/man7/tc-*
-%{_mandir}/man8/tc*
-%{_datadir}/bash-completion/completions/tc
 
-%files devel
-%{_includedir}/libnetlink.h
-%{_includedir}/iproute2/
-%{_libdir}/libnetlink.a
+%oreon_files devel
 
 %files doc
 %license COPYING
