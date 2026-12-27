@@ -11,7 +11,7 @@
 
 Name: fontconfig
 Version: 2.18.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Font configuration and customization library
 License: HPND AND LicenseRef-Fedora-Public-Domain AND Unicode-DFS-2016
 URL: https://fontconfig.org
@@ -127,7 +127,6 @@ echo ".so man1/fc-cache.1" > %{buildroot}%{_mandir}/man1/fc-cache-%{__isa_bits}.
 
 install -p -m 0755 %{SOURCE2} %{buildroot}%{_bindir}/fc-cache
 
-cat %{name}-conf.lang >> %{name}.lang
 %oreon_autosplit \
   config-replace:%{_fontconfig_masterdir}/fonts.conf \
   config:%{_fontconfig_confdir}/*.conf \
