@@ -118,31 +118,25 @@ if [ -f %{buildroot}/%{_libdir}/pkgconfig/%{name}32.pc ]; then
 fi
 
 rm -fr %{buildroot}%{_datadir}/doc
+%oreon_autosplit \
+  skip:%{python3_sitearch} \
+  bind:%{_libdir}/libtbbbind*
 
 %check
 ctest --output-on-failure --force-new-ctest-process
 
-%files
+%oreon_files
 %doc README.md
 %license LICENSE.txt
-%{_libdir}/libtbb.so.12{,.*}
-%{_libdir}/libtbbmalloc.so.2{,.*}
-%{_libdir}/libtbbmalloc_proxy.so.2{,.*}
-%{_libdir}/libirml.so.1
 
-%files bind
-%{_libdir}/libtbbbind_2_5.so.3{,.*}
+%oreon_files bind
 
-%files devel
+%oreon_files devel
 %doc cmake/README.md
-%{_includedir}/oneapi/
-%{_includedir}/tbb/
-%{_libdir}/*.so
-%{_libdir}/cmake/TBB/
-%{_libdir}/pkgconfig/*.pc
 
 %files -n python3-%{name} -f %{pyproject_files}
 %doc python/README.md
+
 
 %changelog
 %autochangelog
