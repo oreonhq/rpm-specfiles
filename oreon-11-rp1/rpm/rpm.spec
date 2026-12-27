@@ -420,6 +420,82 @@ ln -s ../../bin/find-debuginfo $RPM_BUILD_ROOT/usr/lib/rpm/find-debuginfo.sh
 rm -f $RPM_BUILD_ROOT/%{rpmhome}/{perldeps.pl,perl.*,pythond*}
 rm -f $RPM_BUILD_ROOT/%{_fileattrsdir}/{perl*,python*}
 rm -rf $RPM_BUILD_ROOT/var/tmp
+%oreon_autosplit \
+  skip:/usr/lib/sysimage/rpm \
+  config:%{_sysconfdir}/logrotate.d/rpm \
+  cron:%{_sysconfdir}/cron.daily/rpm \
+  cron:%{_sysconfdir}/logrotate.d/rpm \
+  apidocs:%{_defaultdocdir}/rpm/API \
+  python3-%{name}:%{python3_sitearch} \
+  python3-%{name}:%{_defaultdocdir}/rpm/examples \
+  opt:plugin-syslog:%{rpmhome}/macros.d/macros.transaction_syslog \
+  opt:plugin-syslog:%{_libdir}/rpm-plugins/syslog.so \
+  opt:plugin-syslog:%{_mandir}/man8/rpm-plugin-syslog.* \
+  opt:plugin-selinux:%{rpmhome}/macros.d/macros.transaction_selinux \
+  opt:plugin-selinux:%{_libdir}/rpm-plugins/selinux.so \
+  opt:plugin-selinux:%{_mandir}/man8/rpm-plugin-selinux.* \
+  opt:plugin-systemd-inhibit:%{rpmhome}/macros.d/macros.transaction_systemd_inhibit \
+  opt:plugin-systemd-inhibit:%{_libdir}/rpm-plugins/systemd_inhibit.so \
+  opt:plugin-systemd-inhibit:%{_mandir}/man8/rpm-plugin-systemd-inhibit.* \
+  opt:plugin-ima:%{rpmhome}/macros.d/macros.transaction_ima \
+  opt:plugin-ima:%{_libdir}/rpm-plugins/ima.so \
+  opt:plugin-ima:%{_mandir}/man8/rpm-plugin-ima.* \
+  opt:plugin-fsverity:%{rpmhome}/macros.d/macros.transaction_fsverity \
+  opt:plugin-fsverity:%{_libdir}/rpm-plugins/fsverity.so \
+  opt:plugin-fapolicyd:%{rpmhome}/macros.d/macros.transaction_fapolicyd \
+  opt:plugin-fapolicyd:%{_libdir}/rpm-plugins/fapolicyd.so \
+  opt:plugin-fapolicyd:%{_mandir}/man8/rpm-plugin-fapolicyd.* \
+  opt:plugin-prioreset:%{rpmhome}/macros.d/macros.transaction_prioreset \
+  opt:plugin-prioreset:%{_libdir}/rpm-plugins/prioreset.so \
+  opt:plugin-prioreset:%{_mandir}/man8/rpm-plugin-prioreset.* \
+  opt:plugin-audit:%{rpmhome}/macros.d/macros.transaction_audit \
+  opt:plugin-audit:%{_libdir}/rpm-plugins/audit.so \
+  opt:plugin-audit:%{_mandir}/man8/rpm-plugin-audit.* \
+  opt:plugin-dbus-announce:%{rpmhome}/macros.d/macros.transaction_dbus_announce \
+  opt:plugin-dbus-announce:%{_libdir}/rpm-plugins/dbus_announce.so \
+  opt:plugin-dbus-announce:%{_mandir}/man8/rpm-plugin-dbus-announce.* \
+  opt:plugin-dbus-announce:%{_datadir}/dbus-1/system.d/org.rpm.conf \
+  plugin-unshare:%{rpmhome}/macros.d/macros.transaction_unshare \
+  plugin-unshare:%{_libdir}/rpm-plugins/unshare.so \
+  plugin-unshare:%{_mandir}/man8/rpm-plugin-unshare.* \
+  build-libs:%{_libdir}/librpmbuild.so.* \
+  sign-libs:%{_libdir}/librpmsign.so.* \
+  libs:%{_libdir}/librpm*.so.* \
+  sign:%{_bindir}/rpmsign \
+  sign:%{_mandir}/man1/rpmsign.* \
+  devel:%{_bindir}/rpmgraph \
+  devel:%{_mandir}/man1/rpmgraph.* \
+  build:%{_bindir}/rpmbuild \
+  build:%{_bindir}/gendiff \
+  build:%{_bindir}/rpmspec \
+  build:%{_bindir}/rpmlua \
+  build:%{_bindir}/rpmuncompress \
+  build:%{_bindir}/rpm-setup-autosign \
+  build:%{_mandir}/man1/elfdeps.* \
+  build:%{_mandir}/man1/gendiff.* \
+  build:%{_mandir}/man1/rpmbuild.* \
+  build:%{_mandir}/man1/rpmdeps.* \
+  build:%{_mandir}/man1/rpmspec.* \
+  build:%{_mandir}/man1/rpmlua.* \
+  build:%{_mandir}/man1/rpm-setup-autosign.* \
+  build:%{_mandir}/man1/rpmuncompress.* \
+  build:%{_mandir}/man5/rpmbuild-config.* \
+  build:%{_mandir}/man7/rpm-dependency-generators.* \
+  build:%{_mandir}/man7/rpm-scriptlets.* \
+  build:%{_mandir}/man7/rpm-sysusers.* \
+  build:%{rpmhome}/brp-* \
+  build:%{rpmhome}/check-* \
+  build:%{rpmhome}/find-lang.sh \
+  build:%{rpmhome}/*provides* \
+  build:%{rpmhome}/*requires* \
+  build:%{rpmhome}/*deps* \
+  build:%{rpmhome}/*.prov \
+  build:%{rpmhome}/*.req \
+  build:%{rpmhome}/fileattrs \
+  build:%{rpmhome}/find-debuginfo.sh \
+  build:%{rpmhome}/rpmuncompress \
+  build:%{rpmhome}/rpmdump \
+  build:%{rpmhome}/rpm-setup-autosign
 
 %pre
 # Symlink all rpmdb files to the new location if we're still using /var/lib/rpm
@@ -440,208 +516,62 @@ fi
 %postun
 %systemd_postun rpmdb-rebuild.service
 
-%files -f _build/rpm.lang
+%oreon_files
 %license COPYING
 %doc CREDITS docs/manual/[a-z]*
-%doc %{_defaultdocdir}/rpm/CONTRIBUTING.md
-%doc %{_defaultdocdir}/rpm/COPYING
-%doc %{_defaultdocdir}/rpm/INSTALL
-%doc %{_defaultdocdir}/rpm/README
-
-%{_unitdir}/rpmdb-rebuild.service
-
 %dir %{_sysconfdir}/rpm
-
 %attr(0755, root, root) %dir /usr/lib/sysimage/rpm
 %attr(0644, root, root) %ghost %config(missingok,noreplace) /usr/lib/sysimage/rpm/*
 %attr(0644, root, root) %ghost /usr/lib/sysimage/rpm/.*.lock
-
-%{_bindir}/rpm
-%{_bindir}/rpm2archive
-%{_bindir}/rpm2cpio
-%{_bindir}/rpmdb
-%{_bindir}/rpmkeys
-%{_bindir}/rpmquery
-%{_bindir}/rpmverify
-%{_bindir}/rpmsort
-
-%{_mandir}/man1/rpm2archive.1*
-%{_mandir}/man1/rpm2cpio.1*
-%{_mandir}/man1/rpmsort.1*
-%{_mandir}/man5/rpm-config.5*
-%{_mandir}/man5/rpm-macrofile.5*
-%{_mandir}/man5/rpm-manifest.5*
-%{_mandir}/man5/rpm-rpmrc.5*
-%{_mandir}/man7/rpm-design.7*
-%{_mandir}/man7/rpm-lua.7*
-%{_mandir}/man7/rpm-macros.7*
-%{_mandir}/man7/rpm-payloadflags.7*
-%{_mandir}/man7/rpm-queryformat.7*
-%{_mandir}/man7/rpm-version.7*
-%{_mandir}/man8/rpm.8*
-%{_mandir}/man8/rpmdb.8*
-%{_mandir}/man8/rpmkeys.8*
-%{_mandir}/man8/rpm-common.8*
-%{_mandir}/man8/rpm-plugins.8*
-
 %attr(0755, root, root) %dir %{rpmhome}
-%{rpmhome}/macros
-%exclude %{rpmhome}/macros.d/macros.transaction*
-%{rpmhome}/macros.d
-%{rpmhome}/lua
-%{rpmhome}/rpmpopt*
-%{rpmhome}/rpmrc
-
-%{rpmhome}/rpmdb_*
-%{rpmhome}/rpm.daily
-%{rpmhome}/rpm.log
-%{rpmhome}/rpm.supp
-%{rpmhome}/rpm2cpio.sh
-%{rpmhome}/tgpg
-
-%{rpmhome}/platform
-%{rpmhome}/sysusers.sh
-
 %dir %{rpmhome}/fileattrs
 
-%files libs
-%{_libdir}/librpmio.so.%{sover}
-%{_libdir}/librpm.so.%{sover}
-%{_libdir}/librpmio.so.%{sover}.*
-%{_libdir}/librpm.so.%{sover}.*
+%oreon_files libs
 %if %{with plugins}
 %dir %{_libdir}/rpm-plugins
 
-%files plugin-syslog
-%{rpmhome}/macros.d/macros.transaction_syslog
-%{_libdir}/rpm-plugins/syslog.so
-%{_mandir}/man8/rpm-plugin-syslog.8*
+%oreon_files plugin-syslog
 
-%files plugin-selinux
-%{rpmhome}/macros.d/macros.transaction_selinux
-%{_libdir}/rpm-plugins/selinux.so
-%{_mandir}/man8/rpm-plugin-selinux.8*
+%oreon_files plugin-selinux
 
-%files plugin-systemd-inhibit
-%{rpmhome}/macros.d/macros.transaction_systemd_inhibit
-%{_libdir}/rpm-plugins/systemd_inhibit.so
-%{_mandir}/man8/rpm-plugin-systemd-inhibit.8*
+%oreon_files plugin-systemd-inhibit
 
 %if %{with libimaevm}
-%files plugin-ima
-%{rpmhome}/macros.d/macros.transaction_ima
-%{_libdir}/rpm-plugins/ima.so
-%{_mandir}/man8/rpm-plugin-ima.8*
+%oreon_files plugin-ima
 %endif
 
 %if %{with fsverity}
-%{rpmhome}/macros.d/macros.transaction_fsverity
-%files plugin-fsverity
-%{_libdir}/rpm-plugins/fsverity.so
+%oreon_files plugin-fsverity
 %endif
 
-%files plugin-fapolicyd
-%{rpmhome}/macros.d/macros.transaction_fapolicyd
-%{_libdir}/rpm-plugins/fapolicyd.so
-%{_mandir}/man8/rpm-plugin-fapolicyd.8*
+%oreon_files plugin-fapolicyd
 
-%files plugin-prioreset
-%{rpmhome}/macros.d/macros.transaction_prioreset
-%{_libdir}/rpm-plugins/prioreset.so
-%{_mandir}/man8/rpm-plugin-prioreset.8*
+%oreon_files plugin-prioreset
 
-%files plugin-audit
-%{rpmhome}/macros.d/macros.transaction_audit
-%{_libdir}/rpm-plugins/audit.so
-%{_mandir}/man8/rpm-plugin-audit.8*
-# with plugins
+%oreon_files plugin-audit
 
-%files plugin-dbus-announce
-%{rpmhome}/macros.d/macros.transaction_dbus_announce
-%{_libdir}/rpm-plugins/dbus_announce.so
-%{_mandir}/man8/rpm-plugin-dbus-announce.8*
-%{_datadir}/dbus-1/system.d/org.rpm.conf
+%oreon_files plugin-dbus-announce
 %endif
 
-%files plugin-unshare
-%{rpmhome}/macros.d/macros.transaction_unshare
-%{_libdir}/rpm-plugins/unshare.so
-%{_mandir}/man8/rpm-plugin-unshare.8*
+%oreon_files plugin-unshare
 
-%files build-libs
-%{_libdir}/librpmbuild.so.%{sover}
-%{_libdir}/librpmbuild.so.%{sover}.*
+%oreon_files build-libs
 
-%files sign-libs
-%{_libdir}/librpmsign.so.%{sover}
-%{_libdir}/librpmsign.so.%{sover}.*
+%oreon_files sign-libs
 
-%files build
-%{_bindir}/rpmbuild
-%{_bindir}/gendiff
-%{_bindir}/rpmspec
-%{_bindir}/rpmlua
-%{_bindir}/rpmuncompress
-%{_bindir}/rpm-setup-autosign
+%oreon_files build
 
-%{_mandir}/man1/elfdeps.1*
-%{_mandir}/man1/gendiff.1*
-%{_mandir}/man1/rpmbuild.1*
-%{_mandir}/man1/rpmdeps.1*
-%{_mandir}/man1/rpmspec.1*
-%{_mandir}/man1/rpmlua.1*
-%{_mandir}/man1/rpm-setup-autosign.1*
-%{_mandir}/man1/rpmuncompress.1*
-%{_mandir}/man5/rpmbuild-config.5.*
-%{_mandir}/man7/rpm-dependency-generators.7*
-%{_mandir}/man7/rpm-scriptlets.7*
-%{_mandir}/man7/rpm-sysusers.7*
+%oreon_files sign
 
-
-%{rpmhome}/brp-*
-%{rpmhome}/check-*
-%{rpmhome}/find-lang.sh
-%{rpmhome}/*provides*
-%{rpmhome}/*requires*
-%{rpmhome}/*deps*
-%{rpmhome}/*.prov
-%{rpmhome}/*.req
-%{rpmhome}/fileattrs/*
-%{rpmhome}/find-debuginfo.sh
-%{rpmhome}/rpmuncompress
-%{rpmhome}/rpmdump
-%{rpmhome}/rpm-setup-autosign
-
-%files sign
-%{_bindir}/rpmsign
-%{_mandir}/man1/rpmsign.1*
-
-%files -n python3-%{name}
+%oreon_files -n python3-%{name}
 %dir %{python3_sitearch}/rpm
-%{python3_sitearch}/rpm-%{rpmver}*.egg-info
-%{python3_sitearch}/rpm/__init__.py
-%{python3_sitearch}/rpm/transaction.py
-%{python3_sitearch}/rpm/_rpm.so
-%artifact %{python3_sitearch}/rpm/__pycache__/
 
-# Python examples
-%{_defaultdocdir}/rpm/examples/
+%oreon_files devel
 
-%files devel
-%{_mandir}/man1/rpmgraph.1*
-%{_bindir}/rpmgraph
-%{_libdir}/librp*[a-z].so
-%{_libdir}/pkgconfig/rpm.pc
-%{_libdir}/cmake/rpm/
-%{_includedir}/rpm/
+%oreon_files cron
 
-%files cron
-%{_sysconfdir}/cron.daily/rpm
-%config(noreplace) %{_sysconfdir}/logrotate.d/rpm
-
-%files apidocs
+%oreon_files apidocs
 %license COPYING
-%doc %{_defaultdocdir}/rpm/API/
 
 
 %changelog
