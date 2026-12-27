@@ -504,384 +504,77 @@ cat > $RPM_BUILD_ROOT%{_metainfodir}/gstreamer-openh264.metainfo.xml <<EOF
 </component>
 EOF
 %endif
-
-%find_lang gst-plugins-bad-%{majorminor}
+%oreon_autosplit \
+  opt:lv2:%{_libdir}/gstreamer-%{majorminor}/libgstlv2.so \
+  opt:zbar:%{_libdir}/gstreamer-%{majorminor}/libgstzbar.so \
+  opt:fluidsynth:%{_libdir}/gstreamer-%{majorminor}/libgstfluidsynthmidi.so \
+  opt:wildmidi:%{_libdir}/gstreamer-%{majorminor}/libgstwildmidi.so \
+  opt:opencv:%{_libdir}/gstreamer-%{majorminor}/libgstopencv.so \
+  opt:opencv:%{_libdir}/libgstopencv-%{majorminor}.so.* \
+  opt:gstreamer1-plugin-openh264:%{_metainfodir}/gstreamer-openh264.metainfo.xml \
+  opt:gstreamer1-plugin-openh264:%{_libdir}/gstreamer-%{majorminor}/libgstopenh264.so \
+  opt:extras:%{_datadir}/gstreamer-%{majorminor}/presets/GstVoAmrwbEnc.prs \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstassrender.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstavtp.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstbs2b.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstchromaprint.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstdecklink.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstdtsdec.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstflite.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstgme.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstladspa.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstldac.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstmicrodns.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstmodplug.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstmpeg2enc.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstmplex.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstmusepack.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstonnx.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstopenexr.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstopenmpt.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstqroverlay.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstrtmp.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstspandsp.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstsrt.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstteletext.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstvoamrwbenc.so \
+  opt:extras:%{_libdir}/gstreamer-%{majorminor}/libgstzxing.so \
+  libs:%{_libdir}/libgst*-%{majorminor}.so.* \
+  libs:%{_libdir}/girepository-1.0
 
 %ldconfig_scriptlets
 
-%files -f gst-plugins-bad-%{majorminor}.lang
+%oreon_files
 %license COPYING
-%doc README.md README.static-linking RELEASE
-
-%{_metainfodir}/gstreamer-bad-free.metainfo.xml
-%{_bindir}/gst-transcoder-%{majorminor}
-
-%dir %{_datadir}/gstreamer-%{majorminor}/
-%dir %{_datadir}/gstreamer-%{majorminor}/presets/
-%{_datadir}/gstreamer-%{majorminor}/presets/GstFreeverb.prs
-%dir %{_datadir}/gstreamer-%{majorminor}/encoding-profiles/
-%dir %{_datadir}/gstreamer-%{majorminor}/encoding-profiles/device/
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/device/dvd.gep
-%dir %{_datadir}/gstreamer-%{majorminor}/encoding-profiles/file-extension/
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/file-extension/avi.gep
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/file-extension/flv.gep
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/file-extension/mkv.gep
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/file-extension/mp3.gep
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/file-extension/mp4.gep
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/file-extension/oga.gep
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/file-extension/ogv.gep
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/file-extension/ts.gep
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/file-extension/webm.gep
-%dir %{_datadir}/gstreamer-%{majorminor}/encoding-profiles/online-services/
-%{_datadir}/gstreamer-%{majorminor}/encoding-profiles/online-services/youtube.gep
-
-%{_libdir}/gstreamer-%{majorminor}/libgstaccurip.so
-%{_libdir}/gstreamer-%{majorminor}/libgstadpcmdec.so
-%{_libdir}/gstreamer-%{majorminor}/libgstadpcmenc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstaiff.so
-%{_libdir}/gstreamer-%{majorminor}/libgstasfmux.so
-%{_libdir}/gstreamer-%{majorminor}/libgstaudiobuffersplit.so
-%{_libdir}/gstreamer-%{majorminor}/libgstaudiofxbad.so
-%{_libdir}/gstreamer-%{majorminor}/libgstaudiolatency.so
-%{_libdir}/gstreamer-%{majorminor}/libgstaudiomixmatrix.so
-%{_libdir}/gstreamer-%{majorminor}/libgstaudiovisualizers.so
-%{_libdir}/gstreamer-%{majorminor}/libgstautoconvert.so
-%{_libdir}/gstreamer-%{majorminor}/libgstbayer.so
-%{_libdir}/gstreamer-%{majorminor}/libgstcamerabin.so
-%{_libdir}/gstreamer-%{majorminor}/libgstcodecalpha.so
-%{_libdir}/gstreamer-%{majorminor}/libgstcodectimestamper.so
-%{_libdir}/gstreamer-%{majorminor}/libgstcoloreffects.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdash.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdvdspu.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdvbsubenc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdvbsuboverlay.so
-%{_libdir}/gstreamer-%{majorminor}/libgstfaceoverlay.so
-%{_libdir}/gstreamer-%{majorminor}/libgstfestival.so
-%{_libdir}/gstreamer-%{majorminor}/libgstfieldanalysis.so
-%{_libdir}/gstreamer-%{majorminor}/libgstfreeverb.so
-%{_libdir}/gstreamer-%{majorminor}/libgstfrei0r.so
-%{_libdir}/gstreamer-%{majorminor}/libgstgaudieffects.so
-%{_libdir}/gstreamer-%{majorminor}/libgstgdp.so
-%{_libdir}/gstreamer-%{majorminor}/libgstgeometrictransform.so
-%{_libdir}/gstreamer-%{majorminor}/libgstlegacyrawparse.so
-%{_libdir}/gstreamer-%{majorminor}/libgstid3tag.so
-%{_libdir}/gstreamer-%{majorminor}/libgstipcpipeline.so
-%{_libdir}/gstreamer-%{majorminor}/libgstinter.so
-%{_libdir}/gstreamer-%{majorminor}/libgstinterlace.so
-%{_libdir}/gstreamer-%{majorminor}/libgstivfparse.so
-%{_libdir}/gstreamer-%{majorminor}/libgstivtc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstjp2kdecimator.so
-%{_libdir}/gstreamer-%{majorminor}/libgstjpegformat.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmidi.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmpegpsdemux.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmpegtsdemux.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmpegpsmux.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmpegtsmux.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmxf.so
-%{_libdir}/gstreamer-%{majorminor}/libgstnetsim.so
-%{_libdir}/gstreamer-%{majorminor}/libgstpcapparse.so
-%{_libdir}/gstreamer-%{majorminor}/libgstpnm.so
-%{_libdir}/gstreamer-%{majorminor}/libgstproxy.so
-%{_libdir}/gstreamer-%{majorminor}/libgstremovesilence.so
-%{_libdir}/gstreamer-%{majorminor}/libgstrfbsrc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstrist.so
-%{_libdir}/gstreamer-%{majorminor}/libgstrtmp2.so
-%{_libdir}/gstreamer-%{majorminor}/libgstrtpmanagerbad.so
-%{_libdir}/gstreamer-%{majorminor}/libgstrtponvif.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsdpelem.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsegmentclip.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsiren.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsmooth.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsmoothstreaming.so
-%{_libdir}/gstreamer-%{majorminor}/libgstspeed.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsubenc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstswitchbin.so
-%{_libdir}/gstreamer-%{majorminor}/libgsttensordecoders.so
-%{_libdir}/gstreamer-%{majorminor}/libgsttimecode.so
-%{_libdir}/gstreamer-%{majorminor}/libgsttranscode.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvideofiltersbad.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvideoframe_audiolevel.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvideoparsersbad.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvideosignal.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvmnc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstinsertbin.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmse.so
-%{_libdir}/gstreamer-%{majorminor}/libgstunixfd.so
-
-%{_libdir}/gstreamer-%{majorminor}/libgstbluez.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdvb.so
-%if %{with extras}
-%{_libdir}/gstreamer-%{majorminor}/libgstfbdevsink.so
-%endif
-%{_libdir}/gstreamer-%{majorminor}/libgsthip.so
-%if %{with vpl}
-%{_libdir}/gstreamer-%{majorminor}/libgstmsdk.so
-%{_libdir}/gstreamer-%{majorminor}/libgstqsv.so
-%endif
-%{_libdir}/gstreamer-%{majorminor}/libgstshm.so
-%{_libdir}/gstreamer-%{majorminor}/libgstuvcgadget.so
-%{_libdir}/gstreamer-%{majorminor}/libgstuvch264.so
-%{_libdir}/gstreamer-%{majorminor}/libgstv4l2codecs.so
-
-%{_libdir}/gstreamer-%{majorminor}/libgstaes.so
-%{_libdir}/gstreamer-%{majorminor}/libgstanalyticsoverlay.so
-%{_libdir}/gstreamer-%{majorminor}/libgstbz2.so
-%{_libdir}/gstreamer-%{majorminor}/libgstclosedcaption.so
-%{_libdir}/gstreamer-%{majorminor}/libgstcodec2json.so
-%{_libdir}/gstreamer-%{majorminor}/libgstcolormanagement.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdtls.so
-%{_libdir}/gstreamer-%{majorminor}/libgstfdkaac.so
-%{_libdir}/gstreamer-%{majorminor}/libgsthls.so
-%{_libdir}/gstreamer-%{majorminor}/libgstgsm.so
-%{_libdir}/gstreamer-%{majorminor}/libgstgtkwayland.so
-%{_libdir}/gstreamer-%{majorminor}/libgstkms.so
-%{_libdir}/gstreamer-%{majorminor}/libgstlc3.so
-%{_libdir}/gstreamer-%{majorminor}/libgstnvcodec.so
-%{_libdir}/gstreamer-%{majorminor}/libgstopenjpeg.so
-%{_libdir}/gstreamer-%{majorminor}/libgstopusparse.so
-%{_libdir}/gstreamer-%{majorminor}/libgstresindvd.so
-%{_libdir}/gstreamer-%{majorminor}/libgstrsvg.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsbc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsctp.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsndfile.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsoundtouch.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsrtp.so
-%{_libdir}/gstreamer-%{majorminor}/libgstva.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvulkan.so
-%{_libdir}/gstreamer-%{majorminor}/libgstwaylandsink.so
-%{_libdir}/gstreamer-%{majorminor}/libgstwebp.so
-%if %{with aom}
-%{_libdir}/gstreamer-%{majorminor}/libgstaom.so
-%endif
-%if %{with svtav1}
-%{_libdir}/gstreamer-%{majorminor}/libgstsvtav1.so
-%endif
-%if %{with webrtc1}
-%{_libdir}/gstreamer-%{majorminor}/libgstisac.so
-%endif
-%if %{with webrtc}
-%{_libdir}/gstreamer-%{majorminor}/libgstwebrtcdsp.so
-%endif
-%if %{with extras}
-%{_libdir}/gstreamer-%{majorminor}/libgstcurl.so
-%{_libdir}/gstreamer-%{majorminor}/libgstfaad.so
-%{_libdir}/gstreamer-%{majorminor}/libgstopenal.so
-%{_libdir}/gstreamer-%{majorminor}/libgstttmlsubs.so
-%{_libdir}/gstreamer-%{majorminor}/libgstwebrtc.so
-%endif
-
-%{_libdir}/gstreamer-%{majorminor}/libgstdebugutilsbad.so
-%if %{with dc1394}
-%{_libdir}/gstreamer-%{majorminor}/libgstdc1394.so
-%endif
+%doc AUTHORS NEWS README.md README.static-linking RELEASE REQUIREMENTS
 
 %if %{with extras}
-%files extras
-%{_datadir}/gstreamer-%{majorminor}/presets/GstVoAmrwbEnc.prs
+%oreon_files extras
 
-%{_libdir}/gstreamer-%{majorminor}/libgstassrender.so
-%{_libdir}/gstreamer-%{majorminor}/libgstavtp.so
-%{_libdir}/gstreamer-%{majorminor}/libgstbs2b.so
-%{_libdir}/gstreamer-%{majorminor}/libgstchromaprint.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdecklink.so
-%{_libdir}/gstreamer-%{majorminor}/libgstdtsdec.so
-%{_libdir}/gstreamer-%{majorminor}/libgstflite.so
-%{_libdir}/gstreamer-%{majorminor}/libgstgme.so
-%{_libdir}/gstreamer-%{majorminor}/libgstladspa.so
-%if %{with ldac}
-%{_libdir}/gstreamer-%{majorminor}/libgstldac.so
-%endif
-%{_libdir}/gstreamer-%{majorminor}/libgstmicrodns.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmodplug.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmpeg2enc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmplex.so
-%{_libdir}/gstreamer-%{majorminor}/libgstmusepack.so
-%if %{with onnx}
-%{_libdir}/gstreamer-%{majorminor}/libgstonnx.so
-%endif
-%{_libdir}/gstreamer-%{majorminor}/libgstopenexr.so
-%{_libdir}/gstreamer-%{majorminor}/libgstopenmpt.so
-%{_libdir}/gstreamer-%{majorminor}/libgstqroverlay.so
-%{_libdir}/gstreamer-%{majorminor}/libgstrtmp.so
-%{_libdir}/gstreamer-%{majorminor}/libgstspandsp.so
-%{_libdir}/gstreamer-%{majorminor}/libgstsrt.so
-%{_libdir}/gstreamer-%{majorminor}/libgstteletext.so
-%{_libdir}/gstreamer-%{majorminor}/libgstvoamrwbenc.so
-%{_libdir}/gstreamer-%{majorminor}/libgstzxing.so
+%oreon_files lv2
 
-%files lv2
-%{_libdir}/gstreamer-%{majorminor}/libgstlv2.so
+%oreon_files zbar
 
-%files zbar
-%{_libdir}/gstreamer-%{majorminor}/libgstzbar.so
+%oreon_files fluidsynth
 
-%files fluidsynth
-%{_libdir}/gstreamer-%{majorminor}/libgstfluidsynthmidi.so
-
-%files wildmidi
-%{_libdir}/gstreamer-%{majorminor}/libgstwildmidi.so
+%oreon_files wildmidi
 %endif
 
 %if %{with opencv}
-%files opencv
-%{_libdir}/gstreamer-%{majorminor}/libgstopencv.so
-%{_libdir}/libgstopencv-%{majorminor}.so.0{,.*}
+%oreon_files opencv
 %endif
 
 %if %{with openh264}
-%files -n gstreamer1-plugin-openh264
+%oreon_files -n gstreamer1-plugin-openh264
 %license COPYING
 %license ext/openh264/LICENSE
-%{_metainfodir}/gstreamer-openh264.metainfo.xml
-%{_libdir}/gstreamer-1.0/libgstopenh264.so
 %endif
 
-%files libs
+%oreon_files libs
 %license COPYING
-%{_libdir}/libgstanalytics-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstadaptivedemux-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstbasecamerabinsrc-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstbadaudio-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstcodecparsers-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstcodecs-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstcuda-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstdxva-%{majorminor}.so.0{,.*}
-%{_libdir}/libgsthip-1.0.so.0{,.*}
-%{_libdir}/libgstinsertbin-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstisoff-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstmpegts-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstmse-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstplay-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstplayer-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstphotography-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstsctp-%{majorminor}.so.0{,.*}
-%{_libdir}/libgsttranscoder-%{majorminor}.so.0{,.*}
-%{_libdir}/libgsturidownloader-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstvulkan-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstva-%{majorminor}.so.0{,.*}
-%{_libdir}/libgstwebrtc-%{majorminor}.so.0{,.*}
-%if %{with extras}
-%{_libdir}/libgstwebrtcnice-%{majorminor}.so.0{,.*}
-%endif
-%{_libdir}/libgstwayland-%{majorminor}.so.0{,.*}
 
-%{_libdir}/girepository-1.0/CudaGst-1.0.typelib
-%{_libdir}/girepository-1.0/GstAnalytics-1.0.typelib
-%{_libdir}/girepository-1.0/GstBadAudio-1.0.typelib
-%{_libdir}/girepository-1.0/GstCodecParsers-1.0.typelib
-%{_libdir}/girepository-1.0/GstCodecs-1.0.typelib
-%{_libdir}/girepository-1.0/GstCuda-1.0.typelib
-%{_libdir}/girepository-1.0/GstDxva-1.0.typelib
-%{_libdir}/girepository-1.0/GstHip-1.0.typelib
-%{_libdir}/girepository-1.0/GstHipGL-1.0.typelib
-%{_libdir}/girepository-1.0/GstInsertBin-1.0.typelib
-%{_libdir}/girepository-1.0/GstMpegts-1.0.typelib
-%{_libdir}/girepository-1.0/GstMse-1.0.typelib
-%{_libdir}/girepository-1.0/GstPlay-1.0.typelib
-%{_libdir}/girepository-1.0/GstPlayer-1.0.typelib
-%{_libdir}/girepository-1.0/GstTranscoder-1.0.typelib
-%{_libdir}/girepository-1.0/GstVa-1.0.typelib
-%{_libdir}/girepository-1.0/GstVulkan-1.0.typelib
-%{_libdir}/girepository-1.0/GstVulkanWayland-1.0.typelib
-%{_libdir}/girepository-1.0/GstWebRTC-1.0.typelib
+%oreon_files devel
 
-%files devel
-%if 0
-%doc %{_datadir}/gtk-doc/html/gst-plugins-bad-plugins-%{majorminor}
-%doc %{_datadir}/gtk-doc/html/gst-plugins-bad-libs-%{majorminor}
-%endif
-
-%{_datadir}/gir-1.0/CudaGst-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstAnalytics-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstBadAudio-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstCodecParsers-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstCodecs-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstCuda-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstDxva-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstHip-1.0.gir
-%{_datadir}/gir-1.0/GstHipGL-1.0.gir
-%{_datadir}/gir-1.0/GstInsertBin-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstMpegts-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstMse-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstPlay-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstPlayer-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstTranscoder-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstVa-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstVulkan-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstVulkanWayland-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstWebRTC-%{majorminor}.gir
-
-%{_libdir}/libgstanalytics-%{majorminor}.so
-%{_libdir}/libgstadaptivedemux-%{majorminor}.so
-%{_libdir}/libgstbasecamerabinsrc-%{majorminor}.so
-%{_libdir}/libgstbadaudio-%{majorminor}.so
-%{_libdir}/libgstcuda-%{majorminor}.so
-%{_libdir}/libgstcodecparsers-%{majorminor}.so
-%{_libdir}/libgstcodecs-%{majorminor}.so
-%{_libdir}/libgstdxva-%{majorminor}.so
-%{_libdir}/libgsthip-1.0.so
-%{_libdir}/libgstinsertbin-%{majorminor}.so
-%{_libdir}/libgstisoff-%{majorminor}.so
-%{_libdir}/libgstmpegts-%{majorminor}.so
-%{_libdir}/libgstmse-%{majorminor}.so
-%{_libdir}/libgstplay-%{majorminor}.so
-%{_libdir}/libgstplayer-%{majorminor}.so
-%{_libdir}/libgstphotography-%{majorminor}.so
-%{_libdir}/libgstsctp-%{majorminor}.so
-%{_libdir}/libgsttranscoder-%{majorminor}.so
-%{_libdir}/libgsturidownloader-%{majorminor}.so
-%{_libdir}/libgstvulkan-%{majorminor}.so
-%{_libdir}/libgstva-%{majorminor}.so
-%{_libdir}/libgstwebrtc-%{majorminor}.so
-%if %{with extras}
-%{_libdir}/libgstwebrtcnice-%{majorminor}.so
-%endif
-%{_libdir}/libgstwayland-%{majorminor}.so
-
-%{_includedir}/gstreamer-%{majorminor}/gst/audio
-%{_includedir}/gstreamer-%{majorminor}/gst/analytics
-%{_includedir}/gstreamer-%{majorminor}/gst/basecamerabinsrc
-%{_includedir}/gstreamer-%{majorminor}/gst/codecparsers
-%{_includedir}/gstreamer-%{majorminor}/gst/cuda/
-%{_includedir}/gstreamer-%{majorminor}/gst/hip
-%{_includedir}/gstreamer-%{majorminor}/gst/insertbin
-%{_includedir}/gstreamer-%{majorminor}/gst/interfaces/photography*
-%{_includedir}/gstreamer-%{majorminor}/gst/isoff/
-%{_includedir}/gstreamer-%{majorminor}/gst/mpegts
-%{_includedir}/gstreamer-%{majorminor}/gst/mse/
-%{_includedir}/gstreamer-%{majorminor}/gst/play
-%{_includedir}/gstreamer-%{majorminor}/gst/player
-%{_includedir}/gstreamer-%{majorminor}/gst/sctp
-%{_includedir}/gstreamer-%{majorminor}/gst/transcoder
-%{_includedir}/gstreamer-%{majorminor}/gst/uridownloader
-%{_includedir}/gstreamer-%{majorminor}/gst/va/
-%{_includedir}/gstreamer-%{majorminor}/gst/vulkan/
-%{_includedir}/gstreamer-%{majorminor}/gst/wayland/
-%{_includedir}/gstreamer-%{majorminor}/gst/webrtc/
-
-%{_libdir}/pkgconfig/gstreamer-analytics-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-bad-audio-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-cuda-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-codecparsers-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-hip-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-hip-gl-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-insertbin-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-mpegts-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-mse-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-photography-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-play-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-player-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-plugins-bad-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-sctp-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-transcoder-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-va-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-vulkan-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-vulkan-wayland-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-wayland-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-webrtc-%{majorminor}.pc
-%if %{with extras}
-%{_libdir}/pkgconfig/gstreamer-webrtc-nice-%{majorminor}.pc
-%endif
 
 %changelog
 %autochangelog
