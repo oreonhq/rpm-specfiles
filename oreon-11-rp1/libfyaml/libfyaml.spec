@@ -58,13 +58,14 @@ cp %{SOURCE1} .
 cp %{SOURCE2} .
 
 %build
-%configure --disable-static --disable-network
+%configure --disable-network
 sed -i -e 's! -shared ! -Wl,--as-needed\0!g' libtool
 %make_build
 
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+rm -f %{buildroot}%{_libdir}/libfyaml.a
 
 %check
 make check
