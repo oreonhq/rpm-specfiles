@@ -29,6 +29,7 @@ BuildRequires:	perl(warnings)
 # Test Suite
 BuildRequires:	perl(Config)
 BuildRequires:	perl(Test::More) >= 0.88
+BuildRequires:  oreon-rpm-macros
 # Dependencies
 Requires:	perl(CPAN::Meta::Prereqs)
 Requires:	perl(CPAN::Meta::Requirements::Range)
@@ -53,15 +54,14 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 %install
 %{make_install}
 %{_fixperms} -c %{buildroot}
+%oreon_autosplit nodevel
 
 %check
 make test
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changes README
-%{perl_vendorlib}/CPAN/
-%{_mandir}/man3/CPAN::Requirements::Dynamic.3*
 
 %changelog
 %autochangelog
