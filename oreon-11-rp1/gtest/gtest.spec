@@ -72,39 +72,32 @@ This package contains development files for gmock.
 
 %install
 %cmake_install
+%oreon_autosplit \
+  opt:gmock:%{_libdir}/libgmock.so.%{version} \
+  opt:gmock:%{_libdir}/libgmock_main.so.%{version} \
+  opt:gmock-devel:%{_includedir}/gmock \
+  opt:gmock-devel:%{_libdir}/libgmock.so \
+  opt:gmock-devel:%{_libdir}/libgmock_main.so \
+  opt:gmock-devel:%{_libdir}/pkgconfig/gmock.pc \
+  opt:gmock-devel:%{_libdir}/pkgconfig/gmock_main.pc
 
 %check
 %ctest
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libgtest.so.%{version}
-%{_libdir}/libgtest_main.so.%{version}
 
-%files -n gtest-devel
+%oreon_files -n gtest-devel
 %doc CONTRIBUTORS README.md
 %doc docs/
 %doc googletest/samples
-%{_includedir}/gtest/
-%{_libdir}/libgtest.so
-%{_libdir}/libgtest_main.so
-%{_libdir}/cmake/GTest/
-%{_libdir}/pkgconfig/gtest.pc
-%{_libdir}/pkgconfig/gtest_main.pc
 
-%files -n gmock
+%oreon_files -n gmock
 %license LICENSE
-%{_libdir}/libgmock.so.%{version}
-%{_libdir}/libgmock_main.so.%{version}
 
-%files -n gmock-devel
+%oreon_files -n gmock-devel
 %doc CONTRIBUTORS README.md
 %doc docs/
-%{_includedir}/gmock/
-%{_libdir}/libgmock.so
-%{_libdir}/libgmock_main.so
-%{_libdir}/pkgconfig/gmock.pc
-%{_libdir}/pkgconfig/gmock_main.pc
 
 %changelog
 %autochangelog
