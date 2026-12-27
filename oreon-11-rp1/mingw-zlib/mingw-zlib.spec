@@ -59,6 +59,15 @@ rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_mandir}
 rm -rf %{buildroot}%{mingw32_datadir}/doc/zlib
 rm -rf %{buildroot}%{mingw64_datadir}/doc/zlib
+%oreon_autosplit \
+  nodevel \
+  opt:mingw64-zlib:%{mingw64_bindir}/libz.dll \
+  opt:mingw64-zlib:%{mingw64_includedir}/zconf.h \
+  opt:mingw64-zlib:%{mingw64_includedir}/zlib.h \
+  opt:mingw64-zlib:%{mingw64_libdir}/libz.dll.a \
+  opt:mingw64-zlib:%{mingw64_libdir}/cmake/zlib \
+  opt:mingw64-zlib:%{mingw64_libdir}/pkgconfig/zlib.pc \
+  opt:mingw32-zlib:/*
 
 %check
 %{mingw32_objdump} -p %{buildroot}%{mingw32_bindir}/libz.dll |
@@ -66,23 +75,11 @@ rm -rf %{buildroot}%{mingw64_datadir}/doc/zlib
 %{mingw64_objdump} -p %{buildroot}%{mingw64_bindir}/libz.dll |
   grep -F zlibVersion
 
-%files -n mingw32-zlib
+%oreon_files -n mingw32-zlib
 %license LICENSE
-%{mingw32_bindir}/libz.dll
-%{mingw32_includedir}/zconf.h
-%{mingw32_includedir}/zlib.h
-%{mingw32_libdir}/libz.dll.a
-%{mingw32_libdir}/cmake/zlib/
-%{mingw32_libdir}/pkgconfig/zlib.pc
 
-%files -n mingw64-zlib
+%oreon_files -n mingw64-zlib
 %license LICENSE
-%{mingw64_bindir}/libz.dll
-%{mingw64_includedir}/zconf.h
-%{mingw64_includedir}/zlib.h
-%{mingw64_libdir}/libz.dll.a
-%{mingw64_libdir}/cmake/zlib/
-%{mingw64_libdir}/pkgconfig/zlib.pc
 
 %changelog
 %autochangelog
