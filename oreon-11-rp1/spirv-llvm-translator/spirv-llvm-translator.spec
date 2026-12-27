@@ -78,6 +78,7 @@ This package contains the standalone llvm to spirv tool.
 
 %install
 %cmake_install
+%oreon_autosplit opt:tools:%{_bindir}/llvm-spirv
 
 %check
 # upstream lit suite needs clang and llvm test tools, so just a roundtrip
@@ -96,19 +97,13 @@ spirv-val check.spv
 %{buildroot}%{_bindir}/llvm-spirv -r check.spv -o check-rev.bc
 llvm-dis check-rev.bc -o - | grep -q '@check'
 
-%files
+%oreon_files
 %doc README.md
 %license LICENSE.TXT
-%{_libdir}/libLLVMSPIRVLib.so.*
 
-%files tools
-%{_bindir}/llvm-spirv
+%oreon_files tools
 
-%files devel
-%dir %{_includedir}/LLVMSPIRVLib/
-%{_includedir}/LLVMSPIRVLib/*
-%{_libdir}/libLLVMSPIRVLib.so
-%{_libdir}/pkgconfig/LLVMSPIRVLib.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
