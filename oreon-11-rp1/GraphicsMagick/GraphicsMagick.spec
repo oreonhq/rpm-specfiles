@@ -205,6 +205,20 @@ fi
 rm -rfv %{buildroot}%{_datadir}/GraphicsMagick
 rm -rfv %{buildroot}%{_datadir}/%{name}-%{version}/[a-b,d-z,A-Z]*
 rm -fv  %{buildroot}%{_libdir}/lib*.la
+%oreon_autosplit \
+  opt:perl:%{perl_vendorarch} \
+  opt:perl:%{_mandir}/man3 \
+  c++:%{_libdir}/libGraphicsMagick++*.so.* \
+  c++-devel:%{_bindir}/GraphicsMagick++-config \
+  c++-devel:%{_includedir}/GraphicsMagick/Magick++* \
+  c++-devel:%{_libdir}/libGraphicsMagick++.so \
+  c++-devel:%{_libdir}/pkgconfig/GraphicsMagick++.pc \
+  c++-devel:%{_mandir}/man1/GraphicsMagick++-config.* \
+  devel:%{_bindir}/GraphicsMagick*-config \
+  devel:%{_mandir}/man1/GraphicsMagick*-config.* \
+  doc:%{_pkgdocdir}/ChangeLog* \
+  doc:%{_pkgdocdir}/*.txt \
+  doc:%{_pkgdocdir}/www
 
 %check
 %if 0%{?perl}
@@ -215,53 +229,26 @@ time \
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %dir %{_pkgdocdir}
 %license %{_pkgdocdir}/Copyright.txt
-%{_libdir}/libGraphicsMagick%{?libQ}.so.3*
-%{_libdir}/libGraphicsMagickWand%{?libQ}.so.2*
-%{_bindir}/[a-z]*
-%{_libdir}/GraphicsMagick-%{version}/
-%{_datadir}/GraphicsMagick-%{version}/
-%{_mandir}/man[145]/[a-z]*
 
-%files devel
-%{_bindir}/GraphicsMagick-config
-%{_bindir}/GraphicsMagickWand-config
-%{_libdir}/libGraphicsMagick.so
-%{_libdir}/libGraphicsMagickWand.so
-%{_libdir}/pkgconfig/GraphicsMagick.pc
-%{_libdir}/pkgconfig/GraphicsMagickWand.pc
-%dir %{_includedir}/GraphicsMagick/
-%{_includedir}/GraphicsMagick/magick/
-%{_includedir}/GraphicsMagick/wand/
-%{_mandir}/man1/GraphicsMagick-config.*
-%{_mandir}/man1/GraphicsMagickWand-config.*
+%oreon_files devel
 
-%files doc
+%oreon_files doc
 %dir %{_pkgdocdir}
-%{_pkgdocdir}/ChangeLog*
-%{_pkgdocdir}/*.txt
-%{_pkgdocdir}/www/
 
 %ldconfig_scriptlets c++
 
-%files c++
-%{_libdir}/libGraphicsMagick++%{?libQ}.so.12*
+%oreon_files c++
 
-%files c++-devel
-%{_bindir}/GraphicsMagick++-config
-%{_includedir}/GraphicsMagick/Magick++/
-%{_includedir}/GraphicsMagick/Magick++.h
-%{_libdir}/libGraphicsMagick++.so
-%{_libdir}/pkgconfig/GraphicsMagick++.pc
-%{_mandir}/man1/GraphicsMagick++-config.*
+%oreon_files c++-devel
 
 %if 0%{?perl}
-%files perl -f perl-pkg-files
-%{_mandir}/man3/*
+%oreon_files perl
 %doc PerlMagick/demo/ PerlMagick/Changelog PerlMagick/README.txt
 %endif
+
 
 %changelog
 %autochangelog
