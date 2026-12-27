@@ -74,13 +74,14 @@ chmod -x docs/*
 mkdir -p %{buildroot}%{_docdir}/%{name}
 cp -av docs/* %{buildroot}%{_docdir}/%{name}
 
-%if %{with tests}
 %oreon_autosplit \
   opt:doc:%{_docdir}/%{name}/VSF_TR-06-1.pdf \
   opt:doc:%{_docdir}/%{name}/VSF_TR-06-2.pdf \
   opt:doc:%{_docdir}/%{name}/librist_logo.png \
   opt:doc:%{_docdir}/%{name}/RIST_vs_SRT.png \
   opt:rist-tools:%{_bindir}/rist*
+
+%if %{with tests}
 
 %check
 %meson_test
