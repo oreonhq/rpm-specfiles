@@ -123,6 +123,13 @@ find $RPM_BUILD_ROOT/%{_sysconfdir} \
 cd py/
 %pyproject_install
 %pyproject_save_files nftables
+%oreon_autosplit \
+  skip:%{python3_sitelib} \
+  config:%{_sysconfdir}/nftables \
+  config:%{_sysconfdir}/sysconfig/nftables.conf \
+  devel:%{_mandir}/man3 \
+  services:%{_sysconfdir} \
+  services:%{_unitdir}
 
 %post services
 if [ $1 -eq 1 ] && [[ ! -h /etc/systemd/system/multi-user.target.wants/nftables.service ]]; then
@@ -135,26 +142,15 @@ fi
 %postun services
 %systemd_postun_with_restart nftables.service
 
-%files
+%oreon_files
 %license COPYING
-%{_sbindir}/nft
-%{_libdir}/libnftables.so.*
-%{_mandir}/man5/libnftables-json.5*
-%{_mandir}/man8/nft*
-%{_docdir}/nftables/
 
-%files devel
-%{_libdir}/libnftables.so
-%{_libdir}/pkgconfig/libnftables.pc
-%{_includedir}/nftables/libnftables.h
-%{_mandir}/man3/libnftables.3*
+%oreon_files devel
 
 %files -n python3-nftables -f %{pyproject_files}
 
-%files services
-%config(noreplace) %{_sysconfdir}/nftables/
-%config(noreplace) %{_sysconfdir}/sysconfig/nftables.conf
-%{_unitdir}/nftables.service
+%oreon_files services
+
 
 %changelog
 %autochangelog
