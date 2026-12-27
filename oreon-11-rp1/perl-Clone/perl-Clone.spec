@@ -119,19 +119,18 @@ cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
 cd %{_libexecdir}/%{name} && exec prove -I . -j "$(getconf _NPROCESSORS_ONLN)"
 EOF
 chmod +x %{buildroot}%{_libexecdir}/%{name}/test
+%oreon_autosplit \
+  nodevel \
+  opt:tests:%{_libexecdir}/%{name}
 
 %check
 export HARNESS_OPTIONS=j$(perl -e 'if ($ARGV[0] =~ /.*-j([0-9][0-9]*).*/) {print $1} else {print 1}' -- '%{?_smp_mflags}')
 make test
 
-%files
+%oreon_files
 %doc AI_POLICY.md Changes README.md SECURITY.md
-%{perl_vendorarch}/auto/Clone/
-%{perl_vendorarch}/Clone.pm
-%{_mandir}/man3/Clone.3*
 
-%files tests
-%{_libexecdir}/%{name}
+%oreon_files tests
 
 %changelog
 %autochangelog
