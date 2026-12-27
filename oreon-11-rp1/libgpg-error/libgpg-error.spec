@@ -73,34 +73,25 @@ sed -i -e 's|sys_lib_dlsearch_path_spec="/lib /usr/lib|sys_lib_dlsearch_path_spe
 %make_install
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 rm -f $RPM_BUILD_ROOT%{_infodir}/dir
+%oreon_autosplit \
+  opt:devel:%{_bindir}/gpg-error-config \
+  opt:devel:%{_bindir}/gpgrt-config \
+  opt:devel:%{_bindir}/yat2m \
+  opt:devel:%{_infodir}/gpgrt.info* \
+  opt:devel:%{_mandir}/man1/gpg-error-config.* \
+  opt:devel:%{_mandir}/man1/gpgrt-config.*
 
-%find_lang %{name}
 
 %check
 make check
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING COPYING.LIB
 %doc AUTHORS README NEWS
-%{_bindir}/gpg-error
-%{_libdir}/libgpg-error.so.0*
-%{_datadir}/libgpg-error
 
-%files devel
-%{_bindir}/gpg-error-config
-%{_bindir}/gpgrt-config
-%{_bindir}/yat2m
-%{_libdir}/libgpg-error.so
-%{_libdir}/pkgconfig/gpg-error.pc
-%{_includedir}/gpg-error.h
-%{_includedir}/gpgrt.h
-%{_datadir}/aclocal/gpg-error.m4
-%{_datadir}/aclocal/gpgrt.m4
-%{_infodir}/gpgrt.info*
-%{_mandir}/man1/gpg-error-config.*
-%{_mandir}/man1/gpgrt-config.*
+%oreon_files devel
 
 
 %changelog
