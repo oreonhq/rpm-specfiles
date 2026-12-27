@@ -75,17 +75,18 @@ cargo cbuild --release --offline --locked --all-features
 cargo cinstall --release --offline --locked --all-features --destdir %{buildroot} --prefix %{_prefix} --libdir %{_libdir}
 rm -f %{buildroot}%{_libdir}/libdovi.a
 
-%if %{with check}
-%check
-%oreon_cargo_test --all-features -- --skip rpu::generate::tests::config_with_frame_edits --skip xml::tests::parse
-%endif
-
-%changelog
 %oreon_autosplit \
   nodevel \
   opt:libdovi-devel:%{_libdir}/libdovi.so \
   opt:libdovi-devel:%{_libdir}/pkgconfig/dovi.pc \
   opt:libdovi-devel:%{_includedir}/libdovi/rpu_parser.h \
   opt:libdovi:/*
+
+%if %{with check}
+%check
+%oreon_cargo_test --all-features -- --skip rpu::generate::tests::config_with_frame_edits --skip xml::tests::parse
+%endif
+
+%changelog
 
 %autochangelog
