@@ -45,20 +45,15 @@ Headers and libraries for %{name}.
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit opt:devel:%{_mandir}/man3/XF86*.3*
 
 %check
 make check
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libXxf86vm.so.1
-%{_libdir}/libXxf86vm.so.1.*
 
-%files devel
-%{_libdir}/libXxf86vm.so
-%{_includedir}/X11/extensions/xf86vmode.h
-%{_libdir}/pkgconfig/xxf86vm.pc
-%{_mandir}/man3/XF86*.3*
+%oreon_files devel
 
 %changelog
 %autochangelog
