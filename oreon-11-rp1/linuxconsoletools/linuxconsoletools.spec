@@ -14,6 +14,7 @@ BuildRequires:  gcc
 BuildRequires:  pkgconfig(sdl2)
 BuildRequires:  systemd-udev
 BuildRequires: make
+BuildRequires:  oreon-rpm-macros
 
 Provides:       joystick = %{version}-%{release}
 Provides:       ff-utils = 1:%{version}-%{release}
@@ -53,28 +54,12 @@ mv -f %{buildroot}/lib %{buildroot}/usr/
 
 # fixing man permissions
 chmod -x %{buildroot}%{_mandir}/man1/*
+%oreon_autosplit nodevel
 
 
-%files
+%oreon_files
 %doc README NEWS
 %license COPYING
-%{_bindir}/ffcfstress
-%{_bindir}/ffmvforce
-%{_bindir}/ffset
-%{_bindir}/fftest
-%{_bindir}/inputattach
-%{_bindir}/jscal
-%{_bindir}/jscal-restore
-%{_bindir}/jscal-store
-%{_bindir}/jstest
-%{_bindir}/evdev-joystick
-
-%{_libexecdir}/joystick
-
-%{udevdir}/js-set-enum-leds
-%{_udevrulesdir}/80-stelladaptor-joystick.rules
-
-%{_mandir}/man1/*
 
 
 %changelog
