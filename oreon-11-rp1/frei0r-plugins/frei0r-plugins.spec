@@ -60,25 +60,22 @@ developing applications that use %{name}.
 %cmake_install
 
 rm -rf %{buildroot}%{_docdir}/%{name}
+%oreon_autosplit \
+  nodevel \
+  opt:opencv:%{_libdir}/frei0r-1/facebl0r.so \
+  opt:opencv:%{_libdir}/frei0r-1/facedetect.so \
+  opt:frei0r-devel:%{_includedir}/frei0r.h \
+  opt:frei0r-devel:%{_includedir}/frei0r.hpp \
+  opt:frei0r-devel:%{_includedir}/frei0r/*.h \
+  opt:frei0r-devel:%{_libdir}/pkgconfig/frei0r.pc
 
-%files
+%oreon_files
 %doc ChangeLog README.md
 %license COPYING
-%dir %{_libdir}/frei0r-1
-%exclude %{_libdir}/frei0r-1/facebl0r.so
-%exclude %{_libdir}/frei0r-1/facedetect.so
-%{_libdir}/frei0r-1/*.so
 
-%files opencv
-%{_libdir}/frei0r-1/facebl0r.so
-%{_libdir}/frei0r-1/facedetect.so
+%oreon_files opencv
 
-%files -n frei0r-devel
-%{_includedir}/frei0r.h
-%{_includedir}/frei0r.hpp
-%dir %{_includedir}/frei0r
-%{_includedir}/frei0r/*.h
-%{_libdir}/pkgconfig/frei0r.pc
+%oreon_files -n frei0r-devel
 
 %changelog
 %autochangelog
