@@ -45,15 +45,11 @@ done
 rm -rf %{buildroot}%{_pkgdocdir}/contrib
 rm -f %{buildroot}%{_pkgdocdir}/COPYING
 rm -f %{buildroot}%{_pkgdocdir}/html/.buildinfo
+%oreon_autosplit nodevel
 
 
-%files
+%oreon_files
 %license COPYING
-%{_bindir}/%{name}
-%{_mandir}/man1/%{name}.1*
-%{bash_completions_dir}/%{name}
-%{_libexecdir}/%{name}
-%{_pkgdocdir}
 
 
 
