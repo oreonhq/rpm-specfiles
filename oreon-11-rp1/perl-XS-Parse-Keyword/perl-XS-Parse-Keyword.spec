@@ -45,15 +45,14 @@ perl Build.PL --installdirs=vendor
 %install
 ./Build install --destdir=%{buildroot} --create_packlist=0
 %{_fixperms} %{buildroot}/*
+%oreon_autosplit nodevel
 
 %check
 ./Build test
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changes README
-%{perl_vendorarch}/*
-%{_mandir}/man3/*
 
 %changelog
 %autochangelog
