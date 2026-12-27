@@ -1004,8 +1004,37 @@ ln -sT ../rust/html/cargo/ %{buildroot}%{_docdir}/cargo/html
 
 # We don't want Rust copies of LLVM tools (rust-lld, rust-llvm-dwp)
 rm -f %{buildroot}%{rustlibdir}/%{rust_triple}/bin/rust-ll*
-
-
+%oreon_autosplit \
+  nodevel \
+  skip:%{_sysconfdir}/target-spec-json-schema.json \
+  skip:%{_bindir}/rust-gdbgui \
+  skip:%{rustlibdir}/*-windows-gnu/lib/*.dll* \
+  std-static:%{rustlibdir}/%{rust_triple}/lib \
+  opt:std-static-i686-pc-windows-gnu:%{rustlibdir}/i686-pc-windows-gnu/lib \
+  opt:std-static-x86_64-pc-windows-gnu:%{rustlibdir}/x86_64-pc-windows-gnu/lib \
+  opt:std-static-wasm32-unknown-unknown:%{rustlibdir}/wasm32-unknown-unknown/lib \
+  opt:std-static-wasm32-wasip1:%{rustlibdir}/wasm32-wasip1/lib \
+  opt:std-static-x86_64-unknown-none:%{rustlibdir}/x86_64-unknown-none/lib \
+  opt:std-static-aarch64-unknown-uefi:%{rustlibdir}/aarch64-unknown-uefi/lib \
+  opt:std-static-x86_64-unknown-uefi:%{rustlibdir}/x86_64-unknown-uefi/lib \
+  opt:std-static-aarch64-unknown-none-softfloat:%{rustlibdir}/aarch64-unknown-none-softfloat/lib \
+  debugger-common:%{rustlibdir}/etc/rust_*.py* \
+  gdb:%{_bindir}/rust-gdb \
+  gdb:%{rustlibdir}/etc/gdb_* \
+  lldb:%{_bindir}/rust-lldb \
+  lldb:%{rustlibdir}/etc/lldb_* \
+  doc:%{_pkgdocdir}/html \
+  doc:%{_docdir}/cargo/html \
+  cargo:%{_bindir}/cargo \
+  cargo:%{_mandir}/man1/cargo* \
+  cargo:%{_sysconfdir}/bash_completion.d/cargo \
+  cargo:%{_datadir}/zsh/site-functions/_cargo \
+  rustfmt:%{_bindir}/rustfmt \
+  rustfmt:%{_bindir}/cargo-fmt \
+  analyzer:%{_bindir}/rust-analyzer \
+  clippy:%{_bindir}/cargo-clippy \
+  clippy:%{_bindir}/clippy-driver \
+  src:%{rustlibdir}/src
 
 %check
 %if %{with check}
@@ -1088,52 +1117,33 @@ rm -rf "./build/%{rust_triple}/stage2-tools/%{rust_triple}/cit/"
 %ldconfig_scriptlets
 
 
-%files
+%oreon_files
 %license COPYRIGHT LICENSE-APACHE LICENSE-MIT
 %doc README.md
-%{_bindir}/rustc
-%{_bindir}/rustdoc
-%{_libdir}/librustc_driver-*.so
-%{_libexecdir}/rust-analyzer-proc-macro-srv
-%{_mandir}/man1/rustc.1*
-%{_mandir}/man1/rustdoc.1*
 %license build/manifests/rustc/cargo-vendor.txt
 %license %{_pkgdocdir}/COPYRIGHT.html
 %license %{_pkgdocdir}/licenses/
-%exclude %{_sysconfdir}/target-spec-json-schema.json
 
-
-%files std-static
+%oreon_files std-static
 %dir %{rustlibdir}
 %dir %{rustlibdir}/%{rust_triple}
 %dir %{rustlibdir}/%{rust_triple}/lib
-%{rustlibdir}/%{rust_triple}/lib/*.rlib
-%{rustlibdir}/%{rust_triple}/lib/*.rmeta
-%{rustlibdir}/%{rust_triple}/lib/*.so
 %license build/manifests/std/cargo-vendor.txt
 %license %{_pkgdocdir}/COPYRIGHT-library.html
 
-%global target_files()        \
-%files std-static-%1          \
-%dir %{rustlibdir}            \
-%dir %{rustlibdir}/%1         \
-%dir %{rustlibdir}/%1/lib     \
-%{rustlibdir}/%1/lib/*.rlib   \
-%{rustlibdir}/%1/lib/*.rmeta  \
+%global target_files() \
+%files std-static-%1 -f %{_builddir}/%{name}-std-static-%1.files \
+%dir %{rustlibdir} \
+%dir %{rustlibdir}/%1 \
+%dir %{rustlibdir}/%1/lib \
 %license build/manifests/std-%1/cargo-vendor.txt
 
 %if %target_enabled i686-pc-windows-gnu
 %target_files i686-pc-windows-gnu
-%{rustlibdir}/i686-pc-windows-gnu/lib/rs*.o
-%exclude %{rustlibdir}/i686-pc-windows-gnu/lib/*.dll
-%exclude %{rustlibdir}/i686-pc-windows-gnu/lib/*.dll.a
 %endif
 
 %if %target_enabled x86_64-pc-windows-gnu
 %target_files x86_64-pc-windows-gnu
-%{rustlibdir}/x86_64-pc-windows-gnu/lib/rs*.o
-%exclude %{rustlibdir}/x86_64-pc-windows-gnu/lib/*.dll
-%exclude %{rustlibdir}/x86_64-pc-windows-gnu/lib/*.dll.a
 %endif
 
 %if %target_enabled wasm32-unknown-unknown
@@ -1142,11 +1152,6 @@ rm -rf "./build/%{rust_triple}/stage2-tools/%{rust_triple}/cit/"
 
 %if %target_enabled wasm32-wasip1
 %target_files wasm32-wasip1
-%if %with bundled_wasi_libc
-%dir %{rustlibdir}/wasm32-wasip1/lib/self-contained
-%{rustlibdir}/wasm32-wasip1/lib/self-contained/crt*.o
-%{rustlibdir}/wasm32-wasip1/lib/self-contained/libc.a
-%endif
 %endif
 
 %if %target_enabled x86_64-unknown-none
@@ -1165,75 +1170,44 @@ rm -rf "./build/%{rust_triple}/stage2-tools/%{rust_triple}/cit/"
 %target_files aarch64-unknown-none-softfloat
 %endif
 
-
-%files debugger-common
+%oreon_files debugger-common
 %dir %{rustlibdir}
 %dir %{rustlibdir}/etc
-%{rustlibdir}/etc/rust_*.py*
 
+%oreon_files gdb
 
-%files gdb
-%{_bindir}/rust-gdb
-%{rustlibdir}/etc/gdb_*
-%exclude %{_bindir}/rust-gdbgui
+%oreon_files lldb
 
-
-%files lldb
-%{_bindir}/rust-lldb
-%{rustlibdir}/etc/lldb_*
-
-
-%files doc
+%oreon_files doc
 %docdir %{_pkgdocdir}
 %dir %{_pkgdocdir}
-%{_pkgdocdir}/html
-# former cargo-doc
 %docdir %{_docdir}/cargo
 %dir %{_docdir}/cargo
-%{_docdir}/cargo/html
 
-
-%files -n cargo
+%oreon_files -n cargo
 %license src/tools/cargo/LICENSE-{APACHE,MIT,THIRD-PARTY}
 %doc src/tools/cargo/README.md
-%{_bindir}/cargo
-%{_mandir}/man1/cargo*.1*
-%{_sysconfdir}/bash_completion.d/cargo
-%{_datadir}/zsh/site-functions/_cargo
 %dir %{_datadir}/cargo
 %dir %{_datadir}/cargo/registry
 %license build/manifests/cargo/cargo-vendor.txt
 
-
-%files -n rustfmt
-%{_bindir}/rustfmt
-%{_bindir}/cargo-fmt
+%oreon_files -n rustfmt
 %doc src/tools/rustfmt/{README,CHANGELOG,Configurations}.md
 %license src/tools/rustfmt/LICENSE-{APACHE,MIT}
 %license build/manifests/rustfmt/cargo-vendor.txt
 
-
-%files analyzer
-%{_bindir}/rust-analyzer
+%oreon_files analyzer
 %doc src/tools/rust-analyzer/README.md
 %license src/tools/rust-analyzer/LICENSE-{APACHE,MIT}
 %license build/manifests/rust-analyzer/cargo-vendor.txt
 
-
-%files -n clippy
-%{_bindir}/cargo-clippy
-%{_bindir}/clippy-driver
+%oreon_files -n clippy
 %doc src/tools/clippy/{README.md,CHANGELOG.md}
 %license src/tools/clippy/LICENSE-{APACHE,MIT}
 %license build/manifests/clippy/cargo-vendor.txt
 
-
-%files src
+%oreon_files src
 %dir %{rustlibdir}
-%{rustlibdir}/src
-
-
-
 
 
 %changelog
