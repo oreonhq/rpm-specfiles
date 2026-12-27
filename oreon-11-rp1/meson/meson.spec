@@ -142,25 +142,18 @@ install -Dpm0644 -t %{buildroot}%{_datadir}/bash-completion/completions/ data/sh
 install -Dpm0644 -t %{buildroot}%{_datadir}/zsh/site-functions/ data/shell-completions/zsh/_meson
 
 %if %{with check}
+%oreon_autosplit \
+  nodevel \
+  srpm-macros:%{rpmmacrodir}/macros.%{name}
+
 %check
 export MESON_PRINT_TEST_OUTPUT=1
 %{python3} ./run_unittests.py -v
 %endif
 
-%files -f %{pyproject_files}
-%{_bindir}/%{name}
-%{_mandir}/man1/%{name}.1*
-%if %{with docs}
-%{_mandir}/man3/%{name}-reference.3*
-%endif
-%dir %{_datadir}/polkit-1
-%dir %{_datadir}/polkit-1/actions
-%{_datadir}/polkit-1/actions/com.mesonbuild.install.policy
-%{_datadir}/bash-completion/completions/meson
-%{_datadir}/zsh/site-functions/_meson
+%oreon_files
 
-%files srpm-macros
-%{rpmmacrodir}/macros.%{name}
+%oreon_files srpm-macros
 
 
 %changelog
