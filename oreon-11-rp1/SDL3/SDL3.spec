@@ -168,37 +168,31 @@ export LDFLAGS="%{shrink:%{build_ldflags}}"
 
 mv %{buildroot}%{_includedir}/SDL3/SDL_revision.h %{buildroot}%{_includedir}/SDL3/SDL_revision-%{_arch}.h
 install -p -m 644 %{SOURCE10} %{buildroot}%{_includedir}/SDL3/SDL_revision.h
+%oreon_autosplit \
+  opt:static:%{_libdir}/libSDL3.a \
+  opt:static:%{_libdir}/cmake/SDL3/SDL3staticTargets*.cmake \
+  test:%{_libdir}/libSDL3_test.a \
+  test:%{_libdir}/cmake/SDL3/SDL3testTargets*.cmake \
+  devel:%{_mandir}/man3
 
 %check
 %ctest -j1
 
-%files
+%oreon_files
 %license LICENSE.txt
 %doc BUGS.txt CREDITS.md README.md
-%{_libdir}/libSDL3.so.0{,.*}
 
-%files devel
+%oreon_files devel
 %doc README.md WhatsNew.txt
-%{_libdir}/lib*.so
-%{_libdir}/pkgconfig/sdl3.pc
-%dir %{_libdir}/cmake/SDL3
-%{_libdir}/cmake/SDL3/SDL3Config*.cmake
-%{_libdir}/cmake/SDL3/SDL3headersTargets*.cmake
-%{_libdir}/cmake/SDL3/SDL3sharedTargets*.cmake
-%{_includedir}/SDL3
-%{_mandir}/man3/SDL*.3*
 
 %if %{with static}
-%files static
+%oreon_files static
 %license LICENSE.txt
-%{_libdir}/libSDL3.a
-%{_libdir}/cmake/SDL3/SDL3staticTargets*.cmake
 %endif
 
-%files test
+%oreon_files test
 %license LICENSE.txt
-%{_libdir}/libSDL3_test.a
-%{_libdir}/cmake/SDL3/SDL3testTargets*.cmake
+
 
 %changelog
 %autochangelog
