@@ -49,18 +49,15 @@ Headers and pkgconfig for libfontenc.
 %install
 %make_install
 rm -f %{buildroot}%{_libdir}/*.la
+%oreon_autosplit
 
 %check
 %make_build check
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libfontenc.so.1*
 
-%files devel
-%{_includedir}/X11/fonts/fontenc.h
-%{_libdir}/libfontenc.so
-%{_libdir}/pkgconfig/fontenc.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
