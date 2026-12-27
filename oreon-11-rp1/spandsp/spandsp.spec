@@ -67,20 +67,15 @@ find doc/api -type f | xargs touch -r configure
 %make_install
 rm -vf %{buildroot}%{_libdir}/*.la
 mkdir -p %{buildroot}%{_datadir}/%{name}
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc DueDiligence ChangeLog AUTHORS NEWS README
-%{_libdir}/lib%{name}.so.*
-%{_datadir}/%{name}/
 
-%files devel
-%{_includedir}/%{name}.h
-%{_includedir}/%{name}/
-%{_libdir}/lib%{name}.so
-%{_libdir}/pkgconfig/%{name}.pc
+%oreon_files devel
 
 %files apidoc
 %doc doc/api/html/*
