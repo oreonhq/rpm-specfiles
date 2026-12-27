@@ -37,11 +37,11 @@ GOFLAGS="-mod=vendor" go build \
 
 %install
 install -D -p -m 0755 docker-compose %{buildroot}%{_libexecdir}/docker/cli-plugins/docker-compose
+%oreon_autosplit nodevel
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
-%{_libexecdir}/docker/cli-plugins/docker-compose
 
 %changelog
 %autochangelog
