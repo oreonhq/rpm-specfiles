@@ -132,52 +132,38 @@ cmake_opts="\
 %mingw_make_install
 %mingw_debug_install_post
 %endif
+%oreon_autosplit \
+  opt:mingw32-%{name}-utils:%{mingw32_bindir}/*.exe \
+  opt:mingw32-%{name}:%{mingw32_prefix} \
+  opt:mingw64-%{name}-utils:%{mingw64_bindir}/*.exe \
+  opt:mingw64-%{name}:%{mingw64_prefix} \
+  utils:%{_bindir}
 
 %check
 %ctest
 
-%files
+%oreon_files
 %doc NEWS.md README.md
 %license COPYING
-%{_libdir}/libdeflate.so.0
 
-%files devel
-%{_includedir}/libdeflate.h
-%{_libdir}/libdeflate.so
-%{_libdir}/pkgconfig/libdeflate.pc
-%{_libdir}/cmake/libdeflate/
+%oreon_files devel
 
-%files utils
-%{_bindir}/libdeflate-gzip
-%{_bindir}/libdeflate-gunzip
+%oreon_files utils
 
 %if %{with mingw}
-%files -n mingw32-%{name}
-%{mingw32_bindir}/libdeflate-0.dll
-%{mingw32_libdir}/libdeflate.dll.a
-%{mingw32_libdir}/pkgconfig/libdeflate.pc
-%{mingw32_libdir}/cmake/libdeflate/
-%{mingw32_includedir}/libdeflate.h
+%oreon_files -n mingw32-%{name}
 
 %if %{with mingw_utils}
-%files -n mingw32-%{name}-utils
-%{mingw32_bindir}/libdeflate-gzip.exe
-%{mingw32_bindir}/libdeflate-gunzip.exe
+%oreon_files -n mingw32-%{name}-utils
 %endif
 
-%files -n mingw64-%{name}
-%{mingw64_bindir}/libdeflate-0.dll
-%{mingw64_libdir}/libdeflate.dll.a
-%{mingw64_libdir}/pkgconfig/libdeflate.pc
-%{mingw64_libdir}/cmake/libdeflate/
-%{mingw64_includedir}/libdeflate.h
+%oreon_files -n mingw64-%{name}
 
 %if %{with mingw_utils}
-%files -n mingw64-%{name}-utils
-%{mingw64_bindir}/libdeflate-gzip.exe
-%{mingw64_bindir}/libdeflate-gunzip.exe
+%oreon_files -n mingw64-%{name}-utils
 %endif
 %endif
+
 
 %changelog
 %autochangelog
