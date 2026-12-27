@@ -73,43 +73,25 @@ cd icu4c/source
 %make_install
 install -D -m 755 %{SOURCE10} %{buildroot}%{_bindir}/icu-config
 rm -f %{buildroot}%{_libdir}/*.la
+%oreon_autosplit \
+  nodevel \
+  opt:libicu:%{_libdir}/libicu*.so.* \
+  opt:libicu:%{_datadir}/icu \
+  opt:libicu-devel:%{_includedir}/unicode \
+  opt:libicu-devel:%{_libdir}/libicu*.so \
+  opt:libicu-devel:%{_libdir}/pkgconfig/icu-*.pc \
+  opt:libicu-devel:%{_libdir}/icu
 
 %check
 cd icu4c/source
 %make_build check
 
-%files
-%{_bindir}/derb
-%{_bindir}/escapesrc
-%{_bindir}/genbrk
-%{_bindir}/genccode
-%{_bindir}/gencfu
-%{_bindir}/gencmn
-%{_bindir}/gencnval
-%{_bindir}/gendict
-%{_bindir}/gennorm2
-%{_bindir}/genrb
-%{_bindir}/gensprep
-%{_bindir}/icu-config
-%{_bindir}/icuexportdata
-%{_bindir}/icuinfo
-%{_bindir}/makeconv
-%{_bindir}/pkgdata
-%{_bindir}/uconv
-%{_sbindir}/icupkg
-%{_mandir}/man1/*
-%{_mandir}/man8/*
+%oreon_files
 
-%files -n libicu
+%oreon_files -n libicu
 %license LICENSE
-%{_libdir}/libicu*.so.*
-%{_datadir}/icu/
 
-%files -n libicu-devel
-%{_includedir}/unicode/
-%{_libdir}/libicu*.so
-%{_libdir}/pkgconfig/icu-*.pc
-%{_libdir}/icu/
+%oreon_files -n libicu-devel
 
 %changelog
 %autochangelog
