@@ -736,6 +736,57 @@ find %{buildroot}%{_pkgdocdir}/{howto,technical} -type f \
         | sed "s/^/\%dir /"
 } >> man-doc-files-core
 ##### #DOC
+%oreon_autosplit \
+  nodevel \
+  config:%{_unitdir}/git@.service \
+  config:%{_sysconfdir}/gitweb.conf \
+  config:%{_sysconfdir}/httpd/conf.d/%{gitweb_httpd_conf} \
+  opt:credential-libsecret:%{gitexecdir}/git-credential-libsecret \
+  opt:cvs:%{_pkgdocdir}/*git-cvs* \
+  opt:cvs:%{_bindir}/git-cvsserver \
+  opt:cvs:%{gitexecdir}/*cvs* \
+  opt:cvs:%{_mandir}/man1/*cvs* \
+  daemon:%{_pkgdocdir}/git-daemon* \
+  daemon:%{_unitdir}/git.socket \
+  daemon:%{_unitdir}/git@.service \
+  daemon:%{gitexecdir}/git-daemon \
+  daemon:%{_localstatedir}/lib/git \
+  daemon:%{_mandir}/man1/git-daemon* \
+  email:%{_pkgdocdir}/*email* \
+  email:%{gitexecdir}/*email* \
+  email:%{_mandir}/man1/*email* \
+  gitk:%{_pkgdocdir}/*gitk* \
+  gitk:%{_bindir}/*gitk* \
+  gitk:%{_datadir}/gitk \
+  gitk:%{bash_completions_dir}/gitk \
+  gitk:%{_mandir}/man1/*gitk* \
+  gitweb:%{_pkgdocdir}/*.gitweb \
+  gitweb:%{_pkgdocdir}/gitweb* \
+  gitweb:%{_mandir}/man?/gitweb* \
+  gitweb:%{_sysconfdir}/gitweb.conf \
+  gitweb:%{_sysconfdir}/httpd \
+  gitweb:%{_localstatedir}/www/git \
+  gui:%{gitexecdir}/git-gui* \
+  gui:%{gitexecdir}/git-citool \
+  gui:%{_datadir}/applications/*git-gui.desktop \
+  gui:%{_datadir}/git-gui \
+  gui:%{_pkgdocdir}/git-gui* \
+  gui:%{_pkgdocdir}/git-citool* \
+  gui:%{_mandir}/man1/git-gui.* \
+  gui:%{_mandir}/man1/git-citool.* \
+  instaweb:%{gitexecdir}/git-instaweb \
+  instaweb:%{_pkgdocdir}/git-instaweb* \
+  instaweb:%{_mandir}/man1/git-instaweb.* \
+  opt:p4:%{gitexecdir}/*p4* \
+  opt:p4:%{gitexecdir}/mergetools/p4merge \
+  opt:p4:%{_pkgdocdir}/*p4* \
+  opt:p4:%{_mandir}/man1/*p4* \
+  subtree:%{gitexecdir}/git-subtree \
+  subtree:%{_pkgdocdir}/git-subtree* \
+  subtree:%{_mandir}/man1/git-subtree.* \
+  svn:%{gitexecdir}/git-svn \
+  svn:%{_pkgdocdir}/git-svn* \
+  svn:%{_mandir}/man1/git-svn.*
 
 %check
 %if %{without tests}
@@ -828,14 +879,10 @@ rmdir --ignore-fail-on-non-empty "$testdir"
 %{_datadir}/git-core/contrib/diff-highlight
 
 %files all
-# No files for you!
 
 %files core -f bin-files-core
-#NOTE: this is only use of the %%doc macro in this spec file and should not
-#      be used elsewhere
 %{!?_licensedir:%global license %doc}
 %license COPYING
-# exclude is best way here because of troubles with symlinks inside git-core/
 %exclude %{_datadir}/git-core/contrib/diff-highlight
 %{bash_completions_dir}/git
 %{_datadir}/git-core/
@@ -843,98 +890,37 @@ rmdir --ignore-fail-on-non-empty "$testdir"
 %files core-doc -f man-doc-files-core
 
 %if %{with libsecret}
-%files credential-libsecret
-%{gitexecdir}/git-credential-libsecret
+%oreon_files credential-libsecret
 %endif
-# endif with libsecret
 
 %if %{with cvs}
-%files cvs
-%{_pkgdocdir}/*git-cvs*.adoc
-%{_bindir}/git-cvsserver
-%{gitexecdir}/*cvs*
-%{?with_docs:%{_mandir}/man1/*cvs*.1*}
-%{?with_docs:%{_pkgdocdir}/*git-cvs*.html}
+%oreon_files cvs
 %endif
-# endif with cvs
 
-%files daemon
-%{_pkgdocdir}/git-daemon*.adoc
-%{_unitdir}/git.socket
-%config(noreplace) %{_unitdir}/git@.service
-%{gitexecdir}/git-daemon
-%{_localstatedir}/lib/git
-%{?with_docs:%{_mandir}/man1/git-daemon*.1*}
-%{?with_docs:%{_pkgdocdir}/git-daemon*.html}
+%oreon_files daemon
 
-%files email
-%{_pkgdocdir}/*email*.adoc
-%{gitexecdir}/*email*
-%{?with_docs:%{_mandir}/man1/*email*.1*}
-%{?with_docs:%{_pkgdocdir}/*email*.html}
+%oreon_files email
 
-%files -n gitk
-%{_pkgdocdir}/*gitk*.adoc
-%{_bindir}/*gitk*
-%{_datadir}/gitk
-%{bash_completions_dir}/gitk
-%{?with_docs:%{_mandir}/man1/*gitk*.1*}
-%{?with_docs:%{_pkgdocdir}/*gitk*.html}
+%oreon_files -n gitk
 
-%files -n gitweb
-%{_pkgdocdir}/*.gitweb
-%{_pkgdocdir}/gitweb*.adoc
-%{?with_docs:%{_mandir}/man1/gitweb.1*}
-%{?with_docs:%{_mandir}/man5/gitweb.conf.5*}
-%{?with_docs:%{_pkgdocdir}/gitweb*.html}
-%config(noreplace)%{_sysconfdir}/gitweb.conf
-%config(noreplace)%{_sysconfdir}/httpd/conf.d/%{gitweb_httpd_conf}
-%{_localstatedir}/www/git/
+%oreon_files -n gitweb
 
-%files gui
-%{gitexecdir}/git-gui*
-%{gitexecdir}/git-citool
-%{_datadir}/applications/*git-gui.desktop
-%{_datadir}/git-gui/
-%{_pkgdocdir}/git-gui.adoc
-%{_pkgdocdir}/git-citool.adoc
-%{?with_docs:%{_mandir}/man1/git-gui.1*}
-%{?with_docs:%{_pkgdocdir}/git-gui.html}
-%{?with_docs:%{_mandir}/man1/git-citool.1*}
-%{?with_docs:%{_pkgdocdir}/git-citool.html}
+%oreon_files gui
 
-%files instaweb
-%{gitexecdir}/git-instaweb
-%{_pkgdocdir}/git-instaweb.adoc
-%{?with_docs:%{_mandir}/man1/git-instaweb.1*}
-%{?with_docs:%{_pkgdocdir}/git-instaweb.html}
+%oreon_files instaweb
 
 %if %{with p4}
-%files p4
-%{gitexecdir}/*p4*
-%{gitexecdir}/mergetools/p4merge
-%{_pkgdocdir}/*p4*.adoc
-%{?with_docs:%{_mandir}/man1/*p4*.1*}
-%{?with_docs:%{_pkgdocdir}/*p4*.html}
+%oreon_files p4
 %endif
-# endif with p4
 
 %files -n perl-Git -f perl-git-files
 %{?with_docs:%{_mandir}/man3/Git.3pm*}
 
 %files -n perl-Git-SVN -f perl-git-svn-files
 
-%files subtree
-%{gitexecdir}/git-subtree
-%{_pkgdocdir}/git-subtree.adoc
-%{?with_docs:%{_mandir}/man1/git-subtree.1*}
-%{?with_docs:%{_pkgdocdir}/git-subtree.html}
+%oreon_files subtree
 
-%files svn
-%{gitexecdir}/git-svn
-%{_pkgdocdir}/git-svn.adoc
-%{?with_docs:%{_mandir}/man1/git-svn.1*}
-%{?with_docs:%{_pkgdocdir}/git-svn.html}
+%oreon_files svn
 
 
 %changelog
