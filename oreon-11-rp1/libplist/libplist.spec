@@ -51,27 +51,18 @@ Headers and pkg-config files for libplist.
 %install
 %make_install
 find %{buildroot} -name '*.la' -delete
+%oreon_autosplit
 
 %check
 %make_build check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING.LESSER COPYING
 %doc README.md AUTHORS NEWS
-%{_bindir}/plistutil
-%{_libdir}/libplist-2.0.so.4*
-%{_libdir}/libplist++-2.0.so.4*
-%{python3_sitearch}/*
-%{_mandir}/man1/plistutil.1*
 
-%files devel
-%{_includedir}/plist/
-%{_libdir}/libplist-2.0.so
-%{_libdir}/libplist++-2.0.so
-%{_libdir}/pkgconfig/libplist-2.0.pc
-%{_libdir}/pkgconfig/libplist++-2.0.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
