@@ -50,6 +50,14 @@ _EOF
 %install
 make -C libutempter install DESTDIR=%{buildroot} libdir=%{_libdir} libexecdir=%{_libexecdir} includedir=%{_includedir} mandir=%{_mandir}
 install -D -m0644 %{name}.sysusers.conf %{buildroot}%{_sysusersdir}/%{name}.conf
+%oreon_autosplit \
+  "attr(2711,root,utempter):%{_libexecdir}/utempter/utempter" \
+  opt:devel:%{_mandir}/man3/libutempter.3* \
+  opt:devel:%{_mandir}/man3/utempter.3* \
+  opt:devel:%{_mandir}/man3/utempter_add_record.3* \
+  opt:devel:%{_mandir}/man3/utempter_remove_record.3* \
+  opt:devel:%{_mandir}/man3/utempter_remove_added_record.3* \
+  opt:devel:%{_mandir}/man3/utempter_set_helper.3*
 
 %check
 nm -D --defined-only libutempter/libutempter.so | grep -q ' T utempter_add_record@@'
@@ -64,24 +72,11 @@ getent group utempter >/dev/null || groupadd -r -g 35 utempter
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license libutempter/COPYING
 %doc libutempter/README
-%dir %attr(0755,root,root) %{_libexecdir}/utempter
-%attr(2711,root,utempter) %{_libexecdir}/utempter/utempter
-%{_libdir}/libutempter.so.0
-%{_libdir}/libutempter.so.%{version}
-%{_sysusersdir}/%{name}.conf
 
-%files devel
-%{_includedir}/utempter.h
-%{_libdir}/libutempter.so
-%{_mandir}/man3/libutempter.3*
-%{_mandir}/man3/utempter.3*
-%{_mandir}/man3/utempter_add_record.3*
-%{_mandir}/man3/utempter_remove_record.3*
-%{_mandir}/man3/utempter_remove_added_record.3*
-%{_mandir}/man3/utempter_set_helper.3*
+%oreon_files devel
 
 %changelog
 %autochangelog
