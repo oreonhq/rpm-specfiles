@@ -117,8 +117,6 @@ rm -f %{buildroot}%{_libdir}/libgphoto2/print-camera-list
 
 find %{buildroot} -type f -name "*.la" -print -delete
 
-%find_lang %{name}-6
-%find_lang %{name}_port-12
 cat libgphoto2*.lang >> %{name}.lang
 
 mkdir __doc
@@ -126,36 +124,23 @@ rm -rf %{buildroot}%{_pkgdocdir}_port/{AUTHORS,NEWS,README}
 mv %{buildroot}%{_pkgdocdir}/* __doc
 rm -rf %{buildroot}%{_pkgdocdir}
 rm -rf %{buildroot}%{_datadir}/libgphoto2_port/*/vcamera/
+%oreon_autosplit \
+  main:%{_libdir}/%{name}/%{version}/*.so \
+  main:%{_libdir}/%{name}_port/%{port_version}/*.so \
+  main:%{_udevhwdbdir}/20-gphoto2.hwdb \
+  opt:devel:%{_bindir}/gphoto2-config \
+  opt:devel:%{_bindir}/gphoto2-port-config \
+  opt:devel:%{_mandir}/man3/%{name}.3* \
+  opt:devel:%{_mandir}/man3/%{name}_port.3*
 
 %ldconfig_scriptlets
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING
 %doc AUTHORS README.md NEWS
-%{_libdir}/%{name}.so.*
-%{_libdir}/%{name}_port.so.*
-%dir %{_libdir}/%{name}/
-%dir %{_libdir}/%{name}/%{version}/
-%dir %{_libdir}/%{name}_port/
-%dir %{_libdir}/%{name}_port/%{port_version}/
-%{_libdir}/%{name}/%{version}/*.so
-%{_libdir}/%{name}_port/%{port_version}/*.so
-%{_udevrulesdir}/40-libgphoto2.rules
-%{_udevhwdbdir}/20-gphoto2.hwdb
-%{udevdir}/check-ptp-camera
-%{_datadir}/libgphoto2/
 
-%files devel
+%oreon_files devel
 %doc __doc/*
-%{_bindir}/gphoto2-config
-%{_bindir}/gphoto2-port-config
-%{_includedir}/gphoto2/
-%{_libdir}/%{name}.so
-%{_libdir}/%{name}_port.so
-%{_libdir}/pkgconfig/%{name}.pc
-%{_libdir}/pkgconfig/%{name}_port.pc
-%{_mandir}/man3/%{name}.3*
-%{_mandir}/man3/%{name}_port.3*
 
 %changelog
 %autochangelog
