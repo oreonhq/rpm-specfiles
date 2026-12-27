@@ -82,6 +82,10 @@ sed -e '/test_basic/d' -i tests/CMakeLists.txt
 
 %install
 %cmake_install
+%oreon_autosplit \
+  opt:tools:%{_bindir}/amqp-* \
+  opt:tools:%{_mandir}/man1/amqp-*.1* \
+  opt:tools:%{_mandir}/man7/librabbitmq-tools.7*
 
 %check
 : check .pc is usable
@@ -97,24 +101,14 @@ grep static %{buildroot}%{_libdir}/cmake/rabbitmq-c/*.cmake && exit 1
 : Tests disabled
 %endif
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/%{libname}.so.%{soname}
-%{_libdir}/%{libname}.so.%{version}
 
-%files devel
+%oreon_files devel
 %doc AUTHORS THANKS *.md
 %doc Examples
-%{_libdir}/%{libname}.so
-%{_includedir}/amqp*
-%{_includedir}/rabbitmq-c
-%{_libdir}/pkgconfig/%{libname}.pc
-%{_libdir}/cmake/rabbitmq-c
 
-%files tools
-%{_bindir}/amqp-*
-%doc %{_mandir}/man1/amqp-*.1*
-%doc %{_mandir}/man7/librabbitmq-tools.7*
+%oreon_files tools
 
 %changelog
 %autochangelog
