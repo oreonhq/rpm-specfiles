@@ -64,28 +64,24 @@ configuration files from applications that use %{name}.
 
 %install
 %cmake_install
+%oreon_autosplit \
+  opt:utils:%{_bindir}/econftool \
+  opt:utils:%{_mandir}/man8/econftool.8* \
+  opt:devel:%{_mandir}/man3/*.3*
 
 
 %check
 %ctest
 
 
-%files
+%oreon_files
 %license LICENSE
 %doc NEWS README.md TODO.md
-%{_libdir}/%{name}.so.%{somajor}{,.*}
 
-%files devel
+%oreon_files devel
 %doc example/
-%{_includedir}/*
-%{_libdir}/%{name}.so
-%{_libdir}/cmake/%{name}/
-%{_libdir}/pkgconfig/%{name}.pc
-%{_mandir}/man3/*.3.*
 
-%files utils
-%{_bindir}/econftool
-%{_mandir}/man8/econftool.8*
+%oreon_files utils
 
 
 %changelog
