@@ -113,25 +113,20 @@ install -m644 %{SOURCE1} %{buildroot}/%{_includedir}/SDL/SDL_config.h
 %if ! %{with static}
 rm -rf %{buildroot}%{_libdir}/*.a
 %endif
+%oreon_autosplit \
+  opt:static:%{_libdir}/libSDL*.a \
+  devel:%{_bindir}/sdl-config
 
-%files
+%oreon_files
 %license LICENSE.txt
 %doc README.md BUGS.md COMPATIBILITY.md
-%{_libdir}/libSDL-1.2.so.*
 
-%files devel
-%{_bindir}/sdl-config
-%{_datadir}/aclocal/sdl.m4
-%{_includedir}/SDL/
-%{_libdir}/libSDL-1.2.so
-%{_libdir}/libSDL.so
-%{_libdir}/pkgconfig/sdl12_compat.pc
+%oreon_files devel
 
 %if %{with static}
-%files static
-%{_libdir}/libSDL.a
-%{_libdir}/libSDLmain.a
+%oreon_files static
 %endif
+
 
 %changelog
 %autochangelog
