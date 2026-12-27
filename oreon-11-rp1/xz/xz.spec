@@ -129,7 +129,12 @@ mkdir -p %{buildroot}%{profiledir}
 install -p -m 644 %{SOURCE100} %{buildroot}%{profiledir}
 install -p -m 644 %{SOURCE101} %{buildroot}%{profiledir}
 
-%find_lang %name
+%oreon_autosplit \
+  libs:%{_libdir}/lib*.so.* \
+  static:%{_libdir}/lib*.a \
+  devel:%{_pkgdocdir}/examples* \
+  lzma-compat:%{_bindir}/*lz* \
+  lzma-compat:%{_mandir}/*lz*
 
 
 %check
@@ -138,58 +143,18 @@ LD_LIBRARY_PATH=$PWD/src/liblzma/.libs make check
 %ldconfig_scriptlets libs
 
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING*
-%doc %{_pkgdocdir}
-%exclude %_pkgdocdir/examples*
-%{_bindir}/*xz*
-%{_mandir}/man1/*xz*
-%lang(ar) %{_mandir}/ar/man1/*xz*
-%lang(de) %{_mandir}/de/man1/*xz*
-%lang(fr) %{_mandir}/fr/man1/*xz*
-%lang(it) %{_mandir}/it/man1/*xz*
-%lang(ko) %{_mandir}/ko/man1/*xz*
-%lang(pt_BR) %{_mandir}/pt_BR/man1/*xz*
-%lang(ro) %{_mandir}/ro/man1/*xz*
-%lang(sr) %{_mandir}/sr/man1/*xz*
-%lang(sv) %{_mandir}/sv/man1/*xz*
-%lang(uk) %{_mandir}/uk/man1/*xz*
-%{profiledir}/*
 
-
-%files libs
+%oreon_files libs
 %license COPYING
-%{_libdir}/lib*.so.5*
 
-
-%files static
+%oreon_files static
 %license COPYING
-%{_libdir}/liblzma.a
 
+%oreon_files devel
 
-%files devel
-%dir %{_includedir}/lzma
-%{_includedir}/lzma/*.h
-%{_includedir}/lzma.h
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/liblzma.pc
-%doc %_pkgdocdir/examples*
-
-
-%files lzma-compat
-%{_bindir}/*lz*
-%{_mandir}/man1/*lz*
-%lang(ar) %{_mandir}/ar/man1/*lz*
-%lang(de) %{_mandir}/de/man1/*lz*
-%lang(fr) %{_mandir}/fr/man1/*lz*
-%lang(it) %{_mandir}/it/man1/*lz*
-%lang(ko) %{_mandir}/ko/man1/*lz*
-%lang(pt_BR) %{_mandir}/pt_BR/man1/*lz*
-%lang(ro) %{_mandir}/ro/man1/*lz*
-%lang(sr) %{_mandir}/sr/man1/*lz*
-%lang(sv) %{_mandir}/sv/man1/*lz*
-%lang(uk) %{_mandir}/uk/man1/*lz*
-
+%oreon_files lzma-compat
 
 
 %changelog
