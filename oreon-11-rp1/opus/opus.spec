@@ -114,6 +114,10 @@ rm %{buildroot}%{mingw32_libdir}/libopus.la
 rm %{buildroot}%{mingw64_libdir}/libopus.la
 %mingw_debug_install_post
 %endif
+%oreon_autosplit \
+  opt:mingw32-%{name}:%{mingw32_prefix} \
+  opt:mingw64-%{name}:%{mingw64_prefix} \
+  devel:%{_mandir}/man3
 
 %check
 make -C build_native check %{?_smp_mflags} V=1
@@ -126,37 +130,20 @@ make -C build_native check %{?_smp_mflags} V=1
 %endif
 %endif
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libopus.so.0*
 
-%files devel
+%oreon_files devel
 %doc README build_native/doc/html rfc6716.txt rfc8251.txt
-%{_includedir}/opus
-%{_libdir}/libopus.so
-%{_libdir}/pkgconfig/opus.pc
-%{_datadir}/aclocal/opus.m4
-%{_datadir}/man/man3/opus_*.3.gz
 
 %if %{with mingw}
-%files -n mingw32-%{name}
+%oreon_files -n mingw32-%{name}
 %license COPYING
-%dir %{mingw32_includedir}/opus/
-%{mingw32_bindir}/libopus-0.dll
-%{mingw32_includedir}/opus/*.h
-%{mingw32_libdir}/libopus.dll.a
-%{mingw32_libdir}/pkgconfig/opus.pc
-%{mingw32_datadir}/aclocal/opus.m4
 
-%files -n mingw64-%{name}
+%oreon_files -n mingw64-%{name}
 %license COPYING
-%dir %{mingw64_includedir}/opus/
-%{mingw64_bindir}/libopus-0.dll
-%{mingw64_includedir}/opus/*.h
-%{mingw64_libdir}/libopus.dll.a
-%{mingw64_libdir}/pkgconfig/opus.pc
-%{mingw64_datadir}/aclocal/opus.m4
 %endif
+
 
 %changelog
 %autochangelog
