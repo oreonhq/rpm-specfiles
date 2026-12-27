@@ -52,8 +52,9 @@ developing applications that use %{name}.
 
 find %{buildroot} -name '*.a' -delete -print
 
-%ifnarch %{ix86}
 %oreon_autosplit
+
+%ifnarch %{ix86}
 
 %check
 %if %{with check}
