@@ -55,27 +55,24 @@ report the default paper size for the system or the user.
 %make_install
 find %{buildroot} -name '*.la' -delete -print
 rm -rf %{buildroot}%{_docdir}/libpaper
+%oreon_autosplit \
+  config:%{_sysconfdir}/paperspecs \
+  opt:paper:%{_bindir}/paper \
+  opt:paper:%{_bindir}/paperconf \
+  opt:paper:%{_mandir}/man1/paper.1*
 
 %check
 %make_build check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING COPYING-MIT COPYING-GPL-3
 %doc AUTHORS ChangeLog README.md
-%config(noreplace) %{_sysconfdir}/paperspecs
-%{_libdir}/libpaper.so.2*
-%{_mandir}/man5/paperspecs.5*
 
-%files devel
-%{_includedir}/paper.h
-%{_libdir}/libpaper.so
+%oreon_files devel
 
-%files -n paper
-%{_bindir}/paper
-%{_bindir}/paperconf
-%{_mandir}/man1/paper.1*
+%oreon_files -n paper
 
 %changelog
 %autochangelog
