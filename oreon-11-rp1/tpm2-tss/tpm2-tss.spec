@@ -85,37 +85,21 @@ sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 find %{buildroot}%{_libdir} -type f -name \*.la -delete
 rm %{buildroot}%{_sysusersdir}/tpm2-tss.conf
 install -p -D -m 0644 %{SOURCE1} %{buildroot}%{_sysusersdir}/tpm2-tss.conf
+%oreon_autosplit \
+  opt:fapi:%{_libdir}/libtss2-fapi.so.1* \
+  opt:fapi:%{_tmpfilesdir}/tpm2-tss-fapi.conf \
+  opt:devel:%{_mandir}/man3/*.3* \
+  opt:devel:%{_mandir}/man5/*.5* \
+  opt:devel:%{_mandir}/man7/tss2*.7*
 
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %doc README.md CHANGELOG.md
 %license LICENSE
-%{_sysconfdir}/tpm2-tss/
-%{_libdir}/libtss2-mu.so.0*
-%{_libdir}/libtss2-sys.so.1*
-%{_libdir}/libtss2-esys.so.0*
-%{_libdir}/libtss2-policy.so.0*
-%{_libdir}/libtss2-rc.so.0*
-%{_libdir}/libtss2-tctildr.so.0*
-%{_libdir}/libtss2-tcti-cmd.so.0*
-%{_libdir}/libtss2-tcti-device.so.0*
-%{_libdir}/libtss2-tcti-mssim.so.0*
-%{_libdir}/libtss2-tcti-pcap.so.0*
-%{_libdir}/libtss2-tcti-i2c-helper.so.0*
-%{_libdir}/libtss2-tcti-spidev.so.0*
-%{_libdir}/libtss2-tcti-spi-helper.so.0*
-%{_libdir}/libtss2-tcti-spi-ltt2go.so.0*
-%{_libdir}/libtss2-tcti-swtpm.so.0*
-%{_libdir}/libtss2-tcti-null.so.0*
-%{_sysusersdir}/tpm2-tss.conf
-%{_udevrulesdir}/%{udevrules_prefix}tpm-udev.rules
-%{_udevrulesdir}/%{udevrules_prefix}ltt2go-udev.rules
 
-%files fapi
-%{_libdir}/libtss2-fapi.so.1*
-%{_tmpfilesdir}/tpm2-tss-fapi.conf
+%oreon_files fapi
 
 %package        devel
 Summary:        Headers and libraries for building apps that use tpm2-tss 
@@ -126,45 +110,7 @@ Requires:       %{name}-fapi%{_isa} = %{version}-%{release}
 This package contains headers and libraries required to build applications that
 use tpm2-tss.
 
-%files devel
-%{_includedir}/tss2/
-%{_libdir}/libtss2-mu.so
-%{_libdir}/libtss2-sys.so
-%{_libdir}/libtss2-esys.so
-%{_libdir}/libtss2-fapi.so
-%{_libdir}/libtss2-policy.so
-%{_libdir}/libtss2-rc.so
-%{_libdir}/libtss2-tctildr.so
-%{_libdir}/libtss2-tcti-cmd.so
-%{_libdir}/libtss2-tcti-device.so
-%{_libdir}/libtss2-tcti-mssim.so
-%{_libdir}/libtss2-tcti-pcap.so
-%{_libdir}/libtss2-tcti-i2c-helper.so
-%{_libdir}/libtss2-tcti-spidev.so
-%{_libdir}/libtss2-tcti-spi-helper.so
-%{_libdir}/libtss2-tcti-spi-ltt2go.so
-%{_libdir}/libtss2-tcti-swtpm.so
-%{_libdir}/libtss2-tcti-null.so
-%{_libdir}/pkgconfig/tss2-mu.pc
-%{_libdir}/pkgconfig/tss2-sys.pc
-%{_libdir}/pkgconfig/tss2-esys.pc
-%{_libdir}/pkgconfig/tss2-fapi.pc
-%{_libdir}/pkgconfig/tss2-policy.pc
-%{_libdir}/pkgconfig/tss2-rc.pc
-%{_libdir}/pkgconfig/tss2-tctildr.pc
-%{_libdir}/pkgconfig/tss2-tcti-cmd.pc
-%{_libdir}/pkgconfig/tss2-tcti-device.pc
-%{_libdir}/pkgconfig/tss2-tcti-mssim.pc
-%{_libdir}/pkgconfig/tss2-tcti-pcap.pc
-%{_libdir}/pkgconfig/tss2-tcti-i2c-helper.pc
-%{_libdir}/pkgconfig/tss2-tcti-spidev.pc
-%{_libdir}/pkgconfig/tss2-tcti-spi-helper.pc
-%{_libdir}/pkgconfig/tss2-tcti-spi-ltt2go.pc
-%{_libdir}/pkgconfig/tss2-tcti-swtpm.pc
-%{_libdir}/pkgconfig/tss2-tcti-null.pc
-%{_mandir}/man3/*.3.gz
-%{_mandir}/man5/*.5.gz
-%{_mandir}/man7/tss2*.7.gz
+%oreon_files devel
 
 
 %changelog
