@@ -85,28 +85,18 @@ cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
 cd %{_libexecdir}/%{name} && exec prove -I . -r -j "$(getconf _NPROCESSORS_ONLN)"
 EOF
 chmod +x %{buildroot}%{_libexecdir}/%{name}/test
+%oreon_autosplit \
+  nodevel \
+  opt:tests:%{_libexecdir}/%{name}
 
 %check
 make test
 
-%files 
+%oreon_files
 %doc README Changes SECURITY.md
 %license LICENSE
-%dir %{perl_vendorlib}/Date/
-%{perl_vendorlib}/Date/Format*
-%{perl_vendorlib}/Date/Language*
-%{perl_vendorlib}/Date/Parse.pm
-%dir %{perl_vendorlib}/Time/
-%{perl_vendorlib}/Time/Zone.pm
-%{perl_vendorlib}/TimeDate.pm
-%{_mandir}/man3/Date::Format*.3*
-%{_mandir}/man3/Date::Language*.3*
-%{_mandir}/man3/Date::Parse*.3*
-%{_mandir}/man3/Time::Zone*.3*
-%{_mandir}/man3/TimeDate*.3*
 
-%files tests
-%{_libexecdir}/%{name}
+%oreon_files tests
 
 %changelog
 %autochangelog
