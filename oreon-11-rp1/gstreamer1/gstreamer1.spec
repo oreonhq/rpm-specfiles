@@ -108,100 +108,24 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %install
 %meson_install
 
-%find_lang gstreamer-%{majorminor}
 install -m0755 -D %{SOURCE1} $RPM_BUILD_ROOT%{_rpmconfigdir}/gstreamer1.prov
 install -m0644 -D %{SOURCE2} $RPM_BUILD_ROOT%{_rpmconfigdir}/fileattrs/gstreamer1.attr
+%oreon_autosplit \
+  attr(755,root,root):%{_libexecdir}/gstreamer-%{majorminor}/gst-ptp-helper \
+  caps(cap_net_bind_service,cap_net_admin,cap_sys_nice=ep):%{_libexecdir}/gstreamer-%{majorminor}/gst-ptp-helper \
+  devel:%{_datadir}/gstreamer-%{majorminor}/gdb \
+  devel:%{_datadir}/gdb/auto-load
 
 %ldconfig_scriptlets
 
-%files -f gstreamer-%{majorminor}.lang
+%oreon_files
 %license COPYING
 %doc README.md README.static-linking RELEASE
-%{_libdir}/libgstreamer-%{majorminor}.so.*
-%{_libdir}/libgstbase-%{majorminor}.so.*
-%{_libdir}/libgstcheck-%{majorminor}.so.*
-%{_libdir}/libgstcontroller-%{majorminor}.so.*
-%{_libdir}/libgstnet-%{majorminor}.so.*
-
 %dir %{_libexecdir}/gstreamer-%{majorminor}/
-%{_libexecdir}/gstreamer-%{majorminor}/gst-completion-helper
-%{_libexecdir}/gstreamer-%{majorminor}/gst-hotdoc-plugins-scanner
-%{_libexecdir}/gstreamer-%{majorminor}/gst-plugins-doc-cache-generator
-%{_libexecdir}/gstreamer-%{majorminor}/gst-plugin-scanner
-%attr(755,root,root) %caps(cap_net_bind_service,cap_net_admin,cap_sys_nice=ep) %{_libexecdir}/gstreamer-%{majorminor}/gst-ptp-helper
-
 %dir %{_libdir}/gstreamer-%{majorminor}
-%{_libdir}/gstreamer-%{majorminor}/libgstcoreelements.so
-%{_libdir}/gstreamer-%{majorminor}/libgstcoretracers.so
 
-%{_libdir}/girepository-1.0/Gst-%{majorminor}.typelib
-%{_libdir}/girepository-1.0/GstBase-%{majorminor}.typelib
-%{_libdir}/girepository-1.0/GstCheck-%{majorminor}.typelib
-%{_libdir}/girepository-1.0/GstController-%{majorminor}.typelib
-%{_libdir}/girepository-1.0/GstNet-%{majorminor}.typelib
+%oreon_files devel
 
-%{_bindir}/gst-inspect-%{majorminor}
-%{_bindir}/gst-launch-%{majorminor}
-%{_bindir}/gst-stats-%{majorminor}
-%{_bindir}/gst-typefind-%{majorminor}
-
-%{_rpmconfigdir}/gstreamer1.prov
-%{_rpmconfigdir}/fileattrs/gstreamer1.attr
-
-%doc %{_mandir}/man1/gst-inspect-%{majorminor}.*
-%doc %{_mandir}/man1/gst-launch-%{majorminor}.*
-%doc %{_mandir}/man1/gst-stats-%{majorminor}.*
-%doc %{_mandir}/man1/gst-typefind-%{majorminor}.*
-
-%{_datadir}/bash-completion/completions/gst-inspect-1.0
-%{_datadir}/bash-completion/completions/gst-launch-1.0
-%{_datadir}/bash-completion/helpers/gst
-
-%files devel
-%dir %{_includedir}/gstreamer-%{majorminor}
-%dir %{_includedir}/gstreamer-%{majorminor}/gst
-%dir %{_includedir}/gstreamer-%{majorminor}/gst/base
-%dir %{_includedir}/gstreamer-%{majorminor}/gst/check
-%dir %{_includedir}/gstreamer-%{majorminor}/gst/controller
-%dir %{_includedir}/gstreamer-%{majorminor}/gst/net
-%{_includedir}/gstreamer-%{majorminor}/gst/*.h
-%{_includedir}/gstreamer-%{majorminor}/gst/base/*.h
-%{_includedir}/gstreamer-%{majorminor}/gst/check/*.h
-%{_includedir}/gstreamer-%{majorminor}/gst/controller/*.h
-%{_includedir}/gstreamer-%{majorminor}/gst/net/*.h
-
-%{_libdir}/libgstreamer-%{majorminor}.so
-%{_libdir}/libgstbase-%{majorminor}.so
-%{_libdir}/libgstcheck-%{majorminor}.so
-%{_libdir}/libgstcontroller-%{majorminor}.so
-%{_libdir}/libgstnet-%{majorminor}.so
-
-%{_datadir}/gir-1.0/Gst-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstBase-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstCheck-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstController-%{majorminor}.gir
-%{_datadir}/gir-1.0/GstNet-%{majorminor}.gir
-
-%{_datadir}/aclocal/gst-element-check-%{majorminor}.m4
-
-%dir %{_datadir}/gstreamer-%{majorminor}/gdb
-%{_datadir}/gstreamer-%{majorminor}/gdb/
-%{_datadir}/gdb/auto-load/
-
-%{_libdir}/pkgconfig/gstreamer-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-base-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-controller-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-check-%{majorminor}.pc
-%{_libdir}/pkgconfig/gstreamer-net-%{majorminor}.pc
-
-%{_datadir}/cmake/FindGStreamer.cmake
-
-%if 0
-%files devel-docs
-%doc %{_datadir}/gtk-doc/html/gstreamer-%{majorminor}
-%doc %{_datadir}/gtk-doc/html/gstreamer-libs-%{majorminor}
-%doc %{_datadir}/gtk-doc/html/gstreamer-plugins-%{majorminor}
-%endif
 
 %changelog
 %autochangelog
