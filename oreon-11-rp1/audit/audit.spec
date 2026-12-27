@@ -17,6 +17,7 @@ BuildRequires: make gcc
 BuildRequires: autoconf automake libtool
 BuildRequires: kernel-headers >= 5.0
 BuildRequires: systemd
+BuildRequires:  oreon-rpm-macros
 
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: %{name}-rules%{?_isa} = %{version}-%{release}
@@ -139,6 +140,138 @@ find $RPM_BUILD_ROOT/%{_libdir}/python%{python3_version}/site-packages -name '*.
 # On platforms with 32 & 64 bit libs, we need to coordinate the timestamp
 touch -r ./audit.spec $RPM_BUILD_ROOT/etc/libaudit.conf
 touch -r ./audit.spec $RPM_BUILD_ROOT/usr/share/man/man5/libaudit.conf.5.gz
+%oreon_autosplit \
+  skip:%{_runstatedir}/audit/auditd.pid \
+  skip:%{_runstatedir}/audit/auditd.state \
+  skip:/etc/audit/rules.d/audit.rules \
+  skip:/etc/audit/audit.rules \
+  config:/etc/libaudit.conf \
+  "attr(640,root,root):/etc/libaudit.conf" \
+  "attr(755,root,root):%{python3_sitearch}/*" \
+  "attr(644,root,root):%{_mandir}/man8/auditd.8*" \
+  "attr(644,root,root):%{_mandir}/man8/aureport.8*" \
+  "attr(644,root,root):%{_mandir}/man8/ausearch.8*" \
+  "attr(644,root,root):%{_mandir}/man8/aulast.8*" \
+  "attr(644,root,root):%{_mandir}/man8/aulastlog.8*" \
+  "attr(644,root,root):%{_mandir}/man8/ausyscall.8*" \
+  "attr(644,root,root):%{_mandir}/man5/auditd.conf.5*" \
+  "attr(644,root,root):%{_mandir}/man5/auditd.cron.5*" \
+  "attr(644,root,root):%{_mandir}/man5/auditd-plugins.5*" \
+  "attr(755,root,root):%{_sbindir}/auditd" \
+  "attr(755,root,root):%{_sbindir}/ausearch" \
+  "attr(755,root,root):%{_sbindir}/aureport" \
+  "attr(755,root,root):%{_bindir}/aulast" \
+  "attr(755,root,root):%{_bindir}/aulastlog" \
+  "attr(755,root,root):%{_bindir}/ausyscall" \
+  "attr(644,root,root):%{_unitdir}/auditd.service" \
+  "attr(640,root,root):%{_tmpfilesdir}/audit.conf" \
+  "attr(750,root,root):%{_libexecdir}/initscripts/legacy-actions/auditd/condrestart" \
+  "attr(750,root,root):%{_libexecdir}/initscripts/legacy-actions/auditd/reload" \
+  "attr(750,root,root):%{_libexecdir}/initscripts/legacy-actions/auditd/restart" \
+  "attr(750,root,root):%{_libexecdir}/initscripts/legacy-actions/auditd/resume" \
+  "attr(750,root,root):%{_libexecdir}/initscripts/legacy-actions/auditd/rotate" \
+  "attr(750,root,root):%{_libexecdir}/initscripts/legacy-actions/auditd/state" \
+  "attr(750,root,root):%{_libexecdir}/initscripts/legacy-actions/auditd/stop" \
+  "attr(644,root,root):%{_datadir}/bash-completion/completions/auditctl" \
+  config:/etc/audit/auditd.conf \
+  "attr(640,root,root):/etc/audit/auditd.conf" \
+  "attr(644,root,root):%{_datadir}/%{name}-rules/*" \
+  "attr(644,root,root):%{_mandir}/man8/auditctl.8*" \
+  "attr(644,root,root):%{_mandir}/man8/augenrules.8*" \
+  "attr(644,root,root):%{_mandir}/man7/audit.rules.7*" \
+  "attr(755,root,root):%{_sbindir}/auditctl" \
+  "attr(755,root,root):%{_sbindir}/augenrules" \
+  "attr(644,root,root):%{_unitdir}/audit-rules.service" \
+  config:/etc/audit/audit-stop.rules \
+  "attr(640,root,root):/etc/audit/audit-stop.rules" \
+  config:/etc/audit/audisp-remote.conf \
+  "attr(640,root,root):/etc/audit/audisp-remote.conf" \
+  config:/etc/audit/plugins.d/au-remote.conf \
+  "attr(640,root,root):/etc/audit/plugins.d/au-remote.conf" \
+  config:/etc/audit/plugins.d/syslog.conf \
+  "attr(640,root,root):/etc/audit/plugins.d/syslog.conf" \
+  config:/etc/audit/audisp-statsd.conf \
+  "attr(640,root,root):/etc/audit/audisp-statsd.conf" \
+  config:/etc/audit/plugins.d/au-statsd.conf \
+  "attr(640,root,root):/etc/audit/plugins.d/au-statsd.conf" \
+  config:/etc/audit/plugins.d/af_unix.conf \
+  "attr(640,root,root):/etc/audit/plugins.d/af_unix.conf" \
+  config:/etc/audit/audisp-filter.conf \
+  "attr(640,root,root):/etc/audit/audisp-filter.conf" \
+  config:/etc/audit/plugins.d/filter.conf \
+  "attr(640,root,root):/etc/audit/plugins.d/filter.conf" \
+  "attr(750,root,root):%{_sbindir}/audisp-remote" \
+  "attr(750,root,root):%{_sbindir}/audisp-syslog" \
+  "attr(750,root,root):%{_sbindir}/audisp-af_unix" \
+  "attr(750,root,root):%{_sbindir}/audisp-statsd" \
+  "attr(750,root,root):%{_sbindir}/audisp-filter" \
+  "attr(644,root,root):%{_mandir}/man5/audisp-remote.conf.5*" \
+  "attr(644,root,root):%{_mandir}/man8/audisp-remote.8*" \
+  "attr(644,root,root):%{_mandir}/man8/audisp-syslog.8*" \
+  "attr(644,root,root):%{_mandir}/man8/audisp-af_unix.8*" \
+  "attr(644,root,root):%{_mandir}/man8/audisp-statsd.8*" \
+  "attr(644,root,root):%{_mandir}/man8/audisp-filter.8*" \
+  "attr(644,root,root):%{_mandir}/man8/audispd-zos-remote.8*" \
+  "attr(644,root,root):%{_mandir}/man5/zos-remote.conf.5*" \
+  config:/etc/audit/plugins.d/audispd-zos-remote.conf \
+  "attr(640,root,root):/etc/audit/plugins.d/audispd-zos-remote.conf" \
+  config:/etc/audit/zos-remote.conf \
+  "attr(640,root,root):/etc/audit/zos-remote.conf" \
+  "attr(750,root,root):%{_sbindir}/audispd-zos-remote" \
+  nodevel \
+  "opt:libs:%{!?_licensedir:%global license %%doc}" \
+  opt:libs:%{_libdir}/libaudit.so.1* \
+  opt:libs:%{_libdir}/libauparse.so.0* \
+  opt:libs:%{_libdir}/libauplugin.so.1* \
+  opt:libs:/etc/libaudit.conf \
+  opt:libs:%{_mandir}/man5/libaudit.conf.5* \
+  opt:libs-devel:%{_libdir}/libaudit.so \
+  opt:libs-devel:%{_libdir}/libauparse.so \
+  opt:libs-devel:%{_libdir}/libauplugin.so \
+  opt:libs-devel:%{_includedir}/libaudit.h \
+  opt:libs-devel:%{_includedir}/audit_logging.h \
+  opt:libs-devel:%{_includedir}/audit-records.h \
+  opt:libs-devel:%{_includedir}/auparse.h \
+  opt:libs-devel:%{_includedir}/auparse-defs.h \
+  opt:libs-devel:%{_includedir}/auplugin.h \
+  opt:libs-devel:%{_datadir}/aclocal/audit.m4 \
+  opt:libs-devel:%{_libdir}/pkgconfig/audit.pc \
+  opt:libs-devel:%{_libdir}/pkgconfig/auparse.pc \
+  opt:libs-devel:%{_mandir}/man3/* \
+  opt:libs-devel:%{_mandir}/man5/ausearch-expression.5* \
+  opt:python3-audit:%{python3_sitearch}/* \
+  opt:rules:%{_datadir}/%{name}-rules/* \
+  opt:rules:%{_mandir}/man8/auditctl.8* \
+  opt:rules:%{_mandir}/man8/augenrules.8* \
+  opt:rules:%{_mandir}/man7/audit.rules.7* \
+  opt:rules:%{_sbindir}/auditctl \
+  opt:rules:%{_sbindir}/augenrules \
+  opt:rules:%{_unitdir}/audit-rules.service \
+  opt:rules:/etc/audit/audit-stop.rules \
+  opt:audispd-plugins:/etc/audit/audisp-remote.conf \
+  opt:audispd-plugins:/etc/audit/plugins.d/au-remote.conf \
+  opt:audispd-plugins:/etc/audit/plugins.d/syslog.conf \
+  opt:audispd-plugins:/etc/audit/audisp-statsd.conf \
+  opt:audispd-plugins:/etc/audit/plugins.d/au-statsd.conf \
+  opt:audispd-plugins:/etc/audit/plugins.d/af_unix.conf \
+  opt:audispd-plugins:/etc/audit/audisp-filter.conf \
+  opt:audispd-plugins:/etc/audit/plugins.d/filter.conf \
+  opt:audispd-plugins:%{_sbindir}/audisp-remote \
+  opt:audispd-plugins:%{_sbindir}/audisp-syslog \
+  opt:audispd-plugins:%{_sbindir}/audisp-af_unix \
+  opt:audispd-plugins:%{_sbindir}/audisp-statsd \
+  opt:audispd-plugins:%{_sbindir}/audisp-filter \
+  opt:audispd-plugins:%{_mandir}/man5/audisp-remote.conf.5* \
+  opt:audispd-plugins:%{_mandir}/man8/audisp-remote.8* \
+  opt:audispd-plugins:%{_mandir}/man8/audisp-syslog.8* \
+  opt:audispd-plugins:%{_mandir}/man8/audisp-af_unix.8* \
+  opt:audispd-plugins:%{_mandir}/man8/audisp-statsd.8* \
+  opt:audispd-plugins:%{_mandir}/man8/audisp-filter.8* \
+  opt:audispd-plugins-zos:%{_mandir}/man8/audispd-zos-remote.8* \
+  opt:audispd-plugins-zos:%{_mandir}/man5/zos-remote.conf.5* \
+  opt:audispd-plugins-zos:/etc/audit/plugins.d/audispd-zos-remote.conf \
+  opt:audispd-plugins-zos:/etc/audit/zos-remote.conf \
+  opt:audispd-plugins-zos:%{_sbindir}/audispd-zos-remote
 
 %check
 make %{?_smp_mflags} check
@@ -196,117 +329,30 @@ if [ $1 -eq 0 ] ; then
     auditctl -D > /dev/null 2>&1 || true
 fi
 
-%files libs
-%{!?_licensedir:%global license %%doc}
+%oreon_files libs
 %license COPYING.LIB
-%{_libdir}/libaudit.so.1*
-%{_libdir}/libauparse.so.0*
-%{_libdir}/libauplugin.so.1*
-%config(noreplace) %attr(640,root,root) /etc/libaudit.conf
-%{_mandir}/man5/libaudit.conf.5.gz
 
-%files libs-devel
+%oreon_files libs-devel
 %doc contrib/plugin
-%{_libdir}/libaudit.so
-%{_libdir}/libauparse.so
-%{_libdir}/libauplugin.so
-%{_includedir}/libaudit.h
-%{_includedir}/audit_logging.h
-%{_includedir}/audit-records.h
-%{_includedir}/auparse.h
-%{_includedir}/auparse-defs.h
-%{_includedir}/auplugin.h
-%{_datadir}/aclocal/audit.m4
-%{_libdir}/pkgconfig/audit.pc
-%{_libdir}/pkgconfig/auparse.pc
-%{_mandir}/man3/*
-%{_mandir}/man5/ausearch-expression.5.gz
 
-%files -n python3-audit
-%attr(755,root,root) %{python3_sitearch}/*
+%oreon_files -n python3-audit
 
-%files
+%oreon_files
 %doc README.md ChangeLog init.d/auditd.cron
-%{!?_licensedir:%global license %%doc}
 %license COPYING
-%attr(644,root,root) %{_mandir}/man8/auditd.8.gz
-%attr(644,root,root) %{_mandir}/man8/aureport.8.gz
-%attr(644,root,root) %{_mandir}/man8/ausearch.8.gz
-%attr(644,root,root) %{_mandir}/man8/aulast.8.gz
-%attr(644,root,root) %{_mandir}/man8/aulastlog.8.gz
-%attr(644,root,root) %{_mandir}/man8/ausyscall.8.gz
-%attr(644,root,root) %{_mandir}/man5/auditd.conf.5.gz
-%attr(644,root,root) %{_mandir}/man5/auditd.cron.5.gz
-%attr(644,root,root) %{_mandir}/man5/auditd-plugins.5.gz
-%attr(755,root,root) %{_sbindir}/auditd
-%attr(755,root,root) %{_sbindir}/ausearch
-%attr(755,root,root) %{_sbindir}/aureport
-%attr(755,root,root) %{_bindir}/aulast
-%attr(755,root,root) %{_bindir}/aulastlog
-%attr(755,root,root) %{_bindir}/ausyscall
-%attr(644,root,root) %{_unitdir}/auditd.service
-%attr(640,root,root) %{_tmpfilesdir}/audit.conf
-%attr(750,root,root) %dir %{_libexecdir}/initscripts/legacy-actions/auditd
-%attr(750,root,root) %{_libexecdir}/initscripts/legacy-actions/auditd/condrestart
-%attr(750,root,root) %{_libexecdir}/initscripts/legacy-actions/auditd/reload
-%attr(750,root,root) %{_libexecdir}/initscripts/legacy-actions/auditd/restart
-%attr(750,root,root) %{_libexecdir}/initscripts/legacy-actions/auditd/resume
-%attr(750,root,root) %{_libexecdir}/initscripts/legacy-actions/auditd/rotate
-%attr(750,root,root) %{_libexecdir}/initscripts/legacy-actions/auditd/state
-%attr(750,root,root) %{_libexecdir}/initscripts/legacy-actions/auditd/stop
-%attr(644,root,root) %{_datadir}/bash-completion/completions/auditctl
-%{_datadir}/bash-completion/completions/ausearch
-%{_datadir}/bash-completion/completions/aureport
-%{_datadir}/bash-completion/completions/augenrules
 %ghost %attr(0644,root,root) %{_runstatedir}/audit/auditd.pid
 %ghost %attr(0640,root,root) %{_runstatedir}/audit/auditd.state
-%attr(-,root,-) %dir %{_var}/log/audit
 %attr(750,root,root) %dir /etc/audit/plugins.d
-%config(noreplace) %attr(640,root,root) /etc/audit/auditd.conf
 
-%files rules
-%attr(755,root,root) %dir %{_datadir}/%{name}-rules
-%attr(644,root,root) %{_datadir}/%{name}-rules/*
-%attr(644,root,root) %{_mandir}/man8/auditctl.8.gz
-%attr(644,root,root) %{_mandir}/man8/augenrules.8.gz
-%attr(644,root,root) %{_mandir}/man7/audit.rules.7.gz
-%attr(755,root,root) %{_sbindir}/auditctl
-%attr(755,root,root) %{_sbindir}/augenrules
-%attr(644,root,root) %{_unitdir}/audit-rules.service
+%oreon_files rules
 %attr(750,root,root) %dir /etc/audit
 %attr(750,root,root) %dir /etc/audit/rules.d
 %ghost %config(noreplace) %attr(640,root,root) /etc/audit/rules.d/audit.rules
 %ghost %config(noreplace) %attr(640,root,root) /etc/audit/audit.rules
-%config(noreplace) %attr(640,root,root) /etc/audit/audit-stop.rules
 
-%files -n audispd-plugins
-%config(noreplace) %attr(640,root,root) /etc/audit/audisp-remote.conf
-%config(noreplace) %attr(640,root,root) /etc/audit/plugins.d/au-remote.conf
-%config(noreplace) %attr(640,root,root) /etc/audit/plugins.d/syslog.conf
-%config(noreplace) %attr(640,root,root) /etc/audit/audisp-statsd.conf
-%config(noreplace) %attr(640,root,root) /etc/audit/plugins.d/au-statsd.conf
-%config(noreplace) %attr(640,root,root) /etc/audit/plugins.d/af_unix.conf
-%config(noreplace) %attr(640,root,root) /etc/audit/audisp-filter.conf
-%config(noreplace) %attr(640,root,root) /etc/audit/plugins.d/filter.conf
-%attr(750,root,root) %{_sbindir}/audisp-remote
-%attr(750,root,root) %{_sbindir}/audisp-syslog
-%attr(750,root,root) %{_sbindir}/audisp-af_unix
-%attr(750,root,root) %{_sbindir}/audisp-statsd
-%attr(750,root,root) %{_sbindir}/audisp-filter
-%attr(700,root,root) %dir %{_var}/spool/audit
-%attr(644,root,root) %{_mandir}/man5/audisp-remote.conf.5.gz
-%attr(644,root,root) %{_mandir}/man8/audisp-remote.8.gz
-%attr(644,root,root) %{_mandir}/man8/audisp-syslog.8.gz
-%attr(644,root,root) %{_mandir}/man8/audisp-af_unix.8.gz
-%attr(644,root,root) %{_mandir}/man8/audisp-statsd.8.gz
-%attr(644,root,root) %{_mandir}/man8/audisp-filter.8.gz
+%oreon_files -n audispd-plugins
 
-%files -n audispd-plugins-zos
-%attr(644,root,root) %{_mandir}/man8/audispd-zos-remote.8.gz
-%attr(644,root,root) %{_mandir}/man5/zos-remote.conf.5.gz
-%config(noreplace) %attr(640,root,root) /etc/audit/plugins.d/audispd-zos-remote.conf
-%config(noreplace) %attr(640,root,root) /etc/audit/zos-remote.conf
-%attr(750,root,root) %{_sbindir}/audispd-zos-remote
+%oreon_files -n audispd-plugins-zos
 
 
 %changelog
