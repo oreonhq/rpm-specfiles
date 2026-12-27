@@ -93,6 +93,10 @@ rm -r "%{buildroot}%{_docdir}/mold"
 touch %{buildroot}%{_bindir}/ld
 
 %if %{with check}
+%oreon_autosplit \
+  skip:%{_bindir}/ld \
+  nodevel
+
 %check
 export MOLD_LIBDIR="%{_libdir}"
 %cargo_test
@@ -110,16 +114,10 @@ if [ "$1" = 0 ]; then
   update-alternatives --remove ld %{_bindir}/ld.mold
 fi
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.md
 %ghost %{_bindir}/ld
-%{_bindir}/mold
-%{_bindir}/ld.mold
-%{_libdir}/mold/
-%{_libexecdir}/mold/
-%{_mandir}/man1/ld.mold.1*
-%{_mandir}/man1/mold.1*
 
 %changelog
 %autochangelog
