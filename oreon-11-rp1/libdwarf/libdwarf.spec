@@ -64,36 +64,29 @@ to access DWARF debug information.
 
 %install
 %meson_install
+%oreon_autosplit \
+  opt:static:%{_libdir}/libdwarf.a \
+  opt:static:%{_libdir}/libdwarfp.a \
+  opt:tools:%{_bindir}/dwarfdump \
+  opt:tools:%{_bindir}/dwarfgen \
+  opt:tools:%{_datadir}/dwarfdump/dwarfdump.conf \
+  opt:tools:%{_mandir}/man1/dwarfdump.1* \
+  opt:tools:%{_mandir}/man1/dwarfgen.1*
 
 %check
 %meson_test
 
-%files
+%oreon_files
 %doc src/lib/libdwarf/ChangeLog src/lib/libdwarf/README
 %license src/lib/libdwarf/COPYING src/lib/libdwarf/LIBDWARFCOPYRIGHT src/lib/libdwarf/LGPL.txt
-%{_libdir}/libdwarf.so.2
-%{_libdir}/libdwarf.so.2.*
-%{_libdir}/libdwarfp.so.2
-%{_libdir}/libdwarfp.so.2.*
 
-%files static
-%{_libdir}/libdwarf.a
-%{_libdir}/libdwarfp.a
+%oreon_files static
 
-%files devel
+%oreon_files devel
 %doc doc/*.pdf
-%{_includedir}/libdwarf-2
-%{_libdir}/libdwarf.so
-%{_libdir}/libdwarfp.so
-%{_libdir}/pkgconfig/libdwarf.pc
 
-%files tools
+%oreon_files tools
 %license src/bin/dwarfdump/COPYING src/bin/dwarfdump/DWARFDUMPCOPYRIGHT src/bin/dwarfdump/GPL.txt
-%{_bindir}/dwarfdump
-%{_bindir}/dwarfgen
-%{_datadir}/dwarfdump/dwarfdump.conf
-%{_mandir}/man1/dwarfdump.1.gz
-%{_mandir}/man1/dwarfgen.1.gz
 
 %changelog
 %autochangelog
