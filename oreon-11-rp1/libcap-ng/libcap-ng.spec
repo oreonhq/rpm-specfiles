@@ -106,46 +106,32 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/libdrop_ambient.la
 rm -f $RPM_BUILD_ROOT%{_libdir}/libdrop_ambient.a
 rm -f $RPM_BUILD_ROOT%{_libdir}/python%{python3_version}/site-packages/_capng.a
 rm -f $RPM_BUILD_ROOT%{_libdir}/python%{python3_version}/site-packages/_capng.la
+%oreon_autosplit \
+  attr(0644,root,root):%{_mandir}/* \
+  attr(0644,root,root):%{_includedir}/* \
+  attr(0644,root,root):%{_datadir}/aclocal/* \
+  attr(0755,root,root):%{python3_sitearch}/* \
+  attr(0755,root,root):%{_bindir}/* \
+  devel:%{_mandir}/man3 \
+  python3:%{python3_sitearch} \
+  utils:%{_bindir} \
+  utils:%{_mandir}/man8 \
+  utils:%{_datadir}/bash-completion
 
 %check
 make check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING.LIB
-%{_libdir}/libcap-ng.so.*
-%{_libdir}/libdrop_ambient.so.*
-%attr(0644,root,root) %{_mandir}/man7/*
 
-%files devel
-%attr(0644,root,root) %{_mandir}/man3/*
-%attr(0644,root,root) %{_includedir}/cap-ng.h
-%{_libdir}/libcap-ng.so
-%{_libdir}/libdrop_ambient.so
-%attr(0644,root,root) %{_datadir}/aclocal/cap-ng.m4
-%{_libdir}/pkgconfig/libcap-ng.pc
+%oreon_files devel
 
-%files python3
-%attr(755,root,root) %{python3_sitearch}/*
+%oreon_files python3
 
-%files utils
+%oreon_files utils
 %license COPYING
-%attr(0755,root,root) %{_bindir}/filecap
-%attr(0755,root,root) %{_bindir}/netcap
-%attr(0755,root,root) %{_bindir}/pscap
-%attr(0644,root,root) %{_mandir}/man8/filecap.8.gz
-%attr(0644,root,root) %{_mandir}/man8/netcap.8.gz
-%attr(0644,root,root) %{_mandir}/man8/pscap.8.gz
-%attr(0644,root,root) %{_datadir}/bash-completion/completions/libcap-ng.bash_completion
-%{_datadir}/bash-completion/completions/cap-audit
-%{_datadir}/bash-completion/completions/filecap
-%{_datadir}/bash-completion/completions/netcap
-%{_datadir}/bash-completion/completions/pscap
-%ifarch %{bpf_supported_arches}
-%attr(0755,root,root) %{_bindir}/cap-audit
-%attr(0644,root,root) %{_mandir}/man8/cap-audit.8.gz
-%endif
 
 
 %changelog
