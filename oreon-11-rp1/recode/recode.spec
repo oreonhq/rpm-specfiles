@@ -66,24 +66,17 @@ make check
 
 %install
 %{make_install}
-%find_lang %{name}
 
 rm -r $RPM_BUILD_ROOT%{_infodir}/dir
 
 rm $RPM_BUILD_ROOT%{_libdir}/*.la
+%oreon_autosplit
 
-%files -f %{name}.lang
+%oreon_files
 %license COPYING COPYING-LIB
 %doc AUTHORS NEWS README THANKS TODO
-%{_mandir}/*/*
-%{_infodir}/recode.info*
-%{_bindir}/*
-%{_libdir}/librecode.so.3
-%{_libdir}/librecode.so.3.*
 
-%files devel
-%{_libdir}/*.so
-%{_includedir}/*
+%oreon_files devel
 
 %changelog
 %autochangelog
