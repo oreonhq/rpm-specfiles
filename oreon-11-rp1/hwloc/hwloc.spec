@@ -117,6 +117,18 @@ mv %{buildroot}%{_datadir}/%{name}/hwloc-dump-hwdata.service %{buildroot}%{_unit
 %else
 rm %{buildroot}%{_datadir}/%{name}/hwloc-dump-hwdata.service
 %endif
+%oreon_autosplit \
+  gui:%{_bindir}/lstopo \
+  gui:%{_mandir}/man1/lstopo.1* \
+  gui:%{_datadir}/applications/lstopo.desktop \
+  plugins:%{_libdir}/%{name} \
+  devel:%{_mandir}/man3 \
+  devel:%{_pkgdocdir}/examples \
+  libs:%{_mandir}/man7 \
+  libs:%{_datadir}/hwloc/*.dtd \
+  libs:%{_datadir}/hwloc/*.supp \
+  libs:%{_pkgdocdir}/* \
+  libs:%{_libdir}/libhwloc*.so.*
 
 %check
 %if %{with check}
@@ -135,46 +147,16 @@ LD_LIBRARY_PATH=$PWD/hwloc/.libs make check
 %systemd_postun_with_restart hwloc-dump-hwdata.service
 %endif
 
-%files
-%{_datadir}/bash-completion/completions/*
-%{_bindir}/%{name}*
-%{_bindir}/lstopo-no-graphics
-%{_datadir}/hwloc/hwloc-ps.www/
-%{_mandir}/man1/%{name}*
-%{_mandir}/man1/lstopo-no-graphics*
-%ifarch %{ix86} x86_64
-%{_sbindir}/hwloc-dump-hwdata
-%{_unitdir}/hwloc-dump-hwdata.service
-%endif
+%oreon_files
 
-%files devel
-%{_libdir}/pkgconfig/*
-%{_mandir}/man3/*
-%dir %{_includedir}/%{name}
-%{_includedir}/%{name}/*
-%{_includedir}/%{name}.h
-%{_pkgdocdir}/examples
-%{_libdir}/*.so
+%oreon_files devel
 
-%files libs
-%{_mandir}/man7/%{name}*
-%dir %{_datadir}/%{name}
-%{_datadir}/hwloc/hwloc.dtd
-%{_datadir}/hwloc/hwloc-valgrind.supp
-%{_datadir}/hwloc/hwloc2.dtd
-%{_datadir}/hwloc/hwloc2-diff.dtd
-%dir %{_pkgdocdir}/
-%{_pkgdocdir}/*[^c]
-%{_libdir}/libhwloc*so.15*
+%oreon_files libs
 
-%files gui
-%{_bindir}/lstopo
-%{_mandir}/man1/lstopo.1*
-%{_datadir}/applications/lstopo.desktop
+%oreon_files gui
 
-%files plugins
-%dir %{_libdir}/%{name}
-%{_libdir}/%{name}/hwloc*
+%oreon_files plugins
+
 
 %changelog
 %autochangelog
