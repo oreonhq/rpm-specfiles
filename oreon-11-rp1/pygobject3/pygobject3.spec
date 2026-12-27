@@ -60,18 +60,19 @@ Headers and pkgconfig for PyGObject.
 
 %install
 %meson_install
+%oreon_autosplit \
+  nodevel \
+  opt:python3-gobject-devel:%{_includedir}/pygobject-3.0 \
+  opt:python3-gobject-devel:%{_libdir}/pkgconfig/pygobject-3.0.pc \
+  opt:python3-gobject:/*
 
 %check
 %meson_test
 
-%files -n python3-gobject
+%oreon_files -n python3-gobject
 %license COPYING
-%{python3_sitearch}/gi/
-%{python3_sitearch}/PyGObject-*.dist-info/
 
-%files -n python3-gobject-devel
-%{_includedir}/pygobject-3.0/
-%{_libdir}/pkgconfig/pygobject-3.0.pc
+%oreon_files -n python3-gobject-devel
 
 %changelog
 %autochangelog
