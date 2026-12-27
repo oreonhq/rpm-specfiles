@@ -49,20 +49,15 @@ Headers and pkgconfig for libxkbfile.
 %install
 %make_install
 rm -f %{buildroot}%{_libdir}/*.la
+%oreon_autosplit
 
 %check
 %make_build check
 
-%files
+%oreon_files
 %license COPYING
-%{_libdir}/libxkbfile.so.1*
 
-%files devel
-%{_includedir}/X11/extensions/XKB*.h
-%{_includedir}/X11/extensions/XKM.h
-%{_includedir}/X11/extensions/XKMformat.h
-%{_libdir}/libxkbfile.so
-%{_libdir}/pkgconfig/xkbfile.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
