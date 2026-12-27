@@ -88,17 +88,15 @@ install -m 755 examples/.libs/dump_video $RPM_BUILD_ROOT/%{_bindir}/theora_dump_
 install -m 755 examples/.libs/encoder_example $RPM_BUILD_ROOT/%{_bindir}/theora_encode
 install -m 755 examples/.libs/player_example $RPM_BUILD_ROOT/%{_bindir}/theora_player
 install -m 755 examples/.libs/png2theora $RPM_BUILD_ROOT/%{_bindir}/png2theora
+%oreon_autosplit \
+  theora-tools:%{_bindir}
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %doc README COPYING
-%{_libdir}/*.so.*
 
-%files devel
-%{_includedir}/theora
-%{_libdir}/*.so
-%{_libdir}/pkgconfig/theora*.pc
+%oreon_files devel
 
 %if %{with devel_docs}
 %files devel-docs
@@ -106,8 +104,8 @@ install -m 755 examples/.libs/png2theora $RPM_BUILD_ROOT/%{_bindir}/png2theora
 %doc doc/color.html doc/draft-ietf-avt-rtp-theora-00.txt
 %endif
 
-%files -n theora-tools
-%{_bindir}/*
+%oreon_files -n theora-tools
+
 
 %changelog
 %autochangelog
