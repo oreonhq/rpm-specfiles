@@ -108,6 +108,7 @@ rm -f %{buildroot}%{perl_vendorarch}/Net/ptrtstrun.pl
 
 rm -f examples/cb-testi.pl
 rm -f examples/server_key.pem
+%oreon_autosplit nodevel
 
 %check
 %if %{with check}
@@ -115,16 +116,9 @@ unset RELEASE_TESTING
 make test
 %endif
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changes CONTRIBUTING.md Credits QuickRef README examples/
-%{perl_vendorarch}/auto/Net/
-%dir %{perl_vendorarch}/Net/
-%{perl_vendorarch}/Net/SSLeay/
-%{perl_vendorarch}/Net/SSLeay.pm
-%doc %{perl_vendorarch}/Net/SSLeay.pod
-%{_mandir}/man3/Net::SSLeay.3*
-%{_mandir}/man3/Net::SSLeay::Handle.3*
 
 %changelog
 %autochangelog
