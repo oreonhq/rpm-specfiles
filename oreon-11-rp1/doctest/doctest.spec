@@ -55,16 +55,14 @@ export CXXFLAGS="${CXXFLAGS} -Wno-lifetime-safety-intra-tu-suggestions -Wno-life
 
 %install
 %cmake_install
+%oreon_autosplit devel:/usr/*
 
 %check
 %ctest --output-on-failure --timeout 120
 
-%files devel
+%oreon_files devel
 %doc README.md CHANGELOG.md CONTRIBUTING.md
 %license LICENSE.txt
-%{_includedir}/%{name}/
-%{_libdir}/cmake/%{name}/
-%{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
 %autochangelog
