@@ -67,8 +67,9 @@ install -m 644 examples/boom.conf %{buildroot}/boot/boom/boom.conf
 install -D -m 644 man/man8/boom.8 %{buildroot}%{_mandir}/man8/boom.8
 install -D -m 644 man/man5/boom.5 %{buildroot}%{_mandir}/man5/boom.5
 %oreon_autosplit \
+  config:/boot/boom/boom.conf \
   'python3-boom:%{python3_sitelib}/boom*' \
-  skip:/boot/boom/boom.conf
+  conf:/boot/boom/boom.conf
 
 %oreon_files
 %license LICENSE
@@ -77,10 +78,9 @@ install -D -m 644 man/man5/boom.5 %{buildroot}%{_mandir}/man5/boom.5
 %oreon_files -n python3-boom
 %license LICENSE
 
-%files conf
+%oreon_files conf
 %license LICENSE
 %dir /boot/boom
-%config(noreplace) /boot/boom/boom.conf
 %dir /boot/boom/profiles
 %dir /boot/boom/hosts
 %dir /boot/boom/cache
