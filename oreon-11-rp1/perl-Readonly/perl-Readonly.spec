@@ -24,6 +24,7 @@ BuildRequires:	perl(vars)
 BuildRequires:	perl(lib)
 BuildRequires:	perl(Test::More) >= 0.88
 BuildRequires:	perl(warnings)
+BuildRequires:  oreon-rpm-macros
 # Runtime
 Requires:	perl(Carp)
 Requires:	perl(Storable)
@@ -55,15 +56,14 @@ perl Build.PL --installdirs=vendor
 
 %install
 ./Build install --destdir=%{buildroot} --create_packlist=0
+%oreon_autosplit nodevel
 
 %check
 ./Build test
 
-%files
+%oreon_files
 %license LICENSE
 %doc Changes README.md eg/benchmark.pl t/
-%{perl_vendorlib}/Readonly.pm
-%{_mandir}/man3/Readonly.3*
 
 %changelog
 * Tue Mar 17 2026 Oreon Packaging Team <packaging@oreonhq.com> - 2.05-30
