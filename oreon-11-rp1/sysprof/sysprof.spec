@@ -55,18 +55,16 @@ record sysprof capture data.
 
 %install
 %meson_install
+%oreon_autosplit nodevel
 
 %check
 %if %{with tests}
 %meson_test
 %endif
 
-%files
+%oreon_files
 %license COPYING
 %license src/libsysprof-capture/COPYING
-%{_libdir}/libsysprof-capture-4.a
-%{_libdir}/pkgconfig/sysprof-capture-4.pc
-%{_includedir}/sysprof-6/
 
 %changelog
 %autochangelog
