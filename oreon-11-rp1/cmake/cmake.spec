@@ -479,6 +479,27 @@ cp -a %{cmake_distinfo} %{buildroot}%{python3_sitelib}
 
 
 %if %{with test}
+%oreon_autosplit \
+  nodevel \
+  opt:gui:%{_bindir}/%{name}-gui \
+  opt:gui:%{_metainfodir} \
+  opt:gui:%{_datadir}/applications \
+  opt:gui:%{_datadir}/mime \
+  opt:gui:%{_datadir}/icons \
+  opt:gui:%{_mandir}/man1/%{name}-gui.* \
+  srpm-macros:%{_rpmmacrodir}/macros.aaa-%{name}-srpm \
+  rpm-macros:%{_rpmmacrodir}/macros.%{name} \
+  opt:rpm-macros:%{_rpmconfigdir}/fileattrs \
+  opt:rpm-macros:%{_rpmconfigdir}/%{name}.* \
+  python3-cmake:%{python3_sitelib} \
+  doc:%{_pkgdocdir} \
+  data:%{_datadir}/%{name} \
+  data:%{_datadir}/aclocal \
+  data:%{bash_completionsdir} \
+  opt:data:%{_emacs_sitelispdir} \
+  opt:data:%{_emacs_sitestartdir} \
+  data:%{vimfiles_root}
+
 %check
 pushd %{_vpath_builddir}
 # CTestTestUpload requires internet access.
@@ -507,7 +528,7 @@ popd
 %endif
 
 
-%files -f lib_files.mf
+%oreon_files
 %doc %dir %{_pkgdocdir}
 %license Copyright.txt*
 %license COPYING*
@@ -515,66 +536,23 @@ popd
 %license LICENSE.cppdap
 %license NOTICE.cppdap
 %endif
-%if %{with sphinx}
-%{_mandir}/man1/c%{name}.1.*
-%{_mandir}/man1/%{name}.1.*
-%{_mandir}/man1/cpack%{?name_suffix}.1.*
-%{_mandir}/man1/ctest%{?name_suffix}.1.*
-%{_mandir}/man7/*.7.*
-%endif
 
+%oreon_files data
 
-%files data -f data_files.mf
-%{_datadir}/aclocal/%{name}.m4
-%{bash_completionsdir}/c*
-%if %{with emacs}
-%{_emacs_sitelispdir}/%{name}
-%{_emacs_sitestartdir}/%{name}-init.el
-%endif
-%{vimfiles_root}/indent/%{name}.vim
-%{vimfiles_root}/syntax/%{name}.vim
-
-
-%files doc
-# Pickup license-files from main-pkg's license-dir
-# If there's no license-dir they are picked up by %%doc previously
+%oreon_files doc
 %{?_licensedir:%license %{_datadir}/licenses/%{name}*}
-%doc %{_pkgdocdir}
-
 
 %files filesystem -f data_dirs.mf -f lib_dirs.mf
 
-
 %if %{with gui}
-%files gui
-%{_bindir}/%{name}-gui
-%if %{with appdata}
-%{_metainfodir}/*.appdata.xml
-%endif
-%{_datadir}/applications/%{name}-gui.desktop
-%{_datadir}/mime/packages
-%{_datadir}/icons/hicolor/*/apps/CMake%{?name_suffix}Setup.png
-%if %{with sphinx}
-%{_mandir}/man1/%{name}-gui.1.*
-%endif
+%oreon_files gui
 %endif
 
+%oreon_files rpm-macros
 
-%files rpm-macros
-%{_rpmmacrodir}/macros.%{name}
-%if %{with rpm} && 0%{?_rpmconfigdir:1}
-%{_rpmconfigdir}/fileattrs/%{name}.attr
-%{_rpmconfigdir}/%{name}.prov
-%{_rpmconfigdir}/%{name}.req
-%endif
+%oreon_files srpm-macros
 
-%files srpm-macros
-%{_rpmmacrodir}/macros.aaa-%{name}-srpm
-
-
-%files -n python3-cmake
-%{python3_sitelib}/%{cmake_distinfo}
-
+%oreon_files -n python3-cmake
 
 
 %changelog
