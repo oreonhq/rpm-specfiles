@@ -57,43 +57,12 @@ rm -rf $RPM_BUILD_ROOT%{_docdir}
 
 %ldconfig_post
 %ldconfig_postun
+%oreon_autosplit
 
-%files
+%oreon_files
 %doc COPYING README.md ChangeLog
-%{_libdir}/libXmu.so.6
-%{_libdir}/libXmu.so.6.2.0
-%{_libdir}/libXmuu.so.1
-%{_libdir}/libXmuu.so.1.0.0
 
-%files devel
-%dir %{_includedir}/X11/Xmu
-%{_includedir}/X11/Xmu/Atoms.h
-%{_includedir}/X11/Xmu/CharSet.h
-%{_includedir}/X11/Xmu/CloseHook.h
-%{_includedir}/X11/Xmu/Converters.h
-%{_includedir}/X11/Xmu/CurUtil.h
-%{_includedir}/X11/Xmu/CvtCache.h
-%{_includedir}/X11/Xmu/DisplayQue.h
-%{_includedir}/X11/Xmu/Drawing.h
-%{_includedir}/X11/Xmu/Editres.h
-%{_includedir}/X11/Xmu/EditresP.h
-%{_includedir}/X11/Xmu/Error.h
-%{_includedir}/X11/Xmu/ExtAgent.h
-%{_includedir}/X11/Xmu/Initer.h
-%{_includedir}/X11/Xmu/Lookup.h
-%{_includedir}/X11/Xmu/Misc.h
-%{_includedir}/X11/Xmu/StdCmap.h
-%{_includedir}/X11/Xmu/StdSel.h
-%{_includedir}/X11/Xmu/SysUtil.h
-%{_includedir}/X11/Xmu/WhitePoint.h
-%{_includedir}/X11/Xmu/WidgetNode.h
-%{_includedir}/X11/Xmu/WinUtil.h
-%{_includedir}/X11/Xmu/Xct.h
-%{_includedir}/X11/Xmu/Xmu.h
-%{_libdir}/libXmu.so
-%{_libdir}/libXmuu.so
-%{_libdir}/pkgconfig/xmu.pc
-%{_libdir}/pkgconfig/xmuu.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
