@@ -77,31 +77,28 @@ export LDFLAGS="%{build_ldflags} -Wl,--undefined-version"
 
 %install
 %make_install
+%oreon_autosplit \
+  opt:tdb-tools:%{_bindir}/tdbbackup \
+  opt:tdb-tools:%{_bindir}/tdbdump \
+  opt:tdb-tools:%{_bindir}/tdbtool \
+  opt:tdb-tools:%{_bindir}/tdbrestore \
+  opt:tdb-tools:%{_mandir}/man8/tdbbackup.8* \
+  opt:tdb-tools:%{_mandir}/man8/tdbdump.8* \
+  opt:tdb-tools:%{_mandir}/man8/tdbtool.8* \
+  opt:tdb-tools:%{_mandir}/man8/tdbrestore.8* \
+  opt:python3-tdb:%{python3_sitearch}/__pycache__/_tdb_text.cpython*.py[co] \
+  opt:python3-tdb:%{python3_sitearch}/tdb.cpython*.so \
+  opt:python3-tdb:%{python3_sitearch}/_tdb_text.py
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libtdb.so.*
 
-%files devel
+%oreon_files devel
 %doc docs/README
-%{_includedir}/tdb.h
-%{_libdir}/libtdb.so
-%{_libdir}/pkgconfig/tdb.pc
 
-%files -n tdb-tools
-%{_bindir}/tdbbackup
-%{_bindir}/tdbdump
-%{_bindir}/tdbtool
-%{_bindir}/tdbrestore
-%{_mandir}/man8/tdbbackup.8*
-%{_mandir}/man8/tdbdump.8*
-%{_mandir}/man8/tdbtool.8*
-%{_mandir}/man8/tdbrestore.8*
+%oreon_files -n tdb-tools
 
-%files -n python3-tdb
-%{python3_sitearch}/__pycache__/_tdb_text.cpython*.py[co]
-%{python3_sitearch}/tdb.cpython*.so
-%{python3_sitearch}/_tdb_text.py
+%oreon_files -n python3-tdb
 
 %ldconfig_scriptlets
 
