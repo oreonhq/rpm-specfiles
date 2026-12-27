@@ -150,6 +150,29 @@ mkdir -p %{buildroot}%{_localstatedir}/spool/cups/tmp
 install -Dpm0644 %{SOURCE3} %{buildroot}%{_unitdir}/cups-lpd.socket
 install -Dpm0644 %{SOURCE4} %{buildroot}%{_unitdir}/cups-lpd@.service
 install -Dpm0644 %{SOURCE5} %{buildroot}%{_tmpfilesdir}/cups.conf
+%oreon_autosplit \
+  config:%{_sysconfdir}/cups/*.conf \
+  config:%{_sysconfdir}/dbus-1/system.d/cups.conf \
+  config:%{_sysconfdir}/pam.d/cups \
+  lpd:%{cupslibdir}/daemon/cups-lpd \
+  lpd:%{_unitdir}/cups-lpd* \
+  lpd:%{_mandir}/man8/cups-lpd.* \
+  ipptool:%{_bindir}/ipptool \
+  ipptool:%{_bindir}/ippfind \
+  ipptool:%{_datadir}/cups/ipptool \
+  ipptool:%{_mandir}/man1/ipptool.* \
+  ipptool:%{_mandir}/man1/ippfind.* \
+  ipptool:%{_mandir}/man5/ipptoolfile.* \
+  libs:%{_libdir}/libcups*.so.* \
+  devel:%{_bindir}/cups-config \
+  devel:%{_bindir}/ppd* \
+  devel:%{_datadir}/cups/examples \
+  devel:%{_mandir}/man1/cups-config.* \
+  devel:%{_mandir}/man1/ppd* \
+  devel:%{_mandir}/man5/ppdcfile.* \
+  devel:%{_mandir}/man7/backend.* \
+  devel:%{_mandir}/man7/filter.* \
+  devel:%{_mandir}/man7/notifier.*
 
 %check
 make check
@@ -175,77 +198,11 @@ systemd-tmpfiles --create %{_tmpfilesdir}/cups.conf 2>/dev/null || :
 %postun lpd
 %systemd_postun_with_restart cups-lpd.socket
 
-%files
+%oreon_files
 %license LICENSE NOTICE
 %doc README.md CHANGES.md CREDITS.md
-%config(noreplace) %{_sysconfdir}/cups/*.conf
-%{_sysconfdir}/cups/*.default
 %dir %{_sysconfdir}/cups/ppd
 %dir %attr(0700,root,root) %{_sysconfdir}/cups/ssl
-%config(noreplace) %{_sysconfdir}/dbus-1/system.d/cups.conf
-%config(noreplace) %{_sysconfdir}/pam.d/cups
-%{_unitdir}/cups.service
-%{_unitdir}/cups.socket
-%{_unitdir}/cups.path
-%{_unitdir}/system-cups.slice
-%{_tmpfilesdir}/cups.conf
-%{_bindir}/cancel
-%{_bindir}/cupstestppd
-%{_bindir}/ippeveprinter
-%{_bindir}/lp
-%{_bindir}/lpoptions
-%{_bindir}/lpq
-%{_bindir}/lpr
-%{_bindir}/lprm
-%{_bindir}/lpstat
-%{_sbindir}/cupsaccept
-%{_sbindir}/cupsctl
-%{_sbindir}/cupsd
-%{_sbindir}/cupsdisable
-%{_sbindir}/cupsenable
-%{_sbindir}/cupsfilter
-%{_sbindir}/cupsreject
-%{_sbindir}/lpadmin
-%{_sbindir}/lpc
-%{_sbindir}/lpinfo
-%{_sbindir}/lpmove
-%{cupslibdir}/backend/*
-%{cupslibdir}/cgi-bin
-%{cupslibdir}/command
-%{cupslibdir}/daemon/cups-deviced
-%{cupslibdir}/daemon/cups-driverd
-%{cupslibdir}/daemon/cups-exec
-%{cupslibdir}/filter/*
-%{cupslibdir}/monitor
-%{cupslibdir}/notifier
-%{_datadir}/cups/banners
-%{_datadir}/cups/data
-%{_datadir}/cups/doc-root
-%{_datadir}/cups/drv/*
-%{_datadir}/cups/mime/*
-%{_datadir}/cups/ppdc/*
-%{_datadir}/cups/templates
-%{_datadir}/cups/usb
-%{_datadir}/applications/cups.desktop
-%{_datadir}/icons/hicolor/*/apps/cups.png
-%{_datadir}/locale/*/cups_*.po
-%{_mandir}/man1/cancel.1*
-%{_mandir}/man1/cups.1*
-%{_mandir}/man1/cupstestppd.1*
-%{_mandir}/man1/ippeveprinter.1*
-%{_mandir}/man1/lp.1*
-%{_mandir}/man1/lpoptions.1*
-%{_mandir}/man1/lpq.1*
-%{_mandir}/man1/lpr.1*
-%{_mandir}/man1/lprm.1*
-%{_mandir}/man1/lpstat.1*
-%{_mandir}/man5/*.conf.5*
-%{_mandir}/man5/cupsd-logs.5*
-%{_mandir}/man5/mime.*.5*
-%{_mandir}/man7/ippevepcl.7*
-%{_mandir}/man7/ippeveps.7*
-%{_mandir}/man8/*
-%exclude %{_mandir}/man8/cups-lpd.8*
 %ghost %dir /run/cups
 %ghost %dir /run/cups/certs
 %dir %attr(0755,root,lp) %{_localstatedir}/cache/cups
@@ -267,39 +224,15 @@ systemd-tmpfiles --create %{_tmpfilesdir}/cups.conf 2>/dev/null || :
 %dir %{_datadir}/cups/model
 %dir %{_datadir}/cups/ppdc
 
-%files libs
+%oreon_files libs
 %license LICENSE NOTICE
-%{_libdir}/libcups.so.2
-%{_libdir}/libcupsimage.so.2
 
-%files devel
-%{_bindir}/cups-config
-%{_bindir}/ppd*
-%{_includedir}/cups/
-%{_libdir}/libcups.so
-%{_libdir}/libcupsimage.so
-%{_libdir}/pkgconfig/cups.pc
-%{_datadir}/cups/examples
-%{_mandir}/man1/cups-config.1*
-%{_mandir}/man1/ppd*.1*
-%{_mandir}/man5/ppdcfile.5*
-%{_mandir}/man7/backend.7*
-%{_mandir}/man7/filter.7*
-%{_mandir}/man7/notifier.7*
+%oreon_files devel
 
-%files ipptool
-%{_bindir}/ipptool
-%{_bindir}/ippfind
-%{_datadir}/cups/ipptool
-%{_mandir}/man1/ipptool.1*
-%{_mandir}/man1/ippfind.1*
-%{_mandir}/man5/ipptoolfile.5*
+%oreon_files ipptool
 
-%files lpd
-%{cupslibdir}/daemon/cups-lpd
-%{_unitdir}/cups-lpd.socket
-%{_unitdir}/cups-lpd@.service
-%{_mandir}/man8/cups-lpd.8*
+%oreon_files lpd
+
 
 %changelog
 %autochangelog
