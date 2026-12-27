@@ -50,20 +50,17 @@ rm -rf src/TPCircularBuffer
 %install
 %make_install
 rm -vf %{buildroot}%{_libdir}/*.{a,la}
+%oreon_autosplit
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc README.md
 %doc AUTHORS
 %doc CHANGELOG.md
-%{_libdir}/libpcaudio.so.*
 
-%files devel
-%{_libdir}/libpcaudio.so
-%dir %{_includedir}/%{name}
-%{_includedir}/%{name}/audio.h
+%oreon_files devel
 
 %changelog
 %autochangelog
