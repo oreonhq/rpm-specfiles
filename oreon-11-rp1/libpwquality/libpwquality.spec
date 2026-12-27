@@ -85,38 +85,26 @@ pronounceable passwords from Python applications.
 rm -f %{buildroot}%{_libdir}/*.la
 rm -f %{buildroot}%{_moduledir}/*.la
 mkdir %{buildroot}%{_secconfdir}/pwquality.conf.d
-
-%find_lang libpwquality
+%oreon_autosplit \
+  config:%{_secconfdir}/pwquality.conf \
+  devel:%{_mandir}/man3 \
+  python3-pwquality:%{python3_sitearch}
 
 %check
 # Nothing yet
 
 %ldconfig_scriptlets
 
-%files -f libpwquality.lang
+%oreon_files
 %license COPYING
 %doc README NEWS AUTHORS
-%{_bindir}/pwmake
-%{_bindir}/pwscore
 %dir %{_moduledir}
-%{_moduledir}/pam_pwquality.so
-%{_libdir}/libpwquality.so.*
 %dir %{_secconfdir}
-%config(noreplace) %{_secconfdir}/pwquality.conf
 %dir %{_secconfdir}/pwquality.conf.d
-%{_mandir}/man1/*
-%{_mandir}/man5/*
-%{_mandir}/man8/*
 
-%files devel
-%{_includedir}/pwquality.h
-%{_libdir}/libpwquality.so
-%{_libdir}/pkgconfig/*.pc
-%{_mandir}/man3/*
+%oreon_files devel
 
-%files -n python3-pwquality
-%{python3_sitearch}/*.so
-%{python3_sitearch}/*.egg-info
+%oreon_files -n python3-pwquality
 
 
 %changelog
