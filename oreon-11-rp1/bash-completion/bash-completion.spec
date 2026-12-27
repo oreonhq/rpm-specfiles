@@ -74,6 +74,7 @@ rm %{buildroot}%{_datadir}/bash-completion/completions-core/javaws.bash
 
 # Bug 2391218 - patchutils package contains its own completion for this
 rm %{buildroot}%{_datadir}/bash-completion/completions-fallback/interdiff.bash
+%oreon_autosplit config:%{_sysconfdir}/profile.d/bash_completion.sh
 
 %check
 # For some tests involving non-ASCII filenames
@@ -91,16 +92,12 @@ make -C completions check
 %endif
 
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS CHANGELOG.md CONTRIBUTING.md README.md
 %doc doc/configuration.md doc/styleguide.md
-%config(noreplace) %{_sysconfdir}/profile.d/bash_completion.sh
-%{_datadir}/bash-completion/
 
-%files devel
-%{_datadir}/cmake/
-%{_datadir}/pkgconfig/bash-completion.pc
+%oreon_files devel
 
 
 %changelog
