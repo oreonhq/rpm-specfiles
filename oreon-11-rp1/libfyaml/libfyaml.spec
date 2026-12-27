@@ -96,8 +96,10 @@ make check
 
 %files devel
 %{_includedir}/libfyaml.h
+%{_includedir}/libfyaml/
 %{_libdir}/libfyaml.so
 %{_libdir}/pkgconfig/libfyaml.pc
+%{_mandir}/man3/libfyaml*.3*
 
 %changelog
 %autochangelog
