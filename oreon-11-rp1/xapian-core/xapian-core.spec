@@ -43,42 +43,18 @@ Headers and build metadata for applications using Xapian.
 %make_install
 find %{buildroot} -name '*.la' -delete
 rm -rf %{buildroot}%{_docdir}/xapian-core
+%oreon_autosplit opt:devel:%{_bindir}/xapian-config
 
 %check
 AUTOMATED_TESTING=1 make -j1 check
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS NEWS README
-%{_bindir}/copydatabase
-%{_bindir}/simpleexpand
-%{_bindir}/simpleindex
-%{_bindir}/simplesearch
-%{_bindir}/xapian-check
-%{_bindir}/xapian-pos
-%{_bindir}/xapian-compact
-%{_bindir}/xapian-delve
-%{_bindir}/xapian-metadata
-%{_bindir}/xapian-progsrv
-%{_bindir}/xapian-quest
-%{_bindir}/xapian-replicate
-%{_bindir}/xapian-replicate-server
-%{_bindir}/xapian-tcpsrv
-%{_libdir}/libxapian.so.*
-%{_mandir}/man1/copydatabase.1*
-%{_mandir}/man1/xapian-*.1*
-%{_datadir}/xapian-core/
 
-%files devel
-%{_bindir}/xapian-config
-%{_includedir}/xapian/
-%{_includedir}/xapian.h
-%{_libdir}/libxapian.so
-%{_libdir}/pkgconfig/xapian-core.pc
-%{_libdir}/cmake/xapian/
-%{_datadir}/aclocal/xapian.m4
+%oreon_files devel
 
 %changelog
 %autochangelog
