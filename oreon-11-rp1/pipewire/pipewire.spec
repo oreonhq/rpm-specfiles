@@ -534,8 +534,61 @@ ln -s ../client.conf.avail/20-upmix.conf \
 
 ln -s ../pipewire.conf.avail/50-raop.conf \
 		%{buildroot}%{_datadir}/pipewire/pipewire.conf.d/50-raop.conf
-
-%find_lang %{name}
+%oreon_autosplit \
+  config:%{_sysconfdir}/security/limits.d/*.conf \
+  config:%{_sysconfdir}/alsa/conf.d/*.conf \
+  config-rates:%{_datadir}/pipewire/pipewire.conf.d/10-rates.conf \
+  config-upmix:%{_datadir}/pipewire/*.conf.d/20-upmix.conf \
+  config-raop:%{_datadir}/pipewire/pipewire.conf.d/50-raop.conf \
+  opt:gstreamer:%{_libdir}/gstreamer-1.0 \
+  doc:%{_datadir}/doc/pipewire/html \
+  opt:alsa:%{_libdir}/alsa-lib \
+  opt:alsa:%{_datadir}/alsa \
+  opt:alsa:%{_sysconfdir}/alsa \
+  opt:jack-audio-connection-kit:%{_sysconfdir}/ld.so.conf.d/pipewire-jack-*.conf \
+  opt:jack-audio-connection-kit-devel:%{_includedir}/jack \
+  opt:jack-audio-connection-kit-devel:%{_libdir}/pipewire-%{apiversion}/jack/libjack*.so \
+  opt:jack-audio-connection-kit-devel:%{_libdir}/pkgconfig/jack*.pc \
+  opt:jack-audio-connection-kit-libs:%{_bindir}/pw-jack \
+  opt:jack-audio-connection-kit-libs:%{_mandir}/man1/pw-jack.* \
+  opt:jack-audio-connection-kit-libs:%{_libdir}/pipewire-%{apiversion}/jack \
+  opt:jack-audio-connection-kit-libs:%{_datadir}/pipewire/jack.conf \
+  opt:jack-audio-connection-kit-libs:%{_mandir}/man5/pipewire-jack.conf.* \
+  opt:plugin-jack:%{_libdir}/pipewire-%{apiversion}/libpipewire-module-jack*.so \
+  opt:plugin-jack:%{_libdir}/spa-%{spaversion}/jack \
+  opt:plugin-libcamera:%{_libdir}/spa-%{spaversion}/libcamera \
+  opt:plugin-vulkan:%{_libdir}/spa-%{spaversion}/vulkan \
+  opt:pulseaudio:%{_bindir}/pipewire-pulse \
+  opt:pulseaudio:%{_userunitdir}/pipewire-pulse.* \
+  opt:pulseaudio:%{_datadir}/pipewire/pipewire-pulse.conf* \
+  opt:pulseaudio:%{_datadir}/glib-2.0/schemas/org.freedesktop.pulseaudio.gschema.xml \
+  opt:pulseaudio:%{_libdir}/pipewire-%{apiversion}/libpipewire-module-protocol-pulse.so \
+  opt:pulseaudio:%{_mandir}/man1/pipewire-pulse.* \
+  opt:pulseaudio:%{_mandir}/man5/pipewire-pulse.conf.* \
+  opt:pulseaudio:%{_mandir}/man7/pipewire-pulse* \
+  opt:v4l2:%{_bindir}/pw-v4l2 \
+  opt:v4l2:%{_libdir}/pipewire-%{apiversion}/v4l2 \
+  opt:v4l2:%{_mandir}/man1/pw-v4l2.* \
+  module-x11:%{_libdir}/pipewire-%{apiversion}/libpipewire-module-x11-bell.so \
+  opt:module-ffado:%{_libdir}/pipewire-%{apiversion}/libpipewire-module-ffado-driver.so \
+  opt:module-roc:%{_libdir}/pipewire-%{apiversion}/libpipewire-module-roc-*.so \
+  opt:module-filter-chain-sofa:%{_libdir}/spa-%{spaversion}/filter-graph/libspa-filter-graph-plugin-sofa.so \
+  opt:module-filter-chain-lv2:%{_libdir}/spa-%{spaversion}/filter-graph/libspa-filter-graph-plugin-lv2.so \
+  opt:module-filter-chain-onnx:%{_libdir}/spa-%{spaversion}/filter-graph/libspa-filter-graph-plugin-onnx.so \
+  utils:%{_bindir}/pw-* \
+  utils:%{_bindir}/spa-* \
+  utils:%{_mandir}/man1/pw-* \
+  utils:%{_mandir}/man1/spa-* \
+  libs:%{_libdir}/libpipewire-*.so.* \
+  libs:%{_libdir}/pipewire-%{apiversion} \
+  libs:%{_libdir}/spa-%{spaversion} \
+  libs:%{_datadir}/alsa-card-profile \
+  libs:%{_datadir}/spa-0.2 \
+  libs:%{_prefix}/lib/udev \
+  libs:%{_datadir}/pipewire/client.conf* \
+  libs:%{_mandir}/man5/pipewire-client.conf.* \
+  libs:%{_mandir}/man7 \
+  libs:%{_datadir}/locale
 
 %check
 %meson_test || TESTS_ERROR=$?
@@ -557,363 +610,93 @@ systemctl --no-reload preset --global pipewire.socket >/dev/null 2>&1 || :
 %systemd_user_post pipewire-pulse.socket
 %endif
 
-%files
+%oreon_files
 %license LICENSE COPYING
 %doc README.md NEWS
-%{_userunitdir}/pipewire.*
-%{_userunitdir}/filter-chain.*
-%{_bindir}/pipewire
-%{_bindir}/pipewire-avb
-%{_bindir}/pipewire-aes67
-%{_bindir}/pipewire-vulkan
-%{_mandir}/man1/pipewire.1*
 %dir %{_datadir}/pipewire/
 %dir %{_datadir}/pipewire/pipewire.conf.d/
-%{_datadir}/pipewire/pipewire.conf
-%{_datadir}/pipewire/pipewire.conf.avail/10-rates.conf
-%{_datadir}/pipewire/pipewire.conf.avail/20-upmix.conf
-%{_datadir}/pipewire/pipewire.conf.avail/50-raop.conf
-%{_datadir}/pipewire/minimal.conf
-%{_datadir}/pipewire/filter-chain.conf
-%{_datadir}/pipewire/filter-chain/*.conf
-%{_datadir}/pipewire/pipewire-avb.conf
-%{_datadir}/pipewire/pipewire-aes67.conf
-%{_datadir}/pipewire/pipewire-vulkan.conf
-%{_mandir}/man5/pipewire.conf.5*
-%{_mandir}/man5/pipewire-filter-chain.conf.5*
-%config(noreplace) %{_sysconfdir}/security/limits.d/*.conf
-%{_sysusersdir}/pipewire.conf
 
-%files libs -f %{name}.lang
+%oreon_files libs
 %license LICENSE COPYING
 %doc README.md
-%{_libdir}/libpipewire-%{apiversion}.so.*
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-access.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-adapter.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-avb.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-client-device.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-client-node.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-combine-stream.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-echo-cancel.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-fallback-sink.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-filter-chain.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-link-factory.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-loopback.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-metadata.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-netjack2-driver.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-netjack2-manager.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-parametric-equalizer.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-pipe-tunnel.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-portal.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-profiler.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-protocol-native.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-protocol-simple.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-pulse-tunnel.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-raop-discover.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-raop-sink.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-rtkit.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-rtp-sap.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-rtp-session.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-rtp-sink.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-rtp-source.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-rt.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-session-manager.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-snapcast-discover.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-spa-device-factory.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-spa-device.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-spa-node-factory.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-spa-node.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-vban-send.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-vban-recv.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-zeroconf-discover.so
 %dir %{_datadir}/alsa-card-profile/
 %dir %{_datadir}/alsa-card-profile/mixer/
-%{_datadir}/alsa-card-profile/mixer/paths/
-%{_datadir}/alsa-card-profile/mixer/profile-sets/
 %dir %{_datadir}/spa-0.2/
-%{_datadir}/spa-0.2/bluez5/bluez-hardware.conf
-%{_prefix}/lib/udev/rules.d/90-pipewire-alsa.rules
 %dir %{_libdir}/spa-%{spaversion}
-%{_libdir}/spa-%{spaversion}/aec/
-%{_libdir}/spa-%{spaversion}/alsa/
-%{_libdir}/spa-%{spaversion}/audioconvert/
-%{_libdir}/spa-%{spaversion}/audiomixer/
-%{_libdir}/spa-%{spaversion}/avb/
-%{_libdir}/spa-%{spaversion}/bluez5/
-%{_libdir}/spa-%{spaversion}/control/
-%{_libdir}/spa-%{spaversion}/filter-graph/libspa-filter-graph.so
-%{_libdir}/spa-%{spaversion}/filter-graph/libspa-filter-graph-plugin-builtin.so
-%{_libdir}/spa-%{spaversion}/filter-graph/libspa-filter-graph-plugin-ebur128.so
-%{_libdir}/spa-%{spaversion}/filter-graph/libspa-filter-graph-plugin-ladspa.so
-%{_libdir}/spa-%{spaversion}/support/
-%{_libdir}/spa-%{spaversion}/v4l2/
-%{_libdir}/spa-%{spaversion}/videoconvert/
-%{_libdir}/spa-%{spaversion}/libspa.so
-%{_datadir}/pipewire/client.conf
 %dir %{_datadir}/pipewire/client.conf.d/
-%{_datadir}/pipewire/client.conf.avail/20-upmix.conf
-%{_mandir}/man5/pipewire-client.conf.5.gz
-%{_mandir}/man7/pipewire-props.7.gz
-%{_mandir}/man7/libpipewire-module-access.7.gz
-%{_mandir}/man7/libpipewire-module-adapter.7.gz
-%{_mandir}/man7/libpipewire-module-avb.7.gz
-%{_mandir}/man7/libpipewire-module-client-device.7.gz
-%{_mandir}/man7/libpipewire-module-client-node.7.gz
-%{_mandir}/man7/libpipewire-module-combine-stream.7.gz
-%{_mandir}/man7/libpipewire-module-echo-cancel.7.gz
-%{_mandir}/man7/libpipewire-module-example-filter.7.gz
-%{_mandir}/man7/libpipewire-module-example-sink.7.gz
-%{_mandir}/man7/libpipewire-module-example-source.7.gz
-%{_mandir}/man7/libpipewire-module-fallback-sink.7.gz
-%{_mandir}/man7/libpipewire-module-ffado-driver.7.gz
-%{_mandir}/man7/libpipewire-module-filter-chain.7.gz
-%{_mandir}/man7/libpipewire-module-jack-tunnel.7.gz
-%{_mandir}/man7/libpipewire-module-jackdbus-detect.7.gz
-%{_mandir}/man7/libpipewire-module-link-factory.7.gz
-%{_mandir}/man7/libpipewire-module-loopback.7.gz
-%{_mandir}/man7/libpipewire-module-metadata.7.gz
-%{_mandir}/man7/libpipewire-module-netjack2-driver.7.gz
-%{_mandir}/man7/libpipewire-module-netjack2-manager.7.gz
-%{_mandir}/man7/libpipewire-module-parametric-equalizer.7.gz
-%{_mandir}/man7/libpipewire-module-pipe-tunnel.7.gz
-%{_mandir}/man7/libpipewire-module-portal.7.gz
-%{_mandir}/man7/libpipewire-module-profiler.7.gz
-%{_mandir}/man7/libpipewire-module-protocol-native.7.gz
-%{_mandir}/man7/libpipewire-module-protocol-pulse.7.gz
-%{_mandir}/man7/libpipewire-module-protocol-simple.7.gz
-%{_mandir}/man7/libpipewire-module-pulse-tunnel.7.gz
-%{_mandir}/man7/libpipewire-module-raop-discover.7.gz
-%{_mandir}/man7/libpipewire-module-raop-sink.7.gz
-%{_mandir}/man7/libpipewire-module-roc-sink.7.gz
-%{_mandir}/man7/libpipewire-module-roc-source.7.gz
-%{_mandir}/man7/libpipewire-module-rt.7.gz
-%{_mandir}/man7/libpipewire-module-rtp-sap.7.gz
-%{_mandir}/man7/libpipewire-module-rtp-session.7.gz
-%{_mandir}/man7/libpipewire-module-rtp-sink.7.gz
-%{_mandir}/man7/libpipewire-module-rtp-source.7.gz
-%{_mandir}/man7/libpipewire-module-spa-device-factory.7.gz
-%{_mandir}/man7/libpipewire-module-spa-device.7.gz
-%{_mandir}/man7/libpipewire-module-spa-node-factory.7.gz
-%{_mandir}/man7/libpipewire-module-spa-node.7.gz
-%{_mandir}/man7/libpipewire-module-session-manager.7.gz
-%{_mandir}/man7/libpipewire-module-snapcast-discover.7.gz
-%{_mandir}/man7/libpipewire-module-vban-recv.7.gz
-%{_mandir}/man7/libpipewire-module-vban-send.7.gz
-%{_mandir}/man7/libpipewire-module-x11-bell.7.gz
-%{_mandir}/man7/libpipewire-module-zeroconf-discover.7.gz
-%{_mandir}/man7/libpipewire-modules.7.gz
 
 %if %{with gstreamer}
-%files gstreamer
-%{_libdir}/gstreamer-1.0/libgstpipewire.*
+%oreon_files gstreamer
 %endif
 
-%files devel
-%{_libdir}/libpipewire-%{apiversion}.so
-%{_includedir}/pipewire-%{apiversion}/
-%{_includedir}/spa-%{spaversion}/
-%{_libdir}/pkgconfig/libpipewire-%{apiversion}.pc
-%{_libdir}/pkgconfig/libspa-%{spaversion}.pc
+%oreon_files devel
 
-%files doc
+%oreon_files doc
 %doc README.md NEWS
-%{_datadir}/doc/pipewire/html
 
-%files utils
-%{_bindir}/pw-cat
-%{_bindir}/pw-cli
-%{_bindir}/pw-config
-%{_bindir}/pw-container
-%{_bindir}/pw-dot
-%{_bindir}/pw-dsdplay
-%{_bindir}/pw-dump
-%{_bindir}/pw-encplay
-%{_bindir}/pw-link
-%{_bindir}/pw-loopback
-%{_bindir}/pw-metadata
-%{_bindir}/pw-mididump
-%{_bindir}/pw-midiplay
-%{_bindir}/pw-midirecord
-%{_bindir}/pw-midi2play
-%{_bindir}/pw-midi2record
-%{_bindir}/pw-mon
-%{_bindir}/pw-play
-%{_bindir}/pw-profiler
-%{_bindir}/pw-record
-%{_bindir}/pw-reserve
-%{_bindir}/pw-sysex
-%{_bindir}/pw-top
-%{_mandir}/man1/pw-cat.1*
-%{_mandir}/man1/pw-cli.1*
-%{_mandir}/man1/pw-config.1*
-%{_mandir}/man1/pw-container.1*
-%{_mandir}/man1/pw-dot.1*
-%{_mandir}/man1/pw-dump.1*
-%{_mandir}/man1/pw-link.1*
-%{_mandir}/man1/pw-loopback.1*
-%{_mandir}/man1/pw-metadata.1*
-%{_mandir}/man1/pw-mididump.1*
-%{_mandir}/man1/pw-mon.1*
-%{_mandir}/man1/pw-profiler.1*
-%{_mandir}/man1/pw-reserve.1*
-%{_mandir}/man1/pw-top.1*
-%{_mandir}/man1/spa-acp-tool.1*
-%{_mandir}/man1/spa-inspect.1*
-%{_mandir}/man1/spa-json-dump.1*
-%{_mandir}/man1/spa-monitor.1*
-%{_mandir}/man1/spa-resample.1*
-
-%{_bindir}/spa-acp-tool
-%{_bindir}/spa-inspect
-%{_bindir}/spa-json-dump
-%{_bindir}/spa-monitor
-%{_bindir}/spa-resample
+%oreon_files utils
 
 %if %{with alsa}
-%files alsa
-%{_libdir}/alsa-lib/libasound_module_pcm_pipewire.so
-%{_libdir}/alsa-lib/libasound_module_ctl_pipewire.so
-%{_datadir}/alsa/alsa.conf.d/50-pipewire.conf
-%{_datadir}/alsa/alsa.conf.d/99-pipewire-default.conf
-%config(noreplace) %{_sysconfdir}/alsa/conf.d/50-pipewire.conf
-%config(noreplace) %{_sysconfdir}/alsa/conf.d/99-pipewire-default.conf
+%oreon_files alsa
 %endif
 
 %if %{with jack}
-%files jack-audio-connection-kit-libs
-%{_bindir}/pw-jack
-%{_mandir}/man1/pw-jack.1*
-%{_libdir}/pipewire-%{apiversion}/jack/libjack.so.*
-%{_libdir}/pipewire-%{apiversion}/jack/libjacknet.so.*
-%{_libdir}/pipewire-%{apiversion}/jack/libjackserver.so.*
-%{_datadir}/pipewire/jack.conf
-%{_mandir}/man5/pipewire-jack.conf.5*
+%oreon_files jack-audio-connection-kit-libs
 
-%files jack-audio-connection-kit
-%{_sysconfdir}/ld.so.conf.d/pipewire-jack-%{_arch}.conf
+%oreon_files jack-audio-connection-kit
 
-%files jack-audio-connection-kit-devel
-%{_includedir}/jack/
-%{_libdir}/pipewire-%{apiversion}/jack/libjack.so
-%{_libdir}/pipewire-%{apiversion}/jack/libjacknet.so
-%{_libdir}/pipewire-%{apiversion}/jack/libjackserver.so
-%{_libdir}/pkgconfig/jack.pc
-%{_libdir}/pkgconfig/jackserver.pc
+%oreon_files jack-audio-connection-kit-devel
 %endif
 
 %if %{with jackserver_plugin}
-%files plugin-jack
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-jack-tunnel.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-jackdbus-detect.so
-%{_libdir}/spa-%{spaversion}/jack/
+%oreon_files plugin-jack
 %endif
 
 %if %{with libcamera_plugin}
-%files plugin-libcamera
-%{_libdir}/spa-%{spaversion}/libcamera/
+%oreon_files plugin-libcamera
 %endif
 
 %if %{with vulkan}
-%files plugin-vulkan
-%{_libdir}/spa-%{spaversion}/vulkan/
+%oreon_files plugin-vulkan
 %endif
 
 %if %{with pulse}
-%files pulseaudio
-%{_bindir}/pipewire-pulse
-%{_userunitdir}/pipewire-pulse.*
-%{_datadir}/pipewire/pipewire-pulse.conf
+%oreon_files pulseaudio
 %dir %{_datadir}/pipewire/pipewire-pulse.conf.d/
-%{_datadir}/pipewire/pipewire-pulse.conf.avail/20-upmix.conf
-%{_datadir}/glib-2.0/schemas/org.freedesktop.pulseaudio.gschema.xml
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-protocol-pulse.so
-%{_mandir}/man1/pipewire-pulse.1*
-%{_mandir}/man5/pipewire-pulse.conf.5.gz
-%{_mandir}/man7/pipewire-pulse-module-alsa-sink.7.gz
-%{_mandir}/man7/pipewire-pulse-module-alsa-source.7.gz
-%{_mandir}/man7/pipewire-pulse-module-always-sink.7.gz
-%{_mandir}/man7/pipewire-pulse-module-combine-sink.7.gz
-%{_mandir}/man7/pipewire-pulse-module-device-manager.7.gz
-%{_mandir}/man7/pipewire-pulse-module-device-restore.7.gz
-%{_mandir}/man7/pipewire-pulse-module-echo-cancel.7.gz
-%{_mandir}/man7/pipewire-pulse-module-gsettings.7.gz
-%{_mandir}/man7/pipewire-pulse-module-jackdbus-detect.7.gz
-%{_mandir}/man7/pipewire-pulse-module-ladspa-sink.7.gz
-%{_mandir}/man7/pipewire-pulse-module-ladspa-source.7.gz
-%{_mandir}/man7/pipewire-pulse-module-loopback.7.gz
-%{_mandir}/man7/pipewire-pulse-module-native-protocol-tcp.7.gz
-%{_mandir}/man7/pipewire-pulse-module-null-sink.7.gz
-%{_mandir}/man7/pipewire-pulse-module-pipe-sink.7.gz
-%{_mandir}/man7/pipewire-pulse-module-pipe-source.7.gz
-%{_mandir}/man7/pipewire-pulse-module-raop-discover.7.gz
-%{_mandir}/man7/pipewire-pulse-module-remap-sink.7.gz
-%{_mandir}/man7/pipewire-pulse-module-remap-source.7.gz
-%{_mandir}/man7/pipewire-pulse-module-roc-sink-input.7.gz
-%{_mandir}/man7/pipewire-pulse-module-roc-sink.7.gz
-%{_mandir}/man7/pipewire-pulse-module-roc-source.7.gz
-%{_mandir}/man7/pipewire-pulse-module-rtp-recv.7.gz
-%{_mandir}/man7/pipewire-pulse-module-rtp-send.7.gz
-%{_mandir}/man7/pipewire-pulse-module-simple-protocol-tcp.7.gz
-%{_mandir}/man7/pipewire-pulse-module-stream-restore.7.gz
-%{_mandir}/man7/pipewire-pulse-module-switch-on-connect.7.gz
-%{_mandir}/man7/pipewire-pulse-module-tunnel-sink.7.gz
-%{_mandir}/man7/pipewire-pulse-module-tunnel-source.7.gz
-%{_mandir}/man7/pipewire-pulse-module-virtual-sink.7.gz
-%{_mandir}/man7/pipewire-pulse-module-virtual-source.7.gz
-%{_mandir}/man7/pipewire-pulse-module-x11-bell.7.gz
-%{_mandir}/man7/pipewire-pulse-module-zeroconf-discover.7.gz
-%{_mandir}/man7/pipewire-pulse-module-zeroconf-publish.7.gz
-%{_mandir}/man7/pipewire-pulse-modules.7.gz
 %endif
 
 %if %{with v4l2}
-%files v4l2
-%{_bindir}/pw-v4l2
-%{_libdir}/pipewire-%{apiversion}/v4l2/libpw-v4l2.so
-%{_mandir}/man1/pw-v4l2.1*
+%oreon_files v4l2
 %endif
 
-%files module-x11
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-x11-bell.so
+%oreon_files module-x11
 
 %if %{with ffado}
-%files module-ffado
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-ffado-driver.so
+%oreon_files module-ffado
 %endif
 
 %if %{with roc}
-%files module-roc
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-roc-sink.so
-%{_libdir}/pipewire-%{apiversion}/libpipewire-module-roc-source.so
+%oreon_files module-roc
 %endif
 
 %if %{with libmysofa}
-%files module-filter-chain-sofa
-%{_libdir}/spa-%{spaversion}/filter-graph/libspa-filter-graph-plugin-sofa.so
+%oreon_files module-filter-chain-sofa
 %endif
 
 %if %{with lv2}
-%files module-filter-chain-lv2
-%{_libdir}/spa-%{spaversion}/filter-graph/libspa-filter-graph-plugin-lv2.so
+%oreon_files module-filter-chain-lv2
 %endif
 
 %if %{with onnx}
-%files module-filter-chain-onnx
-%{_libdir}/spa-%{spaversion}/filter-graph/libspa-filter-graph-plugin-onnx.so
+%oreon_files module-filter-chain-onnx
 %endif
 
-%files config-rates
-%{_datadir}/pipewire/pipewire.conf.d/10-rates.conf
+%oreon_files config-rates
 
-%files config-upmix
-%{_datadir}/pipewire/pipewire.conf.d/20-upmix.conf
-%{_datadir}/pipewire/client.conf.d/20-upmix.conf
-%if %{with pulse}
-%{_datadir}/pipewire/pipewire-pulse.conf.d/20-upmix.conf
-%endif
+%oreon_files config-upmix
 
-%files config-raop
-%{_datadir}/pipewire/pipewire.conf.d/50-raop.conf
+%oreon_files config-raop
+
 
 %changelog
 %autochangelog
