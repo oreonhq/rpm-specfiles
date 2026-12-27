@@ -69,27 +69,17 @@ make check || ( cat */test-suite.log && exit 1 )
 %make_install
 rm -rf %{buildroot}%{_infodir}/dir
 rm -f %{buildroot}%{_libdir}/*.la
+%oreon_autosplit \
+  opt:devel:%{_bindir}/gsl-config \
+  opt:devel:%{_mandir}/man1/gsl-config.1* \
+  opt:devel:%{_mandir}/man3/gsl.3* \
+  opt:devel:%{_infodir}/gsl-ref.info*
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS ChangeLog NEWS README THANKS TODO
-%{_bindir}/gsl-histogram
-%{_bindir}/gsl-randist
-%{_libdir}/libgsl.so.28*
-%{_libdir}/libgslcblas.so.0*
-%{_mandir}/man1/gsl-histogram.1*
-%{_mandir}/man1/gsl-randist.1*
 
-%files devel
-%{_bindir}/gsl-config
-%{_libdir}/libgsl.so
-%{_libdir}/libgslcblas.so
-%{_libdir}/pkgconfig/gsl.pc
-%{_mandir}/man1/gsl-config.1*
-%{_mandir}/man3/gsl.3*
-%{_infodir}/gsl-ref.info*
-%{_datadir}/aclocal/gsl.m4
-%{_includedir}/gsl/
+%oreon_files devel
 
 %changelog
 %autochangelog
