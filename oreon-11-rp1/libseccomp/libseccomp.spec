@@ -81,9 +81,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 The %{name}-python package contains Python bindings for %{name}.
 
-%files python
-%{python3_sitearch}/seccomp-%{version}-py%{python3_version}.egg-info/
-%{python3_sitearch}/seccomp.cpython-%{python3_version_nodots}-%{_cython_cpu}-linux-gnu.so
+%oreon_files python
 %endif
 
 
@@ -114,6 +112,12 @@ rm -f %{buildroot}/%{_libdir}/libseccomp.la
 # %%{buildroot} so we'd have to clean it up or delete it
 rm -f %{buildroot}%{python3_sitearch}/install_files.txt
 %endif
+%oreon_autosplit \
+  opt:python:%{python3_sitearch} \
+  static:%{_libdir}/libseccomp.a \
+  devel:%{_bindir}/scmp_sys_resolver \
+  devel:%{_mandir}/man1 \
+  devel:%{_mandir}/man3
 
 %check
 %if %{with tests}
@@ -121,24 +125,13 @@ rm -f %{buildroot}%{python3_sitearch}/install_files.txt
 %endif
 
 
-%files
+%oreon_files
 %license LICENSE
 %doc CREDITS README.md CHANGELOG CONTRIBUTING.md
-%{_libdir}/libseccomp.so.%{soname_version}
-%{_libdir}/libseccomp.so.%{version}
 
-%files devel
-%{_includedir}/seccomp.h
-%{_includedir}/seccomp-syscalls.h
-%{_libdir}/libseccomp.so
-%{_libdir}/pkgconfig/libseccomp.pc
-%{_bindir}/scmp_sys_resolver
-%{_mandir}/man1/*
-%{_mandir}/man3/*
+%oreon_files devel
 
-%files static
-%{_libdir}/libseccomp.a
-
+%oreon_files static
 
 
 %changelog
