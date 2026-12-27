@@ -58,24 +58,17 @@ make man
 mkdir -p %{buildroot}%{_mandir}/man3
 cp doc/build/man/libcbor.3 %{buildroot}%{_mandir}/man3/
 %endif
+%oreon_autosplit \
+  opt:devel:%{_mandir}/man3
 
 %check
 %ctest
 
-%files
+%oreon_files
 %license LICENSE.md
 %doc README.md
-%{_libdir}/libcbor.so.0.14{,.*}
 
-%files devel
-%{_includedir}/cbor.h
-%{_includedir}/cbor
-%{_libdir}/libcbor.so
-%{_libdir}/pkgconfig/libcbor.pc
-%{_libdir}/cmake/libcbor
-%if %{without bootstrap}
-%{_mandir}/man3/libcbor.3{,.*}
-%endif
+%oreon_files devel
 
 
 %changelog
