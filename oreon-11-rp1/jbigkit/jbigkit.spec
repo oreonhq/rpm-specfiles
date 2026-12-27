@@ -79,31 +79,23 @@ install -p -m0644 libjbig/jbig_ar.h $RPM_BUILD_ROOT%{_includedir}
 install -p -m0755 pbmtools/???to??? $RPM_BUILD_ROOT%{_bindir}
 install -p -m0755 pbmtools/???to???85 $RPM_BUILD_ROOT%{_bindir}
 install -p -m0644 pbmtools/*.1 $RPM_BUILD_ROOT%{_mandir}/man1
+%oreon_autosplit \
+  opt:libs:%{_libdir}/libjbig.so.%{version} \
+  opt:libs:%{_libdir}/libjbig85.so.%{version}
 
 %check
 make test CC="%{__cc}" CFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}"
 
 %ldconfig_scriptlets libs
 
-%files
-%{_bindir}/jbgtopbm
-%{_bindir}/jbgtopbm85
-%{_bindir}/pbmtojbg
-%{_bindir}/pbmtojbg85
-%{_mandir}/man1/jbgtopbm.1.gz
-%{_mandir}/man1/pbmtojbg.1.gz
+%oreon_files
 %license COPYING
 
-%files libs
-%{_libdir}/libjbig.so.%{version}
-%{_libdir}/libjbig85.so.%{version}
+%oreon_files libs
 %doc ANNOUNCE TODO CHANGES
 %license COPYING
 
-%files devel
-%{_libdir}/libjbig.so
-%{_libdir}/libjbig85.so
-%{_includedir}/jbig*.h
+%oreon_files devel
 
 %changelog
 %autochangelog
