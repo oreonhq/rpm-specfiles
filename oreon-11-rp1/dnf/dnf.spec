@@ -240,6 +240,38 @@ rm %{buildroot}%{_unitdir}/%{name}-makecache.timer
 %py3_shebang_fix %{buildroot}%{_bindir}/dnf-automatic
 %endif
 %py3_shebang_fix %{buildroot}%{python3_sitelib}/%{name}/cli/completion_helper.py
+%oreon_autosplit \
+  nodevel \
+  skip:%{confdir}/aliases.d/zypper.conf \
+  skip:%{_localstatedir}/log/*.log \
+  skip:%{_sharedstatedir}/%{name}/groups.json \
+  config:%{confdir}/%{name}.conf \
+  config:%{_sysconfdir}/logrotate.d/%{name} \
+  config:%{confdir}/protected.d/yum.conf \
+  config:%{confdir}/automatic.conf \
+  opt:automatic:%{_bindir}/%{name}-automatic \
+  opt:automatic:%{confdir}/automatic.conf \
+  opt:automatic:%{_mandir}/man8/%{name}-automatic.* \
+  opt:automatic:%{_unitdir}/%{name}-automatic* \
+  opt:automatic:%{python3_sitelib}/%{name}/automatic \
+  opt:%{yum_subpackage_name}:%{_bindir}/yum \
+  opt:%{yum_subpackage_name}:%{_sysconfdir}/yum* \
+  opt:%{yum_subpackage_name}:%{confdir}/protected.d/yum.conf \
+  opt:%{yum_subpackage_name}:%{_mandir}/man?/yum.* \
+  opt:%{yum_subpackage_name}:%{_mandir}/man?/yum-* \
+  data:%{confdir}/%{name}.conf \
+  data:%{_sysconfdir}/logrotate.d/%{name} \
+  data:%{_mandir}/man5/%{name}*.conf.5* \
+  data:%{_tmpfilesdir}/%{name}.conf \
+  python3-%{name}:%{_bindir}/%{name}-3 \
+  python3-%{name}:%{_bindir}/%{name}4 \
+  python3-%{name}:%{_datadir}/bash-completion/completions/%{name}-3 \
+  python3-%{name}:%{_datadir}/bash-completion/completions/%{name}4 \
+  python3-%{name}:%{_mandir}/man8/%{name}4.8* \
+  python3-%{name}:%{_mandir}/man7/dnf4.modularity.7* \
+  python3-%{name}:%{_mandir}/man5/dnf4-transaction-json.5* \
+  python3-%{name}:%{python3_sitelib} \
+  python3-%{name}:%{_var}/cache/%{name}
 
 %check
 %ctest -VV
@@ -271,18 +303,10 @@ fi
 
 
 %if %{without dnf5_obsoletes_dnf}
-%files -f %{name}.lang
-%{_bindir}/%{name}
-%{_datadir}/bash-completion/completions/%{name}
-%{_mandir}/man8/%{name}.8*
-%{_mandir}/man8/yum2dnf.8*
-%{_mandir}/man7/dnf.modularity.7*
-%{_mandir}/man5/dnf-transaction-json.5*
-%{_unitdir}/%{name}-makecache.service
-%{_unitdir}/%{name}-makecache.timer
+%oreon_files
 %endif
 
-%files data
+%oreon_files data
 %license COPYING PACKAGE-LICENSING
 %doc AUTHORS README.rst
 %dir %{confdir}
@@ -295,12 +319,6 @@ fi
 %dir %{confdir}/vars
 %endif
 %dir %{confdir}/aliases.d
-%exclude %{confdir}/aliases.d/zypper.conf
-%if %{without dnf5_obsoletes_dnf}
-# If DNF5 does not obsolete DNF ownership of dnf.conf should be DNF's
-%config(noreplace) %{confdir}/%{name}.conf
-%endif
-%config(noreplace) %{_sysconfdir}/logrotate.d/%{name}
 %ghost %attr(644,-,-) %{_localstatedir}/log/hawkey.log
 %ghost %attr(644,-,-) %{_localstatedir}/log/%{name}.log
 %ghost %attr(644,-,-) %{_localstatedir}/log/%{name}.librepo.log
@@ -310,75 +328,22 @@ fi
 %ghost %attr(644,-,-) %{_sharedstatedir}/%{name}/groups.json
 %ghost %attr(755,-,-) %dir %{_sharedstatedir}/%{name}/yumdb
 %ghost %attr(755,-,-) %dir %{_sharedstatedir}/%{name}/history
-%{_mandir}/man5/%{name}4.conf.5*
-%if %{without dnf5_obsoletes_dnf}
-%{_mandir}/man5/%{name}.conf.5*
-%endif
-%{_tmpfilesdir}/%{name}.conf
 
 %if %{without dnf5_obsoletes_dnf}
-%files -n %{yum_subpackage_name}
-%{_bindir}/yum
-%{_mandir}/man8/yum.8*
-%if "%{yum_compat_level}" == "full"
-%{_sysconfdir}/yum
-%{_sysconfdir}/yum.conf
-%{_mandir}/man5/yum.conf.5.*
-%{_mandir}/man8/yum-shell.8*
-%{_mandir}/man1/yum-aliases.1*
-# If DNF5 does not obsolete DNF, protected.d/yum.conf should be owned by DNF
-%config(noreplace) %{confdir}/protected.d/yum.conf
-%else
-%exclude %{_sysconfdir}/yum.conf
-%exclude %{confdir}/protected.d/yum.conf
-%exclude %{_mandir}/man5/yum.conf.5.*
-%exclude %{_mandir}/man8/yum-shell.8*
-%exclude %{_mandir}/man1/yum-aliases.1*
-%endif
-%else
-# No %%{yum_subpackage_name} package
-%exclude %{confdir}/protected.d/yum.conf
-%exclude %{_mandir}/man5/yum.conf.5.*
-%exclude %{_mandir}/man8/yum.8*
-%exclude %{_mandir}/man8/yum-shell.8*
-%exclude %{_mandir}/man1/yum-aliases.1*
+%oreon_files -n %{yum_subpackage_name}
 %endif
 
-%files -n python3-%{name}
-%{_bindir}/%{name}-3
-%{_bindir}/%{name}4
+%oreon_files -n python3-%{name}
 %dir %{_datadir}/bash-completion
 %dir %{_datadir}/bash-completion/completions
-%{_datadir}/bash-completion/completions/%{name}-3
-%{_datadir}/bash-completion/completions/%{name}4
-%{_mandir}/man8/%{name}4.8*
-%{_mandir}/man7/dnf4.modularity.7*
-%{_mandir}/man5/dnf4-transaction-json.5*
-%exclude %{python3_sitelib}/%{name}/automatic
-%{python3_sitelib}/%{name}-*.dist-info
-%{python3_sitelib}/%{name}/
 %dir %{py3pluginpath}
 %dir %{py3pluginpath}/__pycache__
-%{_var}/cache/%{name}/
 
 %if %{without dnf5_obsoletes_dnf}
-%files automatic
-%{_bindir}/%{name}-automatic
-%config(noreplace) %{confdir}/automatic.conf
-%{_mandir}/man8/%{name}-automatic.8*
-%{_unitdir}/%{name}-automatic.service
-%{_unitdir}/%{name}-automatic.timer
-%{_unitdir}/%{name}-automatic-notifyonly.service
-%{_unitdir}/%{name}-automatic-notifyonly.timer
-%{_unitdir}/%{name}-automatic-download.service
-%{_unitdir}/%{name}-automatic-download.timer
-%{_unitdir}/%{name}-automatic-install.service
-%{_unitdir}/%{name}-automatic-install.timer
-%{python3_sitelib}/%{name}/automatic/
+%oreon_files automatic
 %endif
 
 %files bootc
-# bootc subpackage does not include any files
 
 
 %changelog
