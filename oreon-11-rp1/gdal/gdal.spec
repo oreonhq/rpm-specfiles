@@ -382,7 +382,6 @@ done
 %mingw_debug_install_post
 %endif
 
-%if 0%{run_tests}
 gdal_py_splits=""
 for t in gdal2tiles gdal2xyz gdalattachpct gdal_calc gdalcompare gdal_edit gdal_fillnodata gdal_merge gdalmove gdal_pansharpen gdal_polygonize gdal_proximity gdal_retile gdal_sieve ogr_layer_algebra ogrmerge pct2rgb rgb2pct; do
   gdal_py_splits="$gdal_py_splits opt:python-tools:%{_bindir}/${t} opt:python-tools:%{_bindir}/${t}.py opt:python-tools:%{_datadir}/bash-completion/completions/${t} opt:python-tools:%{_datadir}/bash-completion/completions/${t}.py opt:python-tools:%{_mandir}/man1/${t}.1*"
@@ -406,6 +405,8 @@ done
   libs:%{_libdir}/libgdal.so.* \
   libs:%{_datadir}/%{name} \
   libs:%{_libdir}/gdalplugins
+
+%if 0%{run_tests}
 
 %check
 %ifnarch s390x ppc64le
