@@ -58,22 +58,18 @@ mv third_party/image_io/src/modp_b64/LICENSE third_party/image_io/src/modp_b64/L
 %install
 %cmake_install
 rm %{buildroot}%{_libdir}/libuhdr.a
+%oreon_autosplit opt:devel:%{_bindir}/ultrahdr_app
 
 %check
 %ifnarch s390x
 %ctest
 %endif
 
-%files
+%oreon_files
 %license LICENSE third_party/image_io/src/modp_b64/LICENSE.BSD-3-Clause
 %doc README.md
-%{_libdir}/libuhdr.so.1{,.*}
 
-%files devel
-%{_bindir}/ultrahdr_app
-%{_includedir}/ultrahdr_api.h
-%{_libdir}/libuhdr.so
-%{_libdir}/pkgconfig/libuhdr.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
