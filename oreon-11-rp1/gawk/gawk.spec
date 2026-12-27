@@ -229,14 +229,14 @@ install -m 0644 -p awklib/eg/data/* %{buildroot}%{_docdir}/%{name}/eg/data/
 %oreon_autosplit \
   skip:%{_infodir}/notes.info* \
   opt:doc:%{_docdir}/%{name}/eg \
-  opt:doc:%{_infodir}/gawk_*
+  opt:doc:%{_infodir}/gawk_* \
+  opt:all-langpacks:%{_datadir}/locale
 
 %oreon_files
 %doc NEWS README POSIX.STD README_d/README.multibyte
 %license COPYING LICENSE.GPLv2 LICENSE.LGPLv2 LICENSE.BSD
 
-%files -f %{name}.lang all-langpacks
-# ---------------
+%oreon_files all-langpacks
 
 %oreon_files devel
 
