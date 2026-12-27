@@ -66,18 +66,13 @@ make check
 
 rm -rf %{buildroot}%{_libdir}/*.la
 rm -rf %{buildroot}%{_libdir}/*.a
+%oreon_autosplit
 
-%files
+%oreon_files
 %license COPYING
 %doc AUTHORS ChangeLog README.md
-%{_bindir}/exempi
-%{_libdir}/libexempi.so.8*
-%{_mandir}/man1/exempi.1*
 
-%files devel
-%{_includedir}/exempi-2.0/
-%{_libdir}/libexempi.so
-%{_libdir}/pkgconfig/*.pc
+%oreon_files devel
 
 %changelog
 %autochangelog
