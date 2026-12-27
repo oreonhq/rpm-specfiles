@@ -99,62 +99,50 @@ Requires: %{name}-utils%{?_isa} = %{version}-%{release}
 
 %install
 %meson_install
+%oreon_autosplit \
+  opt:x11:%{_libdir}/libxkbcommon-x11.so.0* \
+  opt:x11-devel:%{_libdir}/libxkbcommon-x11.so \
+  opt:x11-devel:%{_includedir}/xkbcommon/xkbcommon-x11.h \
+  opt:x11-devel:%{_libdir}/pkgconfig/xkbcommon-x11.pc \
+  opt:utils:%{_bindir}/xkbcli \
+  opt:utils:%{_libexecdir}/xkbcommon/xkbcli-compile-compose \
+  opt:utils:%{_libexecdir}/xkbcommon/xkbcli-compile-keymap \
+  opt:utils:%{_libexecdir}/xkbcommon/xkbcli-dump-keymap \
+  opt:utils:%{_libexecdir}/xkbcommon/xkbcli-how-to-type \
+  opt:utils:%{_libexecdir}/xkbcommon/xkbcli-interactive \
+  opt:utils:%{_libexecdir}/xkbcommon/xkbcli-interactive-evdev \
+  opt:utils:%{_libexecdir}/xkbcommon/xkbcli-list \
+  opt:utils:%{_mandir}/man1/xkbcli-compile-compose.1* \
+  opt:utils:%{_mandir}/man1/xkbcli-compile-keymap.1* \
+  opt:utils:%{_mandir}/man1/xkbcli-how-to-type.1* \
+  opt:utils:%{_mandir}/man1/xkbcli-interactive-evdev.1* \
+  opt:utils:%{_mandir}/man1/xkbcli-list.1* \
+  opt:utils:%{_mandir}/man1/xkbcli.1* \
+  opt:utils:%{_datadir}/bash-completion/completions/xkbcli \
+  opt:x11-utils:%{_libexecdir}/xkbcommon/xkbcli-interactive-x11 \
+  opt:x11-utils:%{_libexecdir}/xkbcommon/xkbcli-dump-keymap-x11 \
+  opt:x11-utils:%{_mandir}/man1/xkbcli-interactive-x11.1* \
+  opt:x11-utils:%{_mandir}/man1/xkbcli-dump-keymap-x11.1*
 
 %check
 %meson_test
 
 %ldconfig_scriptlets
 
-%files
+%oreon_files
 %license LICENSE
-%{_libdir}/libxkbcommon.so.0*
-%{_libdir}/libxkbregistry.so.0*
 
-%files devel
-%{_libdir}/libxkbcommon.so
-%{_libdir}/libxkbregistry.so
-%dir %{_includedir}/xkbcommon/
-%{_includedir}/xkbcommon/xkbcommon.h
-%{_includedir}/xkbcommon/xkbcommon-compat.h
-%{_includedir}/xkbcommon/xkbcommon-compose.h
-%{_includedir}/xkbcommon/xkbcommon-keysyms.h
-%{_includedir}/xkbcommon/xkbcommon-names.h
-%{_includedir}/xkbcommon/xkbregistry.h
-%{_libdir}/pkgconfig/xkbcommon.pc
-%{_libdir}/pkgconfig/xkbregistry.pc
+%oreon_files devel
 
 %ldconfig_scriptlets x11
 
-%files x11
-%{_libdir}/libxkbcommon-x11.so.0*
+%oreon_files x11
 
-%files x11-devel
-%{_libdir}/libxkbcommon-x11.so
-%{_includedir}/xkbcommon/xkbcommon-x11.h
-%{_libdir}/pkgconfig/xkbcommon-x11.pc
+%oreon_files x11-devel
 
-%files utils
-%{_bindir}/xkbcli
-%{_libexecdir}/xkbcommon/xkbcli-compile-compose
-%{_libexecdir}/xkbcommon/xkbcli-compile-keymap
-%{_libexecdir}/xkbcommon/xkbcli-dump-keymap
-%{_libexecdir}/xkbcommon/xkbcli-how-to-type
-%{_libexecdir}/xkbcommon/xkbcli-interactive
-%{_libexecdir}/xkbcommon/xkbcli-interactive-evdev
-%{_libexecdir}/xkbcommon/xkbcli-list
-%{_mandir}/man1/xkbcli-compile-compose.1*
-%{_mandir}/man1/xkbcli-compile-keymap.1*
-%{_mandir}/man1/xkbcli-how-to-type.1*
-%{_mandir}/man1/xkbcli-interactive-evdev.1*
-%{_mandir}/man1/xkbcli-list.1*
-%{_mandir}/man1/xkbcli.1*
-%{_datadir}/bash-completion/completions/xkbcli
+%oreon_files utils
 
-%files x11-utils
-%{_libexecdir}/xkbcommon/xkbcli-interactive-x11
-%{_libexecdir}/xkbcommon/xkbcli-dump-keymap-x11
-%{_mandir}/man1/xkbcli-interactive-x11.1*
-%{_mandir}/man1/xkbcli-dump-keymap-x11.1*
+%oreon_files x11-utils
 
 %changelog
 %autochangelog
