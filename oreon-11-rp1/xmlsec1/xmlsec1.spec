@@ -162,64 +162,53 @@ rm -vf %{buildroot}%{_libdir}/*.la
 
 rm -rf __tmp_doc ; mkdir __tmp_doc
 mv %{buildroot}%{_docdir}/xmlsec1/* __tmp_doc
+%oreon_autosplit \
+  opt:openssl:%{_libdir}/libxmlsec1-openssl.so* \
+  opt:openssl-devel:%{_includedir}/xmlsec1/xmlsec/openssl \
+  opt:openssl-devel:%{_libdir}/pkgconfig/xmlsec1-openssl.pc \
+  opt:gcrypt:%{_libdir}/libxmlsec1-gcrypt.so* \
+  opt:gcrypt-devel:%{_includedir}/xmlsec1/xmlsec/gcrypt \
+  opt:gcrypt-devel:%{_libdir}/pkgconfig/xmlsec1-gcrypt.pc \
+  opt:gnutls:%{_libdir}/libxmlsec1-gnutls.so* \
+  opt:gnutls-devel:%{_includedir}/xmlsec1/xmlsec/gnutls \
+  opt:gnutls-devel:%{_libdir}/pkgconfig/xmlsec1-gnutls.pc \
+  opt:nss:%{_libdir}/libxmlsec1-nss.so* \
+  opt:nss-devel:%{_includedir}/xmlsec1/xmlsec/nss \
+  opt:nss-devel:%{_libdir}/pkgconfig/xmlsec1-nss.pc \
+  devel:%{_bindir}/xmlsec1-config \
+  devel:%{_libdir}/xmlsec1Conf.sh \
+  devel:%{_mandir}/man1/xmlsec1-config.*
 
-%files
+%oreon_files
 %doc AUTHORS.md ChangeLog NEWS Copyright
-%{_mandir}/man1/xmlsec1.1*
-%{_libdir}/libxmlsec1.so.*
-%{_bindir}/xmlsec1
 
-%files devel
-%{_bindir}/xmlsec1-config
-%dir %{_includedir}/xmlsec1
-%dir %{_includedir}/xmlsec1/xmlsec
-%{_includedir}/xmlsec1/xmlsec/*.h
-%{_libdir}/libxmlsec1.so
-%{_libdir}/pkgconfig/xmlsec1.pc
-%{_libdir}/xmlsec1Conf.sh
-%{_datadir}/aclocal/xmlsec1.m4
-%{_mandir}/man1/xmlsec1-config.1*
+%oreon_files devel
 %doc HACKING __tmp_doc/*
 
 %if %{with openssl}
-%files openssl
-%{_libdir}/libxmlsec1-openssl.so.*
-%{_libdir}/libxmlsec1-openssl.so
+%oreon_files openssl
 
-%files openssl-devel
-%{_includedir}/xmlsec1/xmlsec/openssl/
-%{_libdir}/pkgconfig/xmlsec1-openssl.pc
+%oreon_files openssl-devel
 %endif
 
 %if %{with gcrypt}
-%files gcrypt
-%{_libdir}/libxmlsec1-gcrypt.so.*
-%{_libdir}/libxmlsec1-gcrypt.so
+%oreon_files gcrypt
 
-%files gcrypt-devel
-%{_includedir}/xmlsec1/xmlsec/gcrypt/
-%{_libdir}/pkgconfig/xmlsec1-gcrypt.pc
+%oreon_files gcrypt-devel
 %endif
 
 %if %{with gnutls}
-%files gnutls
-%{_libdir}/libxmlsec1-gnutls.so.*
-%{_libdir}/libxmlsec1-gnutls.so
+%oreon_files gnutls
 
-%files gnutls-devel
-%{_includedir}/xmlsec1/xmlsec/gnutls/
-%{_libdir}/pkgconfig/xmlsec1-gnutls.pc
+%oreon_files gnutls-devel
 %endif
 
 %if %{with nss}
-%files nss
-%{_libdir}/libxmlsec1-nss.so.*
-%{_libdir}/libxmlsec1-nss.so
+%oreon_files nss
 
-%files nss-devel
-%{_includedir}/xmlsec1/xmlsec/nss/
-%{_libdir}/pkgconfig/xmlsec1-nss.pc
+%oreon_files nss-devel
 %endif
+
 
 %changelog
 %autochangelog
