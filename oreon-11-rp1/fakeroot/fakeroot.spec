@@ -112,13 +112,18 @@ for type in sysv tcp; do
      %{buildroot}%{_libdir}/libfakeroot/libfakeroot-$type.so
   rm -f %{buildroot}%{_libdir}/libfakeroot/libfakeroot.so
   rm -f %{buildroot}%{_libdir}/libfakeroot/libfakeroot.*la
-  %find_lang faked-$type --without-mo --with-man
-  %find_lang fakeroot-$type --without-mo --with-man
 done
 
 rm %{buildroot}%{_mandir}{,/*}/man1/fake{d,root}-sysv.1
 rename -- -tcp '' %{buildroot}%{_mandir}{,/*}/man1/fake{d,root}-tcp.1
 sed -e 's/-tcp//g' fake{d,root}-tcp.lang > fakeroot.lang
+%oreon_autosplit \
+  skip:%{_bindir}/faked \
+  skip:%{_bindir}/fakeroot \
+  skip:%{_libdir}/libfakeroot/libfakeroot-0.so \
+  nodevel \
+  opt:libs:%{_libdir}/libfakeroot/libfakeroot-sysv.so \
+  opt:libs:%{_libdir}/libfakeroot/libfakeroot-tcp.so
 
 %check
 for type in sysv tcp; do
@@ -159,20 +164,12 @@ if [ $1 = 0 ]; then
   alternatives --remove fakeroot "%{_bindir}/fakeroot-sysv" || :
 fi
 
-%files -f %{name}.lang
-%defattr(-,root,root,-)
+%oreon_files
 %doc COPYING AUTHORS BUGS DEBUG doc/README.saving
-%{_bindir}/faked-*
 %ghost %{_bindir}/faked
-%{_bindir}/fakeroot-*
 %ghost %{_bindir}/fakeroot
-%{_mandir}/man1/faked.1*
-%{_mandir}/man1/fakeroot.1*
 
-%files libs
-%dir %{_libdir}/libfakeroot
-%{_libdir}/libfakeroot/libfakeroot-sysv.so
-%{_libdir}/libfakeroot/libfakeroot-tcp.so
+%oreon_files libs
 %ghost %{_libdir}/libfakeroot/libfakeroot-0.so
 
 
