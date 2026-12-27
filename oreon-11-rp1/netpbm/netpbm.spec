@@ -197,6 +197,12 @@ ln -s pamcomp pnmcomp
 echo -e '#!/bin/sh\npamditherbw $@ | pamtopnm\n' > pgmtopbm
 chmod 0755 pgmtopbm
 popd
+%oreon_autosplit \
+  opt:progs:%{_bindir}/* \
+  opt:progs:%{_mandir}/man1/* \
+  opt:progs:%{_mandir}/man5/* \
+  opt:progs:%{_datadir}/netpbm \
+  opt:devel:%{_mandir}/man3/*
 
 %ldconfig_scriptlets
 
@@ -208,22 +214,13 @@ export PBM_BINPREFIX=%{buildroot}%{_bindir}
 ./Execute-Tests && exit 0
 popd
 
-%files
+%oreon_files
 %doc doc/copyright_summary doc/COPYRIGHT.PATENT doc/HISTORY README
 %license doc/GPL_LICENSE.txt
-%{_libdir}/lib*.so.*
 
-%files devel
-%dir %{_includedir}/netpbm
-%{_includedir}/netpbm/*.h
-%{_mandir}/man3/*
-%{_libdir}/lib*.so
+%oreon_files devel
 
-%files progs
-%{_bindir}/*
-%{_mandir}/man1/*
-%{_mandir}/man5/*
-%{_datadir}/netpbm/
+%oreon_files progs
 
 %files doc
 %doc userguide/*
