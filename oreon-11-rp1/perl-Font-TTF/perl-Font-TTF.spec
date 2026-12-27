@@ -69,31 +69,23 @@ make %{?_smp_mflags}
 %install
 make pure_install DESTDIR=%{buildroot}
 %{_fixperms} %{buildroot}/*
+%oreon_autosplit \
+  skip:%{perl_vendorlib}/Font/TTF/Win32.pm \
+  skip:%{_mandir}/man3/Font::TTF::Win32.3pm.* \
+  nodevel \
+  opt:XMLparse:%{perl_vendorlib}/Font/TTF/XMLparse.pm \
+  opt:XMLparse:%{_mandir}/man3/Font::TTF::XMLparse.3pm.*
 
 %check
 make test
 
-%files
+%oreon_files
 %license LICENSE
 %doc README.TXT CONTRIBUTORS Changes TODO
-%dir %{perl_vendorlib}/Font
-%dir %{perl_vendorlib}/Font/TTF
-%{perl_vendorlib}/ttfmod.pl
-%{perl_vendorlib}/Font/TTF.pm
-%{perl_vendorlib}/Font/TTF/*
-%exclude %{perl_vendorlib}/Font/TTF/XMLparse.pm
-%{_mandir}/man3/*.3*
-%exclude %{_mandir}/man3/Font::TTF::XMLparse.3pm.*
-%exclude %{perl_vendorlib}/Font/TTF/Win32.pm
-%exclude %{_mandir}/man3/Font::TTF::Win32.3pm.*
 
-%files XMLparse
+%oreon_files XMLparse
 %license LICENSE
 %doc CONTRIBUTORS Changes
-%dir %{perl_vendorlib}/Font
-%dir %{perl_vendorlib}/Font/TTF
-%{perl_vendorlib}/Font/TTF/XMLparse.pm
-%{_mandir}/man3/Font::TTF::XMLparse.3pm.*
 
 %changelog
 %autochangelog
