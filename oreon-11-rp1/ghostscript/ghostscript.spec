@@ -124,6 +124,14 @@ for font in %{urw_fontdir}/*.t1; do
   name=$(basename "$font")
   ln -sf "%{urw_fontdir}/$name" %{buildroot}%{_datadir}/ghostscript/%{version}/Resource/Font/"$name"
 done
+%oreon_autosplit \
+  nodevel \
+  opt:libgs:%{_libdir}/libgs.so.10* \
+  opt:libgs:%{_datadir}/ghostscript/%{version} \
+  opt:libgs-devel:%{_includedir}/ghostscript \
+  opt:libgs-devel:%{_libdir}/libgs.so \
+  opt:x11:%{_bindir}/gsx \
+  opt:doc:%{_docdir}/ghostscript
 
 %check
 for font in %{buildroot}%{_datadir}/ghostscript/%{version}/Resource/Font/*; do
@@ -155,51 +163,17 @@ grep -q '0123456789' gstest/alphabet.txt
 
 %ldconfig_scriptlets -n libgs
 
-%files
+%oreon_files
 %license LICENSE
-%{_bindir}/gs
-%{_bindir}/dvipdf
-%{_bindir}/eps2eps
-%{_bindir}/gsbj
-%{_bindir}/gsdj
-%{_bindir}/gsdj500
-%{_bindir}/gslj
-%{_bindir}/gslp
-%{_bindir}/gsnd
-%{_bindir}/lprsetup.sh
-%{_bindir}/pdf2dsc
-%{_bindir}/pdf2ps
-%{_bindir}/pf2afm
-%{_bindir}/pfbtopfa
-%{_bindir}/pphs
-%{_bindir}/printafm
-%{_bindir}/ps2ascii
-%{_bindir}/ps2epsi
-%{_bindir}/ps2pdf
-%{_bindir}/ps2pdf12
-%{_bindir}/ps2pdf13
-%{_bindir}/ps2pdf14
-%{_bindir}/ps2pdfwr
-%{_bindir}/ps2ps
-%{_bindir}/ps2ps2
-%{_bindir}/unix-lpr.sh
-%{_mandir}/man1/*.1*
 
-%files -n libgs
+%oreon_files -n libgs
 %license LICENSE
-%{_libdir}/libgs.so.10*
-%dir %{_datadir}/ghostscript
-%{_datadir}/ghostscript/%{version}
 
-%files -n libgs-devel
-%{_includedir}/ghostscript
-%{_libdir}/libgs.so
+%oreon_files -n libgs-devel
 
-%files x11
-%{_bindir}/gsx
+%oreon_files x11
 
-%files doc
-%{_docdir}/ghostscript
+%oreon_files doc
 
 %changelog
 %autochangelog
