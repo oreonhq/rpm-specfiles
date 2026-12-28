@@ -3014,7 +3014,9 @@ oreon_split_args=(
   "opt:%{pkg_name_llvm}-libs:%{_libdir}/LLVMgold.so"
   "opt:%{pkg_name_llvm}-libs:%{_libdir}/bfd-plugins/LLVMgold.so"
   "opt:%{pkg_name_llvm}-libs:%{_sysconfdir}/ld.so.conf.d/%{pkg_name_llvm}-%{_arch}.conf"
+%if %{with bundle_compat_lib}
   "opt:%{pkg_name_llvm}-libs:%{_libdir}/libLLVM.so.%{compat_maj_ver}*"
+%endif
   "opt:devel:%{install_bindir}/llvm-config"
   "opt:devel:%{_mandir}/man1/llvm-config-%{maj_ver}.1*"
   "opt:devel:%{_mandir}/man1/llvm-config.1*"
@@ -3086,8 +3088,10 @@ oreon_split_args=(
   "opt:%{pkg_name_clang}-libs:%{_libdir}/libclang.so.%{maj_ver}*"
   "opt:%{pkg_name_clang}-libs:%{install_libdir}/libclang-cpp.so.%{maj_ver}*"
   "opt:%{pkg_name_clang}-libs:%{_libdir}/libclang-cpp.so.%{maj_ver}*"
+%if %{with bundle_compat_lib}
   "opt:%{pkg_name_clang}-libs:%{_libdir}/libclang.so.%{compat_maj_ver}*"
   "opt:%{pkg_name_clang}-libs:%{_libdir}/libclang-cpp.so.%{compat_maj_ver}*"
+%endif
   "opt:%{pkg_name_clang}-libs:%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-clang.cfg"
   "opt:%{pkg_name_clang}-libs:%{_sysconfdir}/%{pkg_name_clang}/%{_target_platform}-clang++.cfg"
   "opt:%{pkg_name_clang}-libs:%{_sysconfdir}/%{pkg_name_clang}/i386-redhat-linux-gnu-clang.cfg"
@@ -3359,7 +3363,9 @@ oreon_split_args=(
   "opt:%{pkg_name_lldb}:%{_mandir}/man1/lldb-server.1*"
   "opt:%{pkg_name_lldb}:%{_mandir}/man1/lldb-%{maj_ver}.1*"
   "opt:%{pkg_name_lldb}:%{_mandir}/man1/lldb.1*"
+%if %{with bundle_compat_lib}
   "opt:%{pkg_name_lldb}:%{_libdir}/liblldb.so.%{compat_maj_ver}*"
+%endif
   "opt:%{pkg_name_lldb}-devel:%{install_includedir}/lldb"
   "opt:%{pkg_name_lldb}-devel:%{_includedir}/lldb"
   "opt:%{pkg_name_lldb}-devel:%{install_bindir}/lldb-tblgen"
