@@ -19,6 +19,28 @@
 %transfiletriggerin -P 900899 -- /usr/lib/systemd/user/ /etc/systemd/user/
 /usr/lib/systemd/systemd-update-helper user-reload-restart || :
 
+# %filetriggerpostun runs after a package was removed/upgraded/downgraded, which means it might run with
+# older versions of systemd or without systemd installed anymore at all, so we add checks to make sure the
+# systemd-update-helper binary is still installed and is recent enough.
+
+%filetriggerpostun -P 1000100 -- /usr/lib/systemd/system/ /etc/systemd/system/
+if ! [ -x "/usr/lib/systemd/systemd-update-helper" ]; then
+  exit 0
+fi
+{ read -r -d '' -n 3 shebang || :; } </usr/lib/systemd/systemd-update-helper
+if ! [ "$shebang" = "#!/" ]; then
+  /usr/lib/systemd/systemd-update-helper --stdin --system remove-units || :
+fi
+
+%filetriggerpostun -P 1000099 -- /usr/lib/systemd/user/ /etc/systemd/user/
+if ! [ -x "/usr/lib/systemd/systemd-update-helper" ]; then
+  exit 0
+fi
+{ read -r -d '' -n 3 shebang || :; } </usr/lib/systemd/systemd-update-helper
+if ! [ "$shebang" = "#!/" ]; then
+  /usr/lib/systemd/systemd-update-helper --stdin --global remove-units || :
+fi
+
 %transfiletriggerpostun -P 1000100 -- /usr/lib/systemd/system/ /etc/systemd/system/
 # On removal, we need to run daemon-reload after any units have been
 # removed.
