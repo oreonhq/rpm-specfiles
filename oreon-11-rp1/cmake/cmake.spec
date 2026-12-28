@@ -33,7 +33,7 @@
 
 %global major_version 4
 %global minor_version 5
-%global patch_version 0
+%global patch_version 2
 
 # For handling bump release by rpmdev-bumpspec and mass rebuild
 %global baserelease 5
