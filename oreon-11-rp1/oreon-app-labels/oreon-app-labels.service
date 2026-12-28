@@ -1,0 +1,10 @@
+[Unit]
+Description=Distinguish applications installed from different sources
+Before=graphical-session-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/oreon-app-labels
+
+[Install]
+WantedBy=graphical-session.target default.target

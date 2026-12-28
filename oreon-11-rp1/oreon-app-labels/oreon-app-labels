@@ -1,0 +1,671 @@
+#!/usr/bin/python3
+import argparse
+import fcntl
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+from pathlib import Path
+
+ENTRY = re.compile(r"^(\s*)([A-Za-z0-9_-]+)(\[[^\]\r\n]+\])?(\s*=\s*)(.*)$")
+KINDS = ("user", "user-flatpak", "flatpak", "local", "rpm", "snap")
+
+
+def read_text(path):
+    return Path(path).read_bytes().decode("utf-8", errors="surrogateescape")
+
+
+def split_line(line):
+    if line.endswith("\r\n"):
+        return line[:-2], "\r\n"
+    if line.endswith("\n") or line.endswith("\r"):
+        return line[:-1], line[-1:]
+    return line, ""
+
+
+def lines_of(text):
+    return re.findall(r"[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$", text)
+
+
+def parse_desktop(path):
+    text = read_text(path)
+    values = {}
+    section = None
+    for line in lines_of(text):
+        body, _ = split_line(line)
+        stripped = body.lstrip("\ufeff").strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            section = stripped
+            continue
+        if section != "[Desktop Entry]" or stripped.startswith("#"):
+            continue
+        match = ENTRY.match(body.lstrip("\ufeff"))
+        if match:
+            key = match.group(2) + (match.group(3) or "")
+            values[key] = match.group(5).strip()
+    return text, values
+
+
+def truth(value):
+    return str(value or "").strip().lower() in ("true", "1")
+
+
+def visible(values):
+    return (
+        values.get("Type") == "Application"
+        and bool(values.get("Name"))
+        and not truth(values.get("NoDisplay"))
+        and not truth(values.get("Hidden"))
+    )
+
+
+def run(cmd):
+    try:
+        return subprocess.run(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            encoding="utf-8",
+            errors="surrogateescape",
+            timeout=15,
+            check=False,
+            env={**os.environ, "LC_ALL": "C.UTF-8"},
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def friendly(value):
+    return " ".join(part[:1].upper() + part[1:] for part in re.split(r"[-_\s]+", value) if part)
+
+
+def clean_label(value):
+    return re.sub(r"[\r\n\t]+", " ", value).strip()
+
+
+def parse_ini(path):
+    result = {}
+    try:
+        text = read_text(path)
+    except OSError:
+        return result
+    section = None
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith(("#", ";")):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1]
+            result.setdefault(section, {})
+        elif section is not None and "=" in line:
+            key, value = line.split("=", 1)
+            result[section][key.strip()] = value.strip()
+    return result
+
+
+def system_path(root, path):
+    return Path(root) / path.lstrip("/") if root else Path(path)
+
+
+def parse_dir(spec):
+    if "=" in spec:
+        kind, path = spec.split("=", 1)
+        if kind in KINDS:
+            return kind, Path(os.path.abspath(os.path.expanduser(path)))
+    path = Path(os.path.abspath(os.path.expanduser(spec)))
+    s = str(path)
+    home = Path(os.environ.get("HOME", str(Path.home())))
+    data = Path(os.environ.get("XDG_DATA_HOME") or home / ".local/share")
+    if path == data / "flatpak/exports/share/applications":
+        kind = "user-flatpak"
+    elif s.endswith("/exports/share/applications"):
+        kind = "flatpak"
+    elif path == data / "applications":
+        kind = "user"
+    elif "/snapd/" in s:
+        kind = "snap"
+    elif s.endswith("/usr/local/share/applications"):
+        kind = "local"
+    else:
+        kind = "rpm"
+    return kind, path
+
+
+def scan(dirs, overlay):
+    overlay_real = os.path.realpath(overlay)
+    entries = []
+    seen_dirs = set()
+    for priority, (kind, directory) in enumerate(dirs):
+        real = os.path.realpath(directory)
+        if real == overlay_real or real.startswith(overlay_real + os.sep):
+            continue
+        if real in seen_dirs or not directory.is_dir():
+            continue
+        seen_dirs.add(real)
+        found = []
+        for base, subdirs, files in os.walk(directory, followlinks=False):
+            subdirs[:] = sorted(
+                d for d in subdirs
+                if not (os.path.realpath(os.path.join(base, d)) == overlay_real
+                        or os.path.realpath(os.path.join(base, d)).startswith(overlay_real + os.sep))
+            )
+            for filename in sorted(files):
+                if not filename.endswith(".desktop"):
+                    continue
+                path = Path(base) / filename
+                desktop_id = path.relative_to(directory).as_posix().replace("/", "-")
+                try:
+                    text, values = parse_desktop(path)
+                except OSError:
+                    continue
+                found.append({
+                    "kind": kind,
+                    "dir": directory,
+                    "path": path,
+                    "id": desktop_id,
+                    "text": text,
+                    "values": values,
+                    "priority": priority,
+                })
+        found.sort(key=lambda e: e["id"])
+        entries.extend(found)
+    return entries
+
+
+class Sources:
+    def __init__(self, root):
+        self.root = root
+        self.configs = {}
+        self.flatpak_cache = {}
+
+    def resolve(self, entries):
+        rpm_entries = [e for e in entries if e["kind"] == "rpm"]
+        rpm_labels = self.rpm(rpm_entries) if rpm_entries else {}
+        for e in entries:
+            kind = e["kind"]
+            if kind == "rpm":
+                label = rpm_labels.get(str(e["path"]), "System")
+            elif kind in ("flatpak", "user-flatpak"):
+                label = self.flatpak(e)
+            elif kind == "snap":
+                label = "Snap"
+            else:
+                label = "Local"
+            e["label"] = clean_label(label) or "System"
+
+    def flatpak(self, e):
+        directory = e["dir"]
+        root = directory.parent.parent.parent
+        app_id = e["values"].get("X-Flatpak", "")
+        if not app_id:
+            target = os.path.realpath(e["path"])
+            match = re.search(r"/app/([^/]+)/", target)
+            if match:
+                app_id = match.group(1)
+        if not app_id:
+            app_id = e["path"].stem
+        if "/" in app_id or app_id in (".", ".."):
+            return "Flatpak"
+        key = (str(root), app_id)
+        if key in self.flatpak_cache:
+            return self.flatpak_cache[key]
+        if str(root) not in self.configs:
+            self.configs[str(root)] = parse_ini(root / "repo/config")
+        config = self.configs[str(root)]
+        remotes_dir = root / "repo/refs/remotes"
+        matches = []
+        try:
+            for remote in sorted(os.listdir(remotes_dir)):
+                if (remotes_dir / remote / "app" / app_id).exists():
+                    matches.append(remote)
+        except OSError:
+            pass
+
+        origin = None
+        deploy = root / "app" / app_id / "current/active/deploy"
+        try:
+            first = deploy.read_bytes().split(b"\0", 1)[0].decode("utf-8")
+            if first and (first in matches or 'remote "' + first + '"' in config):
+                origin = first
+        except (OSError, UnicodeError):
+            pass
+
+        if origin is None and len(matches) == 1:
+            origin = matches[0]
+        if origin is None:
+            cmd = ["flatpak", "info"]
+            if e["kind"] == "user-flatpak":
+                cmd.append("--user")
+            elif str(root) == str(system_path(self.root, "/var/lib/flatpak")):
+                cmd.append("--system")
+            cmd.extend(["--show-origin", app_id])
+            result = run(cmd)
+            if result and result.returncode == 0 and result.stdout.strip():
+                origin = result.stdout.strip()
+        if origin is None and matches:
+            origin = matches[0]
+
+        if origin:
+            info = config.get('remote "' + origin + '"', {})
+            label = info.get("xa.title") or info.get("title") or friendly(origin)
+        else:
+            label = "Flatpak"
+        self.flatpak_cache[key] = label
+        return label
+
+    def rpm(self, entries):
+        paths = sorted({str(e["path"]) for e in entries})
+        wanted = set(paths)
+        fmt = (
+            "P\t%{NAME}\t%{VENDOR}\t%{NAME}-%{EPOCHNUM}:%{VERSION}-%{RELEASE}.%{ARCH}"
+            "\t%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\t%{RELEASE}\n[F\t%{FILENAMES}\n]"
+        )
+        owners = {}
+        for start in range(0, len(paths), 200):
+            chunk = paths[start:start + 200]
+            result = run(["rpm", "-qf", "--qf", fmt, "--"] + chunk)
+            if result is None:
+                continue
+            current = None
+            for line in result.stdout.splitlines():
+                parts = line.split("\t")
+                if parts[0] == "P" and len(parts) == 6:
+                    current = {
+                        "name": parts[1],
+                        "vendor": "" if parts[2] in ("(none)", "") else parts[2],
+                        "nevra": parts[3],
+                        "nvra": parts[4],
+                        "release": parts[5],
+                    }
+                elif parts[0] == "F" and current is not None:
+                    filename = line[2:]
+                    if filename in wanted and filename not in owners:
+                        owners[filename] = current
+
+        state = {}
+        state_files = [
+            system_path(self.root, "/usr/lib/sysimage/libdnf5/nevras.toml"),
+            system_path(self.root, "/usr/lib/sysimage/libdnf5/packages.toml"),
+            system_path(self.root, "/var/lib/dnf/system-state.toml"),
+        ]
+        loaded = False
+        for path in state_files:
+            try:
+                with open(path, "rb") as f:
+                    data = tomllib.load(f)
+            except (OSError, ValueError):
+                continue
+            for section in ("nevras", "packages"):
+                table = data.get(section, {})
+                if isinstance(table, dict):
+                    for name, info in table.items():
+                        if isinstance(info, dict) and info.get("from_repo"):
+                            state.setdefault(name, str(info["from_repo"]))
+                            loaded = True
+
+        if owners and not loaded and shutil.which("dnf5"):
+            names = sorted({p["name"] for p in owners.values()})
+            result = run(["dnf5", "-C", "-q", "repoquery", "--installed", "--qf", "%{name}\t%{from_repo}\n"] + names)
+            if result and result.returncode == 0:
+                for line in result.stdout.splitlines():
+                    parts = line.split("\t")
+                    if len(parts) == 2 and parts[0] in names:
+                        state.setdefault(parts[0], parts[1].strip())
+
+        repos = {}
+        for pattern in (
+            "/usr/share/dnf5/repos.d/*.repo",
+            "/usr/share/dnf/repos.d/*.repo",
+            "/etc/dnf/repos.d/*.repo",
+            "/etc/yum.repos.d/*.repo",
+            "/etc/dnf/repos.override.d/*.repo",
+        ):
+            for filename in sorted(glob.glob(str(system_path(self.root, pattern)))):
+                for repo, info in parse_ini(filename).items():
+                    if info.get("name"):
+                        repos[repo] = info["name"]
+
+        labels = {}
+        for path, pkg in owners.items():
+            repo = state.get(pkg["nevra"]) or state.get(pkg["nvra"]) or state.get(pkg["name"]) or ""
+            labels[path] = self.rpm_label(repo, pkg, repos)
+        return labels
+
+    def rpm_label(self, repo, pkg, repos):
+        low = repo.lower()
+        vendor = pkg["vendor"]
+        if low.startswith("oreon"):
+            return "Oreon"
+        if low.startswith("rpmfusion") or low.startswith("rpm-fusion"):
+            return "RPM Fusion"
+        if low.startswith("copr:") or low == "copr":
+            parts = repo.split(":")
+            if len(parts) >= 3 and parts[-1]:
+                return "COPR " + parts[-1]
+            return "COPR"
+        if low.startswith("mozilla"):
+            return "Mozilla"
+        if vendor.lower().startswith("oreon"):
+            return "Oreon"
+        if repo and repo not in ("anaconda", "@System", "@system", "@commandline", "<unknown>"):
+            name = repos.get(repo, "")
+            if name:
+                name = re.sub(r"\$\{?[A-Za-z_][A-Za-z0-9_]*\}?", "", name)
+                name = re.sub(r"\(\s*\)", "", name)
+                name = re.sub(r"\s+-\s+(?=-|$)", "", name)
+                name = re.sub(r"(?:\s*-\s*)+$", "", name)
+                name = re.sub(r"^(?:\s*-\s*)+", "", name)
+                name = re.sub(r"\s+", " ", name).strip(" -,:")
+                name = re.sub(r"\s+(?:Repository|Repo|Packages)$", "", name, flags=re.I)
+                if name:
+                    return name
+            return friendly(repo.lstrip("@"))
+        if vendor:
+            return vendor
+        if re.search(r"(?:^|\.)or\d+(?:\.|$)", pkg["release"]):
+            return "Oreon"
+        return "System"
+
+
+def normalized(name):
+    return " ".join(name.split()).casefold()
+
+
+def slug(value):
+    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-") or "source"
+
+
+def render(e, unshadowed=False):
+    output = []
+    section = None
+    inserted = False
+    needs_wm = unshadowed and not e["values"].get("StartupWMClass")
+    wm = e["id"][:-len(".desktop")]
+
+    def insert_wm():
+        nonlocal inserted
+        if needs_wm and not inserted:
+            if output and not output[-1].endswith(("\n", "\r")):
+                output[-1] += "\n"
+            newline = "\r\n" if output and output[-1].endswith("\r\n") else "\n"
+            output.append("StartupWMClass=" + wm + newline)
+            inserted = True
+
+    for line in lines_of(e["text"]):
+        body, ending = split_line(line)
+        stripped = body.lstrip("\ufeff").strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            if section == "[Desktop Entry]":
+                insert_wm()
+            section = stripped
+        elif section == "[Desktop Entry]" and not stripped.startswith("#"):
+            match = ENTRY.match(body)
+            if match and match.group(2) == "Name":
+                value = match.group(5)
+                trailing = value[len(value.rstrip()):]
+                value = value.rstrip()
+                if value:
+                    line = (
+                        match.group(1) + match.group(2) + (match.group(3) or "")
+                        + match.group(4) + value + " (" + e["label"] + ")"
+                        + trailing + ending
+                    )
+        output.append(line)
+    if section == "[Desktop Entry]":
+        insert_wm()
+    return "".join(output).encode("utf-8", errors="surrogateescape")
+
+
+def generate(entries, root):
+    by_id = {}
+    for e in entries:
+        by_id.setdefault(e["id"], []).append(e)
+
+    active = []
+    for desktop_id, group in by_id.items():
+        user_hidden = any(
+            e["kind"] == "user"
+            and (truth(e["values"].get("Hidden")) or truth(e["values"].get("NoDisplay")))
+            for e in group
+        )
+        if user_hidden or not visible(group[0]["values"]):
+            continue
+        active.extend(e for e in group if visible(e["values"]))
+
+    parent = list(range(len(active)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(a, b):
+        a, b = find(a), find(b)
+        if a != b:
+            parent[b] = a
+
+    ids = {}
+    names = {}
+    for i, e in enumerate(active):
+        name = normalized(e["values"]["Name"])
+        if e["id"] in ids:
+            union(i, ids[e["id"]])
+        else:
+            ids[e["id"]] = i
+        if name in names:
+            union(i, names[name])
+        else:
+            names[name] = i
+
+    groups = {}
+    for i, e in enumerate(active):
+        groups.setdefault(find(i), []).append(e)
+
+    candidates = [g for g in groups.values() if len(g) > 1]
+    Sources(root).resolve([e for g in candidates for e in g])
+
+    selected = []
+    for group in candidates:
+        if len({e["label"] for e in group}) < 2:
+            continue
+        seen = set()
+        for e in group:
+            key = (e["id"], e["label"])
+            if key not in seen:
+                seen.add(key)
+                selected.append(e)
+
+    selected.sort(key=lambda e: (e["priority"], e["id"]))
+    reserved = set(by_id)
+    output = {}
+    used_ids = set()
+    shadowed = []
+    for e in selected:
+        if e["id"] not in used_ids:
+            used_ids.add(e["id"])
+            output[e["id"]] = render(e)
+        else:
+            shadowed.append(e)
+
+    for e in shadowed:
+        base = "oreon-app-labels-" + slug(e["label"]) + "-"
+        filename = base + e["id"]
+        counter = 2
+        while filename in reserved or filename in output:
+            filename = base + str(counter) + "-" + e["id"]
+            counter += 1
+        output[filename] = render(e, unshadowed=True)
+    return output
+
+
+def atomic_write(path, data):
+    fd, temp = tempfile.mkstemp(prefix=".oreon-app-labels-", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fchmod(f.fileno(), 0o644)
+        os.replace(temp, path)
+    except BaseException:
+        try:
+            os.unlink(temp)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+def safe_name(name):
+    return (
+        isinstance(name, str)
+        and name.endswith(".desktop")
+        and name not in (".desktop", "..desktop")
+        and os.path.basename(name) == name
+        and name not in (".", "..")
+    )
+
+
+def sync(overlay, output):
+    apps = overlay / "applications"
+    manifest = overlay / ".generated.json"
+    previous = set()
+    if manifest.is_symlink():
+        raise RuntimeError("refusing to use symlink: " + str(manifest))
+    if manifest.exists():
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                previous = {n for n in data if safe_name(n)}
+        except (OSError, ValueError):
+            previous = set()
+
+    pending = sorted(previous | set(output))
+    if set(output) - previous:
+        atomic_write(manifest, (json.dumps(pending, ensure_ascii=True, indent=2) + "\n").encode())
+        previous = set(pending)
+
+    changed = False
+    managed = set(previous)
+
+    for name in sorted(output):
+        if not safe_name(name):
+            raise RuntimeError("invalid desktop filename: " + str(name))
+        path = apps / name
+        if path.is_dir() and not path.is_symlink():
+            raise RuntimeError("refusing to replace directory: " + str(path))
+        if path.is_symlink() or not path.exists():
+            atomic_write(path, output[name])
+            changed = True
+        elif path.read_bytes() != output[name]:
+            atomic_write(path, output[name])
+            changed = True
+        managed.add(name)
+
+    for name in sorted(previous - set(output)):
+        path = apps / name
+        if path.is_symlink() or path.is_file():
+            path.unlink()
+            changed = True
+        managed.discard(name)
+
+    final = sorted(output)
+    if set(final) != previous or (final and not manifest.exists()):
+        if final:
+            atomic_write(manifest, (json.dumps(final, ensure_ascii=True, indent=2) + "\n").encode())
+        elif manifest.exists():
+            manifest.unlink()
+    return changed
+
+
+def refresh(overlay):
+    command = shutil.which("kbuildsycoca6")
+    if not command:
+        return
+    env = dict(os.environ)
+    dirs = [d for d in (env.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":") if d]
+    if str(overlay) not in dirs:
+        dirs.insert(0, str(overlay))
+    else:
+        dirs = [str(overlay)] + [d for d in dirs if d != str(overlay)]
+    env["XDG_DATA_DIRS"] = ":".join(dirs)
+    try:
+        subprocess.run(command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=False)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Distinguish applications installed from different sources.")
+    parser.add_argument("--overlay", default=os.environ.get("OREON_APP_LABELS_OVERLAY"))
+    parser.add_argument("--dir", action="append", dest="dirs", metavar="KIND=PATH")
+    parser.add_argument("--root", default=os.environ.get("OREON_APP_LABELS_ROOT", ""))
+    args = parser.parse_args()
+
+    home = Path(os.environ.get("HOME") or Path.home())
+    data = Path(os.environ.get("XDG_DATA_HOME") or home / ".local/share")
+    cache = Path(os.environ.get("XDG_CACHE_HOME") or home / ".cache")
+    overlay = Path(os.path.abspath(os.path.expanduser(args.overlay))) if args.overlay else Path(os.path.abspath(cache / "oreon-app-labels"))
+    root = os.path.abspath(args.root) if args.root else ""
+
+    if args.dirs is not None:
+        dirs = [parse_dir(d) for d in args.dirs]
+    elif "OREON_APP_LABELS_DIRS" in os.environ:
+        dirs = [parse_dir(d) for d in os.environ["OREON_APP_LABELS_DIRS"].split(os.pathsep) if d]
+    else:
+        dirs = [
+            ("user", data / "applications"),
+            ("user-flatpak", data / "flatpak/exports/share/applications"),
+            ("flatpak", system_path(root, "/var/lib/flatpak/exports/share/applications")),
+            ("local", system_path(root, "/usr/local/share/applications")),
+            ("rpm", system_path(root, "/usr/share/applications")),
+            ("snap", system_path(root, "/var/lib/snapd/desktop/applications")),
+        ]
+        known = {os.path.realpath(p) for _, p in dirs}
+        if not root:
+            extra = []
+            for item in os.environ.get("XDG_DATA_DIRS", "").split(os.pathsep):
+                if not item or not os.path.isabs(item):
+                    continue
+                share = Path(item)
+                if share.name == "share" and share.parent.name == "exports":
+                    installation = share.parent.parent
+                    candidate = share / "applications"
+                    if (installation / "repo").is_dir() and os.path.realpath(candidate) not in known:
+                        extra.append(("flatpak", candidate))
+                        known.add(os.path.realpath(candidate))
+            dirs[3:3] = extra
+
+    if overlay.is_symlink() or (overlay / "applications").is_symlink():
+        parser.error("overlay directory must not be a symbolic link")
+    overlay_real = os.path.realpath(overlay)
+    for _, directory in dirs:
+        directory_real = os.path.realpath(directory)
+        if directory_real == overlay_real + os.sep + "applications":
+            continue
+        if directory_real == overlay_real or directory_real.startswith(overlay_real + os.sep):
+            parser.error("overlay directory contains an application directory")
+        if overlay_real == directory_real or overlay_real.startswith(directory_real + os.sep):
+            parser.error("overlay directory is inside an application directory")
+
+    overlay.mkdir(parents=True, exist_ok=True)
+    (overlay / "applications").mkdir(exist_ok=True)
+    fd = os.open(overlay, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        entries = scan(dirs, overlay)
+        output = generate(entries, root)
+        if sync(overlay, output):
+            refresh(overlay)
+    finally:
+        os.close(fd)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
