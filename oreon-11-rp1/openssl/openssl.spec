@@ -54,7 +54,6 @@ Patch0006:        0006-RH-Add-FIPS_mode-compatibility-macro.patch
 Patch0007:        0007-RH-Add-Kernel-FIPS-mode-flag-support-FIXSTYLE.patch
 Patch0008:        0008-RH-Allow-disabling-of-SHA1-signatures.patch
 Patch0009:        0009-FIPS-Force-fips-provider-on.patch
-Patch0010:        0010-FIPS-RAND-FIPS-140-3-DRBG-NEEDS-REVIEW.patch
 Patch0011:        0011-FIPS-TLS-Enforce-EMS-in-TLS-1.2-NOTE.patch
 Patch0012:        0012-FIPS-CMS-Set-default-padding-to-OAEP.patch
 Patch0013:        0013-FIPS-PKCS12-PBMAC1-defaults.patch
