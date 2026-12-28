@@ -1,7 +1,7 @@
-From 7d7965620490b28ccfb9cf45a91b8596be811c90 Mon Sep 17 00:00:00 2001
+From 30b518315e45cddd39682324d679cebc4623b9c3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>
 Date: Sat, 30 Aug 2025 13:55:56 +0200
-Subject: [PATCH 1/2] core: create userdb root directory with correct label
+Subject: [PATCH] core: create userdb root directory with correct label
 
 Set up the /run/systemd/userdb directory with the default SELinux context
 on creation.
@@ -16,7 +16,7 @@ longer is. Regression introduced in 736349958efe34089131ca88950e2e5bb391d36a.
  1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/src/core/varlink.c b/src/core/varlink.c
-index 79a198f14d..f32071a161 100644
+index a7f36c03db..c0161a4411 100644
 --- a/src/core/varlink.c
 +++ b/src/core/varlink.c
 @@ -9,6 +9,7 @@
@@ -26,8 +26,8 @@ index 79a198f14d..f32071a161 100644
 +#include "mkdir.h"
  #include "path-util.h"
  #include "pidref.h"
- #include "stdio-util.h"
-@@ -523,7 +524,11 @@ static int varlink_server_listen_many_idempotent_sentinel(
+ #include "socket-label.h"
+@@ -537,7 +538,11 @@ static int varlink_server_listen_many_idempotent_sentinel(
                  if (!known_fresh && varlink_server_contains_socket(s, address))
                          continue;
  
