@@ -84,7 +84,6 @@ Static variant of the Zstd library.
 
 %setup -q
 find -name .gitignore -delete
-%patch 1 -p1
 
 %build
 %if !%{with asm}
