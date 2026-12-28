@@ -143,7 +143,6 @@ rm -rf %{buildroot}%{_mandir}/{fr,de,pt_BR,ro,sv,uk}/man1/kill.1
 ln -s %{_bindir}/pidof %{buildroot}%{_sbindir}/pidof
 %endif
 %oreon_autosplit \
-  skip:%{_pkgdocdir}/libproc.supp \
   devel:%{_mandir}/man3 \
   i18n:%{_datadir}/locale \
   opt:i18n:%{_mandir}/*/man*
