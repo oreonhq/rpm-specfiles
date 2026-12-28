@@ -20,6 +20,8 @@ BuildRequires:  golang
 BuildRequires:  gcc
 BuildRequires:  make
 
+Requires:       docker-engine
+Requires:       containerd
 Provides:       docker = %{version}-%{release}
 Recommends:     docker-buildx
 Recommends:     docker-compose
