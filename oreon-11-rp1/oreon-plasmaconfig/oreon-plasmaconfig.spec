@@ -8,7 +8,7 @@
 
 Name:           oreon-plasmaconfig
 Version:        11
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Oreon Plasma look-and-feel package
 
 License:        GPL-2.0-or-later
@@ -25,6 +25,7 @@ Requires:       plasma-workspace
 Requires:       oreon-backgrounds
 Requires:       ocean-sound-theme
 Requires:       breeze-gtk
+Requires:       oreon-app-labels
 
 %description
 Oreon look-and-feel package for KDE Plasma.
