@@ -26,6 +26,7 @@ BuildRequires:  m4
 BuildRequires:  tcl-devel >= %(echo %{version} | cut -d. -f1-3)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xft)
+BuildRequires:  pkgconfig(harfbuzz) >= 2.8.2
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(xscrnsaver)
 BuildRequires:  chrpath
