@@ -842,7 +842,7 @@ CONFIGURE_OPTS=(
 %endif
         -Drepart=enabled
         -Dpwquality=enabled
-        -Dqrencode=%[0?"disabled":"enabled"]
+        -Dqrencode=enabled
         -Dgnutls=%[%{with gnutls}?"enabled":"disabled"]
         -Dmicrohttpd=enabled
         -Dvmspawn=enabled
@@ -851,6 +851,7 @@ CONFIGURE_OPTS=(
         -Dlibfido2=enabled
         -Dxenctrl=%[0%{?have_xen}?"enabled":"disabled"]
         -Defi=true
+        -Defi-secondary-arch=disabled
         -Dsysupdate=enabled
         -Dsysupdated=enabled
         -Dtpm=true
