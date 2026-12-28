@@ -1,14 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 774820b5289b1ab48f5720470ab177933dd352a5cf338ecc4dec1f328475573f
+%global source0_hash 3a8729399151f07d7d746b9b3189e9e2b21c9dcde42ae096876e8db9669f9659
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name:           oreon-wallpapers
 Version:        11
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Extra Oreon wallpapers for KDE Plasma
 
 License:        LicenseRef-Oreon
