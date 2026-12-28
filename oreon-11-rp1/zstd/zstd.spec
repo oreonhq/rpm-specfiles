@@ -91,10 +91,10 @@ export CPPFLAGS=-DZSTD_DISABLE_ASM
 %endif
 %global _vpath_srcdir build/cmake
 %global _vpath_builddir build/shared
-%cmake %{?with_pzstd:-DZSTD_BUILD_CONTRIB=ON} -DZSTD_BUILD_STATIC=NO -DZSTD_PROGRAMS_LINK_SHARED=YES
+%cmake %{?with_pzstd:-DZSTD_BUILD_CONTRIB=ON} -DZSTD_BUILD_STATIC=NO -DZSTD_PROGRAMS_LINK_SHARED=YES %{?with_zlib:-DZSTD_ZLIB_SUPPORT=ON} %{?with_lzma:-DZSTD_LZMA_SUPPORT=ON} %{?with_lz4:-DZSTD_LZ4_SUPPORT=ON}
 %cmake_build
 %global _vpath_builddir build/static
-%cmake %{?with_pzstd:-DZSTD_BUILD_CONTRIB=ON} -DZSTD_BUILD_SHARED=NO -DBUILD_TESTING=YES
+%cmake %{?with_pzstd:-DZSTD_BUILD_CONTRIB=ON} -DZSTD_BUILD_SHARED=NO -DBUILD_TESTING=YES %{?with_zlib:-DZSTD_ZLIB_SUPPORT=ON} %{?with_lzma:-DZSTD_LZMA_SUPPORT=ON} %{?with_lz4:-DZSTD_LZ4_SUPPORT=ON}
 %cmake_build
 
 %install
