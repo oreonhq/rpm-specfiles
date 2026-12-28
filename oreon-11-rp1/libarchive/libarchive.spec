@@ -152,16 +152,12 @@ do
     replace "$installed_manpage"
 done
 %oreon_autosplit \
-  "opt:bsdtar:%{!?_licensedir:%global license %%doc}" \
   opt:bsdtar:%{_bindir}/bsdtar \
   opt:bsdtar:%{_mandir}/*/bsdtar* \
-  "opt:bsdcpio:%{!?_licensedir:%global license %%doc}" \
   opt:bsdcpio:%{_bindir}/bsdcpio \
   opt:bsdcpio:%{_mandir}/*/bsdcpio* \
-  "opt:bsdcat:%{!?_licensedir:%global license %%doc}" \
   opt:bsdcat:%{_bindir}/bsdcat \
   opt:bsdcat:%{_mandir}/*/bsdcat* \
-  "opt:bsdunzip:%{!?_licensedir:%global license %%doc}" \
   opt:bsdunzip:%{_bindir}/bsdunzip \
   opt:bsdunzip:%{_mandir}/*/bsdunzip* \
   opt:devel:%{_mandir}/*/archive* \
