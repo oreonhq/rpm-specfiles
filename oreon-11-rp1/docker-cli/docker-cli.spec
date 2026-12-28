@@ -9,7 +9,7 @@
 
 Name:           docker-cli
 Version:        29.3.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        The Docker command-line interface
 License:        Apache-2.0
 URL:            https://github.com/docker/cli
@@ -21,7 +21,6 @@ BuildRequires:  gcc
 BuildRequires:  make
 
 Provides:       docker = %{version}-%{release}
-Requires:       docker-engine = %{version}-%{release}
 Recommends:     docker-buildx
 Recommends:     docker-compose
 
