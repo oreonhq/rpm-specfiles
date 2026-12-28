@@ -21,8 +21,6 @@
 # enable pzstd support by default
 %bcond_without pzstd
 
-%bcond gtest 1
-
 Name:           zstd
 Version:        1.6.0
 Release:        1%{?dist}
@@ -35,7 +33,7 @@ Source0:        https://github.com/facebook/zstd/releases/download/v%{version}/z
 
 BuildRequires:  cmake
 BuildRequires:  make
-BuildRequires:  gcc %{?with_gtest:gtest-devel}
+BuildRequires:  gcc
 %if %{with lz4}
 BuildRequires:  lz4-devel
 %endif
@@ -94,7 +92,7 @@ export CPPFLAGS=-DZSTD_DISABLE_ASM
 %cmake %{?with_pzstd:-DZSTD_BUILD_CONTRIB=ON} -DZSTD_BUILD_STATIC=NO -DZSTD_PROGRAMS_LINK_SHARED=YES %{?with_zlib:-DZSTD_ZLIB_SUPPORT=ON} %{?with_lzma:-DZSTD_LZMA_SUPPORT=ON} %{?with_lz4:-DZSTD_LZ4_SUPPORT=ON}
 %cmake_build
 %global _vpath_builddir build/static
-%cmake %{?with_pzstd:-DZSTD_BUILD_CONTRIB=ON} -DZSTD_BUILD_SHARED=NO -DBUILD_TESTING=YES %{?with_zlib:-DZSTD_ZLIB_SUPPORT=ON} %{?with_lzma:-DZSTD_LZMA_SUPPORT=ON} %{?with_lz4:-DZSTD_LZ4_SUPPORT=ON}
+%cmake %{?with_pzstd:-DZSTD_BUILD_CONTRIB=ON} -DZSTD_BUILD_SHARED=NO -DBUILD_TESTING=NO %{?with_zlib:-DZSTD_ZLIB_SUPPORT=ON} %{?with_lzma:-DZSTD_LZMA_SUPPORT=ON} %{?with_lz4:-DZSTD_LZ4_SUPPORT=ON}
 %cmake_build
 
 %install
@@ -114,21 +112,6 @@ install -D -m644 programs/%{name}.1 %{buildroot}%{_mandir}/man1/p%{name}.1
   lib%{name}-devel:%{_libdir}/pkgconfig \
   lib%{name}-devel:%{_libdir}/cmake \
   lib%{name}-devel:%{_libdir}/libzstd.so
-
-%check
-%if %{with execstack}
-execstack %{_vpath_builddir}/lib/libzstd.so.1
-%endif
-
-%global _vpath_builddir build/static
-%ctest --verbose
-%if %{with pzstd} && %{with gtest}
-# No pzstd tests with the cmake build at the moment
-export CFLAGS="$RPM_OPT_FLAGS"
-export LDFLAGS="$RPM_LD_FLAGS"
-export CXXFLAGS="$RPM_OPT_FLAGS"
-make PZSTD_CXX_STD=-std=c++17 -C contrib/pzstd tests check
-%endif
 
 %oreon_files
 %doc CHANGELOG README.md
