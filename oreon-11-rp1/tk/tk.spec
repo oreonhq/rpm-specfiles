@@ -16,6 +16,7 @@ License:        TCL
 URL:            https://www.tcl-lang.org/
 Source0:        https://downloads.sourceforge.net/tcl/%{name}%{version}-src.tar.gz
 Source1:        icons.tcl
+Patch0:         tk-9.1.0-soname.patch
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  automake
