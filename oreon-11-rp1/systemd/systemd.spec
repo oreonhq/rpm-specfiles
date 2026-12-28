@@ -835,6 +835,11 @@ CONFIGURE_OPTS=(
         -Dimportd=enabled
         -Dlibcryptsetup=%[%{with bootstrap}?"disabled":"enabled"]
         -Dlibcryptsetup-plugins=%[%{with bootstrap}?"disabled":"enabled"]
+%if %{with bootstrap}
+        -Dhomed=disabled
+        -Dintegritysetup=disabled
+        -Dveritysetup=disabled
+%endif
         -Drepart=enabled
         -Dpwquality=enabled
         -Dqrencode=%[0?"disabled":"enabled"]
