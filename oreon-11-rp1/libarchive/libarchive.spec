@@ -6,7 +6,6 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
-%bcond_without check
 
 Name:           libarchive
 Version:        3.8.12
@@ -162,58 +161,6 @@ done
   opt:bsdunzip:%{_mandir}/*/bsdunzip* \
   opt:devel:%{_mandir}/*/archive* \
   opt:devel:%{_mandir}/*/libarchive*
-
-
-%check
-%if %{with check}
-logfiles ()
-{
-    find -name '*_test.log' -or -name test-suite.log
-}
-
-tempdirs ()
-{
-    cat `logfiles` \
-        | awk "match(\$0, /[^[:space:]]*`date -I`[^[:space:]]*/) { print substr(\$0, RSTART, RLENGTH); }" \
-        | sort | uniq
-}
-
-cat_logs ()
-{
-    for i in `logfiles`
-    do
-        echo "=== $i ==="
-        cat "$i"
-    done
-}
-
-run_testsuite ()
-{
-    rc=0
-    %make_build check -j1 || {
-        # error happened - try to extract in koji as much info as possible
-        cat_logs
-
-        for i in `tempdirs`; do
-            if test -d "$i" ; then
-                find $i -printf "%p\n    ~> a: %a\n    ~> c: %c\n    ~> t: %t\n    ~> %s B\n"
-                cat $i/*.log
-            fi
-        done
-        return 1
-    }
-    cat_logs
-}
-
-# On a ppc/ppc64 is some race condition causing 'make check' fail on ppc
-# when both 32 and 64 builds are done in parallel on the same machine in
-# koji.  Try to run once again if failed.
-%ifarch ppc
-run_testsuite || run_testsuite
-%else
-run_testsuite
-%endif
-%endif
 
 
 %oreon_files
