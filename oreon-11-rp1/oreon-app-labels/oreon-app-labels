@@ -2,6 +2,7 @@
 import argparse
 import fcntl
 import glob
+import hashlib
 import json
 import os
 import re
@@ -417,12 +418,18 @@ def render(e, unshadowed=False):
                         + trailing + ending
                     )
         output.append(line)
+        if stripped == "[Desktop Entry]":
+            if not line.endswith(("\n", "\r")):
+                output[-1] += "\n"
+            newline = "\r\n" if line.endswith("\r\n") else "\n"
+            output.append("X-Oreon-App-Labels=true" + newline)
+            output.append("X-Oreon-App-Labels-Source=" + e["label"] + newline)
     if section == "[Desktop Entry]":
         insert_wm()
     return "".join(output).encode("utf-8", errors="surrogateescape")
 
 
-def generate(entries, root):
+def generate(entries, root, apps=None, owned=None):
     by_id = {}
     for e in entries:
         by_id.setdefault(e["id"], []).append(e)
@@ -478,19 +485,40 @@ def generate(entries, root):
         seen = set()
         for e in group:
             key = (e["id"], e["label"])
+            top = by_id[e["id"]][0]
+            if e is not top and top["kind"] == "user":
+                if os.path.realpath(e["path"]) == os.path.realpath(top["path"]):
+                    continue
+                if top["values"].get("X-Oreon-App-Labels") == "true" and top["values"].get("X-Oreon-App-Labels-Source") == e["label"]:
+                    continue
             if key not in seen:
                 seen.add(key)
                 selected.append(e)
 
     selected.sort(key=lambda e: (e["priority"], e["id"]))
     reserved = set(by_id)
+    owned = owned or set()
+
+    def blocked(filename):
+        if apps is None or filename in owned:
+            return False
+        path = apps / filename
+        return path.exists() or path.is_symlink()
+
     output = {}
     used_ids = set()
     shadowed = []
     for e in selected:
         if e["id"] not in used_ids:
             used_ids.add(e["id"])
-            output[e["id"]] = render(e)
+            if e["kind"] == "user" and (apps is None or e["path"].parent == apps or e["path"].is_relative_to(apps)):
+                continue
+            if blocked(e["id"]):
+                if e["id"] in by_id and by_id[e["id"]][0]["kind"] == "user":
+                    continue
+                shadowed.append(e)
+            else:
+                output[e["id"]] = render(e)
         else:
             shadowed.append(e)
 
@@ -498,7 +526,7 @@ def generate(entries, root):
         base = "oreon-app-labels-" + slug(e["label"]) + "-"
         filename = base + e["id"]
         counter = 2
-        while filename in reserved or filename in output:
+        while filename in reserved or filename in output or blocked(filename):
             filename = base + str(counter) + "-" + e["id"]
             counter += 1
         output[filename] = render(e, unshadowed=True)
@@ -531,86 +559,209 @@ def safe_name(name):
     )
 
 
-def sync(overlay, output):
-    apps = overlay / "applications"
-    manifest = overlay / ".generated.json"
-    previous = set()
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load_json(path, default):
+    if path.is_symlink():
+        raise RuntimeError("refusing to use symlink: " + str(path))
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+    except (OSError, ValueError):
+        return default
+
+
+def owned_files(apps, manifest):
+    data = load_json(manifest, None)
+    recorded = {}
+    if isinstance(data, dict) and data.get("directory") == str(apps):
+        files = data.get("files", {})
+        if isinstance(files, dict):
+            recorded = {n: h for n, h in files.items() if safe_name(n) and isinstance(h, list)}
+
+    owned = {}
+    if not apps.is_dir():
+        return owned, recorded
+    try:
+        candidates = list(apps.iterdir())
+    except OSError:
+        return owned, recorded
+    for path in candidates:
+        name = path.name
+        if not safe_name(name) or path.is_symlink() or not path.is_file():
+            continue
+        try:
+            content = path.read_bytes()
+            _, values = parse_desktop(path)
+        except OSError:
+            continue
+        if values.get("X-Oreon-App-Labels") != "true":
+            continue
+        checksum = digest(content)
+        if name in recorded:
+            if checksum in recorded[name]:
+                owned[name] = checksum
+        elif data is None:
+            owned[name] = checksum
+    return owned, recorded
+
+
+def save_manifest(manifest, apps, files):
+    data = {"directory": str(apps), "files": {n: files[n] for n in sorted(files)}}
+    content = (json.dumps(data, ensure_ascii=True, indent=2) + "\n").encode()
     if manifest.is_symlink():
         raise RuntimeError("refusing to use symlink: " + str(manifest))
-    if manifest.exists():
+    if manifest.exists() and manifest.read_bytes() == content:
+        return
+    if not files and not manifest.exists():
+        return
+    atomic_write(manifest, content)
+
+
+def create_exclusive(path, data):
+    fd, temp = tempfile.mkstemp(prefix=".oreon-app-labels-", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fchmod(f.fileno(), 0o644)
+        os.link(temp, path)
+    finally:
         try:
-            data = json.loads(manifest.read_text(encoding="utf-8"))
-            if isinstance(data, list):
-                previous = {n for n in data if safe_name(n)}
-        except (OSError, ValueError):
-            previous = set()
+            os.unlink(temp)
+        except FileNotFoundError:
+            pass
 
-    pending = sorted(previous | set(output))
-    if set(output) - previous:
-        atomic_write(manifest, (json.dumps(pending, ensure_ascii=True, indent=2) + "\n").encode())
-        previous = set(pending)
 
-    changed = False
-    managed = set(previous)
+def still_owned(path, checksum):
+    if path.is_symlink() or not path.is_file():
+        return False
+    try:
+        content = path.read_bytes()
+        _, values = parse_desktop(path)
+    except OSError:
+        return False
+    return digest(content) == checksum and values.get("X-Oreon-App-Labels") == "true"
 
-    for name in sorted(output):
+
+def sync(apps, manifest, output, owned, recorded):
+    pending = {}
+    for name in sorted(set(owned) | set(output)):
         if not safe_name(name):
             raise RuntimeError("invalid desktop filename: " + str(name))
-        path = apps / name
-        if path.is_dir() and not path.is_symlink():
-            raise RuntimeError("refusing to replace directory: " + str(path))
-        if path.is_symlink() or not path.exists():
-            atomic_write(path, output[name])
-            changed = True
-        elif path.read_bytes() != output[name]:
-            atomic_write(path, output[name])
-            changed = True
-        managed.add(name)
+        hashes = []
+        if name in owned:
+            hashes.append(owned[name])
+        if name in output:
+            checksum = digest(output[name])
+            if checksum not in hashes:
+                hashes.append(checksum)
+        pending[name] = hashes
 
-    for name in sorted(previous - set(output)):
+    changes = any(
+        name not in owned or owned[name] != digest(content)
+        for name, content in output.items()
+    ) or bool(set(owned) - set(output))
+
+    if changes:
+        apps.mkdir(parents=True, exist_ok=True)
+        save_manifest(manifest, apps, pending)
+
+    changed = False
+    final = {}
+    for name in sorted(output):
         path = apps / name
-        if path.is_symlink() or path.is_file():
+        content = output[name]
+        checksum = digest(content)
+        if name in owned:
+            if not still_owned(path, owned[name]):
+                continue
+            if owned[name] != checksum:
+                atomic_write(path, content)
+                changed = True
+            final[name] = [checksum]
+        else:
+            try:
+                create_exclusive(path, content)
+            except FileExistsError:
+                continue
+            changed = True
+            final[name] = [checksum]
+
+    for name in sorted(set(owned) - set(output)):
+        path = apps / name
+        if still_owned(path, owned[name]):
             path.unlink()
             changed = True
-        managed.discard(name)
 
-    final = sorted(output)
-    if set(final) != previous or (final and not manifest.exists()):
+    if final != recorded or (changes and manifest.exists()):
         if final:
-            atomic_write(manifest, (json.dumps(final, ensure_ascii=True, indent=2) + "\n").encode())
+            save_manifest(manifest, apps, final)
         elif manifest.exists():
             manifest.unlink()
     return changed
 
 
-def refresh(overlay):
+def clean_legacy(state):
+    legacy = state / ".generated.json"
+    apps = state / "applications"
+    if not legacy.exists() and not legacy.is_symlink():
+        if apps.is_dir() and not apps.is_symlink():
+            try:
+                apps.rmdir()
+            except OSError:
+                pass
+        return False
+    data = load_json(legacy, [])
+    changed = False
+    if apps.is_dir() and not apps.is_symlink():
+        if isinstance(data, list):
+            for name in data:
+                if not safe_name(name):
+                    continue
+                path = apps / name
+                if path.is_file() and not path.is_symlink():
+                    path.unlink()
+                    changed = True
+        try:
+            apps.rmdir()
+        except OSError:
+            pass
+    legacy.unlink()
+    return changed
+
+
+def refresh():
     command = shutil.which("kbuildsycoca6")
     if not command:
         return
-    env = dict(os.environ)
-    dirs = [d for d in (env.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":") if d]
-    if str(overlay) not in dirs:
-        dirs.insert(0, str(overlay))
-    else:
-        dirs = [str(overlay)] + [d for d in dirs if d != str(overlay)]
-    env["XDG_DATA_DIRS"] = ":".join(dirs)
     try:
-        subprocess.run(command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=False)
+        subprocess.run(command, env=dict(os.environ), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=False)
     except (OSError, subprocess.SubprocessError):
         pass
 
 
 def main():
     parser = argparse.ArgumentParser(description="Distinguish applications installed from different sources.")
-    parser.add_argument("--overlay", default=os.environ.get("OREON_APP_LABELS_OVERLAY"))
+    parser.add_argument("--overlay", default=os.environ.get("OREON_APP_LABELS_OVERLAY"), help="Data directory whose applications subdirectory receives generated launchers.")
+    parser.add_argument("--state-dir", default=os.environ.get("OREON_APP_LABELS_STATE"))
     parser.add_argument("--dir", action="append", dest="dirs", metavar="KIND=PATH")
     parser.add_argument("--root", default=os.environ.get("OREON_APP_LABELS_ROOT", ""))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true")
+    mode.add_argument("--clean", action="store_true")
     args = parser.parse_args()
 
     home = Path(os.environ.get("HOME") or Path.home())
     data = Path(os.environ.get("XDG_DATA_HOME") or home / ".local/share")
     cache = Path(os.environ.get("XDG_CACHE_HOME") or home / ".cache")
-    overlay = Path(os.path.abspath(os.path.expanduser(args.overlay))) if args.overlay else Path(os.path.abspath(cache / "oreon-app-labels"))
+    destination = Path(os.path.abspath(os.path.expanduser(args.overlay))) if args.overlay else Path(os.path.abspath(data))
+    apps = destination / "applications"
+    state = Path(os.path.abspath(os.path.expanduser(args.state_dir))) if args.state_dir else Path(os.path.abspath(cache / "oreon-app-labels"))
+    manifest = state / "manifest.json"
     root = os.path.abspath(args.root) if args.root else ""
 
     if args.dirs is not None:
@@ -641,27 +792,51 @@ def main():
                         known.add(os.path.realpath(candidate))
             dirs[3:3] = extra
 
-    if overlay.is_symlink() or (overlay / "applications").is_symlink():
-        parser.error("overlay directory must not be a symbolic link")
-    overlay_real = os.path.realpath(overlay)
-    for _, directory in dirs:
-        directory_real = os.path.realpath(directory)
-        if directory_real == overlay_real + os.sep + "applications":
-            continue
-        if directory_real == overlay_real or directory_real.startswith(overlay_real + os.sep):
-            parser.error("overlay directory contains an application directory")
-        if overlay_real == directory_real or overlay_real.startswith(directory_real + os.sep):
-            parser.error("overlay directory is inside an application directory")
+    apps_real = os.path.realpath(apps)
+    for kind, directory in dirs:
+        if kind != "user" and os.path.realpath(directory) == apps_real:
+            parser.error("destination directory matches a system application directory")
+    state_real = os.path.realpath(state)
+    if state.is_symlink():
+        parser.error("state directory must not be a symbolic link")
+    if state_real == apps_real or state_real.startswith(apps_real + os.sep):
+        parser.error("state directory is inside the destination directory")
 
-    overlay.mkdir(parents=True, exist_ok=True)
-    (overlay / "applications").mkdir(exist_ok=True)
-    fd = os.open(overlay, os.O_RDONLY | os.O_DIRECTORY)
+    def execute():
+        owned, recorded = owned_files(apps, manifest)
+        output = {}
+        if not args.clean:
+            entries = scan(dirs, state)
+            filtered = []
+            for e in entries:
+                if os.path.realpath(e["path"].parent) == apps_real and e["path"].name in owned:
+                    continue
+                filtered.append(e)
+            output = generate(filtered, root, apps, set(owned))
+        if args.dry_run:
+            for name in sorted(output):
+                values = {}
+                section = None
+                for line in output[name].decode("utf-8", errors="surrogateescape").splitlines():
+                    if line.startswith("["):
+                        section = line
+                    elif section == "[Desktop Entry]" and line.startswith("Name="):
+                        values["Name"] = line[5:]
+                print(str(apps / name) + "\t" + values.get("Name", ""))
+            return
+        legacy_changed = clean_legacy(state)
+        if sync(apps, manifest, output, owned, recorded) or legacy_changed:
+            refresh()
+
+    if args.dry_run:
+        execute()
+        return 0
+
+    state.mkdir(parents=True, exist_ok=True)
+    fd = os.open(state, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
-        entries = scan(dirs, overlay)
-        output = generate(entries, root)
-        if sync(overlay, output):
-            refresh(overlay)
+        execute()
     finally:
         os.close(fd)
     return 0
