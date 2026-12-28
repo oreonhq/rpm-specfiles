@@ -38,7 +38,7 @@ GOFLAGS="-mod=vendor" %make_build
 %make_install PREFIX=%{_prefix}
 install -D -p -m 0644 containerd.service %{buildroot}%{_unitdir}/containerd.service
 sed -i 's|/usr/local/bin/containerd|%{_bindir}/containerd|g' %{buildroot}%{_unitdir}/containerd.service
-%oreon_autosplit nodevel
+%oreon_autosplit
 
 %post
 %systemd_post containerd.service
