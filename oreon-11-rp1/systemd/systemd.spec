@@ -787,6 +787,8 @@ sed -r -i '/enable systemd-coredumpd.service/d' presets/90-systemd.preset
 %build
 echo %{status}
 
+export RUSTFLAGS="$RUSTFLAGS -C link-arg=-fuse-ld=lld"
+
 %global ntpvendor %(source /etc/os-release; echo ${ID})
 %{!?ntpvendor: echo 'NTP vendor zone is not set!'; exit 1}
 
