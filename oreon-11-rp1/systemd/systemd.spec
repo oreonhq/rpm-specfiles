@@ -167,6 +167,8 @@ Patch:        0003-nsresourced-mq_open-wants-a-writable-attr.patch
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  clang
+BuildRequires:  bindgen-cli
+BuildRequires:  rustc
 BuildRequires:  coreutils
 BuildRequires:  libmount-devel
 BuildRequires:  libfdisk-devel
@@ -802,6 +804,7 @@ CONFIGURE_OPTS=(
         -Dseccomp=enabled
         -Dima=true
         -Dselinux=enabled
+        -Drust=enabled
 %ifnarch %{ix86}
         -Dbpf-compiler=clang
         -Dbpf-framework=enabled
