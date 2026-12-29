@@ -7683,7 +7683,7 @@ index f894086..a302f2a 100644
      insist(len == sizeof(encoded));
      insist(memcmp(outbuf, encoded, len) == 0);
 diff --git a/src/lib/krad/t_attrset.c b/src/lib/krad/t_attrset.c
-index dfa9d3c..4d6d6f8 100644
+index dfa9d3c..3c1ad8b 100644
 --- a/src/lib/krad/t_attrset.c
 +++ b/src/lib/krad/t_attrset.c
 @@ -50,6 +50,7 @@ main(void)
@@ -7704,6 +7704,17 @@ index dfa9d3c..4d6d6f8 100644
      krad_attrset_free(set);
  
      /* Manually encode User-Name. */
+@@ -106,8 +108,8 @@ main(void)
+     noerror(krad_attrset_add(set, KRAD_ATTR_USER_NAME, &tmp));
+     tmp = make_data(big, 16);
+     noerror(krad_attrset_add(set, KRAD_ATTR_USER_NAME, &tmp));
+-    insist(kr_attrset_encode(set, "foo", auth, FALSE, encoded,
+-                             &encode_len) == EMSGSIZE);
++    insist(kr_attrset_encode(set, "foo", auth, FALSE, encoded, &encode_len,
++                             &is_fips) == EMSGSIZE);
+ 
+     krad_attrset_free(set);
+     krb5_free_context(ctx);
 diff --git a/src/lib/krb5/ccache/cc_dir.c b/src/lib/krb5/ccache/cc_dir.c
 index 7bcef4e..d042445 100644
 --- a/src/lib/krb5/ccache/cc_dir.c
