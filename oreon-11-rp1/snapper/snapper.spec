@@ -9,7 +9,7 @@
 
 Name:           snapper
 Version:        0.13.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Filesystem snapshot manager
 License:        GPL-2.0-only
 URL:            https://snapper.io

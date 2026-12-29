@@ -9,7 +9,7 @@
 
 Name: source-highlight
 Version: 3.1.9
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Produces a document with syntax highlighting
 License: GPL-3.0-or-later
 URL: https://www.gnu.org/software/src-highlite/
