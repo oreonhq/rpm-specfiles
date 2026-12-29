@@ -95,10 +95,10 @@ mv %{buildroot}%{_sysconfdir}/dbus-1/system.d/org.sdbuscpp.integrationtests.conf
 rm -rf %{buildroot}%{_sysconfdir}
 rm %{buildroot}%{_docdir}/sdbus-c++/COPYING
 %oreon_autosplit \
-  skip:%{_docdir}/sdbus-c++/AUTHORS \
-  skip:%{_docdir}/sdbus-c++/ChangeLog \
-  skip:%{_docdir}/sdbus-c++/NEWS \
-  skip:%{_docdir}/sdbus-c++/README.md \
+  main:%{_docdir}/sdbus-c++/AUTHORS \
+  main:%{_docdir}/sdbus-c++/ChangeLog \
+  main:%{_docdir}/sdbus-c++/NEWS \
+  main:%{_docdir}/sdbus-c++/README.md \
   opt:devel-doc:%{_docdir}/sdbus-c++/* \
   opt:tools:%{_bindir}/sdbus-c++-xml2cpp \
   opt:tools:%{_libdir}/cmake/sdbus-c++-tools/*.cmake \
