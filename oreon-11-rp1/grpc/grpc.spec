@@ -99,7 +99,6 @@ BuildRequires:  pkgconfig(zlib)
 BuildRequires:  pkgconfig(protobuf)
 BuildRequires:  protobuf-compiler
 BuildRequires:  pkgconfig(protobuf-lite)
-BuildRequires:  cmake(utf8_range)
 BuildRequires:  pkgconfig(re2)
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  cmake(c-ares)
@@ -160,8 +159,6 @@ Patch4:         grpc-1.60.0-Skip-hanging-DynamicStubTest.patch
 
 Patch5:         grpc-1.85.1-system-gtest.patch
 Patch16:        grpc-1.85.1-fix-missing-__stop_linkarr_upb_AllExts.patch
-
-Patch6:         grpc-1.75.1-use-system-upb.patch
 
 Patch7:         grpc-1.74.1-use-shared-xxhash.patch
 
@@ -434,8 +431,7 @@ find . -type f -perm /0111 \
 echo '===== Removing selected unused sources =====' 2>&1
 rm -rfv \
     src/boringssl/boringssl_prefix_symbols.h \
-    third_party/cares/ares_build.h \
-    third_party/upb third_party/utf8_range
+    third_party/cares/ares_build.h
 echo '' > etc/roots.pem
 
 rm -rvf examples/android src/android
@@ -519,8 +515,6 @@ export GRPC_PYTHON_BUILD_SYSTEM_ZLIB='True'
 export GRPC_PYTHON_BUILD_SYSTEM_CARES='True'
 export GRPC_PYTHON_BUILD_SYSTEM_RE2='True'
 export GRPC_PYTHON_BUILD_SYSTEM_ABSL='True'
-export GRPC_PYTHON_BUILD_SYSTEM_UPB='True'
-export GRPC_PYTHON_BUILD_SYSTEM_UTF8_RANGE='True'
 export GRPC_PYTHON_BUILD_SYSTEM_XXHASH='True'
 export GRPC_PYTHON_DISABLE_LIBC_COMPATIBILITY='True'
 export GRPC_PYTHON_ENABLE_DOCUMENTATION_BUILD='False'
