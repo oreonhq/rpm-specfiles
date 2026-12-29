@@ -76,6 +76,7 @@ Source5:        xorg.conf
 Source6:        https://github.com/WeChatCV/opencv_3rdparty/archive/%{wechat_commit}/wechat-%{wechat_gitdate}.git%{wechat_shortcommit}.tar.gz
 
 Patch0:         opencv-4.1.0-install_3rdparty_licenses.patch
+Patch1:         opencv-5.1.0-harfbuzz-raster.patch
 Patch3:         opencv.python.patch
 
 BuildRequires: oreon-rpm-macros
@@ -349,6 +350,7 @@ shopt -u extglob
 popd &>/dev/null
 
 %patch -P 0 -p1 -b .install_3rdparty_licenses
+%patch -P 1 -p1
 %patch -P 3 -p1 -b .python_install_binary
 
 mkdir -p .cache/data
