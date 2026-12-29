@@ -1680,6 +1680,13 @@ CheckPython freethreading
 %doc README.rst
 %dir %{pylibdir}
 %dir %{dynload_dir}
+%dir %{pylibdir}/site-packages
+%dir %{pylibdir}/site-packages/__pycache__
+%if "%{_lib}" == "lib64"
+%dir %{_prefix}/lib/python%{pybasever}
+%dir %{_prefix}/lib/python%{pybasever}/site-packages
+%dir %{_prefix}/lib/python%{pybasever}/site-packages/__pycache__
+%endif
 %license %{pylibdir}/LICENSE.txt
 
 %oreon_files -n %{pkgname}-devel
@@ -1703,6 +1710,13 @@ CheckPython freethreading
 %doc README.rst
 %dir %{pylibdir_freethreading}
 %dir %{dynload_dir_freethreading}
+%dir %{pylibdir_freethreading}/site-packages
+%dir %{pylibdir_freethreading}/site-packages/__pycache__
+%if "%{_lib}" == "lib64"
+%dir %{_prefix}/lib/python%{pybasever}%{ABIFLAGS_freethreading}
+%dir %{_prefix}/lib/python%{pybasever}%{ABIFLAGS_freethreading}/site-packages
+%dir %{_prefix}/lib/python%{pybasever}%{ABIFLAGS_freethreading}/site-packages/__pycache__
+%endif
 %license %{pylibdir_freethreading}/LICENSE.txt
 
 %oreon_files -n python%{pybasever}-freethreading-devel
