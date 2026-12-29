@@ -172,7 +172,8 @@ install -Dpm0644 %{SOURCE5} %{buildroot}%{_tmpfilesdir}/cups.conf
   devel:%{_mandir}/man5/ppdcfile.* \
   devel:%{_mandir}/man7/backend.* \
   devel:%{_mandir}/man7/filter.* \
-  devel:%{_mandir}/man7/notifier.*
+  devel:%{_mandir}/man7/notifier.* \
+  main:%{_datadir}/cups/ppdc
 
 %check
 make check
