@@ -775,9 +775,7 @@ rm -f tmp-doc-directories
   doctools:%{_bindir}/quickbook \
   doctools:%{_datadir}/boostbook \
   b2:%{_bindir}/b2 \
-  b2:%{_mandir}/man1/b2.* \
-  doc:%{boost_docdir} \
-  examples:%{boost_examplesdir}
+  b2:%{_mandir}/man1/b2.*
 
 %post doctools
 CATALOG=%{_sysconfdir}/xml/catalog
@@ -910,9 +908,11 @@ fi
 %oreon_files contract
 %license LICENSE_1_0.txt
 
-%oreon_files doc
+%files doc
+%doc %{boost_docdir}/*
 
-%oreon_files examples
+%files examples
+%doc %{boost_examplesdir}/*
 
 %oreon_files devel
 %license LICENSE_1_0.txt
