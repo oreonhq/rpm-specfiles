@@ -139,6 +139,7 @@ BuildRequires:  python3dist(requests) >= 2.14.2
 BuildRequires:  python3dist(twisted)
 BuildRequires:  python3dist(service-identity)
 BuildRequires:  python3dist(pyyaml)
+BuildRequires:  python3dist(coverage) >= 7.9.0
 
 %if %{with python_gevent_tests}
 BuildRequires:  python3dist(gevent)
@@ -159,8 +160,6 @@ Patch4:         grpc-1.60.0-Skip-hanging-DynamicStubTest.patch
 
 Patch5:         grpc-1.85.1-system-gtest.patch
 Patch16:        grpc-1.85.1-fix-missing-__stop_linkarr_upb_AllExts.patch
-
-Patch9:         0001-Remove-usage-of-coverage.patch
 
 Patch10:        grpc-1.74.1-httpcli_test-fix-path.patch
 
