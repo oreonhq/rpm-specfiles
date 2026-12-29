@@ -14,7 +14,7 @@
 
 Name:           libheif
 Version:        1.23.7
-Release:        %{autorelease}
+Release:        %{autorelease -b 2}
 Summary:        HEIF and AVIF file format decoder and encoder
 
 License:        LGPL-3.0-or-later and MIT
