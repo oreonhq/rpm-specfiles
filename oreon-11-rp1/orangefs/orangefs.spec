@@ -16,7 +16,7 @@
 
 Name:           orangefs
 Version:        2.10.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Parallel network file system client
 URL:            https://www.orangefs.org/
 License:       LicenseRef-Callaway-LGPLv2+ AND LicenseRef-Callaway-LGPLv2 AND LicenseRef-Callaway-BSD AND LicenseRef-Callaway-MIT AND Zlib
