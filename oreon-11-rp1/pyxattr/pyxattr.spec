@@ -62,7 +62,7 @@ export PYTHONPATH=%{buildroot}%{python3_sitearch}:$PYTHONPATH
 python3 -m pytest tests %{?copr_projectname:-k 'not (binary_payload or create_on_existing or empty_value or large_value or many_ops or mixed_access or set_get_remove)'}
 
 %files -n python3-%{name} -f %{pyproject_files}
-%doc NEWS README.md
+%doc NEWS.md README.md
 
 %changelog
 %autochangelog
