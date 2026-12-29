@@ -219,7 +219,6 @@ touch -r ./audit.spec $RPM_BUILD_ROOT/usr/share/man/man5/libaudit.conf.5.gz
   "attr(640,root,root):/etc/audit/zos-remote.conf" \
   "attr(750,root,root):%{_sbindir}/audispd-zos-remote" \
   nodevel \
-  "opt:libs:%{!?_licensedir:%global license %%doc}" \
   opt:libs:%{_libdir}/libaudit.so.1* \
   opt:libs:%{_libdir}/libauparse.so.0* \
   opt:libs:%{_libdir}/libauplugin.so.1* \
