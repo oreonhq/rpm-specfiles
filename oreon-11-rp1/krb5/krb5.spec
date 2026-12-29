@@ -542,7 +542,14 @@ done
   server:%{_libdir}/krb5/plugins/preauth/otp.so \
   server:%{_libdir}/krb5/plugins/kdb/db2.so \
   server:%{_libdir}/krb5/plugins/kdb/klmdb.so \
-  server:%{_sbindir} \
+  server:%{_sbindir}/kadmin.local \
+  server:%{_sbindir}/kadmind \
+  server:%{_sbindir}/kdb5_util \
+  server:%{_sbindir}/kprop \
+  server:%{_sbindir}/kpropd \
+  server:%{_sbindir}/kproplog \
+  server:%{_sbindir}/krb5kdc \
+  server:%{_sbindir}/sserver \
   server:%{_bindir}/sclient \
   server:%{_mandir}/man1/sclient.* \
   server:%{_mandir}/man5/kadm5.acl.* \
