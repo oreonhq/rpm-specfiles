@@ -1539,7 +1539,8 @@ done
   %{pkgname}-devel:%{_bindir}/python3-config \
   %{pkgname}-devel:%{_libdir}/pkgconfig \
   %{pkgname}-devel:%{_libdir}/libpython%{LDVERSION_optimized}.so \
-  %{pkgname}-devel:%{_rpmconfigdir} \
+  %{pkgname}-devel:%{_bindir}/pygettext* \
+  %{pkgname}-devel:%{_bindir}/msgfmt* \
   %{pkgname}:%{_bindir}/pydoc* \
   %{pkgname}:%{_bindir}/python* \
   %{pkgname}:%{_mandir} \
