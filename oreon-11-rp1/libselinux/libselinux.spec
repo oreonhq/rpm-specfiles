@@ -8,7 +8,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 %define ruby_inc %(pkg-config --cflags ruby)
-%define libsepolver 3.11-1
+%define libsepolver 3.12.1-1
 
 Summary: SELinux library and simple utilities
 Name: libselinux
