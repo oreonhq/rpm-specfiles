@@ -11,7 +11,7 @@
 
 Name:           openxr
 Version:        1.1.65
-Release:        %{autorelease}
+Release:        %{autorelease -b 2}
 Summary:        Cross-platform VR/AR runtime and API
 License:        Apache-2.0
 URL:            https://github.com/KhronosGroup/%{pkgname}
