@@ -36,6 +36,7 @@ Vulkan Header files and API registry
 %cmake \
     -G Ninja \
     -DCMAKE_INSTALL_LIBDIR=%{_libdir} \
+    -DVULKAN_HEADERS_ENABLE_MODULE=OFF \
     %{nil}
 %cmake_build
 
