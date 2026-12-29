@@ -19,7 +19,6 @@ License:        BSD-2-Clause and ISC
 URL:            https://code.videolan.org/rist/librist
 Source0:        %{url}/-/archive/v%{version}/librist-v%{version}.tar.gz
 
-Patch2:         nettle-4-sha256.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
