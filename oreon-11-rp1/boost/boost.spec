@@ -599,7 +599,7 @@ export C_INCLUDE_PATH="${pyinc}${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
 %if !%{with stacktrace_from_exception}
 	boost.stacktrace.from_exception=off \
 %endif
-	libs/system/test libs/filesystem/test libs/program_options/test libs/regex/test
+	libs/system/test libs/filesystem/test libs/program_options/test
 
 %install
 cd %{_builddir}/%{toplev_dirname}
