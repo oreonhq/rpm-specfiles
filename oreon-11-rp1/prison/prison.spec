@@ -9,7 +9,7 @@
 
 Name:           prison
 Version:        6.32.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Barcode API providing QR, Data Matrix and similar codes
 License:        MIT
 URL:            https://invent.kde.org/frameworks/prison
