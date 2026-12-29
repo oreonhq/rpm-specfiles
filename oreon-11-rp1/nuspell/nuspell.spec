@@ -9,7 +9,7 @@
 
 Name:           nuspell
 Version:        5.1.9
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Fast and safe spellchecking library
 License:        LGPL-3.0-or-later
 URL:            https://nuspell.github.io

@@ -9,7 +9,7 @@
 
 Name:           enchant
 Version:        2.8.21
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Generic spell-checking library
 License:        LGPL-2.1-or-later
 URL:            https://rrthomas.github.io/enchant/

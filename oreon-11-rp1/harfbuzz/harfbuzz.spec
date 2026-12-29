@@ -9,7 +9,7 @@
 
 Name: harfbuzz
 Version: 15.2.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Text shaping library
 License: MIT
 URL: https://github.com/harfbuzz/harfbuzz

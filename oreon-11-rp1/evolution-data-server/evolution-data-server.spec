@@ -6,7 +6,7 @@
 
 Name: evolution-data-server
 Version: 3.62.2
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: The Evolution Data Server package provides a unified backend for programs that work with
 License: LGPL-2.1-or-later
 URL: https://download.gnome.org

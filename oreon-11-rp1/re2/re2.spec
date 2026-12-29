@@ -16,7 +16,7 @@ Name:           re2
 %global py_version 1.1.%{base_version}
 Version:        %{base_version}
 Epoch:          2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        C++ fast alternative to backtracking RE engines
 
 License:        BSD-3-Clause

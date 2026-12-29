@@ -9,7 +9,7 @@
 
 Name: libspelling
 Version: 0.4.11
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: A spellcheck library for GTK 4
 License: LGPL-2.1-or-later
 URL: https://download.gnome.org

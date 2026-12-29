@@ -9,7 +9,7 @@
 
 Name: vte291
 Version: 0.84.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Virtual TErminal
 License: LGPL-3.0-or-later AND GPL-3.0-or-later
 URL: https://download.gnome.org

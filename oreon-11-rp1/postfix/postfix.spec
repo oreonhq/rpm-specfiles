@@ -13,7 +13,7 @@
 
 Name:           postfix
 Version:        3.11.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Postfix mail transport agent
 License:        IPL-1.0 OR EPL-2.0
 URL:            https://www.postfix.org/
