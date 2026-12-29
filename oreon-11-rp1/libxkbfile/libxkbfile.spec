@@ -17,12 +17,8 @@ Source0: https://www.x.org/pub/individual/lib/libxkbfile-%{version}.tar.xz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
-BuildRequires: make
-BuildRequires: autoconf
-BuildRequires: automake
-BuildRequires: libtool
+BuildRequires: meson
 BuildRequires: pkgconfig
-BuildRequires: xorg-x11-util-macros
 BuildRequires: xorgproto
 BuildRequires: libX11-devel
 
@@ -43,16 +39,15 @@ Headers and pkgconfig for libxkbfile.
 %autosetup -p1
 
 %build
-%configure --disable-static
-%make_build
+%meson
+%meson_build
 
 %install
-%make_install
-rm -f %{buildroot}%{_libdir}/*.la
+%meson_install
 %oreon_autosplit
 
 %check
-%make_build check
+%meson_test
 
 %oreon_files
 %license COPYING
