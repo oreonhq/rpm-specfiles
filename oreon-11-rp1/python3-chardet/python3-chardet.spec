@@ -19,8 +19,8 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: python3-devel
 BuildRequires: python3-build
 BuildRequires: python3-installer
-BuildRequires: python3-setuptools
-BuildRequires: python3-wheel
+BuildRequires: python3-hatchling
+BuildRequires: python3-hatch-vcs
 Requires: python3
 Provides: python3dist(chardet) = %{version}
 Provides: python3.15dist(chardet) = %{version}
