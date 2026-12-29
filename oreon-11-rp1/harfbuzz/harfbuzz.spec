@@ -9,7 +9,7 @@
 
 Name: harfbuzz
 Version: 15.2.0
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Text shaping library
 License: MIT
 URL: https://github.com/harfbuzz/harfbuzz
@@ -46,10 +46,18 @@ positioned glyphs for display.
 %package devel
 Summary: Development files for HarfBuzz
 Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: %{name}-icu%{?_isa} = %{version}-%{release}
 Requires: pkgconfig
 
 %description devel
 Headers and development files for applications using HarfBuzz.
+
+%package icu
+Summary: HarfBuzz ICU support library
+Requires: %{name}%{?_isa} = %{version}-%{release}
+
+%description icu
+This package contains the HarfBuzz ICU support library.
 
 %package tools
 Summary: Utilities for inspecting and shaping fonts
@@ -88,6 +96,7 @@ export CXXFLAGS="${CXXFLAGS} -fno-exceptions"
 %meson_install
 %oreon_autosplit \
   opt:devel:%{_datadir}/gtk-doc \
+  icu:%{_libdir}/libharfbuzz-icu.so.* \
   tools:%{_bindir}/hb-* \
   opt:tools:%{_mandir}/man1/hb-*
 
@@ -96,11 +105,15 @@ export CXXFLAGS="${CXXFLAGS} -fno-exceptions"
 
 %ldconfig_scriptlets
 
+%ldconfig_scriptlets icu
+
 %oreon_files
 %license COPYING
 %doc AUTHORS NEWS README.md
 
 %oreon_files devel
+
+%oreon_files icu
 
 %oreon_files tools
 
