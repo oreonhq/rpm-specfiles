@@ -14,7 +14,6 @@ Summary: International Components for Unicode tools
 License: Unicode-DFS-2016 AND BSD-2-Clause AND BSD-3-Clause AND NAIST-2003
 URL: https://icu.unicode.org/
 Source0: https://github.com/unicode-org/icu/archive/refs/tags/release-%{version}.tar.gz#/icu-release-%{version}.tar.gz
-Source10: icu-config.sh
 Patch4: gennorm2-man.patch
 Patch5: icuinfo-man.patch
 Patch6: 3496.patch
@@ -66,7 +65,6 @@ cd icu4c/source
 %install
 cd icu4c/source
 %make_install
-install -D -m 755 %{SOURCE10} %{buildroot}%{_bindir}/icu-config
 rm -f %{buildroot}%{_libdir}/*.la
 %oreon_autosplit \
   nodevel \
