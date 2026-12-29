@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash dea89e6bd28e227a69a73bc950f8104ffc4257bbb86709b176973d7acc4a263d
+%global source0_hash deda99f75a41532db85661cac01793c9b48b5e68a78ecd259fe8b3a7d8fddd61
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
@@ -13,7 +13,7 @@ Release:        1%{?dist}
 Summary:        X Keyboard Extension configuration data
 License:        MIT
 URL:            https://www.freedesktop.org/wiki/Software/XKeyboardConfig/
-Source0:        https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/archive/xkeyboard-config-%{version}/xkeyboard-config-xkeyboard-config-%{version}.tar.bz2
+Source0:        https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/archive/xkeyboard-config-%{version}/xkeyboard-config-xkeyboard-config-%{version}.tar.gz
 
 BuildArch:      noarch
 
