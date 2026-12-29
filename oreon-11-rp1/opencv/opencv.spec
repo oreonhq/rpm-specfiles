@@ -29,7 +29,7 @@
 %bcond_with     cuda
 %bcond_with     xine
 %bcond_with     atlas
-%bcond_with     openblas
+%bcond_without  openblas
 %bcond_with     flexiblas
 %bcond_with     gdcm
 %bcond_with     vtk
@@ -59,7 +59,7 @@ Version:        5.1.0
 %global abiver   %(echo %{majorver}%{padding}%{minorver} )
 Release:        1%{?dist}
 Summary:        Collection of algorithms for computer vision
-License:        BSD-3-Clause AND Apache-2.0 AND ISC
+License:        BSD-3-Clause AND Apache-2.0 AND MIT AND OFL-1.1
 URL:            https://opencv.org
 Source0:        https://github.com/opencv/opencv/archive/%{version}/opencv-%{version}.tar.gz
 Source1:        https://github.com/opencv/opencv_contrib/archive/%{version}/opencv_contrib-%{version}.tar.gz
@@ -186,7 +186,7 @@ and Computer Vision algorithms.
 
 %package        core
 Summary:        OpenCV core libraries
-Provides:       bundled(quirc) = 1.0
+Provides:       bundled(mlas) = 1.26.0
 Obsoletes:      python2-%{name} < %{version}
 Obsoletes:      %{name}-core < 4.8.0-2
 Obsoletes:      %{name}-contrib < 4.8.0-2
@@ -345,7 +345,7 @@ rm -r opencv_contrib-%{version}/modules/xfeatures2d
 
 pushd 3rdparty
 shopt -s extglob
-rm -r !(dlpack|quirc|flatbuffers)
+rm -r !(dlpack|mlas|flatbuffers)
 shopt -u extglob
 popd &>/dev/null
 
