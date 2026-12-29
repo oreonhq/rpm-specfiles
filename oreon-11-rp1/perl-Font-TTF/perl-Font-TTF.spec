@@ -82,6 +82,8 @@ make test
 %oreon_files
 %license LICENSE
 %doc README.TXT CONTRIBUTORS Changes TODO
+%exclude %{perl_vendorlib}/Font/TTF/Win32.pm
+%exclude %{_mandir}/man3/Font::TTF::Win32.3pm.*
 
 %oreon_files XMLparse
 %license LICENSE
