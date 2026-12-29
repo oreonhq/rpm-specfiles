@@ -43,6 +43,8 @@ BuildRequires:  %{py3_dist pytest}
 %oreon_sha256
 %autosetup -n %{srcname}-%{version} -p 1
 
+sed -i -e 's:,<[0-9.]*::' setup.py
+
 %generate_buildrequires
 %pyproject_buildrequires
 
