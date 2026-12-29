@@ -20,7 +20,6 @@ Source0: %{giturl}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source7: tbbmalloc.pc
 Source8: tbbmalloc_proxy.pc
 
-Patch:   %{giturl}/pull/2239.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: cmake
