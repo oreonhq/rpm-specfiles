@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash b44276f2c276e909239a4f6c955aa667aaafeb78597923b1c60babc76db78e4c
+%global source0_hash a075b2114163d74050edb00c8b693d8ef29090ec0c3766ae729283520c4eb777
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -9,12 +9,12 @@
 %bcond_with check
 
 Name: python3-sphinx_rtd_theme
-Version: 3.1.0
-Release: 2%{?dist}
+Version: 3.1.1
+Release: 1%{?dist}
 Summary: Read the Docs theme for Sphinx
 License: MIT
 URL: https://pypi.org/project/sphinx-rtd-theme/
-Source0: https://files.pythonhosted.org/packages/84/68/a1bfbf38c0f7bccc9b10bbf76b94606f64acb1552ae394f0b8285bfaea25/sphinx_rtd_theme-3.1.0.tar.gz
+Source0: https://files.pythonhosted.org/packages/86/61/a26cca0071a03c114b2337fb84436a6b0369b71e4f3db06770fc9af94382/sphinx_rtd_theme-3.1.1.tar.gz
 BuildArch: noarch
 
 BuildRequires: oreon-rpm-macros
@@ -36,7 +36,7 @@ Read the Docs theme for Sphinx
 
 %prep
 %oreon_sha256
-%autosetup -n sphinx_rtd_theme-3.1.0
+%autosetup -n sphinx_rtd_theme-3.1.1
 
 %build
 python3 -m build --wheel --no-isolation
