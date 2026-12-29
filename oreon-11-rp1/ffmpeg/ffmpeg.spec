@@ -91,9 +91,7 @@ Source21:       enable_encoders
 
 Patch1:         ffmpeg-codec-choice.patch
 Patch4:         ffmpeg-vapoursynth-lib-rename.patch
-Patch5:         https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/883e8a6336b2651f7be79a6a9aa5f3cc22937948.patch#/ffmpeg-openh264-flush-callback.patch
 Patch6:         https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24968.patch#/ffmpeg-fix-streamcopy-pts.patch
-Patch7:         https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/a7502e5ff39ef53d475b9ee7dd6d4aeb48f047e6.patch#/ffmpeg-openapv1.1.patch
 
 Patch1002:      ffmpeg-chromium.patch
 
