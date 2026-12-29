@@ -23,7 +23,6 @@ Source0: https://github.com/HDFGroup/hdf5/archive/%{version}/hdf5-%{version}.tar
 
 Source1: h5comp
 Patch: hdf5-jarname.patch
-Patch: hdf5-jni.patch
 Patch: hdf5-fmoddir.patch
 
 BuildRequires: oreon-rpm-macros
