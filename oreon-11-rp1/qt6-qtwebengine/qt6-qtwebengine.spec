@@ -36,6 +36,7 @@ Patch1:  02-extra-gn.patch
 Patch2:  03-gn-bootstrap.patch
 Patch4:  qtwebengine-6.11.0-gcc17.patch
 Patch5:  icu4c-79.patch
+Patch6:  wayland-egl-dmabuf-dev_t.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: cmake
