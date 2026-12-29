@@ -190,6 +190,10 @@ Provides:       bundled(mlas) = 1.26.0
 Obsoletes:      python2-%{name} < %{version}
 Obsoletes:      %{name}-core < 4.8.0-2
 Obsoletes:      %{name}-contrib < 4.8.0-2
+Obsoletes:      %{name}-aruco < 5.0.0
+Obsoletes:      %{name}-calib3d < 5.0.0
+Obsoletes:      %{name}-features2d < 5.0.0
+Obsoletes:      %{name}-mcc < 5.0.0
 
 %description    core
 This package contains the OpenCV C/C++ core libraries.
@@ -216,24 +220,25 @@ This package contains the OpenCV %{moduledesc} module runtime.\
 \
 %oreon_files %{modulename}
 
-%opencv_module_subpkg -m calib3d -d %{quote:Camera Calibration and 3D Reconstruction}
+%opencv_module_subpkg -m calib -d %{quote:Camera Calibration and 3D Reconstruction}
 %opencv_module_subpkg -m dnn -d %{quote:Deep Neural Network}
-%opencv_module_subpkg -m features2d -d %{quote:2D Feature Detection}
+%opencv_module_subpkg -m features -d %{quote:Features Framework}
 %opencv_module_subpkg -m flann -d %{quote:Clustering and Search in Multi-dimensional Space}
 %opencv_module_subpkg -m gapi -d %{quote:Graph API}
+%opencv_module_subpkg -m geometry -d %{quote:Computational geometry primitives}
 %opencv_module_subpkg -m highgui -d %{quote:High-level GUI}
 %opencv_module_subpkg -m imgcodecs -d %{quote:Image Encoding/Decoding}
 %opencv_module_subpkg -m imgproc -d %{quote:Image Processing}
 %opencv_module_subpkg -m ml -d %{quote:Machine Learning}
 %opencv_module_subpkg -m objdetect -d %{quote:Object Detection}
 %opencv_module_subpkg -m photo -d %{quote:Computational Photography}
+%opencv_module_subpkg -m ptcloud -d %{quote:High level point cloud and mesh operations}
 %opencv_module_subpkg -m stitching -d %{quote:Images stitching}
 %opencv_module_subpkg -m video -d %{quote:Video Analysis}
 %opencv_module_subpkg -m videoio -d %{quote:Video I/O}
 %if %{with eigen3}
 %opencv_module_subpkg -m alphamat -d %{quote:Alpha Matting}
 %endif
-%opencv_module_subpkg -m aruco -d %{quote:Aruco Markers}
 %opencv_module_subpkg -m bgsegm -d %{quote:Background Segmentation}
 %opencv_module_subpkg -m bioinspired -d %{quote:Biologically-inspired Vision Models}
 %opencv_module_subpkg -m ccalib -d %{quote:Custom Calibration Pattern}
@@ -264,7 +269,6 @@ This package contains the OpenCV %{moduledesc} module runtime.\
 %opencv_module_subpkg -m img_hash -d %{quote:Image Hashing}
 %opencv_module_subpkg -m intensity_transform -d %{quote:Intensity Transformation}
 %opencv_module_subpkg -m line_descriptor -d %{quote:Extracted Line Binary Descriptor}
-%opencv_module_subpkg -m mcc -d %{quote:Macbeth Chart}
 %opencv_module_subpkg -m optflow -d %{quote:Optical Flow Algorithms}
 %opencv_module_subpkg -m phase_unwrapping -d %{quote:Phase Unwrapping}
 %opencv_module_subpkg -m plot -d %{quote:2D Plotting}
@@ -290,6 +294,7 @@ This package contains the OpenCV %{moduledesc} module runtime.\
 %opencv_module_subpkg -m ximgproc -d %{quote:Extended Image Processing}
 %opencv_module_subpkg -m xobjdetect -d %{quote:Extended Object Detection}
 %opencv_module_subpkg -m xphoto -d %{quote:Extended Photo Processing}
+%opencv_module_subpkg -m xstereo -d %{quote:Stereo Correspondence}
 
 %package        devel
 Summary:        Development files for using the OpenCV library
