@@ -66,10 +66,7 @@ Requires:       python3-devel
 
 %build
 %cmake  -DCMAKE_INSTALL_PREFIX=%{_prefix} \
-        -DPYTHON=ON \
-		-DDOCS=ON \
-		-DINSTALL_DOCS=OFF \
-		--trace-source=docs/CMakeLists.txt
+        -DPYTHON=ON
 
 %cmake_build
 
