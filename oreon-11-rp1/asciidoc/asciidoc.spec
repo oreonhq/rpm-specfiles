@@ -67,7 +67,6 @@ mkdir -p %{buildroot}%{_pkgdocdir}/doc/images
 mv %{buildroot}/share/doc/images/ %{buildroot}%{_pkgdocdir}/doc/images
 rm %{buildroot}/share/doc/{BUGS.adoc,CHANGELOG.adoc,INSTALL.adoc,README.md,dblatex/dblatex-readme.txt,docbook-xsl/asciidoc-docbook-xsl.txt}
 %oreon_autosplit \
-  skip:%{python3_sitelib}/asciidoc/resources/filters/music \
   nodevel \
   opt:doc:%{_pkgdocdir}/doc
 
