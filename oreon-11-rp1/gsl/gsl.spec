@@ -22,7 +22,6 @@ Source1: https://ftp.gnu.org/gnu/gsl/%{name}-%{version}.tar.gz.sig
 Source2: https://www.gnu.org/software/gsl/key/gsl_key.txt
 Patch0: gsl-1.10-lib64.patch
 Patch1: gsl-tol.patch
-Patch2: gsl-test.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -51,7 +50,6 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %{gpgverify} --data=%{SOURCE0} --signature=%{SOURCE1} --keyring=%{SOURCE2}
 %patch -P0 -p1 -b .lib64
 %patch -P1 -p1 -b .tol
-%patch -P2 -p1 -b .test
 
 %build
 %ifarch aarch64 ppc64 ppc64le s390 s390x x86_64 riscv64
