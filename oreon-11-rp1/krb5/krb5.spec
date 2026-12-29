@@ -261,7 +261,7 @@ Test sources for krb5 build, with pre-defined compilation parameters
 %prep
 %oreon_sha256
 
-%autosetup -S git_am -n %{name}-%{version}%{?dashpre}
+%autosetup -S git -n %{name}-%{version}%{?dashpre}
 ln NOTICE LICENSE
 
 # Generate an FDS-compatible LDIF file.
