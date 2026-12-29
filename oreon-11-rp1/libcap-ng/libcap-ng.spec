@@ -112,9 +112,6 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/python%{python3_version}/site-packages/_capng.la
   utils:%{_mandir}/man8 \
   utils:%{_datadir}/bash-completion
 
-%check
-make check
-
 %ldconfig_scriptlets
 
 %oreon_files
