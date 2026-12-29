@@ -562,15 +562,15 @@ echo '===== Building pure-Python packages =====' 1>&2
 for suffix in channelz health_checking reflection status testing tests
 do
   echo "----> grpcio_${suffix} <----" 1>&2
-  pushd "src/python/grpcio_${suffix}/" >/dev/null
   if ! echo "${suffix}" | grep -E "^(admin|csds)$" >/dev/null
   then
-    %{__python3} %{py_setup} %{?py_setup_args} preprocess
+    %{__python3} "src/python/grpcio_${suffix}/%{py_setup}" %{?py_setup_args} preprocess
   fi
   if ! echo "${suffix}" | grep -E "^(admin|csds|testing)$" >/dev/null
   then
-    %{__python3} %{py_setup} %{?py_setup_args} build_package_protos
+    %{__python3} "src/python/grpcio_${suffix}/%{py_setup}" %{?py_setup_args} build_package_protos
   fi
+  pushd "src/python/grpcio_${suffix}/" >/dev/null
   %pyproject_wheel
   %{__python3} %{py_setup} %{?py_setup_args} install \
       -O1 --skip-build --root "${PYROOT}" --prefix %{_prefix}
