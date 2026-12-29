@@ -119,7 +119,7 @@ fi
 rm -fr %{buildroot}%{_datadir}/doc
 %oreon_autosplit \
   skip:%{python3_sitearch} \
-  bind:%{_libdir}/libtbbbind*
+  bind:%{_libdir}/libtbbbind*.so.*
 
 %check
 ctest --output-on-failure --force-new-ctest-process
