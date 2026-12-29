@@ -164,6 +164,7 @@ Patch16:        grpc-1.85.1-fix-missing-__stop_linkarr_upb_AllExts.patch
 Patch10:        grpc-1.74.1-httpcli_test-fix-path.patch
 
 Patch15:        grpc-1.86.0-openssl-4-x509-name-const.patch
+Patch17:        fix-python-system-abseil.patch
 
 Requires:       grpc-data = %{version}-%{release}
 
