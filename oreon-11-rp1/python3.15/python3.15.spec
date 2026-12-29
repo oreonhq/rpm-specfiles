@@ -1477,6 +1477,9 @@ done
   opt:python%{pybasever}-freethreading-debug:%{_libdir}/libpython%{LDVERSION_freethreading_debug}.so \
   opt:python%{pybasever}-freethreading-debug:%{_libdir}/pkgconfig/python-%{LDVERSION_freethreading_debug}* \
   opt:python%{pybasever}-freethreading-debug:%{_includedir}/python%{LDVERSION_freethreading_debug} \
+  opt:python%{pybasever}-freethreading-debug:%{pylibdir_freethreading}/_sysconfigdata_%{ABIFLAGS_freethreading_debug}_* \
+  opt:python%{pybasever}-freethreading-debug:%{pylibdir_freethreading}/__pycache__/_sysconfigdata_%{ABIFLAGS_freethreading_debug}_* \
+  opt:python%{pybasever}-freethreading-debug:%{pylibdir_freethreading}/_sysconfig_vars_%{ABIFLAGS_freethreading_debug}_* \
   opt:python%{pybasever}-freethreading-debug:%{pylibdir_freethreading}/config-%{LDVERSION_freethreading_debug}-* \
   opt:python%{pybasever}-freethreading-debug:%{dynload_dir_freethreading}/*.%{SOABI_freethreading_debug}.so \
   opt:python%{pybasever}-freethreading-debug:%{_datadir}/gdb/auto-load%{_libdir}/%{py_INSTSONAME_freethreading_debug}* \
@@ -1513,6 +1516,9 @@ done
   opt:%{pkgname}-debug:%{_libdir}/libpython%{LDVERSION_debug}.so \
   opt:%{pkgname}-debug:%{_libdir}/pkgconfig/python-%{LDVERSION_debug}* \
   opt:%{pkgname}-debug:%{_includedir}/python%{LDVERSION_debug} \
+  opt:%{pkgname}-debug:%{pylibdir}/_sysconfigdata_%{ABIFLAGS_debug}_* \
+  opt:%{pkgname}-debug:%{pylibdir}/__pycache__/_sysconfigdata_%{ABIFLAGS_debug}_* \
+  opt:%{pkgname}-debug:%{pylibdir}/_sysconfig_vars_%{ABIFLAGS_debug}_* \
   opt:%{pkgname}-debug:%{pylibdir}/config-%{LDVERSION_debug}-* \
   opt:%{pkgname}-debug:%{dynload_dir}/*.%{SOABI_debug}.so \
   opt:%{pkgname}-debug:%{_datadir}/gdb/auto-load%{_libdir}/%{py_INSTSONAME_debug}* \
