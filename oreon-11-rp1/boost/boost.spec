@@ -58,7 +58,7 @@ Requires: %{name}-atomic%{?_isa} = %{version}-%{release}
 Requires: %{name}-charconv%{?_isa} = %{version}-%{release}
 Requires: %{name}-chrono%{?_isa} = %{version}-%{release}
 Requires: %{name}-cobalt%{?_isa} = %{version}-%{release}
-Requires: %{name}-container%{?_isa} = %{version}-%{release}
+Obsoletes: %{name}-container < %{version}-%{release}
 Requires: %{name}-contract%{?_isa} = %{version}-%{release}
 %if %{with context}
 Requires: %{name}-context%{?_isa} = %{version}-%{release}
@@ -170,17 +170,6 @@ running on top of boost.asio. These will be of interest for applications that
 perform a lot of IO that want to not block unnecessarily, yet still want to
 have linear & readable code (i..e. avoid callbacks).
 
-%package container
-Summary: Run-time component of boost container library
-
-%description container
-
-Boost.Container library implements several well-known containers,
-including STL containers. The aim of the library is to offer advanced
-features not present in standard containers or to offer the latest
-standard draft features for compilers that don't comply with the
-latest C++ standard.
-
 %package contract
 Summary: Run-time component of boost contract library
 
@@ -265,7 +254,6 @@ stream buffers and i/o filters.
 %package json
 Summary: Run-time component of boost json library
 License: BSL-1.0 OR Apache-2.0
-Requires: %{name}-container%{?_isa} = %{version}-%{release}
 
 %description json
 
@@ -740,7 +728,6 @@ rm -f tmp-doc-directories
   charconv:%{_libdir}/libboost_charconv.so.* \
   chrono:%{_libdir}/libboost_chrono.so.* \
   cobalt:%{_libdir}/libboost_cobalt*.so.* \
-  container:%{_libdir}/libboost_container.so.* \
   opt:context:%{_libdir}/libboost_context.so.* \
   opt:coroutine:%{_libdir}/libboost_coroutine.so.* \
   date-time:%{_libdir}/libboost_date_time.so.* \
@@ -814,9 +801,6 @@ fi
 %license LICENSE_1_0.txt
 
 %oreon_files cobalt
-%license LICENSE_1_0.txt
-
-%oreon_files container
 %license LICENSE_1_0.txt
 
 %if %{with context}
