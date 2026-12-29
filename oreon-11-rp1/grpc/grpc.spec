@@ -160,8 +160,6 @@ Patch4:         grpc-1.60.0-Skip-hanging-DynamicStubTest.patch
 Patch5:         grpc-1.85.1-system-gtest.patch
 Patch16:        grpc-1.85.1-fix-missing-__stop_linkarr_upb_AllExts.patch
 
-Patch7:         grpc-1.74.1-use-shared-xxhash.patch
-
 Patch9:         0001-Remove-usage-of-coverage.patch
 
 Patch10:        grpc-1.74.1-httpcli_test-fix-path.patch
@@ -421,7 +419,7 @@ do
 done
 
 echo '===== Removing bundled xxhash =====' 2>&1
-rm -rvf third_party/xxhash
+rm -rvf third_party/xxhash/*
 
 echo '===== Fixing permissions =====' 2>&1
 find . -type f -perm /0111 \
@@ -515,7 +513,6 @@ export GRPC_PYTHON_BUILD_SYSTEM_ZLIB='True'
 export GRPC_PYTHON_BUILD_SYSTEM_CARES='True'
 export GRPC_PYTHON_BUILD_SYSTEM_RE2='True'
 export GRPC_PYTHON_BUILD_SYSTEM_ABSL='True'
-export GRPC_PYTHON_BUILD_SYSTEM_XXHASH='True'
 export GRPC_PYTHON_DISABLE_LIBC_COMPATIBILITY='True'
 export GRPC_PYTHON_ENABLE_DOCUMENTATION_BUILD='False'
 export GRPC_PYTHON_CFLAGS="$(
