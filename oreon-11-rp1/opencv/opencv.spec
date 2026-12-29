@@ -286,6 +286,7 @@ This package contains the OpenCV %{moduledesc} module runtime.\
 %opencv_module_subpkg -m viz -d %{quote:3D Visualizer}
 %endif
 %opencv_module_subpkg -m wechat_qrcode -d %{quote:WeChat QR code detector}
+%opencv_module_subpkg -m xfeatures2d -d %{quote:Contributed/Experimental Algorithms for Salient 2D Features Detection}
 %opencv_module_subpkg -m ximgproc -d %{quote:Extended Image Processing}
 %opencv_module_subpkg -m xobjdetect -d %{quote:Extended Object Detection}
 %opencv_module_subpkg -m xphoto -d %{quote:Extended Photo Processing}
@@ -340,7 +341,6 @@ echo '%{source6_hash}  %{SOURCE6}' | sha256sum -c -
 %setup -q -a1 %{?with_extras_tests:-a2} -a6
 
 find . \( -iname "*lena*" -o -iname "*lenna*" \) -delete
-rm -r opencv_contrib-%{version}/modules/xfeatures2d
 %{?with_extras_tests:find opencv_extra-%{version} \( -iname "len*.*" -o -iname "*lena*.png" -o -iname "*lena*.jpg" \) -delete}
 
 pushd 3rdparty
@@ -424,6 +424,8 @@ cd modules/python/package
 %{!?with_opencl: -DWITH_OPENCL=OFF } \
  -DOPENCV_EXTRA_MODULES_PATH=opencv_contrib-%{version}/modules \
  -DWITH_OPENMP=ON \
+ -DOPENCV_ENABLE_NONFREE=OFF \
+ -DOPENCV_SKIP_FEATURES2D_DOWNLOADING=ON \
  -DOPENCV_CONFIG_INSTALL_PATH=%{_lib}/cmake/OpenCV \
  -DOPENCV_GENERATE_PKGCONFIG=ON \
 %{?with_extras_tests: -DOPENCV_TEST_DATA_PATH=opencv_extra-%{version}/testdata} \
