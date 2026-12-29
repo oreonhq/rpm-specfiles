@@ -10,7 +10,7 @@ Name: python3-chardet
 Version: 7.8.0
 Release: 1%{?dist}
 Summary: Universal character encoding detector
-License: LGPL-2.1-or-later
+License: 0BSD
 URL: https://pypi.org/project/chardet/
 Source0: https://files.pythonhosted.org/packages/56/25/a608572652722e09ece8dcc078b86ecb4a6d21d5b6e8cec99c76ff5c38cf/chardet-7.8.0.tar.gz
 BuildArch: noarch
