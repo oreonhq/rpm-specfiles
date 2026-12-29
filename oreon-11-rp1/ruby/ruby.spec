@@ -779,7 +779,7 @@ mkdir -p %{buildroot}%{ruby_vendorarchdir}
 
 install -Dpm0644 %{SOURCE2} %{buildroot}%{_rpmmacrodir}/macros.ruby
 sed -i \
-        -e 's|@@RUBY_VERSION@@|%{version}|' \
+        -e 's|@@RUBY_VERSION@@|%{ruby_version}|' \
         -e 's|@@RUBY_ABI@@|%{ruby_abi}|' \
         -e 's|@@RUBY_ARCH@@|%{ruby_arch}|' \
         %{buildroot}%{_rpmmacrodir}/macros.ruby
