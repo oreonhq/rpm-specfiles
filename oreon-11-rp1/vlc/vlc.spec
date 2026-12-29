@@ -7,7 +7,7 @@
 
 Name:           vlc
 Version:        3.0.24
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        VLC media player
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause
 URL:            https://www.videolan.org/vlc/

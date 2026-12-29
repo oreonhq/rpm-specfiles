@@ -7,7 +7,7 @@
 
 Name: mpv
 Version: 0.42.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Video player based on MPlayer and mplayer2
 License: GPL-2.0-or-later
 URL: https://mpv.io
