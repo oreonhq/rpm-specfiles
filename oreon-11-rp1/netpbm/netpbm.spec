@@ -135,7 +135,7 @@ make \
 	PNGINC_DIR=%{_usr}/include \
 	TIFFINC_DIR=%{_usr}/include \
 	JPEGLIB_DIR=%{_usr}/%{_lib} \
-	JBIGLIB=%{_usr}/%{_lib}/libjbig.so.2.1 \
+	JBIGLIB=%{_usr}/%{_lib}/libjbig.so.2.2 \
 	PNGLIB_DIR=%{_usr}/%{_lib} \
 	TIFFLIB_DIR=%{_usr}/%{_lib} \
 	LINUXSVGALIB="NONE" \
