@@ -410,7 +410,6 @@ cd modules/python/package
  %{!?with_xine: -DWITH_XINE=OFF } \
  -DBUILD_DOCS=ON \
  -DBUILD_EXAMPLES=ON \
- -DBUILD_opencv_python2=OFF \
  -DINSTALL_C_EXAMPLES=ON \
  -DINSTALL_PYTHON_EXAMPLES=ON \
  -DPYTHON3_EXECUTABLE=%{__python3} \
@@ -424,7 +423,6 @@ cd modules/python/package
 %{?with_opencl: -DOPENCL_INCLUDE_DIR=%{_includedir}/CL -DOPENCV_DNN_OPENCL=ON} \
 %{!?with_opencl: -DWITH_OPENCL=OFF } \
  -DOPENCV_EXTRA_MODULES_PATH=opencv_contrib-%{version}/modules \
- -DWITH_LIBV4L=ON \
  -DWITH_OPENMP=ON \
  -DOPENCV_CONFIG_INSTALL_PATH=%{_lib}/cmake/OpenCV \
  -DOPENCV_GENERATE_PKGCONFIG=ON \
