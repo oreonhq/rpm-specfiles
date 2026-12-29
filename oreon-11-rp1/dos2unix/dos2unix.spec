@@ -15,7 +15,7 @@ License: BSD-3-Clause
 URL: https://waterlander.net/dos2unix/
 Source: https://waterlander.net/dos2unix/files/%{name}-%{version}.tar.gz
 Source: https://waterlander.net/dos2unix/files/%{name}-%{version}.tar.gz.asc
-Source: 38C1F572B12725BE.asc
+Source: https://waterlander.net/waterlander-pgp-2026.asc
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
