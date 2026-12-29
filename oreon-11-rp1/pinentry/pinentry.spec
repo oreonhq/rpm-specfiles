@@ -28,11 +28,13 @@ BuildRequires:  pkgconfig(libassuan)
 BuildRequires:  pkgconfig(gpg-error)
 BuildRequires:  pkgconfig(ncursesw)
 BuildRequires:  pkgconfig(libsecret-1)
+%if %{without bootstrap}
 BuildRequires:  pkgconfig(gcr-4)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  qt6-qtbase-devel
+%endif
 BuildRequires:  make
 Provides:       %{name}-curses = %{version}-%{release}
 
@@ -48,6 +50,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 %description tty
 This package contains the tty frontend for pinentry.
 
+%if %{without bootstrap}
 %package gnome3
 Summary:        GNOME 3 frontend for pinentry
 Requires:       %{name}%{?_isa} = %{version}-%{release}
@@ -64,6 +67,7 @@ Provides:       %{name}-qt6 = %{version}-%{release}
 
 %description qt
 This package contains the Qt frontend for pinentry.
+%endif
 
 %prep
 %oreon_sha256
@@ -73,8 +77,13 @@ This package contains the Qt frontend for pinentry.
 %configure \
   --enable-pinentry-tty \
   --enable-pinentry-curses \
+%if %{without bootstrap}
   --enable-pinentry-gnome3 \
   --enable-pinentry-qt \
+%else
+  --disable-pinentry-gnome3 \
+  --disable-pinentry-qt \
+%endif
   --enable-fallback-curses \
   --enable-libsecret \
   --enable-ncurses \
@@ -91,10 +100,12 @@ This package contains the Qt frontend for pinentry.
 rm -f %{buildroot}%{_bindir}/pinentry
 install -p -m 755 %{SOURCE1} %{buildroot}%{_bindir}/pinentry
 %oreon_autosplit \
+%if %{without bootstrap}
   gnome3:%{_bindir}/pinentry-gnome3 \
   qt:%{_bindir}/pinentry-qt \
   qt:%{_datadir}/applications/org.gnupg.pinentry-qt.desktop \
   qt:%{_datadir}/pixmaps/pinentry.png \
+%endif
   tty:%{_bindir}/pinentry-tty
 
 %oreon_files
@@ -103,9 +114,11 @@ install -p -m 755 %{SOURCE1} %{buildroot}%{_bindir}/pinentry
 
 %oreon_files tty
 
+%if %{without bootstrap}
 %oreon_files gnome3
 
 %oreon_files qt
+%endif
 
 %changelog
 %autochangelog
