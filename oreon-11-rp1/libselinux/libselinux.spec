@@ -31,8 +31,8 @@ Patch0001:        0001-Use-SHA-2-instead-of-SHA-1.patch
 # Patch list end
 BuildRequires: gcc make
 BuildRequires: ruby-devel ruby libsepol-static >= %{libsepolver} swig pcre2-devel
-BuildRequires: python3 python3-devel python3-setuptools python3-pip python3-build
-BuildRequires: (python3-wheel if python3-setuptools < 71)
+BuildRequires: python3-devel
+BuildRequires: pyproject-rpm-macros
 BuildRequires: systemd
 BuildRequires: gnupg2
 BuildRequires:  oreon-rpm-macros
@@ -105,6 +105,11 @@ needed for developing SELinux applications.
 
 %oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data %{SOURCE0}
 %autosetup -p 2 -n libselinux-%{version}
+%pyproject_patch_dependency wheel:ignore
+
+%generate_buildrequires
+cd src
+%pyproject_buildrequires
 
 %build
 export DISABLE_RPM="y"
@@ -113,40 +118,16 @@ export USE_PCRE2="y"
 %set_build_flags
 CFLAGS="$CFLAGS -fno-semantic-interposition"
 
-# To support building the Python wrapper against multiple Python runtimes
-# Define a function, for how to perform a "build" of the python wrapper against
-# a specific runtime:
-BuildPythonWrapper() {
-  BinaryName=$1
-
-  # Perform the build from the upstream Makefile:
-  %make_build \
-    PYTHON=$BinaryName \
-    LIBDIR="%{_libdir}" \
-    pywrap
-}
-
 %make_build LIBDIR="%{_libdir}" swigify
 %make_build LIBDIR="%{_libdir}" all
 
-BuildPythonWrapper %{__python3}
+cd src
+%pyproject_wheel
+cd -
 
 %make_build RUBYINC="%{ruby_inc}" SHLIBDIR="%{_libdir}" LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a" rubywrap
 
 %install
-InstallPythonWrapper() {
-  BinaryName=$1
-
-  make \
-    PYTHON=$BinaryName \
-    PIP_NO_BUILD_ISOLATION=0 \
-    DESTDIR="%{buildroot}" LIBDIR="%{_libdir}" \
-    SHLIBDIR="%{_lib}" BINDIR="%{_bindir}" \
-    SBINDIR="%{_sbindir}" \
-    LIBSEPOLA="%{_libdir}/libsepol.a" \
-    install-pywrap
-}
-
 rm -rf %{buildroot}
 mkdir -p %{buildroot}%{_tmpfilesdir}
 mkdir -p %{buildroot}%{_libdir}
@@ -155,7 +136,9 @@ mkdir -p %{buildroot}%{_sbindir}
 install -d -m 0755 %{buildroot}%{_rundir}/setrans
 echo "d %{_rundir}/setrans 0755 root root" > %{buildroot}%{_tmpfilesdir}/libselinux.conf
 
-InstallPythonWrapper %{__python3}
+%pyproject_install
+ln -sf --relative %{buildroot}%{python3_sitearch}/{selinux/,}_selinux%{python3_ext_suffix}
+install -m 644 src/selinux.py %{buildroot}%{python3_sitearch}/selinux/__init__.py
 
 %make_install LIBDIR="%{_libdir}" SHLIBDIR="%{_libdir}" BINDIR="%{_bindir}" SBINDIR="%{_sbindir}"
 make DESTDIR="%{buildroot}" RUBYINSTALL=%{ruby_vendorarchdir} install-rubywrap
