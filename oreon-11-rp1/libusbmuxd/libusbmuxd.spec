@@ -9,7 +9,7 @@
 
 Name:           libusbmuxd
 Version:        2.1.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Client library to multiplex connections to iOS devices
 License:        LGPL-2.1-or-later
 URL:            https://libimobiledevice.org

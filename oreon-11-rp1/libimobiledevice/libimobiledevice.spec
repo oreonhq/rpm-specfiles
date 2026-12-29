@@ -9,7 +9,7 @@
 
 Name:           libimobiledevice
 Version:        1.4.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Library to communicate with iOS devices
 License:        LGPL-2.1-or-later
 URL:            https://libimobiledevice.org

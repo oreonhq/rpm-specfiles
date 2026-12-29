@@ -9,7 +9,7 @@
 
 Name:           solid
 Version:        6.32.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        KDE hardware integration and detection
 License:        LGPL-2.1-only OR LGPL-3.0-only
 URL:            https://invent.kde.org/frameworks/solid

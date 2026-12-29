@@ -9,7 +9,7 @@
 
 Name:           libimobiledevice-glue
 Version:        1.3.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Common code library for the libimobiledevice project
 License:        LGPL-2.1-or-later
 URL:            https://libimobiledevice.org
