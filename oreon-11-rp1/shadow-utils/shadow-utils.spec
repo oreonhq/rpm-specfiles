@@ -32,7 +32,6 @@ Source7: passwd.pamd
 # https://github.com/shadow-maint/shadow/pull/1772
 # Force C locale before regcomp() and regexec()
 # Fixes bogus invalid hash results in Turkish
-Patch:        0001-Force-C-locale-before-regcomp-regexec.patch
 ### Dependencies ###
 Requires: audit-libs >= 1.6.5
 Requires: libselinux >= 1.25.2-1
