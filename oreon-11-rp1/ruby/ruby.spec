@@ -95,11 +95,10 @@ License:        (Ruby OR BSD-2-Clause) AND MIT
 Requires:       ruby(release)
 Provides:       ruby(rubygems) = %{rubygems_version}
 Provides:       rubygem(rubygems) = %{rubygems_version}
-Provides:       bundled(rubygems-molinillo)
+Provides:       bundled(rubygems-pub_grub)
 Provides:       bundled(rubygems-net-http)
 Provides:       bundled(rubygems-optparse)
 Provides:       bundled(rubygems-net-protocol)
-Provides:       bundled(rubygems-resolv)
 Provides:       bundled(rubygems-securerandom)
 Provides:       bundled(rubygems-timeout)
 Provides:       bundled(rubygems-tsort)
@@ -126,51 +125,51 @@ Summary:        Default gems that ship with Ruby
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Provides:       rubygem(date) = 3.5.1
-Provides:       rubygem(delegate) = 0.6.1
+Provides:       rubygem(date) = 3.7.1
+Provides:       rubygem(delegate) = 0.7.0
 Provides:       rubygem(did_you_mean) = 2.0.0
-Provides:       rubygem(digest) = 3.2.1
+Provides:       rubygem(digest) = 3.3.1
 Provides:       rubygem(english) = 0.8.1
-Provides:       rubygem(erb) = 6.0.7
-Provides:       rubygem(error_highlight) = 0.7.2
-Provides:       rubygem(etc) = 1.4.6
+Provides:       rubygem(erb) = 6.1.0
+Provides:       rubygem(error_highlight) = 0.7.4
+Provides:       rubygem(etc) = 1.5.1
 Provides:       rubygem(fcntl) = 1.3.0
-Provides:       rubygem(fileutils) = 1.8.0
+Provides:       rubygem(fileutils) = 1.8.2
 Provides:       rubygem(find) = 0.2.0
 Provides:       rubygem(forwardable) = 1.4.0
-Provides:       rubygem(io-console) = 0.8.2
+Provides:       rubygem(io-console) = 0.9.6
 Provides:       rubygem(io-nonblock) = 0.3.2
-Provides:       rubygem(io-wait) = 0.4.0
-Provides:       rubygem(ipaddr) = 1.2.8
-Provides:       rubygem(json) = 2.18.0
-Provides:       rubygem(net-http) = 0.9.1
-Provides:       rubygem(net-protocol) = 0.2.2
+Provides:       rubygem(io-wait) = 999.999.999
+Provides:       rubygem(ipaddr) = 1.3.2
+Provides:       rubygem(json) = 3.3.2
+Provides:       rubygem(net-http) = 0.11.1
+Provides:       rubygem(net-protocol) = 0.4.0
 Provides:       rubygem(open-uri) = 0.5.0
-Provides:       rubygem(open3) = 0.2.1
-Provides:       rubygem(openssl) = 4.0.2
+Provides:       rubygem(open3) = 0.3.1
+Provides:       rubygem(openssl) = 4.1.0
 Provides:       rubygem(optparse) = 0.8.1
-Provides:       rubygem(pp) = 0.6.3
-Provides:       rubygem(prettyprint) = 0.2.0
-Provides:       rubygem(prism) = 1.8.2
-Provides:       rubygem(psych) = 5.3.1
-Provides:       rubygem(resolv) = 0.7.2
+Provides:       rubygem(pp) = 0.6.4
+Provides:       rubygem(prettyprint) = 0.2.1
+Provides:       rubygem(prism) = 2.3.0
+Provides:       rubygem(psych) = 5.5.4
+Provides:       rubygem(resolv) = 0.8.3
 Provides:       rubygem(ruby2_keywords) = 0.0.5
 Provides:       rubygem(securerandom) = 0.4.1
-Provides:       rubygem(shellwords) = 0.2.2
+Provides:       rubygem(shellwords) = 0.3.0
 Provides:       rubygem(singleton) = 0.3.0
-Provides:       rubygem(stringio) = 3.2.0
-Provides:       rubygem(strscan) = 3.1.6
-Provides:       rubygem(syntax_suggest) = 2.0.3
-Provides:       rubygem(tempfile) = 0.3.1
-Provides:       rubygem(time) = 0.4.2
-Provides:       rubygem(timeout) = 0.6.0
-Provides:       rubygem(tmpdir) = 0.3.1
+Provides:       rubygem(stringio) = 3.2.3
+Provides:       rubygem(strscan) = 3.2.1
+Provides:       rubygem(syntax_suggest) = 3.1.0
+Provides:       rubygem(tempfile) = 0.3.2
+Provides:       rubygem(time) = 0.5.0
+Provides:       rubygem(timeout) = 0.6.1
+Provides:       rubygem(tmpdir) = 0.3.2
 Provides:       rubygem(tsort) = 0.2.0
-Provides:       rubygem(un) = 0.3.0
-Provides:       rubygem(uri) = 1.1.1
+Provides:       rubygem(un) = 0.4.0
+Provides:       rubygem(uri) = 1.1.4
 Provides:       rubygem(weakref) = 0.1.4
 Provides:       rubygem(yaml) = 0.4.0
-Provides:       rubygem(zlib) = 3.2.3
+Provides:       rubygem(zlib) = 3.3.3
 
 %description    default-gems
 The gems that are part of the Ruby standard library and are installed by
@@ -186,13 +185,8 @@ Requires:       ruby(release)
 Requires:       ruby(rubygems) >= %{rubygems_version}
 Provides:       rubygem(bundler) = %{bundler_version}
 Provides:       bundler = %{bundler_version}
-Provides:       bundled(bundler-connection_pool)
 Provides:       bundled(bundler-fileutils)
-Provides:       bundled(bundler-net-http-persistent)
-Provides:       bundled(bundler-pub_grub)
-Provides:       bundled(bundler-securerandom)
 Provides:       bundled(bundler-thor)
-Provides:       bundled(bundler-uri)
 
 %description -n rubygem-bundler
 Bundler manages an application's dependencies through its entire life, across
@@ -239,12 +233,12 @@ a performance benchmarking library.
 
 %package -n rubygem-bigdecimal
 Summary:        Arbitrary-precision decimal floating-point number library
-Version:        4.0.1
+Version:        4.1.4
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/bigdecimal
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Provides:       rubygem(bigdecimal) = 4.0.1
+Provides:       rubygem(bigdecimal) = 4.1.4
 
 %description -n rubygem-bigdecimal
 This library provides arbitrary-precision decimal floating-point number
@@ -252,13 +246,13 @@ class.
 
 %package -n rubygem-csv
 Summary:        CSV Reading and Writing
-Version:        3.3.5
+Version:        3.4.0
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/csv
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Provides:       rubygem(csv) = 3.3.5
+Provides:       rubygem(csv) = 3.4.0
 
 %description -n rubygem-csv
 The CSV library provides a complete interface to CSV files and data. It
@@ -267,15 +261,15 @@ objects, as needed.
 
 %package -n rubygem-debug
 Summary:        Debugging functionality for Ruby
-Version:        1.11.1
+Version:        1.13.3
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/debug
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Requires:       rubygem(irb) >= 1.10
+Requires:       rubygem(irb) >= 1.17
 Requires:       rubygem(irb) < 2
 Requires:       rubygem(reline) >= 0.3.8
-Provides:       rubygem(debug) = 1.11.1
+Provides:       rubygem(debug) = 1.13.3
 
 %description -n rubygem-debug
 Debugging functionality for Ruby. This is completely rewritten debug.rb
@@ -283,25 +277,25 @@ which was contained by the ancient Ruby versions.
 
 %package -n rubygem-drb
 Summary:        Distributed object system for Ruby
-Version:        2.2.3
+Version:        2.3.2
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/drb
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Provides:       rubygem(drb) = 2.2.3
+Provides:       rubygem(drb) = 2.3.2
 
 %description -n rubygem-drb
 Distributed object system for Ruby.
 
 %package -n rubygem-fiddle
 Summary:        A libffi wrapper for Ruby
-Version:        1.1.8
+Version:        1.1.9
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/fiddle
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Provides:       rubygem(fiddle) = 1.1.8
+Provides:       rubygem(fiddle) = 1.1.9
 
 %description -n rubygem-fiddle
 A libffi wrapper for Ruby.
@@ -321,16 +315,17 @@ GetoptLong for Ruby.
 
 %package -n rubygem-irb
 Summary:        Interactive Ruby command-line tool for REPL (Read Eval Print Loop)
-Version:        1.16.0
+Version:        1.19.0
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/irb
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
+Requires:       rubygem(prism) >= 1.3.0
 Requires:       rubygem(reline) >= 0.4.2
 Requires:       rubygem(rdoc) >= 4.0.0
 Requires:       rubygem(pp) >= 0.6.0
-Provides:       rubygem(irb) = 1.16.0
+Provides:       rubygem(irb) = 1.19.0
 
 %description -n rubygem-irb
 Interactive Ruby command-line tool for REPL (Read Eval Print Loop).
@@ -363,15 +358,17 @@ An implementation of Matrix and Vector classes.
 
 %package -n rubygem-minitest
 Summary:        minitest provides a complete suite of testing facilities supporting TDD, BDD, and benchmarking
-Version:        6.0.0
+Version:        6.1.0
 License:        MIT
 URL:            https://minite.st/
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
 Requires:       rubygem(prism) >= 1.5
-Requires:       rubygem(prism) < 2
-Provides:       rubygem(minitest) = 6.0.0
+Requires:       rubygem(prism) < 3
+Requires:       rubygem(drb) >= 2.0
+Requires:       rubygem(drb) < 3
+Provides:       rubygem(minitest) = 6.1.0
 
 %description -n rubygem-minitest
 minitest provides a complete suite of testing facilities supporting TDD,
@@ -415,7 +412,7 @@ Mixin to extend objects to be handled like a Mutex.
 
 %package -n rubygem-net-imap
 Summary:        Ruby client api for Internet Message Access Protocol
-Version:        0.6.4.1
+Version:        0.7.0
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/net-imap
 BuildArch:      noarch
@@ -423,33 +420,33 @@ Requires:       ruby(release)
 Requires:       ruby(rubygems)
 Requires:       rubygem(net-protocol)
 Requires:       rubygem(date)
-Provides:       rubygem(net-imap) = 0.6.4.1
+Provides:       rubygem(net-imap) = 0.7.0
 
 %description -n rubygem-net-imap
 Ruby client api for Internet Message Access Protocol.
 
 %package -n rubygem-net-smtp
 Summary:        Simple Mail Transfer Protocol client library for Ruby
-Version:        0.5.1
+Version:        0.5.2
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/net-smtp
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
 Requires:       rubygem(net-protocol)
-Provides:       rubygem(net-smtp) = 0.5.1
+Provides:       rubygem(net-smtp) = 0.5.2
 
 %description -n rubygem-net-smtp
 Simple Mail Transfer Protocol client library for Ruby.
 
 %package -n rubygem-nkf
 Summary:        Ruby extension for Network Kanji Filter
-Version:        0.2.0
+Version:        0.3.0
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/nkf
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Provides:       rubygem(nkf) = 0.2.0
+Provides:       rubygem(nkf) = 0.3.0
 
 %description -n rubygem-nkf
 Ruby extension for Network Kanji Filter.
@@ -482,13 +479,13 @@ Class to build custom data structures, similar to a Hash.
 
 %package -n rubygem-power_assert
 Summary:        Power Assert for Ruby
-Version:        3.0.1
+Version:        3.1.1
 License:        BSD-2-Clause OR Ruby
 URL:            https://github.com/ruby/power_assert
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Provides:       rubygem(power_assert) = 3.0.1
+Provides:       rubygem(power_assert) = 3.1.1
 
 %description -n rubygem-power_assert
 Power Assert shows each value of variables and method calls in the
@@ -512,13 +509,13 @@ Prime numbers and factorization library.
 
 %package -n rubygem-pstore
 Summary:        Transactional File Storage for Ruby Objects
-Version:        0.2.1
+Version:        0.3.0
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/pstore
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Provides:       rubygem(pstore) = 0.2.1
+Provides:       rubygem(pstore) = 0.3.0
 
 %description -n rubygem-pstore
 Transactional File Storage for Ruby Objects.
@@ -539,13 +536,13 @@ can run your parsers generated by racc 1.4.x out of the box.
 
 %package -n rubygem-rake
 Summary:        Rake is a Make-like program implemented in Ruby
-Version:        13.3.1
+Version:        13.4.2
 License:        MIT
 URL:            https://github.com/ruby/rake
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Provides:       rubygem(rake) = 13.3.1
+Provides:       rubygem(rake) = 13.4.2
 
 %description -n rubygem-rake
 Rake is a Make-like program implemented in Ruby. Tasks and dependencies are
@@ -559,13 +556,15 @@ paths. * Supports parallel execution of tasks.
 
 %package -n rubygem-rbs
 Summary:        Type signature for Ruby
-Version:        3.10.0
+Version:        4.4.0
 License:        BSD-2-Clause OR Ruby
 URL:            https://github.com/ruby/rbs
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
 Requires:       rubygem(logger)
-Provides:       rubygem(rbs) = 3.10.0
+Requires:       rubygem(prism) >= 1.6.0
+Requires:       rubygem(tsort)
+Provides:       rubygem(rbs) = 4.4.0
 
 %description -n rubygem-rbs
 RBS is the language for type signatures for Ruby and standard library
@@ -573,16 +572,17 @@ definitions.
 
 %package -n rubygem-rdoc
 Summary:        RDoc produces HTML and command-line documentation for Ruby projects
-Version:        7.0.4
+Version:        8.2.0
 License:        Ruby AND BSD-2-Clause AND MIT AND (Ruby OR BSD-2-Clause)
 URL:            https://ruby.github.io/rdoc
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Requires:       rubygem(psych) >= 4.0.0
 Requires:       rubygem(erb)
 Requires:       rubygem(tsort)
-Provides:       rubygem(rdoc) = 7.0.4
+Requires:       rubygem(prism) >= 1.6.0
+Requires:       rubygem(rbs) >= 4.0.0
+Provides:       rubygem(rdoc) = 8.2.0
 
 %description -n rubygem-rdoc
 RDoc produces HTML and command-line documentation for Ruby projects. RDoc
@@ -608,66 +608,64 @@ with the "readline-ext" gem and implemented in pure Ruby.
 
 %package -n rubygem-reline
 Summary:        Alternative GNU Readline or Editline implementation by pure Ruby
-Version:        0.6.3
+Version:        0.8.0
 License:        Ruby
 URL:            https://github.com/ruby/reline
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Requires:       rubygem(io-console) >= 0.5
+Requires:       rubygem(io-console) >= 0.9
 Requires:       rubygem(io-console) < 1
-Provides:       rubygem(reline) = 0.6.3
+Provides:       rubygem(reline) = 0.8.0
 
 %description -n rubygem-reline
 Alternative GNU Readline or Editline implementation by pure Ruby.
 
 %package -n rubygem-repl_type_completor
 Summary:        Type based completion for REPL
-Version:        0.1.12
+Version:        0.1.18
 License:        MIT
 URL:            https://github.com/ruby/repl_type_completor
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
 Requires:       rubygem(prism) >= 1.0
-Requires:       rubygem(prism) < 2
 Requires:       rubygem(rbs) >= 2.7.0
-Requires:       rubygem(rbs) < 4.0.0
-Provides:       rubygem(repl_type_completor) = 0.1.12
+Provides:       rubygem(repl_type_completor) = 0.1.18
 
 %description -n rubygem-repl_type_completor
 Type based completion for REPL.
 
 %package -n rubygem-resolv-replace
 Summary:        Replace Socket DNS with Resolv
-Version:        0.1.1
+Version:        0.2.0
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/resolv-replace
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
 Requires:       rubygem(resolv)
-Provides:       rubygem(resolv-replace) = 0.1.1
+Provides:       rubygem(resolv-replace) = 0.2.0
 
 %description -n rubygem-resolv-replace
 Replace Socket DNS with Resolv.
 
 %package -n rubygem-rexml
 Summary:        An XML toolkit for Ruby
-Version:        3.4.4
+Version:        3.5.2
 License:        BSD-2-Clause
 URL:            https://github.com/ruby/rexml
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
-Provides:       rubygem(rexml) = 3.4.4
+Provides:       rubygem(rexml) = 3.5.2
 
 %description -n rubygem-rexml
 An XML toolkit for Ruby.
 
 %package -n rubygem-rinda
 Summary:        The Linda distributed computing paradigm in Ruby
-Version:        0.2.0
+Version:        0.2.1
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/rinda
 BuildArch:      noarch
@@ -676,48 +674,48 @@ Requires:       ruby(rubygems)
 Requires:       rubygem(drb)
 Requires:       rubygem(ipaddr)
 Requires:       rubygem(forwardable)
-Provides:       rubygem(rinda) = 0.2.0
+Provides:       rubygem(rinda) = 0.2.1
 
 %description -n rubygem-rinda
 The Linda distributed computing paradigm in Ruby.
 
 %package -n rubygem-rss
 Summary:        Family of libraries that support various formats of XML "feeds"
-Version:        0.3.2
+Version:        0.3.4
 License:        BSD-2-Clause
 URL:            https://github.com/ruby/rss
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
 Requires:       rubygem(rexml)
-Provides:       rubygem(rss) = 0.3.2
+Provides:       rubygem(rss) = 0.3.4
 
 %description -n rubygem-rss
 Family of libraries that support various formats of XML "feeds".
 
 %package -n rubygem-syslog
 Summary:        Ruby interface for the POSIX system logging facility
-Version:        0.3.0
+Version:        0.4.0
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/syslog
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
 Requires:       rubygem(logger)
-Provides:       rubygem(syslog) = 0.3.0
+Provides:       rubygem(syslog) = 0.4.0
 
 %description -n rubygem-syslog
 Ruby interface for the POSIX system logging facility.
 
 %package -n rubygem-test-unit
 Summary:        An xUnit family unit testing framework for Ruby
-Version:        3.7.5
+Version:        3.8.0
 License:        (Ruby OR BSD-2-Clause) AND PSF-2.0
 URL:            https://test-unit.github.io/
 BuildArch:      noarch
 Requires:       ruby(release)
 Requires:       ruby(rubygems)
 Requires:       rubygem(power_assert)
-Provides:       rubygem(test-unit) = 3.7.5
+Provides:       rubygem(test-unit) = 3.8.0
 
 %description -n rubygem-test-unit
 test-unit (Test::Unit) is unit testing framework for Ruby, based on xUnit
@@ -727,7 +725,7 @@ allows writing tests, checking results and automated testing in Ruby.
 
 %package -n rubygem-typeprof
 Summary:        TypeProf is a type analysis tool for Ruby code based on abstract interpretation
-Version:        0.31.1
+Version:        0.33.3
 License:        MIT
 URL:            https://github.com/ruby/typeprof
 BuildArch:      noarch
@@ -735,7 +733,7 @@ Requires:       ruby(release)
 Requires:       ruby(rubygems)
 Requires:       rubygem(prism) >= 1.4.0
 Requires:       rubygem(rbs) >= 3.6.0
-Provides:       rubygem(typeprof) = 0.31.1
+Provides:       rubygem(typeprof) = 0.33.3
 
 %description -n rubygem-typeprof
 TypeProf performs a type analysis of non-annotated Ruby code. It abstractly
