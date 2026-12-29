@@ -12,7 +12,7 @@ Version: 128
 Release: 1%{?dist}
 License: LGPL-2.0-or-later
 URL: https://github.com/polkit-org/polkit
-Source0:        https://github.com/polkit-org/polkit/archive/refs/tags/%{version}.tar.gz#/polkit-127.tar.gz
+Source0:        https://github.com/polkit-org/polkit/archive/refs/tags/%{version}.tar.gz#/polkit-%{version}.tar.gz
 Source1: polkit.sysusers
 
 BuildRequires: oreon-rpm-macros
