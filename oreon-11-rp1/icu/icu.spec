@@ -14,10 +14,6 @@ Summary: International Components for Unicode tools
 License: Unicode-DFS-2016 AND BSD-2-Clause AND BSD-3-Clause AND NAIST-2003
 URL: https://icu.unicode.org/
 Source0: https://github.com/unicode-org/icu/archive/refs/tags/release-%{version}.tar.gz#/icu-release-%{version}.tar.gz
-Source1: metaZones.txt
-Source2: timezoneTypes.txt
-Source3: windowsZones.txt
-Source4: zoneinfo64.txt
 Source10: icu-config.sh
 Patch4: gennorm2-man.patch
 Patch5: icuinfo-man.patch
@@ -61,7 +57,6 @@ Headers and libraries for developing with ICU.
 %prep
 %oreon_sha256
 %autosetup -p1 -n icu-release-%{version}
-cp -v -f %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} icu4c/source/data/misc/
 
 %build
 cd icu4c/source
