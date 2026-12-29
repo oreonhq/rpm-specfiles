@@ -170,6 +170,7 @@ Patch9:         0001-Remove-usage-of-coverage.patch
 Patch10:        grpc-1.74.1-httpcli_test-fix-path.patch
 
 Patch12:        grpc-1.75.1-spiffe_bundle_map_end2end_test-fix.patch
+Patch15:        grpc-1.86.0-openssl-4-x509-name-const.patch
 
 Requires:       grpc-data = %{version}-%{release}
 
