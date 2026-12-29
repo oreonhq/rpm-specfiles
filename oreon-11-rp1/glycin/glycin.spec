@@ -10,7 +10,7 @@
 
 Name: glycin
 Version: 2.2.6
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Sandboxed and extendable image decoding
 License: MPL-2.0 OR LGPL-2.1-or-later
 URL: https://download.gnome.org

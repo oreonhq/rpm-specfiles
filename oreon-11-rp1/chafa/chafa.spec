@@ -5,7 +5,7 @@
 
 Name:           chafa
 Version:        1.18.3
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Terminal graphics library and image converter
 License:        LGPL-3.0-or-later
 URL:            https://hpjansson.org/chafa/

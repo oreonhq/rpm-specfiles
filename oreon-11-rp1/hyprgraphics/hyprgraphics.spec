@@ -6,7 +6,7 @@
 
 Name: hyprgraphics
 Version: 0.7.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Small C++ library for graphics / resource utilities used across the Hypr ecosystem
 License: BSD-3-Clause
 URL: https://github.com/hyprwm/hyprgraphics
