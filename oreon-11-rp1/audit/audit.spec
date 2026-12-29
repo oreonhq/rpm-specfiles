@@ -13,7 +13,7 @@ Release:        1%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.0-or-later
 URL: https://github.com/linux-audit/audit-userspace/
 Source0:        https://github.com/linux-%{name}/audit-userspace/archive/refs/tags/v%{version}.tar.gz
-BuildRequires: make gcc
+BuildRequires: make clang
 BuildRequires: autoconf automake libtool
 BuildRequires: kernel-headers >= 5.0
 BuildRequires: systemd
@@ -114,7 +114,7 @@ autoreconf -fv --install
 # Remove the ids code, its not ready
 sed -i 's/ ids / /' audisp/plugins/Makefile.am
 sed -i 's/ ids / /' audisp/plugins/Makefile.in
-%configure --with-python3=yes \
+%configure CC_FOR_BUILD="%{__cc}" --with-python3=yes \
            --enable-gssapi-krb5=yes --with-arm --with-aarch64 --with-riscv \
            --with-libcap-ng=yes --without-golang --enable-zos-remote \
            --with-io_uring --enable-experimental --with-nftables
