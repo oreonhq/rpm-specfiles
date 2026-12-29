@@ -11,7 +11,7 @@
 
 Name: vala
 Version: 0.56.19
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: A modern programming language for GNOME
 License: LGPL-2.1-or-later AND BSD-2-Clause
 URL: https://wiki.gnome.org/Projects/Vala
