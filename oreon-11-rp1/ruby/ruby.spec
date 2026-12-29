@@ -25,8 +25,9 @@
 
 Name:           ruby
 Version:        4.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 %{lua:rpm.define("ruby_version " .. rpm.expand("%{version}"))}
+%{lua:rpm.define("gem_release " .. rpm.expand("%{ruby_version}.%{release}"))}
 Summary:        Ruby programming language interpreter
 License:        (Ruby OR BSD-2-Clause) AND BSD-2-Clause AND BSD-3-Clause AND MIT AND Unicode-3.0 AND CC0-1.0 AND Zlib AND ISC
 URL:            https://www.ruby-lang.org/
@@ -56,7 +57,7 @@ BuildRequires:  procps-ng
 BuildRequires:  tzdata
 
 Requires:       ruby-libs%{?_isa} = %{version}-%{release}
-Requires:       rubygems = %{rubygems_version}-%{release}
+Requires:       rubygems = %{rubygems_version}-%{gem_release}
 Requires:       ruby-default-gems = %{version}-%{release}
 
 %description
@@ -91,6 +92,7 @@ the standard library.
 %package -n     rubygems
 Summary:        The Ruby standard for packaging Ruby libraries
 Version:        %{rubygems_version}
+Release:        %{gem_release}
 License:        (Ruby OR BSD-2-Clause) AND MIT
 Requires:       ruby(release)
 Provides:       ruby(rubygems) = %{rubygems_version}
@@ -111,6 +113,7 @@ libraries.
 %package -n     rubygems-devel
 Summary:        Macros and development tools for packaging RubyGems
 Version:        %{rubygems_version}
+Release:        %{gem_release}
 License:        (Ruby OR BSD-2-Clause) AND MIT
 Requires:       ruby(rubygems) >= %{rubygems_version}
 Requires:       ruby >= %{ruby_version}
@@ -177,6 +180,7 @@ specifications live in the gem directory.
 %package -n     rubygem-bundler
 Summary:        The best way to manage a Ruby application's gems
 Version:        %{bundler_version}
+Release:        %{gem_release}
 License:        MIT
 URL:            https://bundler.io/
 Requires:       ruby(release)
@@ -193,6 +197,7 @@ many machines, systematically and repeatably.
 %package -n rubygem-abbrev
 Summary:        Calculates a set of unique abbreviations for a given set of strings
 Version:        0.1.2
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/abbrev
 BuildArch:      noarch
@@ -206,6 +211,7 @@ Calculates a set of unique abbreviations for a given set of strings.
 %package -n rubygem-base64
 Summary:        Support for encoding and decoding binary data using a Base64 representation
 Version:        0.3.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/base64
 BuildArch:      noarch
@@ -219,6 +225,7 @@ Support for encoding and decoding binary data using a Base64 representation.
 %package -n rubygem-benchmark
 Summary:        a performance benchmarking library
 Version:        0.5.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/benchmark
 BuildArch:      noarch
@@ -232,6 +239,7 @@ a performance benchmarking library.
 %package -n rubygem-bigdecimal
 Summary:        Arbitrary-precision decimal floating-point number library
 Version:        4.1.4
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/bigdecimal
 Requires:       ruby(release)
@@ -245,6 +253,7 @@ class.
 %package -n rubygem-csv
 Summary:        CSV Reading and Writing
 Version:        3.4.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/csv
 BuildArch:      noarch
@@ -260,6 +269,7 @@ objects, as needed.
 %package -n rubygem-debug
 Summary:        Debugging functionality for Ruby
 Version:        1.13.3
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/debug
 Requires:       ruby(release)
@@ -276,6 +286,7 @@ which was contained by the ancient Ruby versions.
 %package -n rubygem-drb
 Summary:        Distributed object system for Ruby
 Version:        2.3.2
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/drb
 BuildArch:      noarch
@@ -289,6 +300,7 @@ Distributed object system for Ruby.
 %package -n rubygem-fiddle
 Summary:        A libffi wrapper for Ruby
 Version:        1.1.9
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/fiddle
 Requires:       ruby(release)
@@ -301,6 +313,7 @@ A libffi wrapper for Ruby.
 %package -n rubygem-getoptlong
 Summary:        GetoptLong for Ruby
 Version:        0.2.1
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/getoptlong
 BuildArch:      noarch
@@ -314,6 +327,7 @@ GetoptLong for Ruby.
 %package -n rubygem-irb
 Summary:        Interactive Ruby command-line tool for REPL (Read Eval Print Loop)
 Version:        1.19.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/irb
 BuildArch:      noarch
@@ -331,6 +345,7 @@ Interactive Ruby command-line tool for REPL (Read Eval Print Loop).
 %package -n rubygem-logger
 Summary:        Provides a simple logging utility for outputting messages
 Version:        1.7.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/logger
 BuildArch:      noarch
@@ -344,6 +359,7 @@ Provides a simple logging utility for outputting messages.
 %package -n rubygem-matrix
 Summary:        An implementation of Matrix and Vector classes
 Version:        0.4.3
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/matrix
 BuildArch:      noarch
@@ -357,6 +373,7 @@ An implementation of Matrix and Vector classes.
 %package -n rubygem-minitest
 Summary:        minitest provides a complete suite of testing facilities supporting TDD, BDD, and benchmarking
 Version:        6.1.0
+Release:        %{gem_release}
 License:        MIT
 URL:            https://minite.st/
 BuildArch:      noarch
@@ -398,6 +415,7 @@ extract-method refactorings still apply.
 %package -n rubygem-mutex_m
 Summary:        Mixin to extend objects to be handled like a Mutex
 Version:        0.3.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/mutex_m
 BuildArch:      noarch
@@ -411,6 +429,7 @@ Mixin to extend objects to be handled like a Mutex.
 %package -n rubygem-net-imap
 Summary:        Ruby client api for Internet Message Access Protocol
 Version:        0.7.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/net-imap
 BuildArch:      noarch
@@ -426,6 +445,7 @@ Ruby client api for Internet Message Access Protocol.
 %package -n rubygem-net-smtp
 Summary:        Simple Mail Transfer Protocol client library for Ruby
 Version:        0.5.2
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/net-smtp
 BuildArch:      noarch
@@ -440,6 +460,7 @@ Simple Mail Transfer Protocol client library for Ruby.
 %package -n rubygem-nkf
 Summary:        Ruby extension for Network Kanji Filter
 Version:        0.3.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/nkf
 Requires:       ruby(release)
@@ -452,6 +473,7 @@ Ruby extension for Network Kanji Filter.
 %package -n rubygem-observer
 Summary:        Implementation of the Observer object-oriented design pattern
 Version:        0.1.2
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/observer
 BuildArch:      noarch
@@ -465,6 +487,7 @@ Implementation of the Observer object-oriented design pattern.
 %package -n rubygem-ostruct
 Summary:        Class to build custom data structures, similar to a Hash
 Version:        0.6.3
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/ostruct
 BuildArch:      noarch
@@ -478,6 +501,7 @@ Class to build custom data structures, similar to a Hash.
 %package -n rubygem-power_assert
 Summary:        Power Assert for Ruby
 Version:        3.1.1
+Release:        %{gem_release}
 License:        BSD-2-Clause OR Ruby
 URL:            https://github.com/ruby/power_assert
 BuildArch:      noarch
@@ -493,6 +517,7 @@ when the condition is not satisfied.
 %package -n rubygem-prime
 Summary:        Prime numbers and factorization library
 Version:        0.1.4
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/prime
 BuildArch:      noarch
@@ -508,6 +533,7 @@ Prime numbers and factorization library.
 %package -n rubygem-prism
 Summary:        Prism Ruby parser
 Version:        2.3.0
+Release:        %{gem_release}
 License:        MIT
 URL:            https://github.com/ruby/prism
 Requires:       ruby(release)
@@ -520,6 +546,7 @@ Prism Ruby parser.
 %package -n rubygem-pstore
 Summary:        Transactional File Storage for Ruby Objects
 Version:        0.3.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/pstore
 BuildArch:      noarch
@@ -533,6 +560,7 @@ Transactional File Storage for Ruby Objects.
 %package -n rubygem-racc
 Summary:        Racc is an LALR(1) parser generator
 Version:        1.8.1
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/racc
 Requires:       ruby(release)
@@ -547,6 +575,7 @@ can run your parsers generated by racc 1.4.x out of the box.
 %package -n rubygem-rake
 Summary:        Rake is a Make-like program implemented in Ruby
 Version:        13.4.2
+Release:        %{gem_release}
 License:        MIT
 URL:            https://github.com/ruby/rake
 BuildArch:      noarch
@@ -567,6 +596,7 @@ paths. * Supports parallel execution of tasks.
 %package -n rubygem-rbs
 Summary:        Type signature for Ruby
 Version:        4.4.0
+Release:        %{gem_release}
 License:        BSD-2-Clause OR Ruby
 URL:            https://github.com/ruby/rbs
 Requires:       ruby(release)
@@ -583,6 +613,7 @@ definitions.
 %package -n rubygem-rdoc
 Summary:        RDoc produces HTML and command-line documentation for Ruby projects
 Version:        8.2.0
+Release:        %{gem_release}
 License:        Ruby AND BSD-2-Clause AND MIT AND (Ruby OR BSD-2-Clause)
 URL:            https://ruby.github.io/rdoc
 BuildArch:      noarch
@@ -602,6 +633,7 @@ documentation from the command-line.
 %package -n rubygem-readline
 Summary:        Loader for "readline"
 Version:        0.0.4
+Release:        %{gem_release}
 License:        Ruby
 URL:            https://github.com/ruby/readline
 BuildArch:      noarch
@@ -619,6 +651,7 @@ with the "readline-ext" gem and implemented in pure Ruby.
 %package -n rubygem-reline
 Summary:        Alternative GNU Readline or Editline implementation by pure Ruby
 Version:        0.8.0
+Release:        %{gem_release}
 License:        Ruby
 URL:            https://github.com/ruby/reline
 BuildArch:      noarch
@@ -634,6 +667,7 @@ Alternative GNU Readline or Editline implementation by pure Ruby.
 %package -n rubygem-repl_type_completor
 Summary:        Type based completion for REPL
 Version:        0.1.18
+Release:        %{gem_release}
 License:        MIT
 URL:            https://github.com/ruby/repl_type_completor
 BuildArch:      noarch
@@ -649,6 +683,7 @@ Type based completion for REPL.
 %package -n rubygem-resolv-replace
 Summary:        Replace Socket DNS with Resolv
 Version:        0.2.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/resolv-replace
 BuildArch:      noarch
@@ -663,6 +698,7 @@ Replace Socket DNS with Resolv.
 %package -n rubygem-rexml
 Summary:        An XML toolkit for Ruby
 Version:        3.5.2
+Release:        %{gem_release}
 License:        BSD-2-Clause
 URL:            https://github.com/ruby/rexml
 BuildArch:      noarch
@@ -676,6 +712,7 @@ An XML toolkit for Ruby.
 %package -n rubygem-rinda
 Summary:        The Linda distributed computing paradigm in Ruby
 Version:        0.2.1
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/rinda
 BuildArch:      noarch
@@ -692,6 +729,7 @@ The Linda distributed computing paradigm in Ruby.
 %package -n rubygem-rss
 Summary:        Family of libraries that support various formats of XML "feeds"
 Version:        0.3.4
+Release:        %{gem_release}
 License:        BSD-2-Clause
 URL:            https://github.com/ruby/rss
 BuildArch:      noarch
@@ -706,6 +744,7 @@ Family of libraries that support various formats of XML "feeds".
 %package -n rubygem-syslog
 Summary:        Ruby interface for the POSIX system logging facility
 Version:        0.4.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/syslog
 Requires:       ruby(release)
@@ -719,6 +758,7 @@ Ruby interface for the POSIX system logging facility.
 %package -n rubygem-test-unit
 Summary:        An xUnit family unit testing framework for Ruby
 Version:        3.8.0
+Release:        %{gem_release}
 License:        (Ruby OR BSD-2-Clause) AND PSF-2.0
 URL:            https://test-unit.github.io/
 BuildArch:      noarch
@@ -736,6 +776,7 @@ allows writing tests, checking results and automated testing in Ruby.
 %package -n rubygem-tsort
 Summary:        Topological sorting using Tarjan's algorithm
 Version:        0.2.0
+Release:        %{gem_release}
 License:        Ruby OR BSD-2-Clause
 URL:            https://github.com/ruby/tsort
 BuildArch:      noarch
@@ -749,6 +790,7 @@ Topological sorting using Tarjan's algorithm.
 %package -n rubygem-typeprof
 Summary:        TypeProf is a type analysis tool for Ruby code based on abstract interpretation
 Version:        0.33.3
+Release:        %{gem_release}
 License:        MIT
 URL:            https://github.com/ruby/typeprof
 BuildArch:      noarch
