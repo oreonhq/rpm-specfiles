@@ -90,6 +90,8 @@ popd
 
 %oreon_files
 %doc *.html
+%exclude %{gem_instdir}/man
+%exclude %{gem_cache}
 
 %oreon_files doc
 
