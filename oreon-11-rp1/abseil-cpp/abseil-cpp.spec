@@ -13,7 +13,7 @@
 
 Name:           abseil-cpp
 Version:        20260817.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        C++ Common Libraries
 
 License:        Apache-2.0 AND LicenseRef-Fedora-Public-Domain
