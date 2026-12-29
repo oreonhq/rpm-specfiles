@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 60608d2535a5315dca4245d558594bf700b54ec7192d9b5a92c4bccf5e315dcc
+%global source0_hash 233bb6599ff404f4fab751433f6c192a301b9fb1ecdc3403f6bcd81f2fde48b4
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -26,9 +26,11 @@ Version:	1.4.3
 Release:        %{autorelease}
 Summary:	Mako template library for Python
 
+%define src_tag rel_%{gsub %{version} %. _}
+
 License:	MIT AND Python-2.0.1 AND BSD-3-Clause
 URL:		https://www.makotemplates.org
-Source0:        https://github.com/sqlalchemy/mako/archive/rel_1_4_1/%{src_name}-%{version}.tar.gz
+Source0:        https://github.com/sqlalchemy/mako/archive/%{src_tag}/%{src_name}-%{version}.tar.gz
 
 BuildArch:	noarch
 
@@ -48,7 +50,7 @@ Obsoletes:	python-mako-doc < 1.1.4-6
 
 %prep
 %oreon_sha256
-%autosetup -p1 -n %{src_name}-rel_1_4_1
+%autosetup -p1 -n %{src_name}-%{src_tag}
 %pyproject_patch_dependency lingua:ignore
 %pyproject_patch_dependency beaker:ignore
 %pyproject_patch_dependency dogpile.cache:ignore
