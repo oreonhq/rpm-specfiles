@@ -37,11 +37,11 @@ developing applications that use %{name}.
 Summary:        Python bindings for the %{name} barcode library
 
 BuildRequires:  python3-devel
-BuildRequires:  pybind11-devel
-BuildRequires:  chrpath
+BuildRequires:  python3-nanobind-devel
 BuildRequires:  ninja-build
 
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Provides:       python3dist(zxing-cpp) = %{version}
 
 %description -n python3-%{name}
 %{summary}.
@@ -50,39 +50,22 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 %oreon_sha256
 %autosetup -p1
 
-sed -r -i 's@(COMMAND )python@\1%{python3}@' wrappers/python/CMakeLists.txt
-sed -r -i '/cmake/d' wrappers/python/pyproject.toml
-
-sed -i 's/pybind11\[global\]/pybind11/' wrappers/python/pyproject.toml
-
-%generate_buildrequires
-%pyproject_buildrequires -d wrappers/python -r
-
 %build
 %cmake \
     -DZXING_DEPENDENCIES=LOCAL \
-    -DBUILD_EXAMPLES=OFF \
-    -DBUILD_PYTHON_MODULE=ON \
+    -DZXING_EXAMPLES=OFF \
+    -DZXING_WRITERS=BOTH \
+    -DZXING_USE_BUNDLED_ZINT=ON \
+    -DZXING_PYTHON_MODULE=ON \
+    -DZXING_PYTHON_INSTALL_LIBDIR=%{python3_sitearch}/zxingcpp \
+    -Dnanobind_DIR=$(%{python3} -m nanobind --cmake_dir) \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo
 %cmake_build
-pushd wrappers/python
-export VERBOSE=1
-%pyproject_wheel
-popd
 
 %install
 %cmake_install
-pushd wrappers/python
-%pyproject_install
-popd
-install -t '%{buildroot}%{python3_sitearch}' -p \
-    %{_vpath_builddir}/wrappers/python/zxingcpp.*.so
-chrpath --delete %{buildroot}%{python3_sitearch}/zxingcpp.*.so
-pushd wrappers/python
-%pyproject_save_files zxingcpp
-popd
 %oreon_autosplit \
-  opt:python3-%{name}:%{_libdir}/zxingcpp* \
   python3-%{name}:%{python3_sitearch}
 
 %check
