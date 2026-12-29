@@ -9,11 +9,12 @@
 
 Name:           pinentry
 Version:        1.3.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        PIN or passphrase entry dialogs for GnuPG
 License:        GPL-2.0-or-later
 URL:            https://www.gnupg.org/related_software/pinentry/index.html
 Source0:        https://gnupg.org/ftp/gcrypt/pinentry/pinentry-%{version}.tar.bz2
+Source1:        pinentry-wrapper
 
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  autoconf
@@ -33,11 +34,36 @@ BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  make
+Provides:       %{name}-curses = %{version}-%{release}
 
 %description
 pinentry is a collection of dialog programs that allow GnuPG to read
 passphrases and PIN numbers in a secure manner. This package includes the
-tty, curses, Qt, and GNOME 3 frontends, with libsecret support.
+curses frontend, with libsecret support.
+
+%package tty
+Summary:        TTY frontend for pinentry
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+
+%description tty
+This package contains the tty frontend for pinentry.
+
+%package gnome3
+Summary:        GNOME 3 frontend for pinentry
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+Provides:       %{name}-gui = %{version}-%{release}
+
+%description gnome3
+This package contains the GNOME 3 frontend for pinentry.
+
+%package qt
+Summary:        Qt frontend for pinentry
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+Provides:       %{name}-gui = %{version}-%{release}
+Provides:       %{name}-qt6 = %{version}-%{release}
+
+%description qt
+This package contains the Qt frontend for pinentry.
 
 %prep
 %oreon_sha256
@@ -62,11 +88,24 @@ tty, curses, Qt, and GNOME 3 frontends, with libsecret support.
 
 %install
 %make_install
-%oreon_autosplit
+rm -f %{buildroot}%{_bindir}/pinentry
+install -p -m 755 %{SOURCE1} %{buildroot}%{_bindir}/pinentry
+%oreon_autosplit \
+  gnome3:%{_bindir}/pinentry-gnome3 \
+  qt:%{_bindir}/pinentry-qt \
+  qt:%{_datadir}/applications/org.gnupg.pinentry-qt.desktop \
+  qt:%{_datadir}/pixmaps/pinentry.png \
+  tty:%{_bindir}/pinentry-tty
 
 %oreon_files
 %license COPYING
 %doc AUTHORS NEWS README
+
+%oreon_files tty
+
+%oreon_files gnome3
+
+%oreon_files qt
 
 %changelog
 %autochangelog
