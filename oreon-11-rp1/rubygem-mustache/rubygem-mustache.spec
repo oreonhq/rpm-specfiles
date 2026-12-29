@@ -15,7 +15,6 @@ Summary: Mustache is a framework-agnostic way to render logic-free views
 License: MIT
 URL: https://github.com/mustache/mustache
 Source0: https://rubygems.org/gems/%{gem_name}-%{version}.gem
-Patch0: rubygem-mustache-1.1.1-Fix-test-race-condition.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
@@ -50,7 +49,6 @@ Documentation for %{name}.
 %oreon_sha256
 %setup -q -n %{gem_name}-%{version}
 
-%patch 0 -p1
 
 %build
 gem build ../%{gem_name}-%{version}.gemspec
