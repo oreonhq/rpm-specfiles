@@ -30,7 +30,7 @@
 Summary:        An interpreted, interactive object-oriented programming language
 Name:           python2
 Version:        2.7.18
-Release:        2%{?dist}
+Release:        3%{?dist}
 License:        Python-2.0.1
 URL:            https://www.python.org/
 Source0:        https://www.python.org/ftp/python/%{version}/Python-%{version}.tar.xz
