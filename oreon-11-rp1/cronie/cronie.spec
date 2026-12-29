@@ -21,16 +21,6 @@ Source0:        https://github.com/cronie-crond/cronie/releases/download/cronie-
 Source1:   cronie-tmpfiles.conf
 Source2:   cronie-anacron-tmpfiles.conf
 
-Patch:        0001-do-no-leak-file-descriptors.patch
-# https://github.com/cronie-crond/cronie/issues/193
-Patch:        make_error_func_prototype_complete.patch
-# https://github.com/cronie-crond/cronie/pull/200
-Patch:        fix_range_parsing.patch
-# https://github.com/cronie-crond/cronie/pull/201
-Patch:        move_parsing_code.patch
-# https://github.com/cronie-crond/cronie/pull/206
-Patch:        crontab-fix-backup-failure.patch
-# https://github.com/cronie-crond/cronie/pull/210
 Requires:  dailyjobs
 
 %if %{with selinux}
