@@ -158,7 +158,8 @@ Patch1:         grpc-1.40.0-python-grpcio_tests-make-network-tests-skippable.pat
 Patch2:         grpc-1.60.0-python-grpcio_tests-skip-compression-tests.patch
 Patch4:         grpc-1.60.0-Skip-hanging-DynamicStubTest.patch
 
-Patch5:         grpc-1.75.1-system-gtest.patch
+Patch5:         grpc-1.85.1-system-gtest.patch
+Patch16:        grpc-1.85.1-fix-missing-__stop_linkarr_upb_AllExts.patch
 
 Patch6:         grpc-1.75.1-use-system-upb.patch
 
@@ -381,6 +382,11 @@ echo '%{source5_hash}  %{SOURCE5}' | sha256sum -c -
 echo '%{source6_hash}  %{SOURCE6}' | sha256sum -c -
 %autosetup -p1 -n grpc-%{srcversion}
 
+%if %{with core_tests}
+sed -i '/gmock_main.cc/d' CMakeLists.txt
+sed -i -E 's/( +)gtest$/\1GTest::gtest\n\1GTest::gmock_main\n\1\${_gRPC_RE2_LIBRARIES}\n\1absl::flat_hash_set\n\1absl::failure_signal_handler\n\1absl::stacktrace\n\1absl::symbolize\n\1absl::flags\n\1absl::flags_parse\n\1absl::flags_reflection\n\1absl::flags_usage\n\1absl::strings\n\1absl::any\n\1absl::optional\n\1absl::variant/g' CMakeLists.txt
+%endif
+
 echo '===== Patching grpcio_tools for system protobuf/abseil-cpp =====' 2>&1
 cat >> 'tools/distrib/python/grpcio_tools/protoc_lib_deps.py' <<'EOF'
 
@@ -487,7 +493,6 @@ echo '===== Building C (core) and C++ components =====' 2>&1
     -DgRPC_PROTOBUF_PROVIDER:STRING='package' \
     -DgRPC_BENCHMARK_PROVIDER:STRING='package' \
     -DgRPC_ABSL_PROVIDER:STRING='package' \
-    -DgRPC_GTEST_PROVIDER:STRING='package' \
     -DgRPC_USE_PROTO_LITE:BOOL=OFF \
     -DgRPC_USE_SYSTEMD:BOOL=ON \
     -DgRPC_BUILD_GRPC_CPP_PLUGIN:BOOL=ON \
