@@ -424,21 +424,6 @@ Provides:       rubygem(mutex_m) = 0.3.0
 %description -n rubygem-mutex_m
 Mixin to extend objects to be handled like a Mutex.
 
-%package -n rubygem-net-ftp
-Summary:        Support for the File Transfer Protocol
-Version:        0.3.9
-License:        Ruby OR BSD-2-Clause
-URL:            https://github.com/ruby/net-ftp
-BuildArch:      noarch
-Requires:       ruby(release)
-Requires:       ruby(rubygems)
-Requires:       rubygem(net-protocol)
-Requires:       rubygem(time)
-Provides:       rubygem(net-ftp) = 0.3.9
-
-%description -n rubygem-net-ftp
-Support for the File Transfer Protocol.
-
 %package -n rubygem-net-imap
 Summary:        Ruby client api for Internet Message Access Protocol
 Version:        0.6.4.1
@@ -453,20 +438,6 @@ Provides:       rubygem(net-imap) = 0.6.4.1
 
 %description -n rubygem-net-imap
 Ruby client api for Internet Message Access Protocol.
-
-%package -n rubygem-net-pop
-Summary:        Ruby client library for POP3
-Version:        0.1.2
-License:        Ruby OR BSD-2-Clause
-URL:            https://github.com/ruby/net-pop
-BuildArch:      noarch
-Requires:       ruby(release)
-Requires:       ruby(rubygems)
-Requires:       rubygem(net-protocol)
-Provides:       rubygem(net-pop) = 0.1.2
-
-%description -n rubygem-net-pop
-Ruby client library for POP3.
 
 %package -n rubygem-net-smtp
 Summary:        Simple Mail Transfer Protocol client library for Ruby
@@ -846,7 +817,7 @@ for spec in %{buildroot}%{gem_dir}/specifications/default/*.gemspec; do
   fi
 done
 ruby_gem_splits=""
-for g in abbrev base64 benchmark bigdecimal csv debug drb fiddle getoptlong irb logger matrix minitest mutex_m net-ftp net-imap net-pop net-smtp nkf observer ostruct power_assert prime pstore racc rake rbs rdoc readline reline repl_type_completor resolv-replace rexml rinda rss syslog test-unit typeprof; do
+for g in abbrev base64 benchmark bigdecimal csv debug drb fiddle getoptlong irb logger matrix minitest mutex_m net-imap net-smtp nkf observer ostruct power_assert prime pstore racc rake rbs rdoc readline reline repl_type_completor resolv-replace rexml rinda rss syslog test-unit typeprof; do
   ruby_gem_splits="$ruby_gem_splits opt:rubygem-$g:%{gem_dir}/gems/${g}-[0-9]* opt:rubygem-$g:%{gem_dir}/specifications/${g}-[0-9]*.gemspec opt:rubygem-$g:%{gem_dir}/cache/${g}-[0-9]*.gem opt:rubygem-$g:%{gem_extdir_mri}/${g}-[0-9]*"
 done
 %oreon_autosplit \
@@ -948,11 +919,7 @@ done
 
 %oreon_files -n rubygem-mutex_m
 
-%oreon_files -n rubygem-net-ftp
-
 %oreon_files -n rubygem-net-imap
-
-%oreon_files -n rubygem-net-pop
 
 %oreon_files -n rubygem-net-smtp
 
