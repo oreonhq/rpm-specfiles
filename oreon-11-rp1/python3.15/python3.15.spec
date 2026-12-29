@@ -1479,7 +1479,8 @@ done
   opt:python%{pybasever}-freethreading-debug:%{_includedir}/python%{LDVERSION_freethreading_debug} \
   opt:python%{pybasever}-freethreading-debug:%{pylibdir_freethreading}/config-%{LDVERSION_freethreading_debug}-* \
   opt:python%{pybasever}-freethreading-debug:%{dynload_dir_freethreading}/*.%{SOABI_freethreading_debug}.so \
-  opt:python%{pybasever}-freethreading-debug:%{_datadir}/gdb/auto-load/%{_libdir}/%{py_INSTSONAME_freethreading_debug}* \
+  opt:python%{pybasever}-freethreading-debug:%{_datadir}/gdb/auto-load%{_libdir}/%{py_INSTSONAME_freethreading_debug}* \
+  opt:python%{pybasever}-freethreading-debug:%{_datadir}/gdb/auto-load%{_libdir}/__pycache__/%{py_INSTSONAME_freethreading_debug}* \
   opt:python%{pybasever}-freethreading-idle:%{pylibdir_freethreading}/idlelib \
   opt:python%{pybasever}-freethreading-tkinter:%{pylibdir_freethreading}/tkinter \
   opt:python%{pybasever}-freethreading-tkinter:%{dynload_dir_freethreading}/_tkinter.%{SOABI_freethreading}.so \
@@ -1501,7 +1502,8 @@ done
   opt:python%{pybasever}-freethreading:%{_bindir}/python%{LDVERSION_freethreading} \
   opt:python%{pybasever}-freethreading-libs:%{pylibdir_freethreading} \
   opt:python%{pybasever}-freethreading-libs:%{_libdir}/%{py_INSTSONAME_freethreading} \
-  opt:python%{pybasever}-freethreading-libs:%{_datadir}/gdb/auto-load/%{_libdir}/%{py_INSTSONAME_freethreading}* \
+  opt:python%{pybasever}-freethreading-libs:%{_datadir}/gdb/auto-load%{_libdir}/%{py_INSTSONAME_freethreading}* \
+  opt:python%{pybasever}-freethreading-libs:%{_datadir}/gdb/auto-load%{_libdir}/__pycache__/%{py_INSTSONAME_freethreading}* \
   opt:%{pkgname}-debug:%{_bindir}/python3-debug \
   opt:%{pkgname}-debug:%{_bindir}/python-debug \
   opt:%{pkgname}-debug:%{_bindir}/python%{LDVERSION_debug} \
@@ -1512,7 +1514,8 @@ done
   opt:%{pkgname}-debug:%{_includedir}/python%{LDVERSION_debug} \
   opt:%{pkgname}-debug:%{pylibdir}/config-%{LDVERSION_debug}-* \
   opt:%{pkgname}-debug:%{dynload_dir}/*.%{SOABI_debug}.so \
-  opt:%{pkgname}-debug:%{_datadir}/gdb/auto-load/%{_libdir}/%{py_INSTSONAME_debug}* \
+  opt:%{pkgname}-debug:%{_datadir}/gdb/auto-load%{_libdir}/%{py_INSTSONAME_debug}* \
+  opt:%{pkgname}-debug:%{_datadir}/gdb/auto-load%{_libdir}/__pycache__/%{py_INSTSONAME_debug}* \
   %{pkgname}-idle:%{_bindir}/idle* \
   %{pkgname}-idle:%{pylibdir}/idlelib \
   opt:%{pkgname}-idle:%{_metainfodir}/idle3.appdata.xml \
