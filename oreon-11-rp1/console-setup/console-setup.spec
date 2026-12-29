@@ -58,7 +58,7 @@ not wasted but used for another symbol.
 
 %prep
 %oreon_sha256
-%setup -q -n %{name}
+%setup -q
 %autopatch -p1
 
 cp -a --remove-destination debian/copyright COPYRIGHT
