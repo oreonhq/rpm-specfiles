@@ -21,7 +21,7 @@ Version:        8.24.0
 Release:        1%{?dist}
 License: curl
 Source0:        https://curl.se/download/curl-%{version}.tar.xz
-Source1:        curl-8.23.0.tar.xz.asc
+Source1:        curl-%{version}.tar.xz.asc
 # The curl download page ( https://curl.se/download.html ) links
 # to Daniel's address page https://daniel.haxx.se/address.html for the GPG Key,
 # which points to the GPG key as of April 7th 2016 of https://daniel.haxx.se/mykey.asc
