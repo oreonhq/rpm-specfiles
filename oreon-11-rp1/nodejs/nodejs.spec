@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 60c6cdf11c3e9d5932fccd0eafae77f1152661584e129047684cb8646f228d3e
+%global source0_hash 3808a6e303b9b02b02e559560489b21ea4e893defa0fbe2e99340ca551b928aa
 %global optflags %(echo %{optflags} | sed 's/-g /-g1 /')
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -9,7 +9,7 @@
 %oreon_bootstrap
 
 Name:           nodejs
-Version:        26.13.1
+Version:        26.15.1
 Release:        1%{?dist}
 Summary:        JavaScript runtime based on V8
 License:        MIT
