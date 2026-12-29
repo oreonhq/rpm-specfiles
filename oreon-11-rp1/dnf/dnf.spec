@@ -319,6 +319,7 @@ fi
 %dir %{confdir}/vars
 %endif
 %dir %{confdir}/aliases.d
+%exclude %{confdir}/aliases.d/zypper.conf
 %ghost %attr(644,-,-) %{_localstatedir}/log/hawkey.log
 %ghost %attr(644,-,-) %{_localstatedir}/log/%{name}.log
 %ghost %attr(644,-,-) %{_localstatedir}/log/%{name}.librepo.log
@@ -331,6 +332,12 @@ fi
 
 %if %{without dnf5_obsoletes_dnf}
 %oreon_files -n %{yum_subpackage_name}
+%else
+%exclude %{confdir}/protected.d/yum.conf
+%exclude %{_mandir}/man5/yum.conf.5.*
+%exclude %{_mandir}/man8/yum.8*
+%exclude %{_mandir}/man8/yum-shell.8*
+%exclude %{_mandir}/man1/yum-aliases.1*
 %endif
 
 %oreon_files -n python3-%{name}
@@ -338,6 +345,7 @@ fi
 %dir %{_datadir}/bash-completion/completions
 %dir %{py3pluginpath}
 %dir %{py3pluginpath}/__pycache__
+%exclude %{python3_sitelib}/%{name}/automatic
 
 %if %{without dnf5_obsoletes_dnf}
 %oreon_files automatic
