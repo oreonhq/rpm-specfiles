@@ -76,9 +76,7 @@ Source5:        xorg.conf
 Source6:        https://github.com/WeChatCV/opencv_3rdparty/archive/%{wechat_commit}/wechat-%{wechat_gitdate}.git%{wechat_shortcommit}.tar.gz
 
 Patch0:         opencv-4.1.0-install_3rdparty_licenses.patch
-Patch1:         opencv-vtk.patch
 Patch3:         opencv.python.patch
-Patch4:         Fix-macro-definition-for-Power10-architecture.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -352,11 +350,6 @@ popd &>/dev/null
 
 %patch -P 0 -p1 -b .install_3rdparty_licenses
 %patch -P 3 -p1 -b .python_install_binary
-%patch -P 4 -p1 -b .ppc_macro
-
-pushd %{name}_contrib-%{version}
-%patch -P 1 -p1 -b .vtk
-popd
 
 mkdir -p .cache/data
 install -pm 0644 %{S:3} .cache/data/7505c44ca4eb54b4ab1e4777cb96ac05-face_landmark_model.dat
