@@ -19,6 +19,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: make
+BuildRequires: python3
 
 %description
 re2c is a free and open-source lexer generator for C, C++ and Go.
