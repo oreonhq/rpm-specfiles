@@ -12,7 +12,7 @@
 
 Name:           expect
 Version:        5.45.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A program-script interaction and testing utility
 License:        LicenseRef-Oreon-Public-Domain
 URL:            https://core.tcl-lang.org/expect/index
