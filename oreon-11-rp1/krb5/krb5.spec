@@ -45,7 +45,7 @@ Release:        1%{?dist}
 
 # rharwood has trust path to signing key and verifies on check-in
 Source0:        https://web.mit.edu/kerberos/dist/krb5/1.22/krb5-%{version}.tar.gz
-Source1:        krb5-1.22.3.tar.gz.asc
+Source1:        https://web.mit.edu/kerberos/dist/krb5/1.22/krb5-%{version}.tar.gz.asc
 
 Source2: kprop.service
 Source3: kadmin.service
