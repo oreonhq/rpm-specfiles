@@ -1491,6 +1491,7 @@ done
   opt:python%{pybasever}-freethreading-test:%{pylibdir_freethreading}/__phello__ \
   opt:python%{pybasever}-freethreading-test:%{dynload_dir_freethreading}/_ctypes_test.%{SOABI_freethreading}.so \
   opt:python%{pybasever}-freethreading-test:%{dynload_dir_freethreading}/_test*.%{SOABI_freethreading}.so \
+  opt:python%{pybasever}-freethreading-test:%{dynload_dir_freethreading}/_xxtestfuzz.%{SOABI_freethreading}.so \
   opt:python%{pybasever}-freethreading-test:%{dynload_dir_freethreading}/xx*.%{SOABI_freethreading}.so \
   opt:python%{pybasever}-freethreading-libs:%{pylibdir_freethreading}/config-%{LDVERSION_freethreading}-*/Makefile \
   opt:python%{pybasever}-freethreading-libs:%{_includedir}/python%{LDVERSION_freethreading}/%{_pyconfig_h} \
@@ -1530,6 +1531,7 @@ done
   %{pkgname}-test:%{pylibdir}/__phello__ \
   %{pkgname}-test:%{dynload_dir}/_ctypes_test.%{SOABI_optimized}.so \
   %{pkgname}-test:%{dynload_dir}/_test*.%{SOABI_optimized}.so \
+  %{pkgname}-test:%{dynload_dir}/_xxtestfuzz.%{SOABI_optimized}.so \
   %{pkgname}-test:%{dynload_dir}/xx*.%{SOABI_optimized}.so \
   %{pkgname}-libs:%{pylibdir}/config-%{LDVERSION_optimized}-*/Makefile \
   %{pkgname}-libs:%{_includedir}/python%{LDVERSION_optimized}/%{_pyconfig_h} \
