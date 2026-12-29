@@ -56,6 +56,10 @@ BuildRequires: pkgconfig(x11-xcb)
 BuildRequires: pkgconfig(xcb-shm)
 BuildRequires: pkgconfig(xcb-xkb)
 BuildRequires: pkgconfig(libxml-2.0)
+BuildRequires:  pkgconfig(lua) >= 5.4
+BuildRequires:  pkgconfig(vulkan)
+BuildRequires:  pkgconfig(glib-2.0)
+BuildRequires:  glslang
 
 %description
 Weston is the reference implementation of a Wayland compositor.
@@ -74,11 +78,11 @@ Headers and development files for %{name}.
 %build
 %meson \
   -Dsystemd=false \
-  -Dpipewire=true \
-  -Dremoting=false \
+  -Dbackend-pipewire=true \
+  -Ddeprecated-pipewire=true \
+  -Ddeprecated-remoting=false \
   -Dbackend-rdp=false \
   -Dbackend-vnc=false \
-  -Dbackend-drm-screencast-vaapi=true \
   -Dcolor-management-lcms=true \
   -Dtest-junit-xml=false \
   -Ddefault_library=shared
