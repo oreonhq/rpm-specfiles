@@ -13,7 +13,6 @@
 %global toolchain clang
 
 %global sover_old 0.10
-%global sover 0.11
 
 %bcond_with gimp_plugin
 %bcond_without tcmalloc
