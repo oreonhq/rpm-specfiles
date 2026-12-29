@@ -469,7 +469,7 @@ ln -s -r %{buildroot}%{_jnidir}/opencv-%{javaver}.jar %{buildroot}%{_jnidir}/ope
 %endif
 
 %{?with_compat_openvc_pc:
-  ln -s opencv4.pc %{buildroot}%{_libdir}/pkgconfig/opencv.pc
+  ln -s opencv5.pc %{buildroot}%{_libdir}/pkgconfig/opencv.pc
 }
 opencv_mod_splits=""
 for f in %{buildroot}%{_libdir}/libopencv_*.so.*; do
@@ -483,8 +483,8 @@ done
 %oreon_autosplit \
   $opencv_mod_splits \
   core:%{_libdir}/libopencv_core.so.* \
-  doc:%{_datadir}/opencv4/samples \
-  data:%{_datadir}/opencv4 \
+  doc:%{_datadir}/opencv5/samples \
+  data:%{_datadir}/opencv5 \
   python3-opencv:%{python3_sitelib} \
   opt:python3-opencv:%{python3_sitearch} \
   opt:java:%{_jnidir}
@@ -513,10 +513,11 @@ cp config-*.py %{buildroot}/%{python3_sitelib}/cv2/
 
 %oreon_files data
 %license LICENSE
-%dir %{_datadir}/opencv4
+%dir %{_datadir}/opencv5
 
 %oreon_files core
 %license LICENSE
+%{_datadir}/licenses/opencv5/
 
 %oreon_files devel
 
