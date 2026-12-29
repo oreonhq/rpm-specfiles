@@ -10,7 +10,7 @@
 %bcond_with docs
 
 %global jsondir json
-%global sover 26
+%global sover 27
 
 Name:           jsoncpp
 Version:        1.9.8
