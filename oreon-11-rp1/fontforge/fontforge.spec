@@ -10,7 +10,7 @@
 
 Name:           fontforge
 Version:        20251009
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Outline and bitmap font editor
 
 License:        GPL-3.0-or-later
