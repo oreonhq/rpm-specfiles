@@ -130,7 +130,7 @@ BuildRequires:  python3dist(setuptools)
 BuildRequires:  python3dist(pip)
 BuildRequires:  python3dist(wheel)
 
-BuildRequires: python3dist(cython) > 0.23
+BuildRequires: python3dist(cython) >= 3.2
 
 BuildRequires:  (python3dist(protobuf) >= 7.35.1 with python3dist(protobuf) < 8.0.0)
 
@@ -139,6 +139,7 @@ BuildRequires:  python3dist(googleapis-common-protos) >= 1.5.5
 BuildRequires:  python3dist(oauth2client) >= 1.4.7
 
 BuildRequires:  python3dist(google-auth) >= 1.17.2
+BuildRequires:  python3dist(typing-extensions) >= 4.12
 
 BuildRequires:  python3dist(requests) >= 2.14.2
 
