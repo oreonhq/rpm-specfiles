@@ -34,7 +34,6 @@ Patch09: binutils-libtool-no-rpath.patch
 Patch12: binutils-fix-ar-test.patch
 Patch13: binutils-aarch64-small-plt0.patch
 Patch14: binutils-ld-default-z-text.patch
-Patch15: binutils-remove-ld-protected-func-2-test.patch
 Patch16: binutils-suppress-ld-align-tests.patch
 
 BuildRequires:  oreon-rpm-macros
