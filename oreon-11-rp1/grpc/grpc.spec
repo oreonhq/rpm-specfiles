@@ -132,7 +132,7 @@ BuildRequires:  python3dist(wheel)
 
 BuildRequires: python3dist(cython) > 0.23
 
-BuildRequires:  (python3dist(protobuf) >= 6.31.1 with python3dist(protobuf) < 7.0.0)
+BuildRequires:  (python3dist(protobuf) >= 7.35.1 with python3dist(protobuf) < 8.0.0)
 
 BuildRequires:  python3dist(googleapis-common-protos) >= 1.5.5
 
