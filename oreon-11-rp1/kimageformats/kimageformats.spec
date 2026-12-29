@@ -9,7 +9,7 @@
 
 Name:           kimageformats
 Version:        6.32.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Image format plugins for Qt6
 License:        LGPL-2.1-or-later
 URL:            https://invent.kde.org/frameworks/kimageformats
