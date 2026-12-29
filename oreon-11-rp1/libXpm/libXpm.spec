@@ -3,7 +3,7 @@
 
 %global source0_hash c064ead03e4dde78afdeb121fe0b644d25c550444cf903fbdc537f1a78f3ef74
 %global source1_hash 5755b96fba8e05e97b0c2fd79e907f751a6ccb7a3361c9a576777421f2eabc8d
-%global source2_hash 0f6afe1c35bf4207f3ed53f7155267e1c333108fc7f262f21c9b14c3712a8476
+%global source2_hash 273f1a64bd6e5e7bf49715f1500bf17ae50a0c82f32ccfbfdce3e4f0f2438032
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -17,7 +17,7 @@ URL: https://www.x.org
 
 Source0: https://www.x.org/pub/individual/lib/%{name}-%{version}.tar.xz
 Source1: https://www.x.org/pub/individual/lib/%{name}-%{version}.tar.xz.sig
-Source2: gpgkey-67DC86F2623FC5FD4BB5225D14706DBE1E4B4540.gpg
+Source2: gpgkey-3AB285232C46AE43D8E192F4DAB0F78EA6E7E2D2.gpg
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
