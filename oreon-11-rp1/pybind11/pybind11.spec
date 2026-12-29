@@ -18,8 +18,6 @@ License: BSD-3-Clause
 URL:	 https://github.com/pybind/pybind11
 Source0: https://github.com/pybind/pybind11/archive/v%{version}/%{name}-%{version}.tar.gz
 
-Patch1:  pybind11-2.13.6-Use_usr_prefix.patch
-
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
@@ -78,7 +76,7 @@ This package contains the Python 3 files.
 %cmake_build
 %{pyproject_wheel %{shrink:
   -C cmake.build-type=Release
-  -C cmake.define.PYBIND11_INSTALL=OFF
+  -C cmake.define.PYBIND11_INSTALL=ON
   -C cmake.define.PYBIND11_TEST=OFF
 }}
 
