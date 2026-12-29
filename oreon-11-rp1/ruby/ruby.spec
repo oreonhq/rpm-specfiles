@@ -150,7 +150,6 @@ Provides:       rubygem(openssl) = 4.1.0
 Provides:       rubygem(optparse) = 0.8.1
 Provides:       rubygem(pp) = 0.6.4
 Provides:       rubygem(prettyprint) = 0.2.1
-Provides:       rubygem(prism) = 2.3.0
 Provides:       rubygem(psych) = 5.5.4
 Provides:       rubygem(resolv) = 0.8.3
 Provides:       rubygem(ruby2_keywords) = 0.0.5
@@ -164,7 +163,6 @@ Provides:       rubygem(tempfile) = 0.3.2
 Provides:       rubygem(time) = 0.5.0
 Provides:       rubygem(timeout) = 0.6.1
 Provides:       rubygem(tmpdir) = 0.3.2
-Provides:       rubygem(tsort) = 0.2.0
 Provides:       rubygem(un) = 0.4.0
 Provides:       rubygem(uri) = 1.1.4
 Provides:       rubygem(weakref) = 0.1.4
@@ -507,6 +505,18 @@ Provides:       rubygem(prime) = 0.1.4
 %description -n rubygem-prime
 Prime numbers and factorization library.
 
+%package -n rubygem-prism
+Summary:        Prism Ruby parser
+Version:        2.3.0
+License:        MIT
+URL:            https://github.com/ruby/prism
+Requires:       ruby(release)
+Requires:       ruby(rubygems)
+Provides:       rubygem(prism) = 2.3.0
+
+%description -n rubygem-prism
+Prism Ruby parser.
+
 %package -n rubygem-pstore
 Summary:        Transactional File Storage for Ruby Objects
 Version:        0.3.0
@@ -723,6 +733,19 @@ principles. These were originally designed by Kent Beck, creator of extreme
 programming software development methodology, for Smalltalk's SUnit. It
 allows writing tests, checking results and automated testing in Ruby.
 
+%package -n rubygem-tsort
+Summary:        Topological sorting using Tarjan's algorithm
+Version:        0.2.0
+License:        Ruby OR BSD-2-Clause
+URL:            https://github.com/ruby/tsort
+BuildArch:      noarch
+Requires:       ruby(release)
+Requires:       ruby(rubygems)
+Provides:       rubygem(tsort) = 0.2.0
+
+%description -n rubygem-tsort
+Topological sorting using Tarjan's algorithm.
+
 %package -n rubygem-typeprof
 Summary:        TypeProf is a type analysis tool for Ruby code based on abstract interpretation
 Version:        0.33.3
@@ -799,7 +822,7 @@ for spec in %{buildroot}%{gem_dir}/specifications/default/*.gemspec; do
   fi
 done
 ruby_gem_splits=""
-for g in abbrev base64 benchmark bigdecimal csv debug drb fiddle getoptlong irb logger matrix minitest mutex_m net-imap net-smtp nkf observer ostruct power_assert prime pstore racc rake rbs rdoc readline reline repl_type_completor resolv-replace rexml rinda rss syslog test-unit typeprof; do
+for g in abbrev base64 benchmark bigdecimal csv debug drb fiddle getoptlong irb logger matrix minitest mutex_m net-imap net-smtp nkf observer ostruct power_assert prime prism pstore racc rake rbs rdoc readline reline repl_type_completor resolv-replace rexml rinda rss syslog test-unit tsort typeprof; do
   ruby_gem_splits="$ruby_gem_splits opt:rubygem-$g:%{gem_dir}/gems/${g}-[0-9]* opt:rubygem-$g:%{gem_dir}/specifications/${g}-[0-9]*.gemspec opt:rubygem-$g:%{gem_dir}/cache/${g}-[0-9]*.gem opt:rubygem-$g:%{gem_extdir_mri}/${g}-[0-9]*"
 done
 %oreon_autosplit \
@@ -915,6 +938,8 @@ done
 
 %oreon_files -n rubygem-prime
 
+%oreon_files -n rubygem-prism
+
 %oreon_files -n rubygem-pstore
 
 %oreon_files -n rubygem-racc
@@ -942,6 +967,8 @@ done
 %oreon_files -n rubygem-syslog
 
 %oreon_files -n rubygem-test-unit
+
+%oreon_files -n rubygem-tsort
 
 %oreon_files -n rubygem-typeprof
 
