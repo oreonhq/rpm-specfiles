@@ -156,7 +156,6 @@ BuildRequires:  hardlink
 Patch0:         grpc-1.74.1-Use-the-system-OpenSSL-profile.patch
 Patch1:         grpc-1.40.0-python-grpcio_tests-make-network-tests-skippable.patch
 Patch2:         grpc-1.60.0-python-grpcio_tests-skip-compression-tests.patch
-Patch3:         grpc-1.60.0-ChannelzServicerTest-python3.11-regressions.patch
 Patch4:         grpc-1.60.0-Skip-hanging-DynamicStubTest.patch
 
 Patch5:         grpc-1.75.1-system-gtest.patch
@@ -169,7 +168,6 @@ Patch9:         0001-Remove-usage-of-coverage.patch
 
 Patch10:        grpc-1.74.1-httpcli_test-fix-path.patch
 
-Patch12:        grpc-1.75.1-spiffe_bundle_map_end2end_test-fix.patch
 Patch15:        grpc-1.86.0-openssl-4-x509-name-const.patch
 
 Requires:       grpc-data = %{version}-%{release}
