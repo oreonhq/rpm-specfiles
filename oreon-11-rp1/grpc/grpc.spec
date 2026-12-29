@@ -165,19 +165,11 @@ Patch6:         grpc-1.75.1-use-system-upb.patch
 
 Patch7:         grpc-1.74.1-use-shared-xxhash.patch
 
-Patch8:         grpc-1.74.1-openssl-no-engine.patch
-
 Patch9:         0001-Remove-usage-of-coverage.patch
 
 Patch10:        grpc-1.74.1-httpcli_test-fix-path.patch
 
-Patch11:        0001-Skip-installing-otel-plugin-pkgconfig-if-not-enabled.patch
-
 Patch12:        grpc-1.75.1-spiffe_bundle_map_end2end_test-fix.patch
-
-Patch13:        grpc-1.75.1-missing-includes.patch
-
-Patch14:        0001-Update-OpenSSL-API-usage-for-compatibility.patch
 
 Requires:       grpc-data = %{version}-%{release}
 
