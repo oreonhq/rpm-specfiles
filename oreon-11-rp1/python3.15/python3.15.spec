@@ -297,7 +297,7 @@ BuildRequires: python-rpm-macros
 BuildRequires: python-srpm-macros
 BuildRequires: readline-devel
 BuildRequires: oreon-rpm-config
-BuildRequires: oreon-rpm-macros
+BuildRequires: oreon-rpm-macros >= 1-41
 BuildRequires: sqlite-devel
 BuildRequires: systemtap-sdt-devel
 BuildRequires: tcl-devel
