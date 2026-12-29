@@ -121,7 +121,7 @@ rmdir %{buildroot}/sbin
 
 rm -rf %{buildroot}%{_defaultdocdir}/%{name}/README
 %oreon_autosplit \
-  skip:%{_mandir}/man8/ntfs-3g* \
+  main:%{_mandir}/man8/ntfs-3g* \
   opt:libs:%{_libdir}/libntfs-3g.so.* \
   opt:ntfsprogs:%{_bindir}/ntfscat \
   opt:ntfsprogs:%{_bindir}/ntfscluster \
