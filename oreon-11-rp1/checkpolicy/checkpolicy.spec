@@ -8,8 +8,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%define libselinuxver 3.11-1
-%define libsepolver 3.11-1
+%define libselinuxver 3.12.1-1
+%define libsepolver 3.12.1-1
 
 Summary: SELinux policy compiler
 Name: checkpolicy
