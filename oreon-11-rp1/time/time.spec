@@ -14,8 +14,8 @@ Summary: GNU time utility
 License: GPL-3.0-or-later
 URL: https://www.gnu.org/software/time/
 Source0: https://ftp.gnu.org/gnu/time/time-%{version}.tar.gz
-Source1: time-1.9.tar.gz.sig
-Source2: gpgkey-F576AAAC1B0FF849792D8CB129A794FD2272BC86.gpg
+Source1: time-%{version}.tar.gz.sig
+Source2: gpgkey-2371185508D1317BD578E5CC8CE6491AE30D7D75.gpg
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
