@@ -108,7 +108,7 @@ BuildRequires:  pkgconfig(ldacBT-enc)
 BuildRequires:  pkgconfig(libonnxruntime) >= 1.16.1
 %endif
 %if %{with opencv}
-BuildRequires:  pkgconfig(opencv4)
+BuildRequires:  pkgconfig(opencv5)
 %endif
 %if %{with openh264}
 BuildRequires:  pkgconfig(openh264)
