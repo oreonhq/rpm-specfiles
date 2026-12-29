@@ -8,7 +8,7 @@
 %oreon_bootstrap
 %global project_version_prime 5
 %global project_version_major 4
-%global project_version_minor 8
+%global project_version_minor 10
 %global project_version_micro 0
 
 # ========== build options ==========
