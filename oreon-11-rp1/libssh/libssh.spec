@@ -7,6 +7,8 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%global build_ldflags %{build_ldflags} -Wl,--undefined-version
+
 Name:           libssh
 Version:        0.12.2
 Release:        2%{?dist}
