@@ -154,6 +154,7 @@ Perl bindings for the %{name} library.
 %package -n ruby-%{libname}
 Summary:        Ruby bindings for the %{name} library
 BuildRequires:  swig
+BuildRequires:  ruby
 BuildRequires:  ruby-devel
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 
