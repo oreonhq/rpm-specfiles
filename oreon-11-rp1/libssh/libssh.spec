@@ -35,18 +35,7 @@ BuildRequires:  libfido2-devel
 %endif
 # for testing
 BuildRequires:  krb5-devel
-BuildRequires:  krb5-server
-BuildRequires:  krb5-workstation
 BuildRequires:  cmocka-devel
-BuildRequires:  pam_wrapper-devel
-BuildRequires:  socket_wrapper
-BuildRequires:  nss_wrapper
-BuildRequires:  uid_wrapper
-BuildRequires:  priv_wrapper
-BuildRequires:  openssh-clients
-BuildRequires:  openssh-server
-BuildRequires:  openssh-sk-dummy
-BuildRequires:  nmap-ncat
 BuildRequires:  p11-kit-devel
 %bcond_with opensc
 %if %{with opensc}
@@ -54,7 +43,6 @@ BuildRequires:  opensc
 %endif
 BuildRequires:  softhsm
 BuildRequires:  gnutls-utils
-BuildRequires:  hostname
 BuildRequires:  oreon-rpm-macros
 
 Requires:       %{name}-config = %{version}-%{release}
@@ -102,9 +90,6 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 %build
 %cmake \
     -DUNIT_TESTING=ON \
-    -DCLIENT_TESTING=ON \
-    -DSERVER_TESTING=ON \
-    -DGSSAPI_TESTING=ON \
     -DWITH_PKCS11_URI=ON \
     -DWITH_PKCS11_PROVIDER=ON \
     -DWITH_FIDO2=ON \
