@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 71af7b9799856d8b03619df3949e9c1be9703f8de0795af71399ba283cb27aac
+%global source1_hash 3e596155744af055a77fc433c703d54e3ea9212246287b5b1436a6beac060f16
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -24,6 +25,7 @@ License:        Zlib
 URL:            https://github.com/nmoinvaz/%{name}
 Source0:        https://github.com/nmoinvaz/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
 Patch0:         minizip-ng-4.0.7-openssl_no_engine.patch
+Source1:        https://github.com/ip7z/7zip/releases/download/26.00/7z2600-src.tar.xz
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -90,7 +92,10 @@ developing application that use minizip.
 
 %prep
 %oreon_sha256
+echo "%{source1_hash}  %{SOURCE1}" | sha256sum -c -
 %autosetup -p 1 -n %{name}-%{version}
+mkdir -p ppmd-src
+tar -xf %{SOURCE1} -C ppmd-src
 
 %build
 
@@ -104,7 +109,8 @@ _EOF_
   -DCMAKE_INSTALL_INCLUDEDIR=include \
   -DCMAKE_INSTALL_LIBDIR=%{_libdir} \
   -DMZ_FORCE_FETCH_LIBS:BOOL=OFF \
-  -DMZ_COMPAT:BOOL=OFF
+  -DMZ_COMPAT:BOOL=OFF \
+  -DFETCHCONTENT_SOURCE_DIR_PPMD=%{_builddir}/%{name}-%{version}/ppmd-src
 
 %cmake_build
 
@@ -119,7 +125,8 @@ _EOF_
   -DCMAKE_INSTALL_INCLUDEDIR=include \
   -DCMAKE_INSTALL_LIBDIR=%{_libdir} \
   -DMZ_FORCE_FETCH_LIBS:BOOL=OFF \
-  -DMZ_COMPAT:BOOL=ON
+  -DMZ_COMPAT:BOOL=ON \
+  -DFETCHCONTENT_SOURCE_DIR_PPMD=%{_builddir}/%{name}-%{version}/ppmd-src
 
 %cmake_build
 %endif
