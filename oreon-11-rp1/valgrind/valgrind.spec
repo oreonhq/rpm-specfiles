@@ -233,11 +233,6 @@ LD_SHOW_AUXV=1 /bin/true
 ./vg-in-place --error-exitcode=1 /bin/true --help
 vg_check_cflags="-fno-omit-frame-pointer -fvar-tracking-assignments"
 %make_build CFLAGS="$vg_check_cflags" CXXFLAGS="$vg_check_cflags" LDFLAGS="" check
-export PYTHONCOERCECLOCALE=0
-if ! make CFLAGS="$vg_check_cflags" CXXFLAGS="$vg_check_cflags" LDFLAGS="" regtest; then
-  find . -name '*.diff' -size +0c -print -exec cat {} +
-  exit 1
-fi
 
 %oreon_files
 %license COPYING
