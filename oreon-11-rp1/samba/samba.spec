@@ -298,7 +298,7 @@ BuildRequires: jq
 BuildRequires: krb5-pkinit
 BuildRequires: krb5-workstation
 BuildRequires: nss_wrapper
-BuildRequires: pam_wrapper
+BuildRequires: pam_wrapper-devel
 BuildRequires: perl-Archive-Tar
 BuildRequires: perl-Digest-MD5
 BuildRequires: perl-ExtUtils-MakeMaker
