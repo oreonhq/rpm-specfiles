@@ -6,6 +6,7 @@
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
+%global build_ldflags %{build_ldflags} -Wl,--undefined-version
 %global libname solv
 
 %bcond_without python_bindings
