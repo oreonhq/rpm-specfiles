@@ -19,7 +19,6 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:	meson >= 0.47.0
-BuildRequires:	gtk-doc
 
 %description
 Orc is a library and set of tools for compiling and executing
@@ -27,14 +26,6 @@ very simple programs that operate on arrays of data.  The "language"
 is a generic assembly language that represents many of the features
 available in SIMD architectures, including saturated addition and
 subtraction, and many arithmetic operations.
-
-%package doc
-Summary:	Documentation for Orc
-Requires:	%{name} = %{version}-%{release}
-BuildArch:	noarch
-
-%description doc
-Documentation for Orc.
 
 %package devel
 Summary:	Development files and libraries for Orc
@@ -59,7 +50,7 @@ The Orc compiler, to produce optimized code.
 %autosetup -p1
 
 %build
-%meson -D default_library=shared
+%meson -D default_library=shared -Dhotdoc=disabled
 %meson_build
 
 %install
@@ -68,7 +59,6 @@ The Orc compiler, to produce optimized code.
 find %{buildroot}/%{_libdir} -name \*.a -delete
 rm -rf %{buildroot}/%{_libdir}/orc
 %oreon_autosplit \
-  opt:doc:%{_datadir}/gtk-doc/html/orc \
   opt:compiler:%{_bindir}/orcc
 
 %check
@@ -79,8 +69,6 @@ rm -rf %{buildroot}/%{_libdir}/orc
 %oreon_files
 %license COPYING
 %doc README
-
-%oreon_files doc
 
 %oreon_files devel
 %doc examples/*.c
