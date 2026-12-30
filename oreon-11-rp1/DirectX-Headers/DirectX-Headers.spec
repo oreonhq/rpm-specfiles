@@ -134,7 +134,10 @@ done
   opt:mingw32-directx-headers:%{mingw32_libdir}/pkgconfig/DirectX-Headers.pc \
   opt:mingw32-directx-headers:%{mingw32_libdir}/libDirectX-Guids.a \
   opt:mingw32-directx-headers:%{mingw32_libdir}/libd3dx12-format-properties.a \
-  opt:mingw32-directx-headers:/*
+  opt:mingw32-directx-headers:%{mingw32_includedir}/composition \
+  opt:mingw32-directx-headers:%{mingw32_includedir}/wsl \
+  opt:mingw32-directx-headers:%{mingw32_includedir}/dxguids \
+  opt:mingw32-directx-headers:%{mingw32_includedir}/directx
 
 %check
 %{?_with_test:
