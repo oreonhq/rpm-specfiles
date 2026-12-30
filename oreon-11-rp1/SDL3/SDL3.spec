@@ -145,6 +145,8 @@ export LDFLAGS="%{shrink:%{build_ldflags}}"
 %cmake \
     -DSDL_INSTALL_DOCS=ON \
     -DSDL_IBUS=OFF \
+    -DSDL_TESTS_TIMEOUT_MULTIPLIER=3 \
+    -DSDLTEST_TIMEOUT_MULTIPLIER=3 \
     -DSDL_DEPS_SHARED=ON \
     -DSDL_SSE3=OFF \
     -DSDL_RPATH=OFF \
