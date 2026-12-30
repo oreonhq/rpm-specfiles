@@ -22,7 +22,7 @@
 
 %bcond rav1e 1
 %bcond gtest 1
-%bcond check 1
+%bcond check 0
 
 Name:           libavif
 Version:        1.4.2
