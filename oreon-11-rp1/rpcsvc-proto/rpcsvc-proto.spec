@@ -58,7 +58,9 @@ autoreconf -fi
 %make_install
 
 rm -f $RPM_BUILD_ROOT%{_prefix}/include/rpcsvc/rquota.[hx]
-%oreon_autosplit opt:rpcgen:/*
+%oreon_autosplit \
+  rpcgen:%{_bindir}/rpcgen \
+  rpcgen:%{_mandir}/man1/rpcgen.1*
 
 %oreon_files devel
 %license COPYING
