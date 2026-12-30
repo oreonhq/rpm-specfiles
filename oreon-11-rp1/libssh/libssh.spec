@@ -36,6 +36,7 @@ BuildRequires:  libfido2-devel
 # for testing
 BuildRequires:  krb5-devel
 BuildRequires:  cmocka-devel
+BuildRequires:  openssh-clients
 BuildRequires:  p11-kit-devel
 %bcond_with opensc
 %if %{with opensc}
