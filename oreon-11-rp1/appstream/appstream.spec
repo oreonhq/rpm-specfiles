@@ -32,9 +32,7 @@ BuildRequires: vala
 %if %{with blake3}
 BuildRequires: pkgconfig(libblake3)
 %endif
-BuildRequires: pkgconfig(gdk-pixbuf-2.0)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
-BuildRequires: pkgconfig(librsvg-2.0)
 BuildRequires: pkgconfig(pango)
 BuildRequires: pkgconfig(Qt6Core) >= 6.2.4
 BuildRequires: pkgconfig(bash-completion)
@@ -49,6 +47,9 @@ BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: pkgconfig(libzstd)
 BuildRequires: pkgconfig(xmlb) >= 0.3.14
 BuildRequires: pkgconfig(yaml-0.1)
+BuildRequires: pkgconfig(wayland-client)
+BuildRequires: pkgconfig(vips)
+BuildRequires: vips-jxl
 
 
 %description
@@ -67,6 +68,7 @@ Development files for %{name}.
 %package compose
 Summary: Library for generating AppStream data
 Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: vips-jxl
 
 %description compose
 Library and tool for generating AppStream data.
