@@ -37,7 +37,7 @@ BuildRequires:  libfido2-devel
 BuildRequires:  krb5-devel
 BuildRequires:  krb5-server
 BuildRequires:  krb5-workstation
-BuildRequires:  libcmocka-devel
+BuildRequires:  cmocka-devel
 BuildRequires:  pam_wrapper
 BuildRequires:  socket_wrapper
 BuildRequires:  nss_wrapper
