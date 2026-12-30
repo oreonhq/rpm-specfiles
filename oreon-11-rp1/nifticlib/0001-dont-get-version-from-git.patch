@@ -1,5 +1,5 @@
---- CMakeLists.txt.orig	2024-02-07 13:28:29.901230029 +0000
-+++ CMakeLists.txt	2024-02-07 13:28:38.467077882 +0000
+--- a/CMakeLists.txt	2024-02-07 13:28:29.901230029 +0000
++++ b/CMakeLists.txt	2024-02-07 13:28:38.467077882 +0000
 @@ -11,22 +11,6 @@
  cmake_policy(VERSION ${NIFTI_CMAKE_POLICY_VERSION})
  

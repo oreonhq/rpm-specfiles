@@ -54,6 +54,7 @@ The package contains documentation and example files for %{name}.
 %prep
 %oreon_sha256
 %autosetup -p1 -n nifti_clib-%{version}
+rm -fv ./real_easy/parent_project_demo/.gitignore
 
 %build
 %cmake \
