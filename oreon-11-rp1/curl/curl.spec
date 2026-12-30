@@ -256,7 +256,7 @@ be installed.
 printf "1801\n" >>tests/data/DISABLED
 
 printf "1085\n" >>tests/data/DISABLED
-printf "656\n776\n" >>tests/data/DISABLED
+printf "656\n" >>tests/data/DISABLED
 
 # test 303: raise timeout from 8s to 20s so it doesn't expire during TLS
 # handshake under valgrind
