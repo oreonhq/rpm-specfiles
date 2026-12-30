@@ -49,6 +49,7 @@ Provides:       %{srcname} = %{version}-%{release}
 
 %files -n python3-%{srcname} -f %{pyproject_files}
 %doc README.rst
+%{_bindir}/incremental
 
 %changelog
 %autochangelog
