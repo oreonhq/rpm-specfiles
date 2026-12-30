@@ -38,7 +38,7 @@ BuildRequires:  krb5-devel
 BuildRequires:  krb5-server
 BuildRequires:  krb5-workstation
 BuildRequires:  cmocka-devel
-BuildRequires:  pam_wrapper
+BuildRequires:  pam_wrapper-devel
 BuildRequires:  socket_wrapper
 BuildRequires:  nss_wrapper
 BuildRequires:  uid_wrapper
