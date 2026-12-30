@@ -87,11 +87,8 @@ Summary:        Python 3 bindings for the librepo library
 BuildRequires:  python3-devel
 BuildRequires:  python3-requests
 BuildRequires:  oreon-rpm-macros
-%bcond_with python_gpg
-%if %{with python_gpg}
 BuildRequires:  python3-gpg
 BuildRequires:  python3-pyxattr
-%endif
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Obsoletes:      platform-python-%{name} < %{version}-%{release}
 Conflicts:      python3-dnf < %{dnf_conflict}
