@@ -23,7 +23,7 @@
 
 Name:           zstd
 Version:        1.6.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Zstd compression library
 
 License:        BSD-3-Clause OR GPL-2.0-only
@@ -108,6 +108,7 @@ install -D -m644 programs/%{name}.1 %{buildroot}%{_mandir}/man1/p%{name}.1
   nodevel \
   lib%{name}:%{_libdir}/libzstd.so.* \
   lib%{name}-static:%{_libdir}/libzstd.a \
+  lib%{name}-static:%{_libdir}/cmake/zstd/zstdTargets_static*.cmake \
   lib%{name}-devel:%{_includedir} \
   lib%{name}-devel:%{_libdir}/pkgconfig \
   lib%{name}-devel:%{_libdir}/cmake \
