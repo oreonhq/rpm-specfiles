@@ -68,7 +68,7 @@ Patch:        0003-Fix-a-buffer-overflow-when-decompressing-solv-pages.patch
 
 BuildRequires:  cmake >= 3.5
 BuildRequires:  gdb
-BuildRequires:  gcc-c++
+BuildRequires:  clang
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(rpm)
 BuildRequires:  zlib-devel
@@ -186,69 +186,6 @@ rm src/chksum_impl.c src/md5.{c,h} src/sha1.{c,h} src/sha2.{c,h}
 %endif
 
 %build
-specdir=$PWD/oreon-specs
-wrapdir=$PWD/oreon-cc
-mkdir -p "$specdir" "$wrapdir"
-cp -L %{_rpmconfigdir}/oreon/oreon-hardened-cc1 "$specdir/hardened-cc1"
-cp -L %{_rpmconfigdir}/oreon/oreon-hardened-ld "$specdir/hardened-ld"
-cp -L %{_rpmconfigdir}/oreon/oreon-hardened-ld-errors "$specdir/hardened-ld-errors"
-plugindir=$(/usr/bin/gcc -print-file-name=plugin)
-plugin=
-for cand in "$plugindir/gcc-annobin.so" "$plugindir/annobin.so"; do
-  if [ -e "$cand" ]; then
-    plugin=$cand
-    break
-  fi
-done
-if [ -n "$plugin" ]; then
-  printf '%s\n' '*cc1_options:' "+ -fplugin=$plugin" > "$specdir/annobin-cc1"
-else
-  cp -L %{_rpmconfigdir}/oreon/oreon-annobin-cc1 "$specdir/annobin-cc1"
-fi
-cat > "$wrapdir/ccwrap.py" << 'PY'
-import os, sys
-specdir = os.environ["OREON_SPECDIR"]
-rpm = os.environ["OREON_RPMCONFIG"]
-repl = {
-    rpm + "/redhat/redhat-hardened-cc1": specdir + "/hardened-cc1",
-    rpm + "/oreon/oreon-annobin-cc1": specdir + "/annobin-cc1",
-    rpm + "/redhat/redhat-hardened-ld": specdir + "/hardened-ld",
-    rpm + "/redhat/redhat-hardened-ld-errors": specdir + "/hardened-ld-errors",
-}
-args = []
-for a in sys.argv[1:]:
-    if a.startswith("-specs="):
-        path = a[len("-specs="):]
-        if "annobin-cc1" in path:
-            path = specdir + "/annobin-cc1"
-        else:
-            path = repl.get(path, path)
-        if "/redhat/" in path and not os.path.exists(path):
-            continue
-        a = "-specs=" + path
-    elif a == "-fplugin=annobin" or a.startswith("-fplugin=annobin"):
-        plug = os.environ.get("OREON_ANNOBIN")
-        if plug:
-            a = "-fplugin=" + plug
-    args.append(a)
-os.execv(os.environ["OREON_REAL_CC"], [os.environ["OREON_REAL_CC"], *args])
-PY
-for pair in "gcc:/usr/bin/gcc" "cc:/usr/bin/gcc" "g++:/usr/bin/g++" "c++:/usr/bin/c++"; do
-  name=${pair%%:*}
-  real=${pair#*:}
-  cat > "$wrapdir/$name" << EOF
-#!/bin/sh
-export OREON_SPECDIR="$specdir"
-export OREON_RPMCONFIG="%{_rpmconfigdir}"
-export OREON_ANNOBIN="$plugin"
-export OREON_REAL_CC=$real
-exec /usr/bin/python3 "$wrapdir/ccwrap.py" "\$@"
-EOF
-  chmod +x "$wrapdir/$name"
-done
-export PATH="$wrapdir:$PATH"
-export CC="$wrapdir/gcc"
-export CXX="$wrapdir/g++"
 %cmake -GNinja                                            \
   -DFEDORA=1                                              \
   -DENABLE_RPMDB=ON                                       \
