@@ -72,6 +72,8 @@ This package provides periodic update of man-db cache.
 %oreon_gpgverify --key %{SOURCE2} --sig %{SOURCE1} --data %{SOURCE0}
 %autosetup -p1
 
+%global optflags %{optflags} -std=gnu23
+
 %build
 %configure \
     --with-sections="1 1p 8 2 3 3p 3pm 4 5 6 7 9 0p n l p o 1x 2x 3x 4x 5x 6x 7x 8x" \
