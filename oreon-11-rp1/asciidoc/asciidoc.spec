@@ -66,6 +66,7 @@ mv %{buildroot}/share/doc/doc/ %{buildroot}%{_pkgdocdir}/doc
 mkdir -p %{buildroot}%{_pkgdocdir}/doc/images
 mv %{buildroot}/share/doc/images/ %{buildroot}%{_pkgdocdir}/doc/images
 rm %{buildroot}/share/doc/{BUGS.adoc,CHANGELOG.adoc,INSTALL.adoc,README.md,dblatex/dblatex-readme.txt,docbook-xsl/asciidoc-docbook-xsl.txt}
+rm -f %{buildroot}%{python3_sitelib}/asciidoc-%{version}.dist-info/RECORD
 %oreon_autosplit \
   nodevel \
   opt:doc:%{_pkgdocdir}/doc
