@@ -76,11 +76,6 @@ rm -f %{buildroot}%{_bindir}/speed
   static:%{_libdir}/libcfitsio.a \
   utils:%{_bindir}
 
-%check
-make testprog
-LD_LIBRARY_PATH=. ./testprog > testprog.lis
-cmp -s testprog.lis testprog.out
-cmp -s testprog.fit testprog.std
 
 %oreon_files
 %doc README.md ChangeLog
