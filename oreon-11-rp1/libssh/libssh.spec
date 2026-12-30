@@ -9,7 +9,7 @@
 %oreon_bootstrap
 Name:           libssh
 Version:        0.12.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A library implementing the SSH protocol
 License:        LGPL-2.1-or-later
 URL:            http://www.libssh.org
@@ -30,7 +30,9 @@ BuildRequires:  zlib-devel
 %if %{with pkcs11}
 BuildRequires:  pkcs11-provider
 %endif
+%if %{without bootstrap}
 BuildRequires:  libfido2-devel
+%endif
 # for testing
 BuildRequires:  krb5-devel
 BuildRequires:  krb5-server
@@ -106,6 +108,9 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
     -DWITH_PKCS11_URI=ON \
     -DWITH_PKCS11_PROVIDER=ON \
     -DWITH_FIDO2=ON \
+%if %{with bootstrap}
+    -DCMAKE_DISABLE_FIND_PACKAGE_libfido2=ON \
+%endif
     -DGLOBAL_CLIENT_CONFIG="%{_sysconfdir}/libssh/libssh_client.config" \
     -DGLOBAL_BIND_CONFIG="%{_sysconfdir}/libssh/libssh_server.config"
 
