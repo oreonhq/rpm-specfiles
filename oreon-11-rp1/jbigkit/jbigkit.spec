@@ -84,7 +84,7 @@ install -p -m0644 pbmtools/*.1 $RPM_BUILD_ROOT%{_mandir}/man1
   opt:libs:%{_libdir}/libjbig85.so.%{version}
 
 %check
-make test CC="%{__cc}" CFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}"
+LD_LIBRARY_PATH="$PWD/libjbig" make test -j1 CC="%{__cc}" CFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}"
 
 %ldconfig_scriptlets libs
 
