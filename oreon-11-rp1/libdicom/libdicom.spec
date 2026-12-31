@@ -71,7 +71,7 @@ The %{name}-tools package contains tools for decoding DICOM files.
 
 %oreon_files devel
 
-%oreon_files doc
+%files doc
 %license LICENSE
 %doc README.md doc/source
 
