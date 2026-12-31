@@ -195,7 +195,7 @@ cp -p %{_libdir}/libjxl.so.%{sover_old}*     \
 
 %files doc
 %doc doc/*.md
-%doc %{_vpath_builddir}/html
+%doc %{_vpath_builddir}/doc/html
 %license LICENSE
 
 %oreon_files -n libjxl
