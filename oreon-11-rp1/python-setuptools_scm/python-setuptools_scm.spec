@@ -10,7 +10,7 @@
 
 Name:           python-setuptools_scm
 Version:        10.3.4
-Release:        %{autorelease}
+Release:        %{autorelease -b 2}
 Summary:        Blessed package to manage your versions by SCM tags
 
 License:        MIT
