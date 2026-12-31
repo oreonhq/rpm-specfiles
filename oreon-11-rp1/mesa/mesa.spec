@@ -72,7 +72,6 @@
 %global with_libunwind 1
 %global with_lmsensors 1
 %global with_virtio    1
-%global with_vulkan_layers_anti_lag 1
 
 %if %{with bootstrap}
 %global with_va 0
@@ -497,11 +496,7 @@ rewrite_wrap_file rustc-hash
   -Dgallium-rusticl=true \
 %endif
   -Dvulkan-drivers=%{?vulkan_drivers} \
-%if 0%{?with_vulkan_layers_anti_lag}
-  -Dvulkan-layers=device-select,anti-lag \
-%else
   -Dvulkan-layers=device-select \
-%endif
   -Dgles1=enabled \
   -Dgles2=enabled \
   -Dopengl=true \
