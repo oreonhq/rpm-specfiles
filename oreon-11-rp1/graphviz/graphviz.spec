@@ -34,6 +34,10 @@ BuildRequires: swig
 BuildRequires: python3-devel
 %endif
 BuildRequires: bison
+
+%if %{without bootstrap}
+Provides:       graphviz-gd = %{version}-%{release}
+%endif
 BuildRequires: flex
 
 %description
