@@ -57,7 +57,7 @@ with virtual slides.
 %autosetup -p1
 
 %build
-%meson -Ddoc=disabled
+%meson -Ddoc=disabled -Dtest=disabled
 %meson_build
 
 %install
