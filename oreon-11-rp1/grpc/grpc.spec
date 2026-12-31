@@ -17,6 +17,8 @@
 %global source5_hash 49535f3c3370004309da50194c09bbfc528d4702424dd46e7d56a278a3dfc15d
 %global source6_hash e4718352754df1393b8792b631338aa8562f390e8160783e365454bc11d96328
 %global source7_hash 6aaa807572edfe307eaddc15161ce684d02d054e3fca36b38993efc85575ddfa
+%global source8_hash 8925a1372fbf57fdacf5968eb957f8f0812b25bbe4a683021cee06ce1073fad7
+%global protobuf_src_version 37.1
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -81,6 +83,7 @@ Source4:        %{opencensus_proto_url}/archive/v%{opencensus_proto_version}/%{o
 Source5:        %{xds_url}/archive/%{xds_commit}/%{xds_dir}.tar.gz
 Source6:        %{protoc_gen_validate_url}/archive/v%{protoc_gen_validate_version}/%{protoc_gen_validate_dir}.tar.gz
 Source7:        %{grpc_proto_url}/archive/%{grpc_proto_commit}/%{grpc_proto_dir}.tar.gz
+Source8:        https://github.com/protocolbuffers/protobuf/archive/v%{protobuf_src_version}/protobuf-%{protobuf_src_version}.tar.gz
 
 Source100:      grpc_cli.1
 Source101:      grpc_cli-ls.1
@@ -383,6 +386,7 @@ echo '%{source4_hash}  %{SOURCE4}' | sha256sum -c -
 echo '%{source5_hash}  %{SOURCE5}' | sha256sum -c -
 echo '%{source6_hash}  %{SOURCE6}' | sha256sum -c -
 echo '%{source7_hash}  %{SOURCE7}' | sha256sum -c -
+echo '%{source8_hash}  %{SOURCE8}' | sha256sum -c -
 %autosetup -p1 -n grpc-%{srcversion}
 
 %if %{with core_tests}
@@ -414,6 +418,7 @@ sed -r -i -e "s@^(\s*').*/(google/protobuf/.*\.proto',?)\$@\1\2@" \
 %setup -q -T -D -b 5 -n grpc-%{srcversion}
 %setup -q -T -D -b 6 -n grpc-%{srcversion}
 %setup -q -T -D -b 7 -n grpc-%{srcversion}
+%setup -q -T -D -b 8 -n grpc-%{srcversion}
 {
   awk '$1 ~ /^(#|$)/ { next }; 1' <<'EOF'
 ../%{envoy_api_dir}/ third_party/envoy-api/
@@ -536,6 +541,7 @@ export GRPC_PYTHON_LDFLAGS="$(pkg-config --libs protobuf)"
     -O1 --skip-build --root "${PYROOT}" --prefix %{_prefix}
 
 echo '===== Building Python grpcio_tools package =====' 2>&1
+protobuf_src="$(realpath ../protobuf-%{protobuf_src_version}/src)"
 pushd "tools/distrib/python/grpcio_tools/" >/dev/null
 mkdir -p grpc_root/src
 for srcdir in compiler
@@ -543,7 +549,7 @@ do
   cp -rp "../../../../src/${srcdir}" "grpc_root/src/"
 done
 cp -rp '../../../../include' 'grpc_root/'
-export GRPC_PYTHON_CFLAGS="-fno-wrapv -frtti $(pkg-config --cflags protobuf)"
+export GRPC_PYTHON_CFLAGS="-fno-wrapv -frtti -isystem${protobuf_src} $(pkg-config --cflags protobuf)"
 export GRPC_PYTHON_LDFLAGS="$(pkg-config --libs protobuf) -lprotoc"
 %pyproject_wheel
 find . -type f -name protoc.py -execdir sed -r -i '1{/^#!/d}' '{}' '+'
