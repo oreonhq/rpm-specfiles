@@ -11,7 +11,7 @@ URL:            http://sourceforge.net/projects/linuxconsole/
 Source:        https://downloads.sourceforge.net/linuxconsole/%{name}-%{version}.tar.bz2
 
 BuildRequires:  gcc
-BuildRequires:  pkgconfig(sdl2)
+BuildRequires:  pkgconfig(sdl3)
 BuildRequires:  systemd-udev
 BuildRequires: make
 BuildRequires:  oreon-rpm-macros
