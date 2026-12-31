@@ -92,7 +92,8 @@ rm -f %{buildroot}%{_pkgdocdir}/html/google*.html
 %oreon_autosplit \
   opt:doc:%{_pkgdocdir} \
   opt:devel:%{_pkgdocdir}/ChangeLog.txt \
-  opt:tools:/*
+  tools:%{_bindir}/hashscan \
+  tools:%{_bindir}/keystats
 
 %oreon_files devel
 %license LICENSE
