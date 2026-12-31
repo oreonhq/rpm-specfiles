@@ -444,8 +444,21 @@ autosplit_is_devel() {
   return 1
 }
 
+autosplit_glob_escape() {
+  local s=$1
+  s=${s//\\/\\\\}
+  s=${s//\[/\\[}
+  s=${s//\]/\\]}
+  s=${s//\?/\\?}
+  s=${s//\*/\\*}
+  s=${s//\{/\\{}
+  s=${s//\}/\\\}}
+  printf '%s' "$s"
+}
+
 autosplit_emit() {
-  local rel=$1
+  local rel
+  rel=$(autosplit_glob_escape "$1")
   local target=$2
   local prefix=$3
   local base
