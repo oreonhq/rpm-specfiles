@@ -39,6 +39,8 @@ BuildRequires: clang
 BuildRequires:  asciidoc
 BuildRequires:  cmake
 BuildRequires:  doxygen
+BuildRequires:  graphviz
+BuildRequires:  graphviz-gd
 BuildRequires:  giflib-devel
 %if %{with tcmalloc}
 BuildRequires:  gperftools-devel
