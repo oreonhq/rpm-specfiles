@@ -67,10 +67,23 @@ def _env():
     }
 
 
-def _eval_clause(clause):
+def norm_extra(name):
+    return re.sub(r"[-_.]+", "-", name).strip("-").lower()
+
+
+def _eval_clause(clause, extra=None):
     clause = clause.strip()
-    if re.search(r"extra\s*==", clause, re.I):
-        return False
+    op = val = None
+    m = re.match(r"^extra\s*(==|!=)\s*['\"]([^'\"]+)['\"]$", clause, re.I)
+    if m:
+        op, val = m.group(1), m.group(2)
+    else:
+        m = re.match(r"^['\"]([^'\"]+)['\"]\s*(==|!=)\s*extra$", clause, re.I)
+        if m:
+            val, op = m.group(1), m.group(2)
+    if op:
+        same = norm_extra(extra or "") == norm_extra(val)
+        return same if op == "==" else not same
     m = re.match(
         r"^(python_version|python_full_version|sys_platform|os_name)\s*"
         r"(<=|>=|==|!=|<|>)\s*['\"]([^'\"]+)['\"]$",
@@ -90,13 +103,13 @@ def _eval_clause(clause):
     return False
 
 
-def marker_ok(marker):
+def marker_ok(marker, extra=None):
     marker = marker.strip()
     if not marker:
         return True
     for or_part in re.split(r"\s+or\s+", marker, flags=re.I):
         clauses = re.split(r"\s+and\s+", or_part, flags=re.I)
-        if all(_eval_clause(c) for c in clauses):
+        if all(_eval_clause(c, extra) for c in clauses):
             return True
     return False
 
@@ -127,23 +140,33 @@ def compatible(name, ver):
     return f"(python3dist({name}) >= {ver} with python3dist({name}) < {upper})"
 
 
-def require_lines(raw):
+def require_lines(raw, extra=None):
     raw = raw.strip()
     if ";" in raw:
         body, marker = raw.split(";", 1)
-        if not marker_ok(marker):
+        if extra is None:
+            if not marker_ok(marker):
+                return []
+        elif not (marker_ok(marker, extra) and not marker_ok(marker)):
             return []
+    elif extra is not None:
+        return []
     else:
         body = raw
     m = re.match(r"^([A-Za-z0-9_.-]+)\s*(\[[^\]]*\])?\s*(.*)$", body.strip())
     if not m:
         return []
     name = norm(m.group(1))
+    names = [name]
+    if m.group(2):
+        for e in m.group(2)[1:-1].split(","):
+            if e.strip():
+                names.append(f"{name}[{norm_extra(e.strip())}]")
     rest = m.group(3).strip()
     if rest.startswith("(") and rest.endswith(")"):
         rest = rest[1:-1].strip()
     if not rest:
-        return [f"python3dist({name})"]
+        return [f"python3dist({n})" for n in names]
     lines = []
     for piece in rest.split(","):
         piece = piece.strip()
@@ -152,17 +175,18 @@ def require_lines(raw):
             continue
         op, ver = mm.groups()
         ver = ver.strip()
-        if op == "==" and ver.endswith(".*"):
-            lines.append(prefix_match(name, ver))
-        elif op == "==":
-            lines.append(f"python3dist({name}) = {ver}")
-        elif op == "~=":
-            lines.append(compatible(name, ver))
-        elif op == "!=":
-            continue
-        else:
-            lines.append(f"python3dist({name}) {op} {ver}")
-    return lines or [f"python3dist({name})"]
+        for n in names:
+            if op == "==" and ver.endswith(".*"):
+                lines.append(prefix_match(n, ver))
+            elif op == "==":
+                lines.append(f"python3dist({n}) = {ver}")
+            elif op == "~=":
+                lines.append(compatible(n, ver))
+            elif op == "!=":
+                continue
+            else:
+                lines.append(f"python3dist({n}) {op} {ver}")
+    return lines or [f"python3dist({n})" for n in names]
 
 
 def metadata_path(arg):
@@ -172,11 +196,27 @@ def metadata_path(arg):
     return path
 
 
+def extras_subpackage(package_name):
+    if not package_name or "+" not in package_name:
+        return None
+    extra = package_name.rpartition("+")[2]
+    return norm_extra(extra) or None
+
+
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("--provides", "--requires"):
-        sys.exit("usage: oreon-pythondeps --provides|--requires PATH...")
-    mode = sys.argv[1]
-    paths = sys.argv[2:]
+    args = sys.argv[1:]
+    package_name = os.environ.get("RPM_PACKAGE_NAME")
+    if "--package-name" in args:
+        i = args.index("--package-name")
+        if i + 1 >= len(args):
+            sys.exit("usage: oreon-pythondeps --provides|--requires [--package-name NAME] PATH...")
+        package_name = args[i + 1]
+        del args[i:i + 2]
+    if not args or args[0] not in ("--provides", "--requires"):
+        sys.exit("usage: oreon-pythondeps --provides|--requires [--package-name NAME] PATH...")
+    mode = args[0]
+    paths = args[1:]
+    extra = extras_subpackage(package_name)
     if not paths:
         paths = [line.strip() for line in sys.stdin if line.strip()]
     seen = set()
@@ -195,6 +235,8 @@ def main():
             elif key == "requires-dist":
                 reqs.append(val)
         if mode == "--provides" and name:
+            if extra:
+                name = f"{name}[{extra}]"
             lines = [f"python3dist({name})"]
             abi = re.search(r"/python(3\.\d+)/", str(path))
             if abi:
@@ -207,7 +249,7 @@ def main():
                     print(line)
         elif mode == "--requires":
             for raw in reqs:
-                for line in require_lines(raw):
+                for line in require_lines(raw, extra):
                     if line not in seen:
                         seen.add(line)
                         print(line)
