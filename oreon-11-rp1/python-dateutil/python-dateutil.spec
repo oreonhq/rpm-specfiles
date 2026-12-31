@@ -25,16 +25,10 @@ Source0:        https://files.pythonhosted.org/packages/source/p/python-dateutil
 
 Provides:  deprecated()
 
-# Allow setuptools-scm dependency greater than v8.0
-
-# Fix dateutil module import in sphinx config file
-
 # Remove ctypes mock from sphinx config file
 # seems to be incompatible with Python 3.15
 # https://github.com/dateutil/dateutil/issues/1472
-
-# Fix test compatibility with pytest >= 9.1 (non-Collection parametrize)
-# https://github.com/dateutil/dateutil/pull/1523
+Patch0:         remove-ctypes-mock.patch
 
 # when bootstrapping dateutil-freezegun, we cannot run tests
 %bcond tests 0
