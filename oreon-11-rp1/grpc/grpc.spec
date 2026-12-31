@@ -405,7 +405,7 @@ def _ok_prefix(path):
 CC_FILES = list(filter(_ok_prefix, CC_FILES))
 CC_INCLUDES = list(filter(_ok_prefix, CC_INCLUDES))
 EOF
-sed -r -i -e "s@^(\s*').*/(google/protobuf/.*\.proto',?)$@\1\2@" \
+sed -r -i -e "s@^(\s*').*/(google/protobuf/.*\.proto',?)\$@\1\2@" \
     tools/distrib/python/grpcio_tools/protoc_lib_deps.py
 
 %setup -q -T -D -b 2 -n grpc-%{srcversion}
