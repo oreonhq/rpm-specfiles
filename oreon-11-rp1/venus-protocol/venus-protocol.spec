@@ -16,6 +16,7 @@ Summary:        Venus Vulkan protocol headers for VirtIO GPU
 License:        MIT AND (Apache-2.0 OR MIT)
 URL:            https://gitlab.freedesktop.org/virgl/venus-protocol
 Source0:        %{url}/-/archive/v%{version}/%{name}-v%{version}.tar.gz
+Patch0:         0001-templates-Initialize-ret-before-passing-it-to-vn_siz.patch
 
 BuildArch:      noarch
 
@@ -39,7 +40,7 @@ for VirtIO GPU.
 
 %prep
 %oreon_sha256
-%autosetup -n %{name}-v%{version}
+%autosetup -p1 -n %{name}-v%{version}
 
 %build
 %meson
