@@ -25,6 +25,7 @@ BuildRequires:  autoconf
 BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires:  colm
+BuildRequires:  transfig
 BuildRequires:  colm-devel
 
 %description
