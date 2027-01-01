@@ -9,7 +9,7 @@
 
 Name: python3-patiencediff
 Version: 1.0.2
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Python implementation of the patiencediff algorithm
 License: MIT
 URL: https://pypi.org/project/patiencediff/
