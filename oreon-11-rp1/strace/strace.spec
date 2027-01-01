@@ -104,7 +104,7 @@ License: LGPL-2.1-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later AND BSD-2-C
 URL: https://strace.io
 Source0:        https://strace.io/files/%{version}/strace-%{version}.tar.xz
 BuildRequires: xz
-BuildRequires: gcc gzip make
+BuildRequires: clang gcc gzip make
 
 # Install Bluetooth headers for AF_BLUETOOTH sockets decoding.
 %bcond_with bluez
