@@ -6,7 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond lf 0
+%bcond lf 1
 
 %global pypi_name prettytable
 
