@@ -409,7 +409,7 @@ scripts/config --file %{kobj}/.config -m MFD_MACSMC_CORE -m MACSMC_RTKIT
 %if %{with thinlto}
 # pahole drops the BTF of a Rust module under LTO, which fails the build
 scripts/config --file %{kobj}/.config \
-    -d LTO_NONE -e LTO_CLANG_THIN -d BLK_DEV_RUST_NULL
+    -d LTO_NONE -e LTO_CLANG_THIN -d BLK_DEV_RUST_NULL -d AX88796B_RUST_PHY
 %endif
 %{kmake} olddefconfig
 
