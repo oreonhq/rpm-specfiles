@@ -40,7 +40,7 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
-python3 -c 'import chardet'
+PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import chardet'
 
 %files -f %{_builddir}/%{name}.files
 
