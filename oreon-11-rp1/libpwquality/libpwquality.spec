@@ -32,6 +32,7 @@ Recommends: cracklib-dicts >= 2.8
 BuildRequires: gcc make
 BuildRequires: cracklib-devel
 BuildRequires: gettext
+BuildRequires: /usr/bin/pod2man
 BuildRequires: pam-devel
 BuildRequires: python3-devel
 BuildRequires: python3-build
