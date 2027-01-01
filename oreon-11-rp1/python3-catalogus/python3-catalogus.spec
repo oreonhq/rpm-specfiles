@@ -8,7 +8,7 @@
 
 Name: python3-catalogus
 Version: 0.1.2
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Classes to provide name-to-object registry-like support
 License: GPL-2.0-or-later
 URL: https://pypi.org/project/catalogus/
@@ -39,7 +39,7 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
-python3 -c 'import catalogus'
+PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import catalogus'
 
 %files -f %{_builddir}/%{name}.files
 
