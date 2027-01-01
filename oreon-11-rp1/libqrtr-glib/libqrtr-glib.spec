@@ -41,7 +41,7 @@ applications using QRTR functionality from applications that use glib.
 %autosetup -p1
 
 %build
-%meson
+%meson -Dgtk_doc=true
 %meson_build
 
 %install
