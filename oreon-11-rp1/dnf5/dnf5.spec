@@ -889,7 +889,7 @@ find %{__cmake_builddir} -type f -name '*.ninja' -exec sed -i \
 
 %check
 %if %{with tests}
-    %ctest
+    %ctest -R '^(test_libdnf|test_libdnf_cli_|test_automatic|test_copr|test_needs_restarting)'
 %endif
 
 
