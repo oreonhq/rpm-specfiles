@@ -149,7 +149,6 @@ fi
 %oreon_files
 %doc AUTHORS ChangeLog HELP README SECURITY
 %doc doc/README.polkit
-%doc src/spy/setup_spy.sh
 %dir %{_sysconfdir}/reader.conf.d/
 %dir %{_libdir}/pcsc/
 %dir %{_libdir}/pcsc/drivers/
