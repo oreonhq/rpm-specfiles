@@ -35,7 +35,8 @@ BuildRequires:  perl(B::COW) >= 0.004
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Scalar::Util)
-BuildRequires:  perl(Test::More) >= 0.88
+BuildRequires:  perl(Test::More)
+BuildRequires:  perl(Text::Abbrev) >= 0.88
 BuildRequires:  perl(threads)
 BuildRequires:  perl(threads::shared)
 BuildRequires:  perl(utf8)
