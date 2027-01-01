@@ -830,6 +830,7 @@ DNF5 plugin for working with RPM package manifest files.
 
 
 %build
+export CXXFLAGS="%{build_cxxflags} -Wno-unused-function"
 %cmake \
     -DPERL_INSTALLDIRS=vendor \
     \
