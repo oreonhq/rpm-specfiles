@@ -8,7 +8,7 @@
 
 Name: python3-configobj
 Version: 5.0.9
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Config file reading, writing and validation.
 License: BSD-3-Clause
 URL: https://pypi.org/project/configobj/
