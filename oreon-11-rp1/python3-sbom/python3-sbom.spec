@@ -1,18 +1,18 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 37d0fa3d0a16fddc3d88099e147e164ddb3055e8bc3424506ef41dd80f723a73
+%global source0_hash 8bd026d6f6b15d6c00d7ae8ff853aec50981496e1fb73a171c0f3ec7c29fda95
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
 Name: python3-sbom
-Version: 0.3.1
+Version: 0.7.1
 Release: 1%{?dist}
 Summary: Software bill of materials helpers
 License: MIT
 URL: https://pypi.org/project/python-sbom/
-Source0: https://files.pythonhosted.org/packages/e7/c8/433fce09ca6d9580e71b1bcde4db4da5c1f77039536deca9d373f1b7886e/python_sbom-0.3.1.tar.gz
+Source0: https://files.pythonhosted.org/packages/a8/31/70b97fdb048047f113280272c655676285e70c62f3af78389af32c515c07/python_sbom-0.7.1.tar.gz
 BuildArch: noarch
 
 BuildRequires: oreon-rpm-macros
@@ -46,7 +46,7 @@ This is a metapackage bringing in the hatch extras requirements for python3-sbom
 
 %prep
 %oreon_sha256
-%autosetup -n python_sbom-0.3.1
+%autosetup -n python_sbom-%{version}
 
 %build
 python3 -m build --wheel --no-isolation
