@@ -9,7 +9,7 @@
 
 Name: python3-fastbencode
 Version: 0.3.12
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Implementation of bencode with optional fast Rust extensions
 License: MIT
 URL: https://pypi.org/project/fastbencode/
