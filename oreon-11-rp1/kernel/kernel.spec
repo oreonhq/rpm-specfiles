@@ -1,12 +1,14 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6
+%global source0_hash 529d5aba219a3b3541b235a80fc35b0a909222127a4ce88de23716e9ef693d26
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond thinlto 0
+%bcond thinlto 1
+
+%global cachyrel 5
 
 %global kverrel %{version}-%{release}.%{_target_cpu}
 %global kmoddir /lib/modules/%{kverrel}
@@ -62,13 +64,13 @@
 
 Name: kernel
 Version: 7.4.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: The Linux kernel
 License: ((GPL-2.0-only WITH Linux-syscall-note) OR CDDL-1.0) AND ((GPL-2.0-only WITH Linux-syscall-note) OR Linux-OpenIB) AND 0BSD AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSD-3-Clause-Clear AND CC0-1.0 AND GFDL-1.1-no-invariants-or-later AND GPL-1.0-or-later AND (GPL-1.0-or-later WITH Linux-syscall-note) AND GPL-2.0-only AND (GPL-2.0-only OR CDDL-1.0) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-only) AND (GPL-2.0-only OR GFDL-1.2-no-invariants-or-later) AND (GPL-2.0-only WITH Linux-syscall-note) AND GPL-2.0-or-later AND (GPL-2.0-or-later OR CC-BY-4.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH Linux-syscall-note) AND ISC AND LGPL-2.0-or-later AND (LGPL-2.0-or-later WITH Linux-syscall-note) AND LGPL-2.1-only AND (LGPL-2.1-only WITH Linux-syscall-note) AND LGPL-2.1-or-later AND (LGPL-2.1-or-later WITH Linux-syscall-note) AND (Linux-OpenIB OR GPL-2.0-only) AND (Linux-OpenIB OR GPL-2.0-only OR BSD-2-Clause) AND Linux-man-pages-copyleft AND MIT AND (MPL-1.1 OR GPL-2.0-only) AND (X11 OR GPL-2.0-only) AND (X11 OR GPL-2.0-or-later) AND Zlib AND (copyleft-next-0.3.1 OR GPL-2.0-or-later)
-URL: https://www.kernel.org/
+URL: https://github.com/CachyOS/linux
 ExclusiveArch: x86_64 aarch64
-%global srcversion %{lua:print((rpm.expand("%{version}"):gsub("[.]0$", "")))}
-Source0: https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-%{srcversion}.tar.xz
+%global srcname cachyos-%{version}-%{cachyrel}
+Source0: https://github.com/CachyOS/linux/releases/download/%{srcname}/%{srcname}.tar.gz
 Source1: kernel-x86_64-oreon.config
 Source2: kernel-aarch64-oreon.config
 Source3: filtermods.py
@@ -139,11 +141,9 @@ BuildRequires: zstd
 %ifarch aarch64
 BuildRequires: opencsd-devel >= 1.0.0
 %endif
-%if %{without thinlto}
 BuildRequires: rust
 BuildRequires: rust-src
 BuildRequires: bindgen
-%endif
 
 Requires: kernel-core-uname-r = %{kverrel}
 Requires: kernel-modules-uname-r = %{kverrel}
@@ -153,7 +153,8 @@ Provides: installonlypkg(kernel)
 
 %description
 The kernel meta package. It pulls in the Linux kernel image and the modules
-that match it. This kernel is built with clang.
+that match it. This kernel uses the CachyOS source and is built with clang and
+ThinLTO.
 
 %package core
 Summary: The Linux kernel image
@@ -360,7 +361,7 @@ kernel source.
 
 %prep
 %oreon_sha256
-%autosetup -p1 -n linux-%{srcversion}
+%autosetup -p1 -n %{srcname}
 sed -i -e 's/^EXTRAVERSION =.*/EXTRAVERSION = -%{release}.%{_target_cpu}/' Makefile
 %py3_shebang_fix scripts/show_delta scripts/diffconfig scripts/bloat-o-meter scripts/jobserver-exec scripts/clang-tools tools Documentation
 
@@ -385,18 +386,43 @@ scripts/config --file %{kobj}/.config \
     --set-str DRM_PANIC_SCREEN_QR_CODE_URL "" \
     --set-str SYSTEM_TRUSTED_KEYS certs/oreon-secureboot.pem \
     --set-str MODULE_SIG_KEY certs/signing_key.pem \
-    -e MODULE_SIG_ALL
-%if %{with thinlto}
+    -e MODULE_SIG_ALL -d LOCALVERSION_AUTO
+%ifarch x86_64
+# CachyOS PKGBUILD defaults, then the Oreon settings its config does not have
 scripts/config --file %{kobj}/.config \
-    -d LTO_NONE -e LTO_CLANG_THIN \
-    --set-str DRM_PANIC_SCREEN user
+    -e CACHY -d HZ_300 -e HZ_1000 --set-val HZ 1000 \
+    -d CC_OPTIMIZE_FOR_PERFORMANCE -e CC_OPTIMIZE_FOR_PERFORMANCE_O3 \
+    -d DEFAULT_SECURITY_DAC -e DEFAULT_SECURITY_SELINUX \
+    --set-str LSM "lockdown,yama,integrity,selinux,bpf,landlock,ipe" \
+    -e SECURITY_LOCKDOWN_LSM_EARLY \
+    --set-str DEFAULT_HOSTNAME "(none)" \
+    --set-str MODPROBE_PATH /usr/bin/modprobe \
+    -e IMA -e IMA_ARCH_POLICY -d IMA_DEFAULT_HASH_SHA1 -e IMA_DEFAULT_HASH_SHA256 \
+    -e EXPERT -e CRYPTO_SELFTESTS -e CRYPTO_FIPS -m CRYPTO_BENCHMARK \
+    -d ZSWAP_DEFAULT_ON -e VIRTIO_IOMMU \
+    -m KUNIT -m KUNIT_ALL_TESTS
+%endif
+%ifarch aarch64
+# CachyOS split MFD_MACSMC into these two
+scripts/config --file %{kobj}/.config -m MFD_MACSMC_CORE -m MACSMC_RTKIT
+%endif
+%if %{with thinlto}
+# pahole drops the BTF of a Rust module under LTO, which fails the build
+scripts/config --file %{kobj}/.config \
+    -d LTO_NONE -e LTO_CLANG_THIN -d BLK_DEV_RUST_NULL
 %endif
 %{kmake} olddefconfig
 
-for opt in PREEMPT PREEMPT_DYNAMIC HZ_1000 TCP_CONG_BBR DEFAULT_BBR \
+%ifarch x86_64
+%global arch_opts CACHY CC_OPTIMIZE_FOR_PERFORMANCE_O3 TRANSPARENT_HUGEPAGE_ALWAYS SECURITY_SELINUX DEFAULT_SECURITY_SELINUX IMA_ARCH_POLICY IMA_SECURE_AND_OR_TRUSTED_BOOT CRYPTO_FIPS VIRTIO_IOMMU
+%endif
+%ifarch aarch64
+%global arch_opts TRANSPARENT_HUGEPAGE_MADVISE
+%endif
+for opt in PREEMPT PREEMPT_DYNAMIC HZ_1000 TCP_CONG_BBR DEFAULT_BBR %{arch_opts} \
     ZSWAP_COMPRESSOR_DEFAULT_ZSTD ZRAM_DEF_COMP_ZSTD MODULE_COMPRESS_ZSTD \
     LRU_GEN LRU_GEN_ENABLED SCHED_CLASS_EXT DEBUG_INFO_BTF DEBUG_INFO_BTF_MODULES \
-    TRANSPARENT_HUGEPAGE_MADVISE MODULE_SIG MODULE_SIG_ALL CPU_MITIGATIONS \
+    MODULE_SIG MODULE_SIG_ALL CPU_MITIGATIONS \
     RUST ANDROID_BINDER_IPC_RUST %{?with_thinlto:LTO_CLANG_THIN}; do
     grep -qx "CONFIG_$opt=y" %{kobj}/.config || { echo "CONFIG_$opt is not set" >&2; exit 1; }
 done
@@ -449,7 +475,7 @@ xz --compress --check=crc32 --lzma2=dict=1MiB --stdout < %{kobj}/Module.symvers 
 cp %{buildroot}%{kmoddir}/symvers.xz %{buildroot}/boot/symvers-%{kverrel}.xz
 dd if=/dev/zero of=%{buildroot}/boot/initramfs-%{kverrel}.img bs=1M count=40
 
-%{kmake} INSTALL_MOD_PATH=%{buildroot} mod-fw= modules_install
+%{kmake} -s INSTALL_MOD_PATH=%{buildroot} mod-fw= modules_install
 %{kmake} INSTALL_MOD_PATH=%{buildroot} vdso_install
 rm -rf %{buildroot}%{kmoddir}/vdso/.build-id
 %ifarch aarch64
