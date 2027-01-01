@@ -20,6 +20,7 @@ BuildRequires: clang
 BuildRequires: glib2-devel >= 2.56
 BuildRequires: gobject-introspection-devel
 BuildRequires: gtk-doc
+BuildRequires:  pkgconfig(gi-docgen)
 BuildRequires: pkgconfig(gudev-1.0) >= 147
 BuildRequires: python3
 
