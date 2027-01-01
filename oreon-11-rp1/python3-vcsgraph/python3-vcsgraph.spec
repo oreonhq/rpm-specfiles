@@ -9,7 +9,7 @@
 
 Name: python3-vcsgraph
 Version: 0.3.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Graph algorithms for version control systems
 License: MIT
 URL: https://pypi.org/project/vcsgraph/
