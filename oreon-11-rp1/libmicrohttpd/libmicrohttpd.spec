@@ -63,6 +63,7 @@ Doxygen documentation for libmicrohttpd and some example source code
 %oreon_sha256
 
 %autosetup -p1
+sed -i "/^#define MHD_VERSION/c#define MHD_VERSION $(printf 0x%02d%02d%02d00 $(echo %{version} | tr . \ ))" src/include/microhttpd.h
 
 %build
 %configure --disable-static --with-gnutls --enable-https=yes
