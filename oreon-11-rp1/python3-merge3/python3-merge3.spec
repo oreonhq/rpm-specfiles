@@ -8,7 +8,7 @@
 
 Name: python3-merge3
 Version: 1.0.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Python implementation of 3-way merge
 License: MIT
 URL: https://pypi.org/project/merge3/
@@ -37,7 +37,7 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
-python3 -c 'import merge3'
+PYTHONPATH=%{buildroot}%{python3_sitelib} python3 -c 'import merge3'
 
 %files -f %{_builddir}/%{name}.files
 
