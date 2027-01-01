@@ -20,7 +20,7 @@ BuildRequires:  cmake
 BuildRequires:  ninja-build
 BuildRequires:  clang
 BuildRequires:  gcc-c++
-BuildRequires:  extra-cmake-modules
+BuildRequires:  extra-cmake-modules >= 6.33.0
 BuildRequires:  pkgconf
 BuildRequires:  bison
 BuildRequires:  flex
