@@ -52,7 +52,7 @@ echo '%{source2_hash}  %{SOURCE2}' | sha256sum -c -
 
 %install
 %pyproject_install
-%pyproject_save_files -l xattr
+%pyproject_save_files -l xattr xattr-stubs
 
 %check
 %pyproject_check_import
