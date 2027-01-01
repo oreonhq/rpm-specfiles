@@ -25,7 +25,6 @@ Patch11:         netpbm-glibc.patch
 Patch13:         netpbm-pamtojpeg2k.patch
 Patch16:         netpbm-libdir-so.patch
 Patch18:         netpbm-shlib-ldflags.patch
-Patch19:         netpbm-jasper.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -137,6 +136,9 @@ make \
 	TIFFINC_DIR=%{_usr}/include \
 	JPEGLIB_DIR=%{_usr}/%{_lib} \
 	JBIGLIB=%{_usr}/%{_lib}/libjbig.so.2.2 \
+	JASPERLIB=%{_usr}/%{_lib}/libjasper.so \
+	JASPERHDR_DIR=%{_usr}/include/jasper \
+	JASPERDEPLIBS=-ljasper \
 	PNGLIB_DIR=%{_usr}/%{_lib} \
 	TIFFLIB_DIR=%{_usr}/%{_lib} \
 	LINUXSVGALIB="NONE" \
