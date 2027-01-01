@@ -530,30 +530,30 @@ end
 %license LICENSES/LICENSE.amd-ucode
 
 %oreon_files -n atheros-firmware
-%license LICENSES/LICENCE.atheros_firmware
-%license LICENSES/LICENSE.QualcommAtheros_ar3k
-%license LICENSES/LICENSE.QualcommAtheros_ath10k
+%license LICENSES/LICENCE.atheros-firmware
+%license LICENSES/LICENSE.QualcommAtheros-ar3k
+%license LICENSES/LICENSE.QualcommAtheros-ath10k
 %license LICENSES/LICENCE.open-ath9k-htc-firmware
 %license LICENSES/NOTICE.qca
 
 %oreon_files -n brcmfmac-firmware
-%license LICENSES/LICENCE.broadcom_bcm43xx
+%license LICENSES/LICENCE.broadcom-bcm43xx
 %license LICENSES/LICENCE.cypress
 
 %oreon_files -n iwlegacy-firmware
-%license LICENSES/LICENCE.iwlwifi_firmware
+%license LICENSES/LICENCE.iwlwifi-firmware
 
 %oreon_files -n iwlwifi-dvm-firmware
-%license LICENSES/LICENCE.iwlwifi_firmware
+%license LICENSES/LICENCE.iwlwifi-firmware
 
 %oreon_files -n iwlwifi-mvm-firmware
-%license LICENSES/LICENCE.iwlwifi_firmware
+%license LICENSES/LICENCE.iwlwifi-firmware
 
 %oreon_files -n iwlwifi-mld-firmware
-%license LICENSES/LICENCE.iwlwifi_firmware
+%license LICENSES/LICENCE.iwlwifi-firmware
 
 %oreon_files -n iwlbluetooth-firmware
-%license LICENSES/LICENCE.ibt_firmware
+%license LICENSES/LICENCE.ibt-firmware
 
 %oreon_files -n libertas-firmware
 %license LICENSES/LICENCE.Marvell LICENSES/LICENCE.OLPC
@@ -562,7 +562,7 @@ end
 
 %oreon_files -n mt7xxx-firmware
 %license LICENSES/LICENCE.mediatek
-%license LICENSES/LICENCE.ralink_a_mediatek_company_firmware
+%license LICENSES/LICENCE.ralink-a-mediatek-company-firmware
 %dir %{_firmwarepath}/mediatek
 
 %oreon_files -n nxpwireless-firmware
@@ -574,14 +574,14 @@ end
 %dir %{_firmwarepath}/qcom
 
 %oreon_files -n realtek-firmware
-%license LICENSES/LICENCE.rtlwifi_firmware.txt
+%license LICENSES/LICENCE.rtlwifi-firmware.txt
 
 %oreon_files -n tiwilink-firmware
 %license LICENSES/LICENCE.ti-connectivity
 %dir %{_firmwarepath}/ti-connectivity
 
 %oreon_files -n liquidio-firmware
-%license LICENSES/LICENCE.cavium_liquidio
+%license LICENSES/LICENCE.cavium-liquidio
 %dir %{_firmwarepath}/liquidio
 
 %oreon_files -n mrvlprestera-firmware
@@ -622,7 +622,7 @@ end
 %dir %{_firmwarepath}/cirrus
 
 %oreon_files -n intel-audio-firmware
-%license LICENSES/LICENCE.adsp_sst LICENSES/LICENCE.IntcSST2
+%license LICENSES/LICENCE.adsp-sst LICENSES/LICENCE.IntcSST2
 %dir %{_firmwarepath}/intel
 %dir %{_firmwarepath}/intel/avs
 %dir %{_firmwarepath}/intel/catpt
