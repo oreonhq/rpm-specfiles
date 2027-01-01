@@ -92,6 +92,7 @@ Source21:       enable_encoders
 Patch1:         ffmpeg-codec-choice.patch
 Patch4:         ffmpeg-vapoursynth-lib-rename.patch
 Patch6:         https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24968.patch#/ffmpeg-fix-streamcopy-pts.patch
+Patch7:         ffmpeg-vulkan-headers-1.4.370.patch
 
 Patch1002:      ffmpeg-chromium.patch
 
