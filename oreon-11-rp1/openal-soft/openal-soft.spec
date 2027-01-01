@@ -60,6 +60,7 @@ Sample applications for OpenAl Soft.
 %prep
 %oreon_sha256
 %autosetup -p1
+sed -i -e '/Werror=function-effects/d' -e '/-Wfunction-effects/d' CMakeLists.txt
 
 %build
 %cmake -G Ninja \
