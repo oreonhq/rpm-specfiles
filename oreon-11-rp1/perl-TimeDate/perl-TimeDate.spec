@@ -32,8 +32,13 @@ BuildRequires:  perl(Exporter)
 BuildRequires:  perl(POSIX)
 BuildRequires:  perl(Time::Local)
 BuildRequires:  perl(utf8)
+BuildRequires:  perl(File::Path)
 BuildRequires:  perl(File::Spec)
+BuildRequires:  perl(File::Temp)
+BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Test::More)
+BuildRequires:  perl(Time::HiRes)
+BuildRequires:  tzdata
 %if %{with perl_TimeDate_enables_optional_test}
 BuildRequires:  perl(Pod::Checker)
 %endif
