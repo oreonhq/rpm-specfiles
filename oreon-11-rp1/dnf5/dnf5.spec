@@ -830,8 +830,8 @@ DNF5 plugin for working with RPM package manifest files.
 
 
 %build
-export CXXFLAGS="%{build_cxxflags} -Wno-unused-function"
 %cmake \
+    --compile-no-warning-as-error \
     -DPERL_INSTALLDIRS=vendor \
     \
     -DENABLE_SOLV_FOCUSNEW=%{?with_focus_new:ON}%{!?with_focus_new:OFF} \
