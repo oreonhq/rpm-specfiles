@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 %global source0_hash 8994fbcfa2fcaa5dc94109e547060521f60829a0899747e98e351bed72bd9611
+%global source1_hash 81038794e20494556edbcc0fc70fa984d71d1b440f9c49adf2cbaaa60a519757
+%global glslang_tag vulkan-sdk-1.4.357.0
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -14,6 +16,7 @@ License:    LGPL-2.1-only
 URL:        http://www.vapoursynth.com
 
 Source0:    https://github.com/%{name}/%{name}/archive/R%{version}/%{name}-R%{version}.tar.gz
+Source1:    https://github.com/KhronosGroup/glslang/archive/refs/tags/%{glslang_tag}/glslang-%{glslang_tag}.tar.gz
 Patch0:     %{name}-vsscript-soversion.patch
 
 BuildRequires: oreon-rpm-macros
@@ -65,7 +68,11 @@ This package contains the vspipe tool for interfacing with VapourSynth.
 
 %prep
 %oreon_sha256
+echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1 -n %{name}-R%{version}
+mkdir -p subprojects/glslang
+tar -xzf %{SOURCE1} --strip-components=1 -C subprojects/glslang
+cp -a subprojects/packagefiles/glslang/. subprojects/glslang/
 
 %generate_buildrequires
 %pyproject_buildrequires -R
