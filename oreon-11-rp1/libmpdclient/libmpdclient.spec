@@ -18,6 +18,7 @@ Source0:        https://www.musicpd.org/download/libmpdclient/2/libmpdclient-%{v
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  gcc
 BuildRequires:  meson
+BuildRequires:  pkgconfig(gtest)
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig
 BuildRequires:  check-devel
