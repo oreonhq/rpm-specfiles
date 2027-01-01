@@ -24,6 +24,7 @@ BuildRequires:  perl(:VERSION) >= 5.12
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.78
 # Module Runtime
 BuildRequires:  perl(List::Util)
+BuildRequires:  perl(Params::SomeUtil)
 BuildRequires:  perl(Params::Util)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(Sub::Install) >= 0.921
