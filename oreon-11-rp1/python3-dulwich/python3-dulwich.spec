@@ -9,7 +9,7 @@
 
 Name: python3-dulwich
 Version: 1.2.21
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Python Git Library
 License: Apache-2.0 OR GPL-2.0-or-later
 URL: https://pypi.org/project/dulwich/
