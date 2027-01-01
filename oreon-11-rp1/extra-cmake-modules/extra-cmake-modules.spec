@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 305f4e2b82eb073be6ac3e50ace85578b3c0c409be262ccc51d445449e3d9312
+%global source0_hash fac715dbed88a9faa8ca0c43d7c2fc83d748707a5038178c472ed469cef6fd12
 %global debug_package %{nil}
 
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
@@ -9,12 +9,12 @@
 %oreon_bootstrap
 
 Name:           extra-cmake-modules
-Version:        6.32.0
+Version:        6.33.0
 Release:        1%{?dist}
 Summary:        Extra CMake modules and scripts for KDE
 License:        BSD-2-Clause AND BSD-3-Clause AND MIT AND CC0-1.0
 URL:            https://invent.kde.org/frameworks/extra-cmake-modules
-Source0:        https://download.kde.org/stable/frameworks/6.32/%{name}-%{version}.tar.xz
+Source0:        https://download.kde.org/stable/frameworks/6.33/%{name}-%{version}.tar.xz
 Patch0:         dc2bc9b098ded38d12a9b8e30df575de6e070095.patch
 
 BuildRequires:  oreon-rpm-macros
