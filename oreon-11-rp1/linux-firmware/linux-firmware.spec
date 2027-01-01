@@ -519,7 +519,7 @@ end
 %license LICENSES/LICENSE.xe
 
 %oreon_files -n intel-npu-firmware
-%license LICENSES/LICENSE.intel_vpu
+%license LICENSES/LICENSE.intel-vpu
 %dir %{_firmwarepath}/intel/vpu
 
 %oreon_files -n nvidia-gpu-firmware
