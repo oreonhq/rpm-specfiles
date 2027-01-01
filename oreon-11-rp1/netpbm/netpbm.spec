@@ -25,6 +25,7 @@ Patch11:         netpbm-glibc.patch
 Patch13:         netpbm-pamtojpeg2k.patch
 Patch16:         netpbm-libdir-so.patch
 Patch18:         netpbm-shlib-ldflags.patch
+Patch19:         netpbm-jasper.patch
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
