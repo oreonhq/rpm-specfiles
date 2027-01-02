@@ -704,7 +704,7 @@ ERL_TOP=${ERL_TOP} make TARGET=${TARGET} release_tests
 
 
 
-%oreon_files
+%files
 
 %oreon_files asn1
 
