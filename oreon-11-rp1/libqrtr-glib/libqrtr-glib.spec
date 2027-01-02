@@ -47,8 +47,7 @@ applications using QRTR functionality from applications that use glib.
 
 %install
 %meson_install
-find %{buildroot}%{_datadir}/gtk-doc |xargs touch --reference meson.build
-%oreon_autosplit opt:devel:%{_datadir}/gtk-doc/html/libqrtr-glib/
+%oreon_autosplit opt:devel:%{_datadir}/doc/libqrtr-glib-1.0/
 
 %check
 %meson_test
