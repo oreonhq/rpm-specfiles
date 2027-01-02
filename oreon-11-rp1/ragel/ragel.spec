@@ -25,7 +25,6 @@ BuildRequires:  autoconf
 BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires:  colm
-BuildRequires:  transfig
 BuildRequires:  colm-devel
 
 %description
@@ -36,7 +35,7 @@ Ragel compiles executable finite state machines from regular languages.
 %autosetup -p1
 
 %build
-%configure --disable-static --with-colm=%{_prefix}
+%configure --disable-static --with-colm=%{_prefix} --disable-manual
 %make_build
 
 %install
