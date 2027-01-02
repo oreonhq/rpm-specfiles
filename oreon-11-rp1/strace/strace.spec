@@ -166,7 +166,7 @@ echo 'END OF BUILD ENVIRONMENT INFORMATION'
 
 CC_FOR_BUILD="%{__cc}"; export CC_FOR_BUILD
 CFLAGS_FOR_BUILD="$RPM_OPT_FLAGS"; export CFLAGS_FOR_BUILD
-%configure --enable-mpers=check --enable-bundled=yes
+%configure --enable-mpers=check --enable-bundled=yes --disable-gcc-Werror
 %make_build
 
 %install
