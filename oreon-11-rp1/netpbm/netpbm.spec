@@ -157,7 +157,7 @@ for i in 1 3 5 ; do
 done
 
 %install
-make package pkgdir=%{buildroot}%{_prefix} LINUXSVGALIB="NONE" XML2LIBS="NONE"
+make package pkgdir=%{buildroot}%{_prefix} JBIGLIB=%{_usr}/%{_lib}/libjbig.so.2.2 JASPERLIB=%{_usr}/%{_lib}/libjasper.so JASPERHDR_DIR=%{_usr}/include/jasper JASPERDEPLIBS=-ljasper LINUXSVGALIB="NONE" XML2LIBS="NONE"
 
 mkdir -p %{buildroot}%{_libdir}
 if [ "%{_lib}" != "lib" ]; then
