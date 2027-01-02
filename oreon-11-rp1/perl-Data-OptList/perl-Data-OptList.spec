@@ -30,6 +30,7 @@ BuildRequires:  perl(strict)
 BuildRequires:  perl(Sub::Install) >= 0.921
 BuildRequires:  perl(warnings)
 # Test Suite
+BuildRequires:  perl(blib)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  oreon-rpm-macros
